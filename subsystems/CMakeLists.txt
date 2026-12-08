@@ -1,4 +1,7 @@
 
 add_subdirectory(csr)
-add_subdirectory(mvdm)
+if(NOT ARCH STREQUAL "amd64")
+    # x64 Windows has no NTVDM
+    add_subdirectory(mvdm)
+endif()
 add_subdirectory(win)
