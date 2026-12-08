@@ -8,8 +8,8 @@ Who wrote the code in this repository: ReactOS Contributors (the code NobleOS fo
 
 | | Lines | ReactOS Contributors | Claude | IASoft Engineers |
 | --- | --- | --- | --- | --- |
-| Whole repository | 5,145,988 | **100.0%** | **0.0%** | **0.0%** |
-| NobleOS commits | | | 3 | 2 |
+| Whole repository | 5,146,958 | **99.9%** | **0.0%** | **0.0%** |
+| NobleOS commits | | | 3 | 93 |
 
 Measured at the code in `HEAD`, from the fork point `9425bc51790`. 5,397,189 more lines are Wine and other third-party code, which isn't credited to anyone. Percentages are rounded.
 
@@ -22,7 +22,7 @@ Measured at the code in `HEAD`, from the fork point `9425bc51790`. 5,397,189 mor
 | Drivers | 540,640 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
 | Win32 subsystem | 326,395 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
 | User-mode DLLs | 1,183,087 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
-| Programs and services | 966,152 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
+| Programs and services | 967,122 | 99.8% | 0.0% | 0.2% | ReactOS Contributors |
 | Tests | 354,296 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
 | SDK and build | 1,272,962 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
 | Other | 70,952 | 99.1% | 0.9% | 0.0% | ReactOS Contributors |
