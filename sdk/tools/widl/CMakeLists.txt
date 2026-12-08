@@ -54,5 +54,11 @@ if(MSVC)
     # Disable warning "warning C4090: 'function': different 'const' qualifiers"
     target_compile_options(widl PRIVATE "/wd4090")
 
+    # clang warns about pshpack*.h/poppack.h changing the packing inside an included
+    # file, which is what they are for.
+    if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+        target_compile_options(widl PRIVATE "-Wno-pragma-pack")
+    endif()
+
     target_compile_options(widl PRIVATE "-WX")
 endif()
