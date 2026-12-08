@@ -61,6 +61,35 @@ KiInitGdtEntry(PKGDTENTRY64 Entry, ULONG64 Base, ULONG Size, UCHAR Type, UCHAR D
 
 extern ULONG64 KeFeatureBits;
 
+#ifdef __clang__
+static __inline __declspec(noinline) __attribute__((__target__("xsaves")))
+VOID
+KipSaveXStateXsaves(
+    _Out_ PVOID Buffer,
+    _In_ ULONG64 ComponentMask)
+{
+    _xsaves64(Buffer, ComponentMask);
+}
+
+static __inline __declspec(noinline) __attribute__((__target__("xsaveopt")))
+VOID
+KipSaveXStateXsaveopt(
+    _Out_ PVOID Buffer,
+    _In_ ULONG64 ComponentMask)
+{
+    _xsaveopt64(Buffer, ComponentMask);
+}
+
+static __inline __declspec(noinline) __attribute__((__target__("xsaves")))
+VOID
+KipRestoreXStateXsaves(
+    _In_ PVOID Buffer,
+    _In_ ULONG64 ComponentMask)
+{
+    _xrstors64(Buffer, ComponentMask);
+}
+#endif
+
 FORCEINLINE
 VOID
 KiSaveXState(
@@ -70,11 +99,19 @@ KiSaveXState(
     ComponentMask &= ~XSTATE_MASK_LEGACY_SSE;
     if (KeFeatureBits & KF_XSAVES)
     {
+#ifdef __clang__
+        KipSaveXStateXsaves(Buffer, ComponentMask);
+#else
         _xsaves64(Buffer, ComponentMask);
+#endif
     }
     else if (KeFeatureBits & KF_XSAVEOPT)
     {
+#ifdef __clang__
+        KipSaveXStateXsaveopt(Buffer, ComponentMask);
+#else
         _xsaveopt64(Buffer, ComponentMask);
+#endif
     }
     else if (KeFeatureBits & KF_XSTATE)
     {
@@ -95,7 +132,11 @@ KiRestoreXState(
     ComponentMask &= ~XSTATE_MASK_LEGACY_SSE;
     if (KeFeatureBits & KF_XSAVES)
     {
+#ifdef __clang__
+        KipRestoreXStateXsaves(Buffer, ComponentMask);
+#else
         _xrstors64(Buffer, ComponentMask);
+#endif
     }
     else if (KeFeatureBits & KF_XSTATE)
     {
