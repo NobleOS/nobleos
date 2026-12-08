@@ -51,7 +51,10 @@ add_pch(pcix pci.h "${PCH_SKIP_SOURCE}")
 set_module_type(pcix kernelmodedriver)
 target_link_libraries(pcix arbiter)
 if(MSVC)
-    target_link_options(pcix PRIVATE /SECTION:.rsrc,!D)
+    if(NOT CMAKE_LINKER MATCHES "lld-link")
+        # .rsrc is never discardable under lld-link
+        target_link_options(pcix PRIVATE /SECTION:.rsrc,!D)
+    endif()
 else()
     add_custom_command(
         TARGET pcix POST_BUILD

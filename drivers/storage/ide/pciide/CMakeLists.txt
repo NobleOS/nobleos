@@ -4,8 +4,10 @@ add_library(pciide MODULE pciide.c pciide.rc)
 set_module_type(pciide kernelmodedriver)
 
 if(MSVC)
-    # Required for NT5.x pciidex.sys
-    target_link_options(pciide PRIVATE /SECTION:.rsrc,!D)
+    if(NOT CMAKE_LINKER MATCHES "lld-link")
+        # Required for NT5.x pciidex.sys (.rsrc is never discardable under lld-link)
+        target_link_options(pciide PRIVATE /SECTION:.rsrc,!D)
+    endif()
 else()
     add_custom_command(
         TARGET pciide POST_BUILD

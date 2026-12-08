@@ -3,8 +3,10 @@ add_library(legide MODULE legide.c legide.rc)
 set_module_type(legide kernelmodedriver)
 
 if(MSVC)
-    # Required for NT5.x pciidex.sys
-    target_link_options(legide PRIVATE /SECTION:.rsrc,!D)
+    if(NOT CMAKE_LINKER MATCHES "lld-link")
+        # Required for NT5.x pciidex.sys (.rsrc is never discardable under lld-link)
+        target_link_options(legide PRIVATE /SECTION:.rsrc,!D)
+    endif()
 else()
     add_custom_command(
         TARGET legide POST_BUILD
