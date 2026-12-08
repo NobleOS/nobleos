@@ -306,8 +306,17 @@ ENDM
 
 /* MASM compatible PUBLIC */
 .macro PUBLIC symbol
+#ifdef __clang__
+    .global "\symbol"
+#else
     .global \symbol
+#endif
 .endm
+#ifdef __clang__
+.macro public symbol
+    .global "\symbol"
+.endm
+#endif
 
 /* No special marking of global labels */
 .macro GLOBAL_LABEL label
@@ -324,8 +333,13 @@ ENDM
 
 /* MASM compatible ALIGN */
 .macro align x
-    .align x
+    .align \x
 .endm
+#ifdef __clang__
+.macro ALIGN x
+    .align \x
+.endm
+#endif
 
 /* MASM compatible REPEAT, additional ENDR */
 #define REPEAT .rept
@@ -353,17 +367,30 @@ ENDM
     opcode
 .endm
 
+#ifndef __clang__
 .macro retf
     lret
 .endm
+#endif
 
 /* MASM compatible EXTERN */
-.macro EXTERN name
+.macro EXTERN name:vararg
 .endm
 
 /* MASM needs an END tag */
 .macro END
 .endm
+#ifdef __clang__
+.macro extern name:vararg
+.endm
+
+.macro end
+.endm
+
+.macro .seh_code
+    .text
+.endm
+#endif
 
 .macro .MODEL model
 .endm
@@ -472,7 +499,11 @@ ENDM
     jmp 4f
 1:  .ascii "Unimplemented %s (%s:%d)", CR, LF, NUL
 2:  .asciz "\func"
+#ifdef __clang__
+3:  .asciz "\file"
+#else
 3:  .asciz \file
+#endif
 4:
     sub rsp, 0x20
     lea rcx, 1b[rip]

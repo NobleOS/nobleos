@@ -7,39 +7,63 @@
 
 MACRO(ASSERT_TRAP_FRAME_INTS_ENABLED, Register)
 #if DBG
+#ifdef _USE_ML
     LOCAL IntsAreEnabled
     test dword ptr [Register + KTRAP_FRAME_EFlags], HEX(200)
     jnz IntsAreEnabled
     int HEX(2C)
 IntsAreEnabled:
+#else
+    test dword ptr [\Register + KTRAP_FRAME_EFlags], HEX(200)
+    jnz .LIntsAreEnabled_\@
+    int HEX(2C)
+.LIntsAreEnabled_\@:
+#endif
 #endif
 ENDM
 
 MACRO(ASSERT_TRAP_FRAME_IRQL_VALID, Register)
 #if DBG
+#ifdef _USE_ML
     LOCAL IrqlIsValid
     mov rax, cr8
     cmp byte ptr [Register + KTRAP_FRAME_PreviousIrql], al
     je IrqlIsValid
     int HEX(2C)
 IrqlIsValid:
+#else
+    mov rax, cr8
+    cmp byte ptr [\Register + KTRAP_FRAME_PreviousIrql], al
+    je .LIrqlIsValid_\@
+    int HEX(2C)
+.LIrqlIsValid_\@:
+#endif
 #endif
 ENDM
 
 MACRO(ASSERT_IRQL_PASSIVE)
 #if DBG
+#ifdef _USE_ML
     LOCAL IrqlIsPassive
     mov rax, cr8
     test rax, rax
     jz IrqlIsPassive
     int HEX(2C)
 IrqlIsPassive:
+#else
+    mov rax, cr8
+    test rax, rax
+    jz .LIrqlIsPassive_\@
+    int HEX(2C)
+.LIrqlIsPassive_\@:
+#endif
 #endif
 ENDM
 
 // Checks for user APCs and delivers them if necessary.
 // Clobbers all volatile registers except rax.
 MACRO(HANDLE_USER_APCS, ThreadReg, TrapFrame)
+#ifdef _USE_ML
     LOCAL NoUserApcPending
 
     /* Check for pending user APC */
@@ -48,6 +72,14 @@ MACRO(HANDLE_USER_APCS, ThreadReg, TrapFrame)
     lea rcx, [TrapFrame]
     call KiInitiateUserApc
 NoUserApcPending:
+#else
+    /* Check for pending user APC */
+    cmp byte ptr [\ThreadReg + ThApcState + AsUserApcPending], 0
+    jz .LNoUserApcPending_\@
+    lea rcx, [\TrapFrame]
+    call KiInitiateUserApc
+.LNoUserApcPending_\@:
+#endif
 ENDM
 
 APIC_EOI = HEX(0FFFFFFFFFFFE00B0)
@@ -78,6 +110,7 @@ TF_CHECKUSERAPC         = HEX(100)
  * EnterTrap - Allocate KTRAP_FRAME_LENGTH and save registers to it
  */
 MACRO(EnterTrap, Flags)
+#ifdef _USE_ML
     LOCAL kernel_mode_entry
 
     /* Save the trap flags for this trap */
@@ -91,6 +124,19 @@ MACRO(EnterTrap, Flags)
         .pushframe
         SIZE_INITIAL_FRAME = 5 * 8
     endif
+#else
+    /* Save the trap flags for this trap */
+    CurrentTrapFlags = \Flags
+
+    /* Size of hardware trap frame */
+    if (\Flags & TF_HAS_ERROR_CODE)
+        .pushframe code
+        SIZE_INITIAL_FRAME = 6 * 8
+    else
+        .pushframe
+        SIZE_INITIAL_FRAME = 5 * 8
+    endif
+#endif
 
     /* Make room for a KTRAP_FRAME */
     sub rsp, (KTRAP_FRAME_LENGTH - SIZE_INITIAL_FRAME)
@@ -123,7 +169,11 @@ MACRO(EnterTrap, Flags)
     movaps [rbp + KTRAP_FRAME_Xmm4], xmm4
     movaps [rbp + KTRAP_FRAME_Xmm5], xmm5
 
+#ifdef _USE_ML
     if (Flags AND TF_SEGMENTS)
+#else
+    if (\Flags & TF_SEGMENTS)
+#endif
         /* Save segment selectors */
         mov [rbp + KTRAP_FRAME_SegDs], ds
         mov [rbp + KTRAP_FRAME_SegEs], es
@@ -145,10 +195,17 @@ MACRO(EnterTrap, Flags)
     mov ax, [rbp + KTRAP_FRAME_SegCs]
     and al, 1
     mov [rbp + KTRAP_FRAME_PreviousMode], al
+#ifdef _USE_ML
     jz kernel_mode_entry
 
     /* Set sane segments */
     mov ax, (KGDT64_R3_DATA or RPL_MASK)
+#else
+    jz .Lkernel_mode_entry_\@
+
+    /* Set sane segments */
+    mov ax, (KGDT64_R3_DATA | RPL_MASK)
+#endif
     mov ds, ax
     mov es, ax
     swapgs
@@ -158,7 +215,11 @@ MACRO(EnterTrap, Flags)
 
     ASSERT_IRQL_PASSIVE
 
+#ifdef _USE_ML
 kernel_mode_entry:
+#else
+.Lkernel_mode_entry_\@:
+#endif
 
 //    if (Flags AND TF_IRQL)
         /* Save previous irql */
@@ -166,7 +227,11 @@ kernel_mode_entry:
         mov [rbp + KTRAP_FRAME_PreviousIrql], al
 //    endif
 
+#ifdef _USE_ML
     if (Flags AND TF_DEBUG)
+#else
+    if (\Flags & TF_DEBUG)
+#endif
         /* Save debug registers */
         mov rax, dr0
         mov [rbp + KTRAP_FRAME_Dr0], rax
@@ -190,18 +255,28 @@ ENDM
  *  ExitTrap - Restore registers and free stack space
  */
 MACRO(ExitTrap, Flags)
+#ifdef _USE_ML
     LOCAL kernel_mode_return
+#endif
 
     ASSERT_TRAP_FRAME_IRQL_VALID rbp
 
+#ifdef _USE_ML
     if (Flags AND TF_SEGMENTS)
+#else
+    if (\Flags & TF_SEGMENTS)
+#endif
         /* Restore segment selectors */
         mov ds, [rbp + KTRAP_FRAME_SegDs]
         mov es, [rbp + KTRAP_FRAME_SegEs]
         mov fs, [rbp + KTRAP_FRAME_SegFs]
     endif
 
+#ifdef _USE_ML
     if (Flags AND TF_IRQL)
+#else
+    if (\Flags & TF_IRQL)
+#endif
         /* Restore previous irql */
         movzx rax, byte ptr [rbp + KTRAP_FRAME_PreviousIrql]
         mov cr8, rax
@@ -209,12 +284,21 @@ MACRO(ExitTrap, Flags)
 
     /* Check if we came from user mode */
     test byte ptr [rbp + KTRAP_FRAME_SegCs], 1
+#ifdef _USE_ML
     jz kernel_mode_return
 
     if (Flags AND TF_CHECKUSERAPC)
         mov r10, gs:[PcCurrentThread]
         HANDLE_USER_APCS r10, rbp
     endif
+#else
+    jz .Lkernel_mode_return_\@
+
+    if (\Flags & TF_CHECKUSERAPC)
+        mov r10, gs:[PcCurrentThread]
+        HANDLE_USER_APCS r10, rbp
+    endif
+#endif
 
     ASSERT_TRAP_FRAME_INTS_ENABLED rbp
     ASSERT_IRQL_PASSIVE
@@ -224,7 +308,11 @@ MACRO(ExitTrap, Flags)
     /* Swap gs to user mode */
     swapgs
 
+#ifdef _USE_ML
 kernel_mode_return:
+#else
+.Lkernel_mode_return_\@:
+#endif
 
     /* Restore volatile registers */
     mov rax, [rbp + KTRAP_FRAME_Rax]
@@ -252,7 +340,11 @@ kernel_mode_return:
     /* Adjust stack pointer */
     add rsp, KTRAP_FRAME_Rip
 
+#ifdef _USE_ML
     if (Flags AND TF_SEND_EOI)
+#else
+    if (\Flags & TF_SEND_EOI)
+#endif
         /* Write 0 to the local APIC EOI register */
         mov dword ptr [APIC_EOI], 0
     endif
@@ -263,6 +355,7 @@ ENDM
 
 
 MACRO(TRAP_ENTRY, Trap, Flags)
+#ifdef _USE_ML
     EXTERN Trap&Handler :PROC
     PUBLIC &Trap
     FUNC &Trap
@@ -276,5 +369,19 @@ MACRO(TRAP_ENTRY, Trap, Flags)
         /* Leave */
         ExitTrap Flags
     ENDFUNC
+#else
+    PUBLIC \Trap
+    FUNC \Trap
+        /* Common code to create the trap frame */
+        EnterTrap \Flags
+
+        /* Call the C handler */
+        mov rcx, rbp
+        call \Trap\()Handler
+
+        /* Leave */
+        ExitTrap \Flags
+    ENDFUNC
+#endif
 ENDM
 
