@@ -264,7 +264,9 @@ if(MSVC_IDE)
     # For VS builds we'll only have en-US in resource files
     add_definitions(/DLANGUAGE_EN_US)
 elseif(CMAKE_RC_COMPILER MATCHES "llvm-rc")
-    set(CMAKE_RC_COMPILE_OBJECT "<CMAKE_RC_COMPILER> /nologo /X <INCLUDES> <FLAGS> <DEFINES> ${I18N_DEFS} /fo <OBJECT> <SOURCE>")
+    # llvm-rc ignores #pragma code_page(65001) after preprocessing; all .rc files
+    # in the source tree are valid UTF-8 (verified by tools/check-rc-utf8.py).
+    set(CMAKE_RC_COMPILE_OBJECT "<CMAKE_RC_COMPILER> /nologo /X /C 65001 <INCLUDES> <FLAGS> <DEFINES> ${I18N_DEFS} /fo <OBJECT> <SOURCE>")
     set(CMAKE_DEPFILE_FLAGS_RC "")
     set(CMAKE_NINJA_DEP_TYPE_RC "")
 else()
