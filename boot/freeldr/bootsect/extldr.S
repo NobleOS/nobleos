@@ -52,13 +52,7 @@ ExtLdrEntryPoint:
     jz .FSkip2
 
     mov di, offset FreeLdrFileName                                      // Load target filename address
-#ifdef __clang__
-    .att_syntax
-    movw $(FreeLdrFileNameEnd - FreeLdrFileName), %cx                   // Length of filename to compare
-    .intel_syntax noprefix
-#else
     mov cx, offset FreeLdrFileNameEnd - FreeLdrFileName                 // Length of filename to compare
-#endif
     cmp byte ptr ds:[si + EXT_DIRECTORY_ENTRY_NAME_LENGTH_OFFSET], cl   // Compare if both names have the same length
     jnz .FSkip2                                                         // Skip this entry if not
     add si, EXT_DIRECTORY_ENTRY_NAME_OFFSET                             // Move to filename in entry

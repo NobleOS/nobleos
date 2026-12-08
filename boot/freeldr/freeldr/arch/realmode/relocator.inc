@@ -52,15 +52,8 @@ RelocateFreeLdr:
 
     /* Copy the realmode part of FRLDR16 code to TEMPCODE16_BASE */
     mov di, TEMPCODE16_BASE
-#ifdef __clang__
-    mov si, (RELOCATOR_FUNCTION_START - RELOCATOR_FUNCTION_BASE)
-    .att_syntax
-    movw $(RELOCATOR_FUNCTION_END - RELOCATOR_FUNCTION_START), %cx
-    .intel_syntax noprefix
-#else
     mov si, offset RELOCATOR_FUNCTION_START - RELOCATOR_FUNCTION_BASE
     mov cx, offset RELOCATOR_FUNCTION_END - RELOCATOR_FUNCTION_START
-#endif
     rep movsb
 
     /* Jump to relocated realmode part */
