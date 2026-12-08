@@ -1,356 +1,115 @@
-# Coding Style
+# NobleOS coding style
 
-This article describes general coding style guidelines, which should be used for new ReactOS code. These guidelines apply exclusively to C and C++ source files. The Members of ReactOS agreed on this document in the October 2013 meeting.
+NobleOS has three kinds of code, and each keeps its own style:
 
-As much existing ReactOS code as possible should be converted to this style unless there are reasons against doing this (like if the code is going to be rewritten from scratch in the near future). See [Notes on reformatting existing code](#notes-on-reformatting-existing-code) for more details.
+| Code | Style | Where |
+|---|---|---|
+| C and NT code: the kernel, HAL, drivers, ntdll, native and Win32 components written by ReactOS or NobleOS | **NT style** (this document) | everywhere, unless one of the rows below applies |
+| New C++ components in upper user mode (services, conhost, shell, apps) | **Auxid style** ([Auxid](https://github.com/auxid-org/Auxid)'s `.clang-format` and `.clang-tidy`) | directories that carry Auxid's config files |
+| Wine and other third-party code | **its upstream style**, never reformatted | `nobleos-wine`, and directories listed as third-party |
 
-Code synchronized with other sources (like Wine) must not be rewritten. [3rd Party Files.txt](https://github.com/reactos/reactos/blob/master/media/doc/3rd%20Party%20Files.txt) and [WINESYNC.txt](https://github.com/reactos/reactos/blob/master/media/doc/WINESYNC.txt) files can be used for tracking synchronized files.
+The NT style below builds on the [ReactOS coding style](https://github.com/reactos/reactos/blob/master/CODING_STYLE.md), which most existing code follows.
 
-## File Structure
+## Tools decide formatting
 
-1. Every ReactOS source code file should include a file header like this:
+Formatting is whatever `clang-format` produces with the repository's `.clang-format`. Don't argue with it by hand, and don't add `// clang-format off` without a reason in the comment.
 
-```
+- CI checks formatting **on changed lines only** (`clang-format-diff`). About one line in five of existing ReactOS code differs from the profile; that code is formatted when it's next changed, or by a separate mechanical commit.
+- Never reformat a whole file in the same commit as a code change. A formatting-only commit is mechanical: it carries a `Mechanical:` trailer with the exact command, and is listed in `.git-blame-ignore-revs`.
+
+What the profile does:
+- 4 spaces, no tabs, at most 100 columns.
+- Braces on their own lines (Allman). `case` labels are indented.
+- The return type and calling convention go on one line, the function name on the next:
+
+  ```c
+  NTSTATUS NTAPI
+  NtCreateAlpcPort(_Out_ PHANDLE PortHandle,
+                   _In_opt_ POBJECT_ATTRIBUTES ObjectAttributes,
+                   _In_opt_ PALPC_PORT_ATTRIBUTES PortAttributes)
+  {
+      return STATUS_NOT_IMPLEMENTED;
+  }
+  ```
+
+- A short `if` without `else` may stay on one line: `if (!Object) return FALSE;`
+- `#include` order is never changed by the tool, because NT headers depend on it.
+
+## Files
+
+Every new file starts with this header:
+
+```c
 /*
- * PROJECT:     ReactOS Kernel
+ * PROJECT:     NobleOS Kernel
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
- * PURPOSE:     Does cool things like Memory Management
- * COPYRIGHT:   Copyright 2017 Arno Nymous <abc@mailaddress.com>
- *              Copyright 2017 Mike Blablabla <mike@blabla.com>
+ * PURPOSE:     Advanced Local Procedure Call ports
+ * COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
  */
 ```
 
-Please use SPDX license identifiers available at https://spdx.org/licenses.
-This makes our source file parseable by licensing tools!
-
-You should add yourself to the `COPYRIGHT` section of a file if you did a major contribution to it and could take responsibility for the whole file or a part of it. Not more than 3 people shall be in that list for each file.
-
-`FILE` line of the old header should be removed.
-
-2. [Doxygen](https://doxygen.reactos.org/) documentation generator is used for ReactOS codebase, so use a proper header for functions, see [API Documentation](https://reactos.org/wiki/Documentation_Guidelines#API_Documentation) for details.
-
-## Indentation and line width
-
-1. Line width must be at most **100 characters**.
-2. Do not add a space or tab at the end of any line.
-3. Indent with **4 spaces**, don't use tabs!
-4. Indent both a case label and the case statement of a switch statement.
-
-**Right:**
-```c
-switch (Condition)
-{
-    case 1:
-        DoSomething();
-        break;
-
-    case 2:
-    {
-        DoMany();
-        ManyMore();
-        OtherThings();
-        break;
-    }
-}
-```
-
-**Wrong:**
-```c
-switch(Condition)
-{
-case 1:
-     DoSomething();
-     break;
-case 2:
-    DoMany();
-    ManyMore();
-    OtherThings();
-    break;
-}
-```
-
-5. When a function call does not fit onto a line, align arguments like this:
-```c
-FunctionCall(arg1,
-             arg2,
-             arg3);
-```
-
-6. Function headers should have this format (preserving the order as in the example):
-```c
-static    // scope identifier
-CODE_SEG("PAGE")    // section placement
-// other attributes
-BOOLEAN    // return type
-FASTCALL    // calling convention
-IsOdd(
-    _In_ UINT32 Number);
-```
-
-## Spacing
-
-1. Do not use spaces around unary operators.  
-**Right:** `i++;`  
-**Wrong:** `i ++;`
-
-2. Place spaces around binary and ternary operators.  
-**Right:** `a = b + c;`  
-**Wrong:** `a=b+c;`
-
-3. Do not place spaces before comma and semicolon.
-
-**Right:**
-```c
-for (int i = 0; i < 5; i++)
-    DoSomething();
-
-func1(a, b);
-```
-
-**Wrong:**
-```c
-for (int i = 0; i < 5 ; i++)
-    DoSomething();
-
-func1(a , b) ;
-```
-
-4. Place spaces between control statements and their parentheses.
-
-**Right:**
-```c
-if (Condition)
-    DoSomething();
-```
-
-**Wrong:**
-```c
-if(Condition)
-    DoSomething();
-```
-
-5. Do not place spaces between a function and its parentheses, or between a parenthesis and its content.
-
-**Right:**
-```c
-func(a, b);
-```
-
-**Wrong:**
-```c
-func (a, b);
-func( a, b );
-```
-
-## Line breaking
-
-1. Each statement should get its own line.
-
-**Right:**
-```c
-x++;
-y++;
-
-if (Condition)
-    DoSomething();
-```
-
-**Wrong:**
-```c
-x++; y++;
-
-if (Condition) DoSomething();
-```
-
-## Braces
-
-1. Always put braces (`{` and `}`) on their own lines.
-2. One-line control clauses may use braces, but this is not a requirement. An exception are one-line control clauses including additional comments.
-
-**Right:**
-```c
-if (Condition)
-    DoSomething();
-
-if (Condition)
-{
-    DoSomething();
-}
-
-if (Condition)
-{
-    // This is a comment
-    DoSomething();
-}
-
-if (A_Very || (Very && Long || Condition) &&
-    On_Many && Lines)
-{
-    DoSomething();
-}
-
-if (Condition)
-    DoSomething();
-else
-    DoSomethingElse();
-
-if (Condition)
-{
-    DoSomething();
-}
-else
-{
-    DoSomethingElse();
-    YetAnother();
-}
-```
-
-**Wrong:**
-```c
-if (Condition) {
-    DoSomething();
-}
-
-if (Condition)
-    // This is a comment
-    DoSomething();
-
-if (A_Very || (Very && Long || Condition) &&
-    On_Many && Lines)
-    DoSomething();
-
-if (Condition)
-    DoSomething();
-else {
-    DoSomethingElse();
-    YetAnother();
-}
-```
-
-## Control structures
-
-1. Don't use inverse logic in control clauses.  
-**Right:** `if (i == 1)`  
-**Wrong:** `if (1 == i)`
-
-2. Avoid too many levels of cascaded control structures. Prefer a "linear style" over a "tree style". Use `goto` when it helps to make the code cleaner (e.g. for cleanup paths).
-
-**Right:**
-```c
-if (!func1())
-    return;
-
-i = func2();
-if (i == 0)
-    return;
-
-j = func3();
-if (j == 1)
-    return;
-...
-```
-
-**Wrong:**
-```c
-if (func1())
-{
-    i = func2();
-    if (func2())
-    {
-        j = func3();
-        if (func3())
-        {
-            ...
-        }
-    }
-}
-```
+- `LICENSE` is an SPDX identifier. New NobleOS code is `GPL-2.0-or-later` unless it must match the file or module it goes into (for example LGPL in Wine-derived modules, or MIT for the ConDrv ABI headers taken from `microsoft/terminal`).
+- **Never change or remove an existing copyright line.** Add `Copyright <year> IASoft (PVT) LTD` below the existing lines when NobleOS changes a file substantially.
+- Headers use `#pragma once`.
+- Never edit a generated file. Edit its source (for example `sdk/include/xdk` for `wdm.h` and `ntddk.h`) and regenerate.
 
 ## Naming
 
-1. Capitalize names of variables and functions. Hungarian Notation may be used when developing for Win32, but it is not required. If you don't use it, the first letter of a name must be a capital too (no lowerCamelCase). Do not use underscores as separators either.
+- PascalCase for functions, variables, parameters and fields: `FirstEntry`, `IopDeleteIoCompletion`. No underscores as separators and no lowerCamelCase.
+- UPPER_CASE for macros, and for NT types and structures (`LIST_ENTRY`, `PALPC_PORT`).
+- Kernel functions use their component prefix. An internal function adds `p`, or `i` in `Mm`: `Ob` (public) and `Obp` (internal), `Mm` and `Mi`, `Io` and `Iop`.
+- Booleans read as a question: `IsValid`, `DidSendData`.
+- Don't abbreviate beyond the usual NT forms (`Irp`, `Mdl`, `Pte`).
 
-**Right:**
-```c
-PLIST_ENTRY FirstEntry;
-VOID NTAPI IopDeleteIoCompletion(PVOID ObjectBody);
-PWSTR pwszTest;
-```
+## Types and values
 
-**Wrong:**
-```c
-PLIST_ENTRY first_entry;
-VOID NTAPI iop_delete_io_completion(PVOID objectBody);
-PWSTR pwsztest;
-```
+- Use NT types: `ULONG`, `SIZE_T`, `NTSTATUS`, `BOOLEAN`, `UINT64`. Use `LARGE_INTEGER` only where an API requires it.
+- `NULL` for null pointers (`nullptr` in C++). `TRUE`/`FALSE` for NT booleans. `UNICODE_NULL` and `ANSI_NULL` for string terminators.
+- Functions that can fail return `NTSTATUS` (Win32 code: follow the API's own convention). Check every returned status.
+- Annotate new exported and internal functions with SAL (`_In_`, `_Out_`, `_Inout_opt_`, `_In_reads_bytes_(Length)`). The old `IN`/`OUT` macros stay in existing code until it's touched.
+- Don't name a calling convention unless the function needs one (exports, callbacks, system calls).
 
-2. Avoid abbreviating function and variable names, use descriptive verbs where possible.
+## Writing safe code
 
-3. Precede boolean values with meaningful verbs like "is" and "did" if possible and if it fits the usage.
+These rules apply to all new and changed C code. The CI lint tests and `.clang-tidy` enforce the ones they can.
 
-**Right:**
-```c
-BOOLEAN IsValid;
-BOOLEAN DidSendData;
-```
+**Input from user mode, the network, files and devices is hostile.**
+- In a system call, probe user buffers (`ProbeForRead`/`ProbeForWrite`) inside `__try`/`__except` when `PreviousMode` is `UserMode`.
+- Copy user data into a kernel buffer **once**, then validate and use only the copy. Never read the same user memory twice.
+- Validate every length, offset and count before using it, and before any arithmetic on it.
 
-**Wrong:**
-```c
-BOOLEAN Valid;
-BOOLEAN SentData;
-```
+**Sizes and arithmetic**
+- Compute sizes with the overflow-checked helpers in `ntintsafe.h` (`RtlSizeTAdd`, `RtlULongMult`, ...). Never `Count * sizeof(X)` on an untrusted `Count`.
+- No variable-length arrays and no `alloca` in the kernel.
 
-## Commenting
+**Strings and memory**
+- No `strcpy`, `strcat`, `sprintf`, `wcscpy`, `wcscat`, `swprintf` or `gets`. Use `ntstrsafe.h` in kernel mode and `strsafe.h` in user mode.
+- Allocate pool with `ExAllocatePoolZero`, unless the buffer is written in full straight away (then `ExAllocatePoolUninitialized`, with a comment). Always use a pool tag.
+- Every allocation has one clear owner and one free path. Clear pointers after freeing them when the variable lives on.
 
-1. Avoid line-wasting comments, which could fit into a single line.
+**Errors and invariants**
+- `ASSERT` is for invariants inside NobleOS, never for checking input: it compiles out in release builds.
+- Bug checks are for corruption the kernel can't recover from. Bad input from user mode fails with a status code.
+- Use native SEH (`__try`/`__except`/`__finally`). The `_SEH2_*` macros remain only in old code until a scripted commit replaces them.
 
-**Right:**
-```c
-// This is a one-line comment
+**Security-relevant changes** (system calls, IOCTLs, parsers, object security, the loader) need a test for the failure path as well as the success path, and, for parsers, a fuzzer.
 
-/* This is a C-style comment */
+## Comments
 
-// This is a comment over multiple lines.
-// We don't define any strict rules for it.
-```
+- Comment **why**, not what. A comment that repeats the code is noise.
+- One-line `//` or `/* */` comments. Don't waste lines on empty `//` above and below.
+- Document behaviour that matches an undocumented Windows quirk, and say how it was verified (for example: "Windows 11 24H2 returns STATUS_NOT_FOUND here; see apitest ntdll:NtAlpc").
+- No commented-out code. Git keeps the history.
 
-**Wrong:**
-```c
-//
-// This comment wastes two lines
-//
-```
+## C++ (Auxid style)
 
-## Null, false and 0
+New C++ components follow Auxid's rules and use its config files:
+- 2 spaces, snake_case functions and variables, PascalCase types, `m_` for private members.
+- No exceptions and no RTTI. Errors are returned as `Result` values.
+- Auxid's banned list applies (for example `std::function`, `std::shared_ptr`, `<iostream>`, `dynamic_cast`).
 
-1. The null pointer should be written as `NULL`. In the rare case that your environment recommends a different null pointer (e.g. C++11 `nullptr`), you may use this one of course. Just don't use the value `0`.
+C++ is used only in upper user mode: not in the kernel, drivers or native processes.
 
-2. Win32/NT Boolean values should be written as `TRUE` and `FALSE`. In the rare case that you use C/C++ `bool` variables, you should write them as `true` and `false`.
+## Wine and third-party code
 
-3. When you need to terminate ANSI or OEM string, or check for its terminator, use `ANSI_NULL`. If the string is Unicode or Wide string, use `UNICODE_NULL`.
-
-## Notes on reformatting existing code
-
-- Never totally reformat a file and put a code change into it. Do this in separate commits.
-- If a commit only consists of formatting changes, say this clearly in the commit message by preceding it with *[FORMATTING]*.
-
-## Other points
-
-- Do not use `LARGE_INTEGER`/`ULARGE_INTEGER` unless needed for using APIs. Use `INT64`/`UINT64` instead
-- Use `#pragma once` instead of guard defines in headers
-- Don't specify a calling convention for a function unless required (usually for APIs or exported symbols)
-
-## Using an automatic code style tool
-
-TO BE ADDED BY User:Zefklop
-
-## Points deliberately left out
-
-Additional ideas were suggested during the discussion of this document, but a consensus couldn't be reached on them. Therefore we refrain from enforcing any rules on these points:
-
-- TO BE ADDED BY User:Hbelusca
-
-## See also
-
-- [Kernel Coding Style](https://reactos.org/wiki/Kernel_Coding_Style)
-- [GNU Indent](https://reactos.org/wiki/GNU_Indent)
+Don't reformat it or rename anything in it. Changes to Wine code are commits on the Wine fork's `nobleos` branch, in Wine's own style, each explaining why NobleOS needs it. Changes to other third-party code are kept as small as possible and recorded in the directory's README.

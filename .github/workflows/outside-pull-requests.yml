@@ -1,0 +1,61 @@
+# Pull requests from outside IASoft may change documentation only (see CONTRIBUTING.md).
+# Anything else is closed with a pointer to the issue forms.
+#
+# Security: this runs on pull_request_target, so it has a write token. It must never
+# check out or run the pull request's code. It only reads the file list through the API.
+name: Outside pull requests
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  check:
+    # OWNER, MEMBER and COLLABORATOR are IASoft staff. Staff whose organization
+    # membership is private should also be added as repository collaborators,
+    # because the event may otherwise report them as CONTRIBUTOR.
+    if: ${{ !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Allow documentation changes only
+        run: |
+          set -euo pipefail
+          policy='^(SECURITY|CONTRIBUTING|CODING_STYLE|AI-Human-Map)\.md$|^LICENSE|^COPYING|^CREDITS'
+          not_docs=""
+          while IFS= read -r path; do
+            if [[ "$path" =~ $policy ]]; then
+              not_docs+="$path"$'\n'
+            elif [[ "$path" == docs/* || "$path" == *.md ]]; then
+              continue
+            else
+              not_docs+="$path"$'\n'
+            fi
+          done < <(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)')
+
+          if [[ -z "$not_docs" ]]; then
+            gh pr edit "$PR" --add-label "docs (outside)"
+            exit 0
+          fi
+
+          {
+            echo "Thanks for your interest in NobleOS!"
+            echo
+            echo "We only accept documentation changes from outside IASoft, and this pull request changes other files:"
+            echo
+            printf '%s' "$not_docs" | sed 's/^/- `/; s/$/`/'
+            echo
+            echo "You can still help a lot: please open a **Bug report** or a **Test case** issue instead."
+            echo "A test case (a small program that behaves differently on NobleOS than on Windows) is the most useful thing you can send us."
+            echo "See CONTRIBUTING.md for details."
+          } > comment.md
+          gh pr comment "$PR" --body-file comment.md
+          gh pr close "$PR"

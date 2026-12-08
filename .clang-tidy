@@ -1,0 +1,24 @@
+# NobleOS checks for C and NT code. CI runs them on changed lines only
+# (clang-tidy-diff), so existing code is not flagged until it is touched.
+# Wine and third-party code are excluded by path in CI.
+# Not yet verified against a full build: Phase 2 tunes this list.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-reserved-identifier,
+  -bugprone-assignment-in-if-condition,
+  clang-analyzer-*,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  cert-err33-c,
+  cert-str34-c,
+  misc-redundant-expression,
+  misc-misplaced-const,
+  readability-misleading-indentation,
+  readability-suspicious-call-argument,
+  readability-duplicate-include
+
+# Every finding fails the check on changed lines. Silence a false positive with
+# NOLINT(<check>) and a reason on the same line.
+WarningsAsErrors: '*'
+HeaderFilterRegex: '^(boot|ntoskrnl|hal|dll|drivers|base|win32ss|subsystems|sdk)/'

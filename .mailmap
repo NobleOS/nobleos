@@ -1,0 +1,5 @@
+# Maps the addresses older commits were made from to each engineer's IASoft address.
+# git log, git shortlog and tools/authorship_map.py all use it.
+Aravinda Samarathunga <dev0@iasoft.dev> <93499805+I-A-S@users.noreply.github.com>
+Aravinda Samarathunga <dev0@iasoft.dev> <dev0@Aravindas-MacBook-Air.local>
+Aravinda Samarathunga <dev0@iasoft.dev> <isuru.00.aravinda@gmail.com>

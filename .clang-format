@@ -1,35 +1,52 @@
-# full manual is at https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+# NobleOS style for C and NT code. Based on ReactOS's .clang-format, made explicit.
+# Wine code (nobleos-wine) and third-party code are never formatted with this.
+# C++ components written in Auxid style use Auxid's own .clang-format in their directory.
 ---
+Language: Cpp
 BasedOnStyle: Microsoft
 
-IndentWidth:     4
-UseTab:          Never
+ColumnLimit: 100
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
 
 IndentCaseLabels: true
+BreakBeforeBraces: Allman
+AlwaysBreakAfterReturnType: All
+AlignAfterOpenBracket: Align
 
 AllowAllArgumentsOnNextLine: false
 AllowAllParametersOfDeclarationOnNextLine: false
-
+AllowShortFunctionsOnASingleLine: None
+# NT kernel style allows "if (!Object) return FALSE;".
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: false
+BreakBeforeBinaryOperators: NonAssignment
 BinPackParameters: false
-BinPackArguments: true
-
-# This applies to () [] <>
-AlignAfterOpenBracket: AlwaysBreak
-
-# Always break before braces
-BreakBeforeBraces: Allman
-
-# return type on it's own line
-AlwaysBreakAfterReturnType: All
+BinPackArguments: false
+PenaltyBreakAssignment: 200
 
 SpaceBeforeAssignmentOperators: true
 SpaceBeforeParens: ControlStatements
 SpaceBeforeRangeBasedForLoopColon: true
 SpaceInEmptyParentheses: false
 SpacesBeforeTrailingComments: 1
-SpacesInAngles:  false
+SpacesInAngles: false
 SpacesInContainerLiterals: true
 SpacesInCStyleCastParentheses: false
 SpacesInParentheses: false
 SpacesInSquareBrackets: false
+
+# Calling conventions are attributes. clang-format keeps them on the return type's line:
+#   VOID NTAPI
+#   ObDereferenceObject(...)
+AttributeMacros: [NTAPI, NTSYSAPI, NTSYSCALLAPI, NTKERNELAPI, NTHALAPI, FASTCALL, WINAPI, APIENTRY, CALLBACK, STDCALL, CDECL, WINBASEAPI, DECLSPEC_NORETURN, DECLSPEC_IMPORT, DECLSPEC_EXPORT, CODE_SEG, INIT_FUNCTION]
+
+# NT headers must be included in a fixed order (ntifs.h before ntddk.h, and so on).
+SortIncludes: Never
+# Existing code mixes "PVOID *p" and "PVOID* p": follow each file.
+DerivePointerAlignment: true
+PointerAlignment: Right
+# Keep hand-aligned tables and comment blocks as they are.
+ReflowComments: false
 ...
