@@ -101,7 +101,16 @@ class Config:
         return "Other"
 
 
-Commit = collections.namedtuple("Commit", "hash subject author email trailers")
+Commit = collections.namedtuple("Commit", "hash subject author email trailers files")
+
+
+def is_meta_file(path, config):
+    return path in (config.map, CONFIG, IGNORE_REVS, ".mailmap")
+
+
+def is_counted_path(path, config):
+    """Whether path is a counted file (not excluded, not_code, or map/config metadata)."""
+    return not config.not_code.match(path) and not config.excluded.match(path) and not is_meta_file(path, config)
 
 
 def parse_trailers(text):
@@ -114,25 +123,21 @@ def parse_trailers(text):
     return pairs
 
 
-def nobleos_commits(bottoms, map_path):
-    """NobleOS commits since the fork, except those that only change the map."""
-    only_map = set()
-    names = git("log", "--format=%x1e%H", "--name-only", "HEAD", "--not", *bottoms).decode(errors="replace")
-    for record in names.split("\x1e")[1:]:
-        lines = [line for line in record.split("\n") if line]
-        if lines[1:] == [map_path]:
-            only_map.add(lines[0])
+def nobleos_commits(bottoms):
+    """Non-merge NobleOS commits since the fork."""
     commits = {}
-    out = git("log", "--format=%H%x1f%s%x1f%aN%x1f%aE%x1f%(trailers:unfold,only)%x1e", "HEAD", "--not", *bottoms).decode(
-        errors="replace")
-    for record in out.split("\x1e"):
-        fields = record.strip("\n").split("\x1f")
-        if len(fields) != 5:
+    out = git(
+        "log", "--no-merges",
+        "--format=%x1e%H%x1f%s%x1f%aN%x1f%aE%x1f%(trailers:unfold,only)%x1f",
+        "--name-only", "HEAD", "--not", *bottoms,
+    ).decode(errors="replace")
+    for record in out.split("\x1e")[1:]:
+        fields = record.split("\x1f")
+        if len(fields) != 6:
             continue
-        h, subject, author, email, trailers = fields
-        if h in only_map:
-            continue
-        commits[h] = Commit(h, subject, author, email, parse_trailers(trailers))
+        h, subject, author, email, trailers, files = fields
+        changed = [line for line in files.splitlines() if line]
+        commits[h] = Commit(h, subject, author, email, parse_trailers(trailers), changed)
     return commits
 
 
@@ -252,7 +257,7 @@ def measure(config):
         sys.exit(f"The fork point {fork[:11]} is not an ancestor of HEAD.")
 
     bottoms = [fork] + [git("rev-parse", "--verify", f"{u}^{{commit}}").decode().strip() for u in config.upstream]
-    commits = nobleos_commits(bottoms, config.map)
+    commits = nobleos_commits(bottoms)
     problems = []
     author_of = {}
     for h, c in commits.items():
@@ -265,7 +270,7 @@ def measure(config):
     ignore_file = IGNORE_REVS if revs else None
 
     head, base = tree("HEAD"), tree(fork)
-    paths = [p for p in head if not config.not_code.match(p) and p not in (config.map, CONFIG, IGNORE_REVS, ".mailmap")]
+    paths = [p for p in head if not config.not_code.match(p) and not is_meta_file(p, config)]
     counts = count_lines(head[p] for p in paths)
     paths = [p for p in paths if counts[head[p]] is not None]
 
@@ -289,10 +294,16 @@ def measure(config):
     if unclassified:
         problems.append(f"{unclassified:,} lines come from commits that couldn't be credited (see the problems above)")
 
-    commit_counts = collections.Counter(a for h, a in author_of.items() if a and h not in revs)
+    def is_counted_commit(commit):
+        return any(is_counted_path(p, config) and (p not in head or counts[head[p]] is not None)
+                   for p in commit.files)
+
+    commit_counts = collections.Counter()
     assisted_counts = collections.Counter()
     for h, c in commits.items():
-        if author_of.get(h) and h not in revs:
+        author = author_of.get(h)
+        if author and h not in revs and is_counted_commit(c):
+            commit_counts[author] += 1
             for model in {assisted_model(v) for k, v in c.trailers if k == "assisted-by"}:
                 assisted_counts[model] += 1
     return {"fork_point": fork, "areas": {a: dict(c) for a, c in sorted(per_area.items())},

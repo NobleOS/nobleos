@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha }} # check PR head, not GitHub's merge commit
           fetch-depth: 0 # blame needs full history
       - name: Unit tests
         run: python3 -m unittest discover -s tools/tests
