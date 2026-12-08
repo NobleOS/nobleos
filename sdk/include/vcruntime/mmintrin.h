@@ -19,6 +19,9 @@
  */
 
 #pragma once
+#if defined(__clang__)
+#include_next <mmintrin.h>
+#else
 #ifndef _MMINTRIN_H_INCLUDED
 #define _MMINTRIN_H_INCLUDED
 
@@ -660,3 +663,4 @@ __INTRIN_INLINE_MMX __m64 _mm_set1_pi8(char b)
 #endif
 
 #endif /* _MMINTRIN_H_INCLUDED */
+#endif /* __clang__ */
