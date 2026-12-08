@@ -16,8 +16,13 @@ MACRO(CREATE_ALIAS1, alias, target)
     EXTERN SYM(&target):PROC
     ALIAS <SYM(&alias)> = <SYM(&target)>
 #elif defined(__clang__)
-    .weak "SYM(\alias)"
-    .set "SYM(\alias)", "SYM(\target)"
+#ifdef _M_IX86
+    .weak "_\alias"
+    .set "_\alias", "_\target"
+#else
+    .weak "\alias"
+    .set "\alias", "\target"
+#endif
 #else
     .weakref SYM(\alias), SYM(\target)
 #endif
@@ -28,8 +33,13 @@ MACRO(CREATE_ALIAS2, alias, target)
     EXTERN IMPSYM(&target):PROC
     ALIAS <IMPSYM(&alias)> = <IMPSYM(&target)>
 #elif defined(__clang__)
-    .weak "IMPSYM(\alias)"
-    .set "IMPSYM(\alias)", "IMPSYM(\target)"
+#ifdef _M_IX86
+    .weak "__imp__\alias"
+    .set "__imp__\alias", "__imp__\target"
+#else
+    .weak "__imp_\alias"
+    .set "__imp_\alias", "__imp_\target"
+#endif
 #else
     .weakref IMPSYM(\alias), IMPSYM(\target)
 #endif
