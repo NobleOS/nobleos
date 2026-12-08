@@ -19,6 +19,9 @@
  */
 
 #pragma once
+#if defined(__clang__)
+#include_next <xmmintrin.h>
+#else
 #ifndef _INCLUDED_MM2
 #define _INCLUDED_MM2
 
@@ -1242,3 +1245,4 @@ __INTRIN_INLINE_SSE __m64 _mm_sad_pu8(__m64 __a, __m64 __b)
 #endif // __cplusplus
 
 #endif /* _INCLUDED_MM2 */
+#endif /* __clang__ */

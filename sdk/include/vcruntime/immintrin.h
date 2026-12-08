@@ -7,6 +7,10 @@
 
 #pragma once
 
+#if defined(__clang__)
+#include_next <immintrin.h>
+#else
+
 #define _INCLUDED_IMM
 
 //#include <wmmintrin.h>
@@ -356,3 +360,5 @@ __INTRIN_INLINE void _xsetbv(unsigned int __A, unsigned __int64 __V)
 #ifdef __cplusplus
 } // extern "C"
 #endif
+
+#endif /* __clang__ */

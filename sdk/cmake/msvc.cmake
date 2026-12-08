@@ -192,7 +192,9 @@ endif()
 add_compile_options(/w14115)
 
 if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
-    add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:-nostdinc>")
+    # /X suppresses system/SDK includes (-nostdsysteminc) while keeping
+    # clang's resource-dir headers reachable via #include_next.
+    add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/X>")
     add_compile_options(
         -Wno-unknown-warning-option
         -Wno-multichar
