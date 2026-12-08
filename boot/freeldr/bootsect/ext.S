@@ -323,6 +323,28 @@ ExtReadInode:
     mul dword ptr BP_REL(ExtInodeSize)                  // Inode group *= ExtInodeSize
     mov dword ptr BP_REL(ExtReadInodeIndex), eax        // Store the Inode index
 
+#ifdef __clang__
+    // Calculate the Inode index block
+    mov si, (ExtReadInodeIndexBlock - BOOTSECTOR_BASE_ADDRESS)
+    call ExtCalculateBlock
+
+    // Calculate the Inode group block
+    mov eax, dword ptr BP_REL(ExtReadInodeGroup)
+    mov si, (ExtReadInodeGroupBlock - BOOTSECTOR_BASE_ADDRESS)
+    call ExtCalculateBlock
+
+    // Calculate the Inode group offset
+    mov bx, (ExtReadInodeGroup - BOOTSECTOR_BASE_ADDRESS)
+    mov si, (ExtReadInodeGroupBlock - BOOTSECTOR_BASE_ADDRESS)
+    mov di, (ExtReadInodeGroupOffset - BOOTSECTOR_BASE_ADDRESS)
+    call ExtCalculateOffset
+
+    // Calculate the Inode index offset
+    mov bx, (ExtReadInodeIndex - BOOTSECTOR_BASE_ADDRESS)
+    mov si, (ExtReadInodeIndexBlock - BOOTSECTOR_BASE_ADDRESS)
+    mov di, (ExtReadInodeIndexOffset - BOOTSECTOR_BASE_ADDRESS)
+    call ExtCalculateOffset
+#else
     // Calculate the Inode index block
     mov si, offset ExtReadInodeIndexBlock - start
     call ExtCalculateBlock
@@ -343,6 +365,7 @@ ExtReadInode:
     mov si, offset ExtReadInodeIndexBlock - start
     mov di, offset ExtReadInodeIndexOffset - start
     call ExtCalculateOffset
+#endif
 
     // Read group descriptor
     call ExtReadGroupDescriptor
@@ -606,7 +629,13 @@ SearchFile:
     jz .Skip                                                            // Skip this entry if yes
 
     mov di, offset ExtLdrFileName                                       // Load target filename address
+#ifdef __clang__
+    .att_syntax
+    movw $(ExtLdrFileNameEnd - ExtLdrFileName), %cx                     // Length of filename to compare
+    .intel_syntax noprefix
+#else
     mov cx, offset ExtLdrFileNameEnd - ExtLdrFileName                   // Length of filename to compare
+#endif
     cmp byte ptr ds:[si + EXT_DIRECTORY_ENTRY_NAME_LENGTH_OFFSET], cl   // Compare if both names have the same length
     jnz .Skip                                                           // Skip this entry if not
     add si, EXT_DIRECTORY_ENTRY_NAME_OFFSET                             // Move to filename in entry
