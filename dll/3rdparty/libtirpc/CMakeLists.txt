@@ -100,6 +100,9 @@ if(MSVC)
     target_compile_options(libtirpc PRIVATE /wd4273 /wd4313)
     if(CMAKE_C_COMPILER_ID STREQUAL "MSVC")
         target_compile_options(libtirpc PRIVATE /wd4101 /wd4133 /wd4473 /wd4477)
+    elseif(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+        # Upstream libtirpc passes uint32_t*/SOCKET*/char* to ULONG*/int*/int32_t* APIs
+        target_compile_options(libtirpc PRIVATE -Wno-incompatible-pointer-types)
     endif()
 else()
     # FIXME: Tons of warnings.
