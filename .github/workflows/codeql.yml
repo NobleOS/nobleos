@@ -1,0 +1,63 @@
+# CodeQL runs only when started by hand (Actions > CodeQL > Run workflow), not on every
+# push or pull request: a full C/C++ scan is slow, and most changes don't need one.
+# Run it on a branch before merging a large code change, and on main now and then.
+#
+# C/C++ uses build-mode none, so CodeQL reads the sources without building them.
+name: CodeQL
+
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: "Comma-separated: actions, c-cpp, csharp, javascript-typescript, python (or all)"
+        default: all
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  languages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - id: pick
+        env:
+          LANGS: ${{ inputs.languages }}
+        run: |
+          all="actions c-cpp csharp javascript-typescript python"
+          [ "$LANGS" = all ] && LANGS=$all
+          out=""
+          for l in $(echo "$LANGS" | tr ',' ' '); do
+            case " $all " in
+              *" $l "*) out="$out\"$l\"," ;;
+              *) echo "::error::unknown language: $l"; exit 1 ;;
+            esac
+          done
+          [ -n "$out" ] || { echo "::error::no languages given"; exit 1; }
+          echo "matrix=[${out%,}]" >> "$GITHUB_OUTPUT"
+
+  analyze:
+    needs: languages
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ${{ fromJSON(needs.languages.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: "/language:${{ matrix.language }}"
