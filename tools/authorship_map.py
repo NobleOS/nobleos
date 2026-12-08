@@ -141,17 +141,26 @@ def email_of(person):
     return (m.group(1) if m else person).strip().lower()
 
 
+def assisted_model(value):
+    """Model name from an Assisted-by trailer ('<model name> (<tool>)', tool optional)."""
+    return re.sub(r"\s*\([^)]*\)$", "", value).strip()
+
+
 def classify(commit, config):
     """(author, problem) for a NobleOS commit.
 
     Everyone named on a NobleOS commit (its author and every Co-Authored-By) must be Claude or a listed
     IASoft engineer. This is what keeps other AI tools out: they can only appear as someone else.
+    Other models may assist via Assisted-by trailers only when Claude is author or Co-Authored-By.
     Upstream cherry-picks are the exception: they keep their original ReactOS authors.
     """
     co_authors = [v for k, v in commit.trailers if k == "co-authored-by"]
     upstream = [v for k, v in commit.trailers if k == "upstream"]
+    assisted = [v for k, v in commit.trailers if k == "assisted-by"]
     if any(not u.lower().startswith("reactos ") for u in upstream):
         return None, f"has an Upstream trailer that isn't 'reactos <hash>': {', '.join(upstream)}"
+    if any(not assisted_model(a) for a in assisted):
+        return None, "has an Assisted-by trailer with no model name"
     people = [f"{commit.author} <{commit.email}>"] + co_authors
     is_claude = any(email_of(p) == CLAUDE_EMAIL for p in people)
     strangers = [p for p in people if email_of(p) != CLAUDE_EMAIL and not config.is_engineer(email_of(p))]
@@ -159,6 +168,8 @@ def classify(commit, config):
         if strangers:
             return None, f"names {', '.join(strangers)}, who is neither Claude nor a listed IASoft engineer"
         return CLAUDE, None
+    if assisted:
+        return None, "has an Assisted-by trailer without Claude as author or Co-Authored-By"
     if upstream:
         return REACTOS, None
     if strangers:
@@ -279,8 +290,14 @@ def measure(config):
         problems.append(f"{unclassified:,} lines come from commits that couldn't be credited (see the problems above)")
 
     commit_counts = collections.Counter(a for h, a in author_of.items() if a and h not in revs)
+    assisted_counts = collections.Counter()
+    for h, c in commits.items():
+        if author_of.get(h) and h not in revs:
+            for model in {assisted_model(v) for k, v in c.trailers if k == "assisted-by"}:
+                assisted_counts[model] += 1
     return {"fork_point": fork, "areas": {a: dict(c) for a, c in sorted(per_area.items())},
-            "excluded_lines": excluded, "commits": dict(commit_counts)}, problems
+            "excluded_lines": excluded, "commits": dict(commit_counts),
+            "assisted": dict(sorted(assisted_counts.items()))}, problems
 
 
 def percent(part, whole):
@@ -307,6 +324,12 @@ def render(data, config):
     out.append(f"| Whole repository | {lines:,} | " + " | ".join(f"**{percent(whole[a], lines)}**" for a in AUTHORS)
                + " |")
     out.append(f"| NobleOS commits | | | {data['commits'].get(CLAUDE, 0):,} | {data['commits'].get(IASOFT, 0):,} |")
+    assisted = data.get("assisted", {})
+    if assisted:
+        summary = ", ".join(f"{model} {count:,}" for model, count in sorted(assisted.items(), key=lambda kv: (-kv[1], kv[0])))
+    else:
+        summary = "none"
+    out += ["", f"Commits assisted by other models: {summary}"]
     out += ["", f"Measured at the code in `HEAD`, from the fork point `{data['fork_point'][:11]}`. "
             f"{data['excluded_lines']:,} more lines are Wine and other third-party code, which isn't credited to "
             "anyone. Percentages are rounded.", ""]

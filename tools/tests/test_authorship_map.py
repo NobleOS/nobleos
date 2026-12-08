@@ -158,10 +158,12 @@ class AuthorshipMapTest(unittest.TestCase):
         run = self.repo.run("--check")
         self.assertNotEqual(run.returncode, 0)
         self.assertIn("out of date", run.stdout)
+        self.assertIn("Commits assisted by other models: none", run.stdout)
         run = self.repo.run()
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         with open(os.path.join(self.repo.root, "AI-Human-Map.md"), encoding="utf-8") as f:
             text = f.read()
+        self.assertIn("Commits assisted by other models: none", text)
         self.assertIn("| Kernel | 3 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |", text)
         self.repo.git("commit", "-q", "-am", "Update map", author=ENGINEER)
         run = self.repo.run("--check")
@@ -199,6 +201,52 @@ class AuthorshipMapTest(unittest.TestCase):
         data, run = self.repo.measure()
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual(self.area(data, "Kernel"), {"ReactOS Contributors": 3, "IASoft Engineers": 1})
+
+    def test_assisted_commit_with_claude_trailer(self):
+        self.repo.commit(
+            f"[NTOS] Assisted change\n\nAssisted-by: Gemini 4 Hydrogen (agy)\n{CLAUDE_TRAILER}",
+            {"kernel/ob.c": "a\nb\n\nc\nd\n"},
+            author=ENGINEER,
+        )
+        data, run = self.repo.measure()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.area(data, "Kernel"), {"ReactOS Contributors": 3, "Claude": 1})
+        self.assertEqual(data["assisted"], {"Gemini 4 Hydrogen": 1})
+
+    def test_assisted_commit_without_claude_fails(self):
+        h = self.repo.commit(
+            "[NTOS] Rogue assisted change\n\nAssisted-by: Gemini 4 Hydrogen (agy)",
+            {"kernel/ob.c": "a\nb\n\nc\nd\n"},
+            author=ENGINEER,
+        )
+        _, run = self.repo.measure()
+        self.assertNotEqual(run.returncode, 0)
+        out = run.stdout + run.stderr
+        self.assertIn(h[:11], out)
+        self.assertIn("Assisted-by", out)
+
+    def test_assisted_two_models_across_commits(self):
+        self.repo.commit(
+            f"[NTOS] First Gemini change\n\nAssisted-by: Gemini 4 Hydrogen (agy)\n{CLAUDE_TRAILER}",
+            {"kernel/ob.c": "a\nb\n\nc\ng1\n"},
+            author=ENGINEER,
+        )
+        self.repo.commit(
+            f"[NTOS] Second Gemini change\n\nAssisted-by: Gemini 4 Hydrogen (agy)\n{CLAUDE_TRAILER}",
+            {"kernel/ob.c": "a\nb\n\nc\ng1\ng2\n"},
+            author=ENGINEER,
+        )
+        self.repo.commit(
+            "[CMD] DeepSeek change\n\nassisted-by: DeepSeek V4",
+            {"apps/cmd.c": "x\ny\nd1\n"},
+            author=("Claude", "noreply@anthropic.com"),
+        )
+        data, run = self.repo.measure()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(data["assisted"], {"DeepSeek V4": 1, "Gemini 4 Hydrogen": 2})
+        check = self.repo.run("--check")
+        self.assertNotEqual(check.returncode, 0)
+        self.assertIn("Commits assisted by other models: Gemini 4 Hydrogen 2, DeepSeek V4 1", check.stdout)
 
 
 if __name__ == "__main__":

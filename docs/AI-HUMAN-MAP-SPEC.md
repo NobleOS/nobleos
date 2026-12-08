@@ -19,6 +19,7 @@ Every non-blank line of code at `HEAD` is credited to exactly one author:
 Rules:
 - **A Claude trailer wins.** A commit Claude co-authored counts as Claude even if an engineer also edited it. The map can overstate Claude; it never understates it.
 - **Everyone named on a NobleOS commit must be known.** Its author and every co-author must be Claude or match `engineers` in the config. Anyone else is a problem, and `--check` fails. This is also how other AI tools are kept out: they can only appear as an unknown name or address.
+- **Other models only assist under Claude.** A commit that another model helped write carries an `Assisted-by: <model name> (<tool>)` trailer (the tool in parentheses is optional). It must also have Claude as author or `Co-Authored-By:`, or `--check` fails. Its lines count as Claude, and Key stats lists how many commits each model assisted.
 - **Mechanical commits don't count.** A commit listed in `.git-blame-ignore-revs` is skipped by blame, so its lines keep their earlier author. Every listed commit must carry a `Mechanical:` trailer, or `--check` fails. (A separate CI step reruns the trailer's command to prove the commit is mechanical.)
 - **Old addresses are mapped.** Commit authors are read through `.mailmap`, so a commit made from an engineer's personal address counts once `.mailmap` maps it to their IASoft address.
 - **Commits that only update the map file** aren't counted, so updating the map doesn't make it out of date.
