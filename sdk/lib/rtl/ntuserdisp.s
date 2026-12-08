@@ -29,19 +29,35 @@ EXTERN RtlpNtUserPfns:QWORD
 
 #if defined(_M_IX86)
 
+#ifdef _USE_ML
 MACRO(DEFINE_NTUSER_PFN_THUNK, Index)
     ALIGN 16
     RtlpNtUserPfnDispatch&Index:
         jmp dword ptr _RtlpNtUserPfns[Index * 4]
 ENDM
+#else
+MACRO(DEFINE_NTUSER_PFN_THUNK, Index)
+    ALIGN 16
+    RtlpNtUserPfnDispatch\Index:
+        jmp dword ptr _RtlpNtUserPfns[\Index * 4]
+ENDM
+#endif
 
 #elif defined(_M_AMD64)
 
+#ifdef _USE_ML
 MACRO(DEFINE_NTUSER_PFN_THUNK, Index)
     ALIGN 16
     RtlpNtUserPfnDispatch&Index:
         jmp qword ptr RtlpNtUserPfns[rip + Index * 8]
 ENDM
+#else
+MACRO(DEFINE_NTUSER_PFN_THUNK, Index)
+    ALIGN 16
+    RtlpNtUserPfnDispatch\Index:
+        jmp qword ptr RtlpNtUserPfns[rip + \Index * 8]
+ENDM
+#endif
 
 #elif defined(_M_ARM)
 
@@ -94,13 +110,25 @@ ENDR
 #endif
 
 #ifdef _WIN64
+#ifdef _USE_ML
 MACRO(DEFINE_NTUSER_PFN_REF, Index)
     .quad RtlpNtUserPfnDispatch&Index
 ENDM
 #else
 MACRO(DEFINE_NTUSER_PFN_REF, Index)
+    .quad RtlpNtUserPfnDispatch\Index
+ENDM
+#endif
+#else
+#ifdef _USE_ML
+MACRO(DEFINE_NTUSER_PFN_REF, Index)
     .long RtlpNtUserPfnDispatch&Index
 ENDM
+#else
+MACRO(DEFINE_NTUSER_PFN_REF, Index)
+    .long RtlpNtUserPfnDispatch\Index
+ENDM
+#endif
 #endif
 
 #if defined(_M_IX86)

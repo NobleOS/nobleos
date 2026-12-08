@@ -39,9 +39,17 @@ _CalibrationISR_Exit:
     /* Read CMOS register C */
     mov al, HEX(0C)
     out HEX(70), al
+#ifdef _USE_ML
     jmp $+2
     in al, HEX(71)
     jmp $+2
+#else
+    jmp 1f
+1:
+    in al, HEX(71)
+    jmp 1f
+1:
+#endif
 
     /* Send EOI */
     call _HalpSendEOI@0
@@ -88,9 +96,17 @@ CalibrationISR_Exit:
     /* Read CMOS register C */
     mov al, HEX(0C)
     out HEX(70), al
+#ifdef _USE_ML
     jmp $+2
     in al, HEX(71)
     jmp $+2
+#else
+    jmp 1f
+1:
+    in al, HEX(71)
+    jmp 1f
+1:
+#endif
 
     /* Send EOI */
     call HalpSendEOI
