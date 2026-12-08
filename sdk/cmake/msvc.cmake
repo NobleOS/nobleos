@@ -280,9 +280,16 @@ endif()
 # We don't put <INCLUDES> <DEFINES> <FLAGS> because this is handled in add_asm_files macro
 if (NOT MSVC_IDE)
     if(NOT CMAKE_ASM_MASM_COMPILER)
-        set(CMAKE_ASM_COMPILE_OBJECT "<CMAKE_ASM_COMPILER> --target=${CMAKE_ASM_COMPILER_TARGET} -x assembler-with-cpp -nostdinc -o <OBJECT> -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm <INCLUDES> <DEFINES> -D__ASM__ -c <SOURCE>")
         set(CMAKE_ASM_DEPFILE_FORMAT gcc)
         set(CMAKE_DEPFILE_FLAGS_ASM "-MD -MT <DEP_TARGET> -MF <DEP_FILE>")
+        # <FLAGS> contains clang-cl slash options (/Ob0, /GF, ...), so pass the
+        # depfile flags explicitly in the rule rather than via <FLAGS>.
+        if(CMAKE_GENERATOR MATCHES "Ninja")
+            set(_asm_depfile_flags "-MD -MT <OBJECT> -MF <DEP_FILE>")
+        else()
+            set(_asm_depfile_flags "")
+        endif()
+        set(CMAKE_ASM_COMPILE_OBJECT "<CMAKE_ASM_COMPILER> --target=${CMAKE_ASM_COMPILER_TARGET} -x assembler-with-cpp -nostdinc ${_asm_depfile_flags} -o <OBJECT> -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm <INCLUDES> <DEFINES> -D__ASM__ -c <SOURCE>")
     elseif(ARCH STREQUAL "arm" OR ARCH STREQUAL "arm64")
         set(CMAKE_ASM_MASM_COMPILE_OBJECT "<CMAKE_ASM_MASM_COMPILER> -nologo -o <OBJECT> <SOURCE>")
     else()
