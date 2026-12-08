@@ -547,22 +547,43 @@ endif()
 
 function(CreateBootSectorTarget _target_name _asm_file _binary_file _base_address)
     if(NOT CMAKE_ASM_MASM_COMPILER)
-        set(_object_file ${_binary_file}.o)
+        # Temporary: 16-bit boot code uses GNU as because of the LLVM .code16
+        # Intel-syntax bug (call/ret/retf encoded with 0x66 prefix); goes away
+        # with BIOS boot in Phase 3.
+        if(NOT NOBLEOS_ASM16_GNU_AS)
+            add_custom_command(
+                OUTPUT ${_binary_file}
+                COMMAND "${CMAKE_COMMAND}" -E echo "Error: GNU assembler (x86_64-w64-mingw32-as or i686-w64-mingw32-as) not found; cannot build ${_binary_file}."
+                COMMAND "${CMAKE_COMMAND}" -E false
+                VERBATIM)
+            set_source_files_properties(${_binary_file} PROPERTIES GENERATED TRUE)
+            add_custom_target(${_target_name} ALL DEPENDS ${_binary_file})
+            return()
+        endif()
+
+        set(_preprocessed_file ${_binary_file}.s)
+        set(_object_file ${_binary_file}.obj)
 
         get_defines(_defines)
         get_includes(_includes)
 
+        # Undefine __clang__ so asm.inc selects GNU as macros instead of Clang integrated-assembler workarounds.
         add_custom_command(
-            OUTPUT ${_object_file}
-            COMMAND ${CMAKE_ASM_COMPILER} --target=i386-pc-none-elf -x assembler-with-cpp -nostdinc -o ${_object_file} -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm ${_includes} ${_defines} -D__ASM__ -c ${_asm_file}
+            OUTPUT ${_preprocessed_file}
+            COMMAND ${CMAKE_ASM_COMPILER} --target=${CMAKE_ASM_COMPILER_TARGET} -E -x assembler-with-cpp -nostdinc -U__clang__ -o ${_preprocessed_file} -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm ${_includes} ${_defines} -D__ASM__ ${_asm_file}
             DEPENDS ${_asm_file})
 
         add_custom_command(
-            OUTPUT ${_binary_file}
-            COMMAND ${CMAKE_ELF_LINKER} -m elf_i386 --image-base=0 -Ttext=0x${_base_address} --oformat binary ${_object_file} -o ${_binary_file}
-            DEPENDS ${_object_file})
+            OUTPUT ${_object_file}
+            COMMAND ${NOBLEOS_ASM16_GNU_AS} --32 -o ${_object_file} ${_preprocessed_file}
+            DEPENDS ${_preprocessed_file})
 
-        set_source_files_properties(${_object_file} ${_binary_file} PROPERTIES GENERATED TRUE)
+        add_custom_command(
+            OUTPUT ${_binary_file}
+            COMMAND native-obj2bin ${_object_file} ${_binary_file} ${_base_address}
+            DEPENDS ${_object_file} native-obj2bin)
+
+        set_source_files_properties(${_preprocessed_file} ${_object_file} ${_binary_file} PROPERTIES GENERATED TRUE)
 
         add_custom_target(${_target_name} ALL DEPENDS ${_binary_file})
         return()
