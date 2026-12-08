@@ -554,13 +554,13 @@ function(CreateBootSectorTarget _target_name _asm_file _binary_file _base_addres
 
         add_custom_command(
             OUTPUT ${_object_file}
-            COMMAND ${CMAKE_ASM_COMPILER} --target=${CMAKE_ASM_COMPILER_TARGET} -x assembler-with-cpp -o ${_object_file} -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm ${_includes} ${_defines} -D__ASM__ -c ${_asm_file}
+            COMMAND ${CMAKE_ASM_COMPILER} --target=i386-pc-none-elf -x assembler-with-cpp -nostdinc -o ${_object_file} -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm ${_includes} ${_defines} -D__ASM__ -c ${_asm_file}
             DEPENDS ${_asm_file})
 
         add_custom_command(
             OUTPUT ${_binary_file}
-            COMMAND native-obj2bin ${_object_file} ${_binary_file} ${_base_address}
-            DEPENDS ${_object_file} native-obj2bin)
+            COMMAND ${CMAKE_ELF_LINKER} -m elf_i386 --image-base=0 -Ttext=0x${_base_address} --oformat binary ${_object_file} -o ${_binary_file}
+            DEPENDS ${_object_file})
 
         set_source_files_properties(${_object_file} ${_binary_file} PROPERTIES GENERATED TRUE)
 
