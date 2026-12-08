@@ -9,14 +9,30 @@
 
 .code
 
+#ifdef _USE_ML
 MACRO(DEFINE_ALIAS, alias, orig)
 EXTERN &orig:PROC
 ALIAS <&alias> = <&orig>
 ENDM
+#elif defined(__clang__)
+MACRO(DEFINE_ALIAS, alias, orig)
+.weak "\alias"
+.set "\alias", "\orig"
+ENDM
+#else
+MACRO(DEFINE_ALIAS, alias, orig)
+.weakref \alias, \orig
+ENDM
+#endif
 
 #ifdef _M_IX86
+#ifdef _USE_ML
 PUBLIC ?NonDelegatedRelease@CBaseUnknown@@UAGKXZ
 ?NonDelegatedRelease@CBaseUnknown@@UAGKXZ:
+#else
+PUBLIC "?NonDelegatedRelease@CBaseUnknown@@UAGKXZ"
+"?NonDelegatedRelease@CBaseUnknown@@UAGKXZ":
+#endif
     jmp _IIndirectedUnknown_fnRelease@4
 
 DEFINE_ALIAS ??0CBaseUnknown@@QAE@ABU_GUID@@PAUIUnknown@@@Z, @CBaseUnknown_ConstructorWithGUID@16
@@ -30,8 +46,13 @@ DEFINE_ALIAS ?NonDelegatedAddRef@CBaseUnknown@@UAGKXZ, _INonDelegatedUnknown_fnA
 DEFINE_ALIAS ?NonDelegatedQueryInterface@CBaseUnknown@@UAGJABU_GUID@@PAPAX@Z, _INonDelegatedUnknown_fnQueryInterface@12
 #else
 EXTERN IIndirectedUnknown_fnRelease:PROC
+#ifdef _USE_ML
 PUBLIC ?NonDelegatedRelease@CBaseUnknown@@UAGKXZ
 ?NonDelegatedRelease@CBaseUnknown@@UAGKXZ:
+#else
+PUBLIC "?NonDelegatedRelease@CBaseUnknown@@UAGKXZ"
+"?NonDelegatedRelease@CBaseUnknown@@UAGKXZ":
+#endif
     jmp IIndirectedUnknown_fnRelease
 
 DEFINE_ALIAS ??0CBaseUnknown@@QAE@ABU_GUID@@PAUIUnknown@@@Z, CBaseUnknown_ConstructorWithGUID
