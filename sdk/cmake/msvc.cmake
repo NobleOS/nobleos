@@ -356,7 +356,11 @@ function(set_module_type_toolchain MODULE TYPE)
             target_link_options(${MODULE} PRIVATE /DRIVER:WDM)
         elseif (TYPE STREQUAL kernel)
             # Mark .rsrc section as non-disposable non-pageable, as bugcheck code needs to access it
-            if(NOT CMAKE_LINKER MATCHES "lld-link")
+            if(CMAKE_LINKER MATCHES "lld-link")
+                # lld-link has no '!' and sets the attributes as given: P is IMAGE_SCN_MEM_NOT_PAGED,
+                # and without D the section isn't discardable, which matches !DP.
+                target_link_options(${MODULE} PRIVATE /SECTION:.rsrc,RP)
+            else()
                 target_link_options(${MODULE} PRIVATE /SECTION:.rsrc,!DP)
             endif()
         endif()
