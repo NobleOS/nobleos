@@ -113,7 +113,7 @@ class AuthorshipMapTest(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual(self.area(data, "Kernel"), {"ReactOS Contributors": 2, "Claude": 2})
         self.assertEqual(self.area(data, "Apps"), {"ReactOS Contributors": 2, "IASoft Engineers": 1})
-        self.assertEqual(data["commits"], {"Claude": 1, "IASoft Engineers": 2})
+        self.assertEqual(data["commits"], {"Claude": 1, "IASoft Engineers": 1})
 
     def test_claude_as_author(self):
         self.repo.commit(f"[NTOS] By Claude\n\n{CLAUDE_TRAILER}", {"kernel/new.c": "1\n2\n"},
@@ -247,6 +247,55 @@ class AuthorshipMapTest(unittest.TestCase):
         check = self.repo.run("--check")
         self.assertNotEqual(check.returncode, 0)
         self.assertIn("Commits assisted by other models: Gemini 4 Hydrogen 2, DeepSeek V4 1", check.stdout)
+
+    def test_docs_and_wine_only_commits_not_counted(self):
+        self.assertEqual(self.repo.run().returncode, 0)
+        self.repo.git("commit", "-q", "-am", "Write map", author=ENGINEER)
+        before, _ = self.repo.measure()
+
+        self.repo.commit("Update docs", {"docs/readme.md": "updated docs\n"}, author=ENGINEER)
+        self.repo.commit(
+            f"Assisted docs update\n\nAssisted-by: Gemini 4 Hydrogen (agy)\n{CLAUDE_TRAILER}",
+            {"README.md": "hello\n"},
+            author=ENGINEER,
+        )
+        check = self.repo.run("--check")
+        self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+
+        self.repo.commit("Sync Wine", {"wine/user32.c": "w1\nw2\nw3\nw4\n"}, author=ENGINEER)
+        after, run = self.repo.measure()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(after["commits"], before["commits"])
+        self.assertEqual(after["assisted"], before["assisted"])
+        self.assertEqual(after["excluded_lines"], 4)
+
+    def test_merge_commit_not_counted(self):
+        self.repo.git("checkout", "-q", "-b", "feature")
+        self.repo.commit("[NTOS] Feature change", {"kernel/ob.c": "a\nb\n\nc\nd\n"}, author=ENGINEER)
+        self.repo.git("checkout", "-q", "main")
+        self.repo.commit("[CMD] Main change", {"apps/cmd.c": "x\ny\nz\n"}, author=ENGINEER)
+        self.repo.git("merge", "-q", "--no-ff", "--no-edit", "feature", author=("Merge Bot", "merge@example.com"))
+        data, run = self.repo.measure()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(data["commits"], {"IASoft Engineers": 2})
+
+    def test_docs_only_commit_by_unknown_author_fails(self):
+        self.repo.commit("Rogue docs", {"docs/readme.md": "stranger\n"}, author=("Some One", "x@example.com"))
+        _, run = self.repo.measure()
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("neither Claude nor a listed IASoft engineer", run.stdout + run.stderr)
+
+    def test_docs_only_assisted_without_claude_fails(self):
+        h = self.repo.commit(
+            "Rogue assisted docs\n\nAssisted-by: Gemini 4 Hydrogen (agy)",
+            {"docs/readme.md": "assisted\n"},
+            author=ENGINEER,
+        )
+        _, run = self.repo.measure()
+        self.assertNotEqual(run.returncode, 0)
+        out = run.stdout + run.stderr
+        self.assertIn(h[:11], out)
+        self.assertIn("Assisted-by", out)
 
 
 if __name__ == "__main__":
