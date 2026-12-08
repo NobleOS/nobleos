@@ -1,5 +1,29 @@
 
-if(CMAKE_BUILD_TYPE STREQUAL "Release")
+if(CMAKE_CONFIGURATION_TYPES)
+    foreach(_opt /Ox /Ob2 /Ot /Oy)
+        add_compile_options($<$<CONFIG:Release>:${_opt}>)
+    endforeach()
+    if(CMAKE_C_COMPILER_ID STREQUAL "MSVC")
+        add_compile_options($<$<CONFIG:Release>:/GT>)
+    endif()
+    if(OPTIMIZE STREQUAL "1")
+        add_compile_options($<$<NOT:$<CONFIG:Release>>:/O1>)
+    elseif(OPTIMIZE STREQUAL "2")
+        add_compile_options($<$<NOT:$<CONFIG:Release>>:/O2>)
+    elseif(OPTIMIZE STREQUAL "3")
+        foreach(_opt /Ot /Ox /GS-)
+            add_compile_options($<$<NOT:$<CONFIG:Release>>:${_opt}>)
+        endforeach()
+    elseif(OPTIMIZE STREQUAL "4")
+        foreach(_opt /Ob0 /Od)
+            add_compile_options($<$<NOT:$<CONFIG:Release>>:${_opt}>)
+        endforeach()
+    elseif(OPTIMIZE STREQUAL "5")
+        foreach(_opt /Ob2 /Os /Ox /GS-)
+            add_compile_options($<$<NOT:$<CONFIG:Release>>:${_opt}>)
+        endforeach()
+    endif()
+elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
     add_compile_options(/Ox /Ob2 /Ot /Oy)
     # Avoid spam in clang-cl as it doesn't support /GT
     if(CMAKE_C_COMPILER_ID STREQUAL "MSVC")
@@ -84,7 +108,9 @@ if(ARCH STREQUAL "amd64" AND MSVC_VERSION GREATER 1922)
     if (NOT CMAKE_C_COMPILER_ID STREQUAL "Clang")
         add_compile_options(/d2FH4-)
     endif()
-    add_link_options(/d2:-FH4-)
+    if(NOT CMAKE_LINKER MATCHES "lld-link")
+        add_link_options(/d2:-FH4-)
+    endif()
 endif()
 
 # Workaround: Newer ARM64 builds do not inline interlocked functions by default.
@@ -155,6 +181,8 @@ add_compile_options(/we4013 /we4020 /we4022 /we4028 /we4047 /we4090 /we4098 /we4
 # Not in Release mode, msbuild generator doesn't like CMAKE_BUILD_TYPE
 if(MSVC_IDE OR CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_compile_options(/we4101 /we4189)
+elseif(CMAKE_CONFIGURATION_TYPES)
+    add_compile_options($<$<CONFIG:Debug>:/we4101> $<$<CONFIG:Debug>:/we4189>)
 endif()
 
 endif()
@@ -233,6 +261,10 @@ endif()
 if(MSVC_IDE)
     # For VS builds we'll only have en-US in resource files
     add_definitions(/DLANGUAGE_EN_US)
+elseif(CMAKE_RC_COMPILER MATCHES "llvm-rc")
+    set(CMAKE_RC_COMPILE_OBJECT "<CMAKE_RC_COMPILER> /nologo /X <INCLUDES> <FLAGS> <DEFINES> ${I18N_DEFS} /fo <OBJECT> <SOURCE>")
+    set(CMAKE_DEPFILE_FLAGS_RC "")
+    set(CMAKE_NINJA_DEP_TYPE_RC "")
 else()
     set(CMAKE_RC_COMPILE_OBJECT "<CMAKE_RC_COMPILER> /nologo <INCLUDES> <FLAGS> <DEFINES> ${I18N_DEFS} /fo <OBJECT> <SOURCE>")
 endif()
@@ -243,7 +275,11 @@ endif()
 
 # We don't put <INCLUDES> <DEFINES> <FLAGS> because this is handled in add_asm_files macro
 if (NOT MSVC_IDE)
-    if(ARCH STREQUAL "arm" OR ARCH STREQUAL "arm64")
+    if(NOT CMAKE_ASM_MASM_COMPILER)
+        set(CMAKE_ASM_COMPILE_OBJECT "<CMAKE_ASM_COMPILER> --target=${CMAKE_ASM_COMPILER_TARGET} -x assembler-with-cpp -nostdinc -o <OBJECT> -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm <INCLUDES> <DEFINES> -D__ASM__ -c <SOURCE>")
+        set(CMAKE_ASM_DEPFILE_FORMAT gcc)
+        set(CMAKE_DEPFILE_FLAGS_ASM "-MD -MT <DEP_TARGET> -MF <DEP_FILE>")
+    elseif(ARCH STREQUAL "arm" OR ARCH STREQUAL "arm64")
         set(CMAKE_ASM_MASM_COMPILE_OBJECT "<CMAKE_ASM_MASM_COMPILER> -nologo -o <OBJECT> <SOURCE>")
     else()
         set(CMAKE_ASM_MASM_COMPILE_OBJECT "<CMAKE_ASM_MASM_COMPILER> /nologo ${_quiet_flag} /Cp /Fo <OBJECT> /c /Ta <SOURCE>")
@@ -267,8 +303,10 @@ endif()
 
 set(CMAKE_RC_CREATE_SHARED_LIBRARY ${CMAKE_C_CREATE_SHARED_LIBRARY})
 set(CMAKE_ASM_MASM_CREATE_SHARED_LIBRARY ${CMAKE_C_CREATE_SHARED_LIBRARY})
+set(CMAKE_ASM_CREATE_SHARED_LIBRARY ${CMAKE_C_CREATE_SHARED_LIBRARY})
 set(CMAKE_RC_CREATE_SHARED_MODULE ${CMAKE_C_CREATE_SHARED_MODULE})
 set(CMAKE_ASM_MASM_CREATE_SHARED_MODULE ${CMAKE_C_CREATE_SHARED_MODULE})
+set(CMAKE_ASM_CREATE_SHARED_MODULE ${CMAKE_C_CREATE_SHARED_MODULE})
 set(CMAKE_ASM_CREATE_STATIC_LIBRARY ${CMAKE_C_CREATE_STATIC_LIBRARY})
 
 function(set_entrypoint _module _entrypoint)
@@ -318,7 +356,9 @@ function(set_module_type_toolchain MODULE TYPE)
             target_link_options(${MODULE} PRIVATE /DRIVER:WDM)
         elseif (TYPE STREQUAL kernel)
             # Mark .rsrc section as non-disposable non-pageable, as bugcheck code needs to access it
-            target_link_options(${MODULE} PRIVATE /SECTION:.rsrc,!DP)
+            if(NOT CMAKE_LINKER MATCHES "lld-link")
+                target_link_options(${MODULE} PRIVATE /SECTION:.rsrc,!DP)
+            endif()
         endif()
     endif()
 
@@ -350,6 +390,33 @@ function(fixup_load_config _target)
 endfunction()
 
 function(generate_import_lib _libname _dllname _spec_file __version_arg __dbg_arg)
+
+    if(NOT CMAKE_ASM_MASM_COMPILER)
+        set(_def_file ${CMAKE_CURRENT_BINARY_DIR}/${_libname}_implib.def)
+        set(_asm_stubs_file ${CMAKE_CURRENT_BINARY_DIR}/${_libname}_stubs.s)
+        set(_asm_impalias_file ${CMAKE_CURRENT_BINARY_DIR}/${_libname}_impalias.s)
+
+        # Generate the def, GAS asm stub and alias files
+        add_custom_command(
+            OUTPUT ${_asm_stubs_file} ${_def_file} ${_asm_impalias_file}
+            COMMAND native-spec2def --ms --gas ${__version_arg} ${__dbg_arg} -a=${SPEC2DEF_ARCH} --implib -n=${_dllname} -d=${_def_file} -l=${_asm_stubs_file} -i=${_asm_impalias_file} ${CMAKE_CURRENT_SOURCE_DIR}/${_spec_file}
+            DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${_spec_file} native-spec2def)
+
+        set(_libfile_tmp ${CMAKE_CURRENT_BINARY_DIR}/${_libname}_tmp.lib)
+        set(_implib_command ${CMAKE_AR} /NOLOGO /MACHINE:${WINARCH}
+            $<TARGET_PROPERTY:${_libname},STATIC_LIBRARY_FLAGS> $<TARGET_PROPERTY:${_libname},STATIC_LIBRARY_OPTIONS>
+            /DEF:${_def_file} /OUT:${_libfile_tmp})
+
+        add_custom_command(
+            OUTPUT ${_libfile_tmp}
+            COMMAND ${_implib_command}
+            DEPENDS ${_def_file})
+
+        set_source_files_properties(${_libfile_tmp} PROPERTIES EXTERNAL_OBJECT TRUE)
+        add_library(${_libname} STATIC ${_libfile_tmp} ${_asm_impalias_file})
+        set_target_properties(${_libname} PROPERTIES LINKER_LANGUAGE "C")
+        return()
+    endif()
 
     set(_def_file ${CMAKE_CURRENT_BINARY_DIR}/${_libname}_implib.def)
     set(_asm_stubs_file ${CMAKE_CURRENT_BINARY_DIR}/${_libname}_stubs.asm)
@@ -471,6 +538,28 @@ else()
 endif()
 
 function(CreateBootSectorTarget _target_name _asm_file _binary_file _base_address)
+    if(NOT CMAKE_ASM_MASM_COMPILER)
+        set(_object_file ${_binary_file}.o)
+
+        get_defines(_defines)
+        get_includes(_includes)
+
+        add_custom_command(
+            OUTPUT ${_object_file}
+            COMMAND ${CMAKE_ASM_COMPILER} --target=${CMAKE_ASM_COMPILER_TARGET} -x assembler-with-cpp -o ${_object_file} -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm ${_includes} ${_defines} -D__ASM__ -c ${_asm_file}
+            DEPENDS ${_asm_file})
+
+        add_custom_command(
+            OUTPUT ${_binary_file}
+            COMMAND native-obj2bin ${_object_file} ${_binary_file} ${_base_address}
+            DEPENDS ${_object_file} native-obj2bin)
+
+        set_source_files_properties(${_object_file} ${_binary_file} PROPERTIES GENERATED TRUE)
+
+        add_custom_target(${_target_name} ALL DEPENDS ${_binary_file})
+        return()
+    endif()
+
     set(_object_file ${_binary_file}.obj)
     set(_temp_file ${_binary_file}.tmp)
 
@@ -508,32 +597,57 @@ endfunction()
 function(allow_warnings __module)
 endfunction()
 
+function(convert_asm_file _source_file _target_file)
+    get_filename_component(_source_file_base_name ${_source_file} NAME_WE)
+    get_filename_component(_source_file_full_path ${_source_file} ABSOLUTE)
+    set(_preprocessed_asm_file ${CMAKE_CURRENT_BINARY_DIR}/${_target_file})
+    add_custom_command(
+        OUTPUT ${_preprocessed_asm_file}
+        COMMAND native-asmpp ${_source_file_full_path} > ${_preprocessed_asm_file}
+        DEPENDS native-asmpp ${_source_file_full_path})
+endfunction()
+
 macro(add_asm_files _target)
-    get_defines(_directory_defines)
-    get_includes(_directory_includes)
-    get_directory_property(_defines COMPILE_DEFINITIONS)
-    foreach(_source_file ${ARGN})
-        get_filename_component(_extension ${_source_file} EXT)
-        if (("${_extension}" STREQUAL ".asm") OR ("${_extension}" STREQUAL ".inc"))
-            list(APPEND ${_target} ${_source_file})
-        else()
-            get_filename_component(_source_file_base_name ${_source_file} NAME_WE)
-            get_filename_component(_source_file_full_path ${_source_file} ABSOLUTE)
-            set(_preprocessed_asm_file ${CMAKE_CURRENT_BINARY_DIR}/asm/${_source_file_base_name}_${_target}.asm)
-            get_source_file_property(_defines_semicolon_list ${_source_file_full_path} COMPILE_DEFINITIONS)
-            unset(_source_file_defines)
-            foreach(_define ${_defines_semicolon_list})
-                if(NOT ${_define} STREQUAL "NOTFOUND")
-                    list(APPEND _source_file_defines -D${_define})
-                endif()
-            endforeach()
-            add_custom_command(
-                OUTPUT ${_preprocessed_asm_file}
-                COMMAND cl /nologo /X /I${REACTOS_SOURCE_DIR}/sdk/include/asm /I${REACTOS_BINARY_DIR}/sdk/include/asm ${_directory_includes} ${_source_file_defines} ${_directory_defines} /D__ASM__ /D_USE_ML /EP /c ${_source_file_full_path} > ${_preprocessed_asm_file}
-                DEPENDS ${_source_file_full_path})
-            list(APPEND ${_target} ${_preprocessed_asm_file})
-        endif()
-    endforeach()
+    if(NOT CMAKE_ASM_MASM_COMPILER)
+        foreach(_source_file ${ARGN})
+            get_filename_component(_extension ${_source_file} EXT)
+            if(${_extension} STREQUAL ".asm")
+                convert_asm_file(${_source_file} ${_source_file}.s)
+                list(APPEND ${_target} ${CMAKE_CURRENT_BINARY_DIR}/${_source_file}.s)
+            elseif(${_extension} STREQUAL ".inc")
+                convert_asm_file(${_source_file} ${_source_file}.h)
+                list(APPEND ${_target} ${CMAKE_CURRENT_BINARY_DIR}/${_source_file}.h)
+            else()
+                list(APPEND ${_target} ${_source_file})
+            endif()
+        endforeach()
+    else()
+        get_defines(_directory_defines)
+        get_includes(_directory_includes)
+        get_directory_property(_defines COMPILE_DEFINITIONS)
+        foreach(_source_file ${ARGN})
+            get_filename_component(_extension ${_source_file} EXT)
+            if (("${_extension}" STREQUAL ".asm") OR ("${_extension}" STREQUAL ".inc"))
+                list(APPEND ${_target} ${_source_file})
+            else()
+                get_filename_component(_source_file_base_name ${_source_file} NAME_WE)
+                get_filename_component(_source_file_full_path ${_source_file} ABSOLUTE)
+                set(_preprocessed_asm_file ${CMAKE_CURRENT_BINARY_DIR}/asm/${_source_file_base_name}_${_target}.asm)
+                get_source_file_property(_defines_semicolon_list ${_source_file_full_path} COMPILE_DEFINITIONS)
+                unset(_source_file_defines)
+                foreach(_define ${_defines_semicolon_list})
+                    if(NOT ${_define} STREQUAL "NOTFOUND")
+                        list(APPEND _source_file_defines -D${_define})
+                    endif()
+                endforeach()
+                add_custom_command(
+                    OUTPUT ${_preprocessed_asm_file}
+                    COMMAND cl /nologo /X /I${REACTOS_SOURCE_DIR}/sdk/include/asm /I${REACTOS_BINARY_DIR}/sdk/include/asm ${_directory_includes} ${_source_file_defines} ${_directory_defines} /D__ASM__ /D_USE_ML /EP /c ${_source_file_full_path} > ${_preprocessed_asm_file}
+                    DEPENDS ${_source_file_full_path})
+                list(APPEND ${_target} ${_preprocessed_asm_file})
+            endif()
+        endforeach()
+    endif()
 endmacro()
 
 function(add_linker_script _target _linker_script_file)
@@ -551,7 +665,11 @@ function(add_linker_script _target _linker_script_file)
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${_file_full_path}" "${_gen_asm_file}"
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${_file_full_path}" "${_gen_c_file}"
         DEPENDS ${_file_full_path})
-    set_source_files_properties(${_gen_asm_file} PROPERTIES LANGUAGE "ASM_MASM" GENERATED TRUE)
+    if(CMAKE_ASM_MASM_COMPILER)
+        set_source_files_properties(${_gen_asm_file} PROPERTIES LANGUAGE "ASM_MASM" GENERATED TRUE)
+    else()
+        set_source_files_properties(${_gen_asm_file} PROPERTIES LANGUAGE "ASM" GENERATED TRUE)
+    endif()
     set_source_files_properties(${_gen_c_file} PROPERTIES LANGUAGE "C" GENERATED TRUE)
     # Add both files to the target sources.
     add_asm_files(${_target}_linker_file ${_gen_asm_file})

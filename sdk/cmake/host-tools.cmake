@@ -99,10 +99,17 @@ function(setup_host_tools)
         set(HOST_BUILD_TYPE Debug)
     endif()
 
+    if(CMAKE_GENERATOR STREQUAL "Ninja Multi-Config")
+        set(_HOST_TOOLS_CMAKE_GENERATOR CMAKE_GENERATOR Ninja)
+    else()
+        set(_HOST_TOOLS_CMAKE_GENERATOR)
+    endif()
+
     ExternalProject_Add(host-tools
         SOURCE_DIR ${REACTOS_SOURCE_DIR}
         PREFIX ${REACTOS_BINARY_DIR}/host-tools
         BINARY_DIR ${REACTOS_BINARY_DIR}/host-tools/bin
+        ${_HOST_TOOLS_CMAKE_GENERATOR}
         CMAKE_COMMAND ${HOST_TOOLS_CMAKE_COMMAND}
         CMAKE_ARGS
             -UCMAKE_TOOLCHAIN_FILE
