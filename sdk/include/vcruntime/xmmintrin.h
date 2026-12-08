@@ -21,6 +21,9 @@
 #pragma once
 #if defined(__clang__)
 #include_next <xmmintrin.h>
+#ifndef __ATTRIBUTE_SSE__
+#define __ATTRIBUTE_SSE__ __attribute__((__target__("sse"),__min_vector_width__(128)))
+#endif
 #else
 #ifndef _INCLUDED_MM2
 #define _INCLUDED_MM2
