@@ -41,7 +41,11 @@
 #include <asm.inc>
 #include <freeldr/include/arch/pc/x86common.h>
 
+#ifdef __clang__
+#define BP_REL(x) [bp + x - HEX(7c00)]
+#else
 #define BP_REL(x) [bp+x-offset start]
+#endif
 
 DataAreaStartHigh       =   2
 DataAreaStartLow        =   4
