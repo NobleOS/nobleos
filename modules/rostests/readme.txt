@@ -8,12 +8,6 @@ source before you attempt to build anything in this module.
 It is to be placed under "modules" subdirectory of a trunk checkout.
 The module requires to be enabled during the "configure" process.
 
-To include the module in your build folder, run the configure script with the flags -DENABLE_ROSTESTS=1
+To include the module in your build folder, configure using CMake presets with -DENABLE_ROSTESTS=1:
 
-# For Windows users
-
-    configure.cmd -DENABLE_ROSTESTS=1
-
-# For UNIX users
-
-    ./configure.sh -DENABLE_ROSTESTS=1
+    cmake --preset amd64-clang-cl -DENABLE_ROSTESTS=1
