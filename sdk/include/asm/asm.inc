@@ -279,7 +279,9 @@ ENDM
 
 /* To avoid reverse syntax we provide a new macro .PROC, replacing PROC... */
 .macro .PROC name
+#ifndef __clang__
     .func \name
+#endif
     \name:
 #ifdef _X86_
     .cfi_startproc
@@ -296,7 +298,9 @@ ENDM
 #else
     .seh_endproc
 #endif
+#ifndef __clang__
     .endfunc
+#endif
 .endm
 #define ENDFUNC .ENDP
 
@@ -387,12 +391,21 @@ ENDM
     .seh_stackalloc \size
 .endm
 
-.macro .pushframe param
+.macro .pushframe param=
+#ifdef __clang__
+    /* Clang's integrated assembler expects @code rather than bare code */
+    .ifnb \param
+        .seh_pushframe @code
+    .else
+        .seh_pushframe
+    .endif
+#else
     /*
      * FIXME. .seh_pushframe doesn't accept code argument.
      * Patch sent.
      */
     .seh_pushframe \param
+#endif
 .endm
 
 .macro .pushreg reg
@@ -414,6 +427,37 @@ ENDM
 .macro .endprolog
     .seh_endprologue
 .endm
+
+#ifdef __clang__
+/* Clang's GAS macro lookup is case-sensitive, whereas GNU as is not. */
+.macro .ALLOCSTACK size
+    .allocstack \size
+.endm
+
+.macro .PUSHFRAME param=
+    .pushframe \param
+.endm
+
+.macro .PUSHREG reg
+    .pushreg \reg
+.endm
+
+.macro .SAVEREG reg, offset
+    .savereg \reg, \offset
+.endm
+
+.macro .SAVEXMM128 reg, offset
+    .savexmm128 \reg, \offset
+.endm
+
+.macro .SETFRAME reg, offset
+    .setframe \reg, \offset
+.endm
+
+.macro .ENDPROLOG
+    .endprolog
+.endm
+#endif
 
 .macro absolute address
     __absolute__address__ = \address
