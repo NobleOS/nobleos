@@ -43,12 +43,21 @@ find_program(CMAKE_AR NAMES llvm-lib PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PAT
 find_program(CMAKE_RC_COMPILER NAMES llvm-rc PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
 find_program(CMAKE_MT NAMES llvm-mt PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
 find_program(CMAKE_ASM_COMPILER NAMES clang PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
-find_program(CMAKE_ELF_LINKER NAMES ld.lld PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
 
-if(NOT CMAKE_C_COMPILER OR NOT CMAKE_LINKER OR NOT CMAKE_AR OR NOT CMAKE_RC_COMPILER OR NOT CMAKE_MT OR NOT CMAKE_ASM_COMPILER OR NOT CMAKE_ELF_LINKER)
+if(NOT CMAKE_C_COMPILER OR NOT CMAKE_LINKER OR NOT CMAKE_AR OR NOT CMAKE_RC_COMPILER OR NOT CMAKE_MT OR NOT CMAKE_ASM_COMPILER)
     message(FATAL_ERROR
         "Pinned LLVM tools not found under NOBLEOS_LLVM_ROOT (${NOBLEOS_LLVM_ROOT}). "
         "Run tools/toolchain/fetch-llvm.sh or set NOBLEOS_LLVM_ROOT.")
+endif()
+
+# Temporary: 16-bit boot code needs GNU as because LLVM's .code16 Intel-syntax
+# assembler misencodes call/ret/retf; goes away with BIOS boot in Phase 3.
+# On Windows hosts mingw-w64 may be absent, so defer failure to boot-sector build time.
+find_program(NOBLEOS_ASM16_GNU_AS NAMES x86_64-w64-mingw32-as i686-w64-mingw32-as)
+if(NOT NOBLEOS_ASM16_GNU_AS AND NOT CMAKE_HOST_WIN32)
+    message(FATAL_ERROR
+        "No mingw-w64 GNU assembler found in PATH: need x86_64-w64-mingw32-as "
+        "or i686-w64-mingw32-as (binutils-mingw-w64) for 16-bit boot code.")
 endif()
 
 # The Windows SDK's mc.exe takes the same -u -b -h -r options as binutils windmc.
