@@ -39,7 +39,7 @@
 # define __ASM_CFI(str)
 #endif
 
-#ifdef __SEH__
+#if defined(__SEH__) || (defined(__clang__) && defined(__WINE_USE_CLANG_ASM__) && defined(_WIN64))
 # define __ASM_SEH(str) str
 #else
 # define __ASM_SEH(str)
@@ -64,8 +64,12 @@
 #endif
 
 /* ReactOS */
-#if defined(_MSC_VER)
+#if defined(_MSC_VER) && !(defined(__clang__) && defined(__WINE_USE_CLANG_ASM__))
 # define __ASM_DEFINE_FUNC(name,code)
+#elif defined(__clang__) && defined(__WINE_USE_CLANG_ASM__)
+# define __ASM_DEFINE_FUNC(name,code) \
+    asm(".att_syntax prefix\n\t.text\n\t.align 4\n\t.globl " name "\n\t" __ASM_FUNC_TYPE(name) __ASM_SEH("\n\t.seh_proc " name) "\n" name ":\n\t" \
+        __ASM_CFI(".cfi_startproc\n\t") code __ASM_CFI("\n\t.cfi_endproc") __ASM_SEH("\n\t.seh_endproc") "\n\t.intel_syntax noprefix" );
 #elif defined(__GNUC__)
 # define __ASM_DEFINE_FUNC(name,code) \
     asm(".text\n\t.align 4\n\t.globl " name "\n\t" __ASM_FUNC_TYPE(name) __ASM_SEH("\n\t.seh_proc " name) "\n" name ":\n\t" \

@@ -87,7 +87,12 @@ list(APPEND SOURCE
     xmlhttprequest.c)
 
 if(MSVC)
-    add_asm_files(mshtml_asm msvc.S)
+    if(CMAKE_C_COMPILER_ID STREQUAL "Clang" AND ARCH STREQUAL "amd64")
+        # Use Wine's inline assembly in ifacewrap.c instead of MASM-syntax msvc.S
+        add_definitions(-D__WINE_USE_CLANG_ASM__)
+    else()
+        add_asm_files(mshtml_asm msvc.S)
+    endif()
 endif()
 
 list(APPEND PCH_SKIP_SOURCE
