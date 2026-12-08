@@ -12,6 +12,7 @@
 
 .const
 
+#ifdef _USE_ML
 MACRO(START_VTABLE, shortname, cxxname)
 EXTERN shortname&_rtti:PROC
     .quad shortname&_rtti
@@ -28,6 +29,21 @@ MACRO(DEFINE_EXCEPTION_VTABLE, shortname, cxxname)
     EXTERN exception_what:ABS
     .quad exception_what
 ENDM
+#else
+MACRO(START_VTABLE, shortname, cxxname)
+    .quad \shortname\()_rtti
+PUBLIC "\shortname\()_vtable"
+"\shortname\()_vtable":
+PUBLIC "\cxxname"
+"\cxxname":
+ENDM
+
+MACRO(DEFINE_EXCEPTION_VTABLE, shortname, cxxname)
+    START_VTABLE \shortname, \cxxname
+    .quad \shortname\()_vector_dtor
+    .quad exception_what
+ENDM
+#endif
 
 START_VTABLE type_info, __dummyname_type_info
     EXTERN type_info_vector_dtor:PROC

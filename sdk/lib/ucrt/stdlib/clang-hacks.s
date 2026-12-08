@@ -9,12 +9,20 @@
 #define SYM(name) name
 #endif
 
+#ifdef _USE_ML
 MACRO(CREATE_ALIAS, alias, target)
     EXTERN SYM(&target):PROC
     PUBLIC SYM(&alias)
     SYM(&alias):
         jmp SYM(&target)
 ENDM
+#else
+MACRO(CREATE_ALIAS, alias, target)
+    PUBLIC SYM(\alias)
+    SYM(\alias):
+        jmp SYM(\target)
+ENDM
+#endif
 
     #undef _lrotl
     CREATE_ALIAS _lrotl, ___lrotl
