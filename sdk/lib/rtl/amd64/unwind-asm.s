@@ -23,6 +23,8 @@ EXTERN RtlpExecuteHandlerForUnwindHandler:PROC
 PUBLIC RtlpExecuteHandlerForUnwind
 #ifdef _USE_ML
 RtlpExecuteHandlerForUnwind PROC FRAME:RtlpExecuteHandlerForUnwindHandler
+#elif defined(__clang__)
+.PROC RtlpExecuteHandlerForUnwind
 #else
 .PROC RtlpExecuteHandlerForUnwind
 .seh_handler RtlpExecuteHandlerForUnwindHandler, @unwind, @except
@@ -55,6 +57,13 @@ RtlpExecuteHandlerForUnwind PROC FRAME:RtlpExecuteHandlerForUnwindHandler
 #ifdef _USE_ML
 RtlpExecuteHandlerForUnwind ENDP
 #else
+#ifdef __clang__
+    /* Clang MC drops prologue unwind codes if .seh_handlerdata precedes them. */
+    .seh_handler RtlpExecuteHandlerForUnwindHandler, @unwind, @except
+    .seh_handlerdata
+    .long 0 // Count
+    .text
+#endif
 .ENDP
 #endif
 
