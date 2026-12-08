@@ -1,14 +1,18 @@
-# NobleOS
+<div align="center">
+  <img src="https://github.com/NobleOS/.github/blob/main/logo.png" alt="NobleOS Logo" width="190" style="border-radius: 1.15rem;"/>
+  <br/>
 
-NobleOS is an operating system compatible with Windows applications and drivers. It aims at a Windows 10-style NT base with a Windows 7 look, for x86-64 machines with UEFI.
+  <img src="https://img.shields.io/badge/license-GPL_v2-darkblue.svg" alt="License"/>
+  <img src="https://img.shields.io/badge/platform-amd64-darkslateblue.svg" alt="Platform"/>
+</div>
+
+NobleOS is an operating system compatible with Windows applications and drivers. It aims at a Windows 10-style NT base with a Windows 7 style look, for x86-64 machines with UEFI.
 
 NobleOS is a fork of [ReactOS](https://reactos.org), and is built on decades of work by the ReactOS contributors. Wine-derived code comes from the [Wine project](https://www.winehq.org).
 
-**Status:** early. This repository is being cleaned up and moved to a clang-cl build on Linux. It isn't usable yet.
-
 ## How NobleOS is built
 
-- Code is written by IASoft engineers working with Claude, Anthropic's AI model. Every change is reviewed, tested, and comes with evidence.
+- Code is written by IASoft engineers working with Claude. Every change is reviewed, tested, and comes with evidence.
 - [AI-Human-Map.md](AI-Human-Map.md) shows who wrote the code: ReactOS Contributors, Claude, or IASoft Engineers.
 - [CODING_STYLE.md](CODING_STYLE.md) covers style and the rules for safe code.
 
