@@ -15,8 +15,11 @@ MACRO(CREATE_ALIAS1, alias, target)
 #ifdef _USE_ML
     EXTERN SYM(&target):PROC
     ALIAS <SYM(&alias)> = <SYM(&target)>
+#elif defined(__clang__)
+    .weak "SYM(\alias)"
+    .set "SYM(\alias)", "SYM(\target)"
 #else
-    .weakref SYM(&alias), SYM(&target)
+    .weakref SYM(\alias), SYM(\target)
 #endif
 ENDM
 
@@ -24,14 +27,22 @@ MACRO(CREATE_ALIAS2, alias, target)
 #ifdef _USE_ML
     EXTERN IMPSYM(&target):PROC
     ALIAS <IMPSYM(&alias)> = <IMPSYM(&target)>
+#elif defined(__clang__)
+    .weak "IMPSYM(\alias)"
+    .set "IMPSYM(\alias)", "IMPSYM(\target)"
 #else
-    .weakref IMPSYM(&alias), IMPSYM(&target)
+    .weakref IMPSYM(\alias), IMPSYM(\target)
 #endif
 ENDM
 
 MACRO(CREATE_ALIAS, alias, target)
+#ifdef _USE_ML
     CREATE_ALIAS1 &alias, &target
     CREATE_ALIAS2 &alias, &target
+#else
+    CREATE_ALIAS1 \alias, \target
+    CREATE_ALIAS2 \alias, \target
+#endif
 ENDM
 
 #elif defined(_M_ARM)
