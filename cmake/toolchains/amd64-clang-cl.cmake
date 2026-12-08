@@ -1,0 +1,70 @@
+#
+# PROJECT:     NobleOS Build System
+# LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+# PURPOSE:     CMake toolchain file for amd64 clang-cl builds on Linux
+# COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
+#
+
+get_filename_component(_NOBLEOS_REPO_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+
+if(DEFINED ENV{NOBLEOS_LLVM_CACHE} AND NOT "$ENV{NOBLEOS_LLVM_CACHE}" STREQUAL "")
+    set(_NOBLEOS_DEFAULT_LLVM_ROOT "$ENV{NOBLEOS_LLVM_CACHE}/LLVM-23.1.7-Linux-X64")
+else()
+    set(_NOBLEOS_DEFAULT_LLVM_ROOT "$ENV{HOME}/.cache/nobleos/llvm/LLVM-23.1.7-Linux-X64")
+endif()
+
+set(NOBLEOS_LLVM_ROOT "${_NOBLEOS_DEFAULT_LLVM_ROOT}" CACHE PATH
+    "Root directory of the pinned LLVM toolchain")
+
+# Pass variables necessary for the toolchain (needed for try_compile)
+set(CMAKE_TRY_COMPILE_PLATFORM_VARIABLES ARCH NOBLEOS_LLVM_ROOT USE_CLANG_CL)
+
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR AMD64)
+
+if(NOT DEFINED ARCH)
+    set(ARCH "amd64")
+endif()
+
+set(USE_CLANG_CL ON CACHE BOOL "Use clang-cl compiler")
+
+set(_NOBLEOS_LLVM_BIN "${NOBLEOS_LLVM_ROOT}/bin")
+
+find_program(CMAKE_C_COMPILER NAMES clang-cl PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
+find_program(CMAKE_CXX_COMPILER NAMES clang-cl PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
+find_program(CMAKE_LINKER NAMES lld-link PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
+find_program(CMAKE_AR NAMES llvm-lib PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
+find_program(CMAKE_RC_COMPILER NAMES llvm-rc PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
+find_program(CMAKE_MT NAMES llvm-mt PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
+find_program(CMAKE_ASM_COMPILER NAMES clang PATHS "${_NOBLEOS_LLVM_BIN}" NO_DEFAULT_PATH)
+
+if(NOT CMAKE_C_COMPILER OR NOT CMAKE_LINKER OR NOT CMAKE_AR OR NOT CMAKE_RC_COMPILER OR NOT CMAKE_MT OR NOT CMAKE_ASM_COMPILER)
+    message(FATAL_ERROR
+        "Pinned LLVM tools not found under NOBLEOS_LLVM_ROOT (${NOBLEOS_LLVM_ROOT}). "
+        "Run tools/toolchain/fetch-llvm.sh or set NOBLEOS_LLVM_ROOT.")
+endif()
+
+find_program(CMAKE_MC_COMPILER NAMES x86_64-w64-mingw32-windmc windmc)
+if(NOT CMAKE_MC_COMPILER)
+    message(FATAL_ERROR
+        "Neither x86_64-w64-mingw32-windmc nor windmc was found in PATH.")
+endif()
+
+set(CMAKE_C_COMPILER_AR "${CMAKE_AR}")
+set(CMAKE_CXX_COMPILER_AR "${CMAKE_AR}")
+set(CMAKE_ASM_COMPILER_AR "${CMAKE_AR}")
+set(CMAKE_ASM_COMPILER_ID "Clang")
+
+set(CMAKE_C_COMPILER_TARGET "x86_64-pc-windows-msvc")
+set(CMAKE_CXX_COMPILER_TARGET "x86_64-pc-windows-msvc")
+set(CMAKE_ASM_COMPILER_TARGET "x86_64-pc-windows-msvc")
+
+# Allow CMake compiler checks to succeed without Windows SDK/CRT import libraries
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+
+# Avoid wrapping RC compiler with cmcldeps utility for clang-cl
+set(CMAKE_NINJA_CMCLDEPS_RC OFF)
+
+set(CMAKE_C_STANDARD_LIBRARIES "" CACHE INTERNAL "")
+
+set(CMAKE_USER_MAKE_RULES_OVERRIDE "${_NOBLEOS_REPO_ROOT}/overrides-msvc.cmake")

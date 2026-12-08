@@ -4,9 +4,9 @@
 # support because we are going to compile ASM files for a fixed target (16-bit x86)
 # that is different from the main target.
 
-if(NOT MSVC)
+if(NOT MSVC OR NOT CMAKE_ASM_MASM_COMPILER)
 ###
-### For GCC
+### For GCC / Clang integrated assembler
 ###
 function(add_asm16_bin _target _binary_file _base_address)
     set(_concatenated_asm_file ${CMAKE_CURRENT_BINARY_DIR}/${_target}.asm)
@@ -43,9 +43,15 @@ function(add_asm16_bin _target _binary_file _base_address)
     ##
     ## All this part is the same as CreateBootSectorTarget
     ##
+    if(CMAKE_ASM_COMPILER_TARGET)
+        set(_asm16_target_flag "--target=${CMAKE_ASM_COMPILER_TARGET}")
+    else()
+        set(_asm16_target_flag)
+    endif()
+
     add_custom_command(
         OUTPUT ${_object_file}
-        COMMAND ${CMAKE_ASM_COMPILER} -x assembler-with-cpp -o ${_object_file} -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm ${_directory_includes} ${_source_file_defines} ${_directory_defines} -D__ASM__ -c ${_concatenated_asm_file}
+        COMMAND ${CMAKE_ASM_COMPILER} ${_asm16_target_flag} -x assembler-with-cpp -o ${_object_file} -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm ${_directory_includes} ${_source_file_defines} ${_directory_defines} -D__ASM__ -c ${_concatenated_asm_file}
         DEPENDS ${_concatenated_asm_file})
 
     add_custom_command(

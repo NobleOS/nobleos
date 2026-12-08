@@ -287,7 +287,7 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
     endif()
 
     # Activate support for assembly source files
-    if (MSVC)
+    if (MSVC AND NOT DEFINED CMAKE_ASM_COMPILER)
         enable_language(ASM_MASM)
     else()
         enable_language(ASM)

@@ -460,6 +460,9 @@ function(add_clean_target _target)
     elseif(CMAKE_GENERATOR STREQUAL "Ninja")
         set(_clean_command ninja -t clean ${_target})
         set(_clean_working_directory ${REACTOS_BINARY_DIR})
+    elseif(CMAKE_GENERATOR STREQUAL "Ninja Multi-Config")
+        set(_clean_command ninja -f build-$<CONFIG>.ninja -t clean ${_target})
+        set(_clean_working_directory ${REACTOS_BINARY_DIR})
     endif()
     add_custom_target(${_target}_clean
         COMMAND ${_clean_command}
