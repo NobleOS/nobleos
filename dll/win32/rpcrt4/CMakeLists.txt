@@ -43,7 +43,12 @@ list(APPEND SOURCE
     ${CMAKE_CURRENT_BINARY_DIR}/epm_c.c)
 
 if(MSVC)
-    add_asm_files(rpcrt4_asm msvc.S thunks-msvc.s)
+    if(CMAKE_C_COMPILER_ID STREQUAL "Clang" AND ARCH STREQUAL "amd64")
+        # Use Wine's inline assembly in thunks.c/ndr_stubless.c instead of MASM msvc.S/thunks-msvc.s
+        add_definitions(-D__WINE_USE_CLANG_ASM__)
+    else()
+        add_asm_files(rpcrt4_asm msvc.S thunks-msvc.s)
+    endif()
 endif()
 
 list(APPEND PCH_SKIP_SOURCE
