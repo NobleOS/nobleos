@@ -8,8 +8,8 @@ Who wrote the code in this repository: ReactOS Contributors (the code NobleOS fo
 
 | | Lines | ReactOS Contributors | Claude | IASoft Engineers |
 | --- | --- | --- | --- | --- |
-| Whole repository | 5,147,143 | **99.9%** | **0.0%** | **0.0%** |
-| NobleOS commits | | | 11 | 93 |
+| Whole repository | 5,147,202 | **99.9%** | **0.0%** | **0.0%** |
+| NobleOS commits | | | 12 | 93 |
 
 Commits assisted by other models: Gemini 4 Hydrogen 7
 
@@ -27,6 +27,6 @@ Measured at the code in `HEAD`, from the fork point `9425bc51790`. 5,397,189 mor
 | Programs and services | 967,122 | 99.8% | 0.0% | 0.2% | ReactOS Contributors |
 | Tests | 354,296 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
 | SDK and build | 1,273,164 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
-| Other | 70,930 | 98.8% | 1.2% | 0.0% | ReactOS Contributors |
+| Other | 70,989 | 98.7% | 1.3% | 0.0% | ReactOS Contributors |
 
 <!-- /measured -->
