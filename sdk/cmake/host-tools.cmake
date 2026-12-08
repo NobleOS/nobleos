@@ -79,12 +79,17 @@ function(setup_host_tools)
         message("Cross-compiling on non-msvc, no special host-tools cmake command")
     endif()
 
-    # On Windows hosts CMake might choose clang if it finds it in the PATH, so prefer cl there.
-    # Elsewhere the host tools are built with the native compiler.
-    if (MSVC AND CMAKE_HOST_WIN32)
+    # NobleOS builds only with clang. On Windows hosts the host tools use the same pinned
+    # clang-cl and LLVM tools as the target build, not MSVC cl. Elsewhere they are built
+    # with the native compiler.
+    if (USE_CLANG_CL AND CMAKE_HOST_WIN32)
         list(APPEND CMAKE_HOST_TOOLS_EXTRA_ARGS
-            -DCMAKE_C_COMPILER=cl
-            -DCMAKE_CXX_COMPILER=cl)
+            -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+            -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
+            -DCMAKE_LINKER=${CMAKE_LINKER}
+            -DCMAKE_AR=${CMAKE_AR}
+            -DCMAKE_RC_COMPILER=${CMAKE_RC_COMPILER}
+            -DCMAKE_MT=${CMAKE_MT})
     endif()
 
     if (MSVC_IDE)

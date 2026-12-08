@@ -55,8 +55,27 @@ unsigned char BitScanReverse(ULONG * const Index, unsigned long Mask);
 #define RtlFillMemoryUlong(dst, len, val) memset(dst, val, len)
 
 #ifdef _M_AMD64
-#define BitScanForward64 _BitScanForward64
-#define BitScanReverse64 _BitScanReverse64
+#include <intrin.h>
+
+/* The host ULONG is 32-bit everywhere, but on Windows hosts the intrinsics take
+ * unsigned long *, which clang rejects as an incompatible pointer type. */
+static __inline unsigned char
+BitScanForward64(ULONG *Index, unsigned __int64 Mask)
+{
+    unsigned long i;
+    unsigned char r = _BitScanForward64(&i, Mask);
+    *Index = i;
+    return r;
+}
+
+static __inline unsigned char
+BitScanReverse64(ULONG *Index, unsigned __int64 Mask)
+{
+    unsigned long i;
+    unsigned char r = _BitScanReverse64(&i, Mask);
+    *Index = i;
+    return r;
+}
 #endif
 
 typedef DWORD REGSAM;

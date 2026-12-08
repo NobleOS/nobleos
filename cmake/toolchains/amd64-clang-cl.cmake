@@ -1,17 +1,23 @@
 #
 # PROJECT:     NobleOS Build System
 # LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
-# PURPOSE:     CMake toolchain file for amd64 clang-cl builds on Linux
+# PURPOSE:     CMake toolchain file for amd64 clang-cl builds on Linux and Windows hosts
 # COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
 #
 
 get_filename_component(_NOBLEOS_REPO_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
 
-if(DEFINED ENV{NOBLEOS_LLVM_CACHE} AND NOT "$ENV{NOBLEOS_LLVM_CACHE}" STREQUAL "")
-    set(_NOBLEOS_DEFAULT_LLVM_ROOT "$ENV{NOBLEOS_LLVM_CACHE}/LLVM-23.1.7-Linux-X64")
+if(CMAKE_HOST_WIN32)
+    set(_NOBLEOS_LLVM_DIST "clang+llvm-23.1.7-x86_64-pc-windows-msvc")
+    set(_NOBLEOS_LLVM_CACHE_HOME "$ENV{LOCALAPPDATA}/nobleos/llvm")
 else()
-    set(_NOBLEOS_DEFAULT_LLVM_ROOT "$ENV{HOME}/.cache/nobleos/llvm/LLVM-23.1.7-Linux-X64")
+    set(_NOBLEOS_LLVM_DIST "LLVM-23.1.7-Linux-X64")
+    set(_NOBLEOS_LLVM_CACHE_HOME "$ENV{HOME}/.cache/nobleos/llvm")
 endif()
+if(DEFINED ENV{NOBLEOS_LLVM_CACHE} AND NOT "$ENV{NOBLEOS_LLVM_CACHE}" STREQUAL "")
+    set(_NOBLEOS_LLVM_CACHE_HOME "$ENV{NOBLEOS_LLVM_CACHE}")
+endif()
+file(TO_CMAKE_PATH "${_NOBLEOS_LLVM_CACHE_HOME}/${_NOBLEOS_LLVM_DIST}" _NOBLEOS_DEFAULT_LLVM_ROOT)
 
 set(NOBLEOS_LLVM_ROOT "${_NOBLEOS_DEFAULT_LLVM_ROOT}" CACHE PATH
     "Root directory of the pinned LLVM toolchain")
@@ -44,10 +50,16 @@ if(NOT CMAKE_C_COMPILER OR NOT CMAKE_LINKER OR NOT CMAKE_AR OR NOT CMAKE_RC_COMP
         "Run tools/toolchain/fetch-llvm.sh or set NOBLEOS_LLVM_ROOT.")
 endif()
 
-find_program(CMAKE_MC_COMPILER NAMES x86_64-w64-mingw32-windmc windmc)
+# The Windows SDK's mc.exe takes the same -u -b -h -r options as binutils windmc.
+if(CMAKE_HOST_WIN32)
+    find_program(CMAKE_MC_COMPILER NAMES mc windmc)
+else()
+    find_program(CMAKE_MC_COMPILER NAMES x86_64-w64-mingw32-windmc windmc)
+endif()
 if(NOT CMAKE_MC_COMPILER)
     message(FATAL_ERROR
-        "Neither x86_64-w64-mingw32-windmc nor windmc was found in PATH.")
+        "No message compiler found in PATH: need mc (Windows SDK) on Windows hosts, "
+        "or x86_64-w64-mingw32-windmc / windmc elsewhere.")
 endif()
 
 set(CMAKE_C_COMPILER_AR "${CMAKE_AR}")
