@@ -21,6 +21,22 @@
 uintptr_t __security_cookie = DEFAULT_SECURITY_COOKIE;
 uintptr_t __security_cookie_complement = ~DEFAULT_SECURITY_COOKIE;
 
+#if defined(__clang__) && (defined(_M_IX86) || defined(_M_X64))
+static __declspec(noinline) __attribute__((__target__("rdrnd")))
+void __security_get_rdrand(uintptr_t *Value)
+{
+    uintptr_t randomValue;
+#ifdef _M_X64
+    while (!_rdrand64_step(&randomValue))
+        _mm_pause();
+#else
+    while (!_rdrand32_step(&randomValue))
+        _mm_pause();
+#endif
+    *Value = randomValue;
+}
+#endif
+
 void __security_init_cookie(void)
 {
     LARGE_INTEGER performanceCounter;
@@ -30,7 +46,9 @@ void __security_init_cookie(void)
 #if defined(_M_IX86) || defined(_M_X64)
     if (IsProcessorFeaturePresent(PF_RDRAND_INSTRUCTION_AVAILABLE))
     {
-#ifdef _M_X64
+#if defined(__clang__)
+        __security_get_rdrand(&randomValue);
+#elif defined(_M_X64)
         while (!_rdrand64_step(&randomValue))
             _mm_pause();
 #else
