@@ -297,6 +297,40 @@
         "strategy": "external"
       },
       "binaryDir": "${sourceDir}/output-VS-arm64-sln"
+    },
+    {
+      "name": "amd64-clang-cl",
+      "displayName": "amd64 clang-cl (Ninja Multi-Config)",
+      "description": "Cross-compile NobleOS for amd64 using clang-cl and LLVM on Linux",
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "${sourceDir}/out/build/amd64-clang-cl",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": {
+          "type": "FILEPATH",
+          "value": "${sourceDir}/cmake/toolchains/amd64-clang-cl.cmake"
+        },
+        "ARCH": "amd64"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "amd64-clang-cl",
+      "displayName": "amd64 clang-cl (Debug)",
+      "configurePreset": "amd64-clang-cl",
+      "configuration": "Debug"
+    },
+    {
+      "name": "amd64-clang-cl-debug",
+      "displayName": "amd64 clang-cl (Debug)",
+      "configurePreset": "amd64-clang-cl",
+      "configuration": "Debug"
+    },
+    {
+      "name": "amd64-clang-cl-release",
+      "displayName": "amd64 clang-cl (Release)",
+      "configurePreset": "amd64-clang-cl",
+      "configuration": "Release"
     }
   ]
 }
