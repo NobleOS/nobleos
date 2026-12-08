@@ -325,32 +325,24 @@ ExtReadInode:
 
 #ifdef __clang__
     // Calculate the Inode index block
-    .att_syntax
-    movw $(ExtReadInodeIndexBlock - BOOTSECTOR_BASE_ADDRESS), %si
-    .intel_syntax noprefix
+    mov si, (ExtReadInodeIndexBlock - BOOTSECTOR_BASE_ADDRESS)
     call ExtCalculateBlock
 
     // Calculate the Inode group block
     mov eax, dword ptr BP_REL(ExtReadInodeGroup)
-    .att_syntax
-    movw $(ExtReadInodeGroupBlock - BOOTSECTOR_BASE_ADDRESS), %si
-    .intel_syntax noprefix
+    mov si, (ExtReadInodeGroupBlock - BOOTSECTOR_BASE_ADDRESS)
     call ExtCalculateBlock
 
     // Calculate the Inode group offset
-    .att_syntax
-    movw $(ExtReadInodeGroup - BOOTSECTOR_BASE_ADDRESS), %bx
-    movw $(ExtReadInodeGroupBlock - BOOTSECTOR_BASE_ADDRESS), %si
-    movw $(ExtReadInodeGroupOffset - BOOTSECTOR_BASE_ADDRESS), %di
-    .intel_syntax noprefix
+    mov bx, (ExtReadInodeGroup - BOOTSECTOR_BASE_ADDRESS)
+    mov si, (ExtReadInodeGroupBlock - BOOTSECTOR_BASE_ADDRESS)
+    mov di, (ExtReadInodeGroupOffset - BOOTSECTOR_BASE_ADDRESS)
     call ExtCalculateOffset
 
     // Calculate the Inode index offset
-    .att_syntax
-    movw $(ExtReadInodeIndex - BOOTSECTOR_BASE_ADDRESS), %bx
-    movw $(ExtReadInodeIndexBlock - BOOTSECTOR_BASE_ADDRESS), %si
-    movw $(ExtReadInodeIndexOffset - BOOTSECTOR_BASE_ADDRESS), %di
-    .intel_syntax noprefix
+    mov bx, (ExtReadInodeIndex - BOOTSECTOR_BASE_ADDRESS)
+    mov si, (ExtReadInodeIndexBlock - BOOTSECTOR_BASE_ADDRESS)
+    mov di, (ExtReadInodeIndexOffset - BOOTSECTOR_BASE_ADDRESS)
     call ExtCalculateOffset
 #else
     // Calculate the Inode index block
