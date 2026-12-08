@@ -182,6 +182,10 @@ add_library(acpica
 
 add_pch(acpica acpica/include/acpi.h "${ACPICA_PCH_SKIP_SOURCE}")
 set_target_properties(acpica PROPERTIES COMPILE_DEFINITIONS "ACPI_USE_LOCAL_CACHE;ACPI_USE_SYSTEM_INTTYPES")
+if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    # acwin64.h passes UINT32* to InterlockedCompareExchange/InterlockedAnd (long volatile*)
+    target_compile_options(acpica PRIVATE -Wno-incompatible-pointer-types)
+endif()
 add_dependencies(acpica bugcodes xdk)
 
 list(APPEND ACPI_SOURCE
