@@ -331,6 +331,12 @@
       "displayName": "amd64 clang-cl (Release)",
       "configurePreset": "amd64-clang-cl",
       "configuration": "Release"
+    },
+    {
+      "name": "amd64-clang-cl-relwithdebinfo",
+      "displayName": "amd64 clang-cl (RelWithDebInfo)",
+      "configurePreset": "amd64-clang-cl",
+      "configuration": "RelWithDebInfo"
     }
   ]
 }
