@@ -2,6 +2,9 @@
 # Top-level keys must come before the [[area]] tables.
 fork_point = "9425bc517909906e8299c99653e2558c618a48bd"
 upstream = []
+upstream_name = "ReactOS Contributors"
+upstream_trailer = "Upstream"
+excluded_label = "Wine and other third-party code"
 engineers = ["*@iasoft.dev"]
 # Wine and other third-party code: generated from media/doc/WINESYNC.txt and
 # "media/doc/3rd Party Files.txt" at the fork point. Not credited to anyone.
