@@ -97,9 +97,23 @@ def _blank_result(module, test):
 
 
 def _finish_block(block):
-    """Turn a finished block into a TestResult."""
+    """Turn a block that ended without its completion line into a TestResult.
+
+    rosautotest prints "Test <name> completed in ..." after every test, so a
+    block without it was cut short: the guest crashed or the test hung. A
+    summary seen earlier in the block doesn't change that. It may come from
+    a child process, or the crash may have happened after the summary.
+    """
     if block.summary_seen:
-        return block.result
+        result = block.result
+        text = "\n".join(block.lines)
+        result.status = ERROR
+        if any(marker in text for marker in CRASH_MARKERS):
+            result.message = "crash after summary"
+        else:
+            result.message = "no completion line (crashed or hung)"
+        result.detail = "\n".join(block.lines[-DETAIL_LINES:])
+        return result
 
     detail = "\n".join(block.lines[-DETAIL_LINES:])
     text = "\n".join(block.lines)
