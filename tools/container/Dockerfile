@@ -55,12 +55,16 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # fetch-llvm.sh verifies the pinned archive's SHA-256 and unpacks it under
-# NOBLEOS_LLVM_CACHE, which cmake/toolchains/amd64-clang-cl.cmake reads.  The
-# archive is deleted in the same layer so it never reaches the final image.
+# NOBLEOS_LLVM_CACHE, which cmake/toolchains/amd64-clang-cl.cmake reads.
+# prune-llvm.sh then deletes the tools the build, tests and debugger do not
+# use; it runs in this layer too, so the deleted files never reach the image.
+# The archive is deleted here as well.
 COPY tools/toolchain/fetch-llvm.sh /usr/local/bin/fetch-llvm.sh
+COPY tools/container/prune-llvm.sh /usr/local/bin/prune-llvm.sh
 ENV NOBLEOS_LLVM_CACHE=/opt/nobleos/llvm
 ENV PATH=/opt/nobleos/llvm/LLVM-23.1.7-Linux-X64/bin:${PATH}
 RUN fetch-llvm.sh >/dev/null \
+    && prune-llvm.sh "${NOBLEOS_LLVM_CACHE}/LLVM-23.1.7-Linux-X64" \
     && rm -f "${NOBLEOS_LLVM_CACHE}"/*.tar.xz \
     && test -x "${NOBLEOS_LLVM_CACHE}/LLVM-23.1.7-Linux-X64/bin/clang-cl"
 

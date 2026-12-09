@@ -26,6 +26,12 @@ bash tools/container/build.sh -j 4         # choose the number of parallel jobs
 bash tools/container/build.sh -- <command> # run another command in the image
 ```
 
+The image ships only the LLVM tools the build, tests and debugger use: `clang`
+(and `clang-cl`), `lld-link` (and `ld.lld`), `llvm-lib`, `llvm-rc`, `llvm-mt`,
+`lldb`, `llvm-symbolizer`, `clang-tidy`, `clang-format`, `llvm-profdata` and
+`llvm-cov`, plus the clang headers and sanitizer/fuzzer runtimes. Other LLVM
+binaries, including `clangd`, are not included.
+
 To build with the same environment in VS Code, open the repository in a dev container. `.devcontainer/devcontainer.json` builds `tools/container/Dockerfile` and runs as the non-root `builder` user. To build the image locally instead:
 
 ```sh
