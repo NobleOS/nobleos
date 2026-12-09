@@ -51,6 +51,14 @@ class SubsetUnattendTest(unittest.TestCase):
         self.assertIn("[Display]", text)
         self.assertIn("BitsPerPel = 16", text)
 
+    def test_subset_matches_full_run_environment(self):
+        text = regtest.subset_unattend_text(UNATTEND, ["ole32:usrmarshal"])
+        line = next(l for l in text.splitlines() if "rosautotest.exe" in l)
+        self.assertIn("set WINETEST_PLATFORM=reactos&&", line)
+        self.assertIn("set WINETEST_DEBUG=0&&", line)
+        self.assertIn("cd /d %SystemRoot%\\bin&&", line)
+        self.assertTrue(line.rstrip().endswith('rosautotest.exe /n ole32 usrmarshal"'))
+
     def test_module_and_test_selector(self):
         text = regtest.subset_unattend_text(UNATTEND, ["kernel32:actctx"])
         self.assertIn("rosautotest.exe /n kernel32 actctx", text)

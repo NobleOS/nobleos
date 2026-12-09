@@ -215,8 +215,15 @@ def subset_unattend_text(text, selectors):
     ]
     for selector in selectors:
         args = parse_selector(selector)
+        # Match the environment regtest.cmd gives the full run: without
+        # WINETEST_PLATFORM=reactos, todo_wine checks count as failures, and
+        # some tests depend on running from %SystemRoot%\bin.
         commands.append(
-            "%SystemRoot%\\system32\\rosautotest.exe /n " + " ".join(args))
+            '%SystemRoot%\\system32\\cmd.exe /c "set WINETEST_DEBUG=0&&'
+            'set WINETEST_PLATFORM=reactos&&'
+            'cd /d %SystemRoot%\\bin&&'
+            '%SystemRoot%\\system32\\rosautotest.exe /n ' + " ".join(args)
+            + '"')
     commands.append("%SystemRoot%\\system32\\dbgprint.exe " + SUBSET_CHECKPOINT)
 
     section = "[GuiRunOnce]\n" + "\n".join(reversed(commands)) + "\n"
