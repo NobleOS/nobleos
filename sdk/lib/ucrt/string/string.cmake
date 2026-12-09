@@ -64,8 +64,11 @@ if(CMAKE_C_COMPILER_ID STREQUAL "GNU" OR CMAKE_C_COMPILER_ID STREQUAL "Clang")
         string/strnlen-sse2.cpp
     )
 
-    set_source_files_properties(string/strnlen-sse2.cpp PROPERTIES COMPILE_OPTIONS "-msse2")
-    set_source_files_properties(string/strnlen-avx2.cpp PROPERTIES COMPILE_OPTIONS "-mavx2")
+    # Prevent loop-idiom recognition from replacing scalar fallback loops with
+    # recursive calls to wcslen/strlen inside the SIMD implementations.
+    set_source_files_properties(string/strnlen.cpp PROPERTIES COMPILE_OPTIONS "-fno-builtin")
+    set_source_files_properties(string/strnlen-sse2.cpp PROPERTIES COMPILE_OPTIONS "-msse2;-fno-builtin")
+    set_source_files_properties(string/strnlen-avx2.cpp PROPERTIES COMPILE_OPTIONS "-mavx2;-fno-builtin")
 endif()
 
 if(${ARCH} STREQUAL "i386")
