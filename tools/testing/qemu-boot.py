@@ -10,17 +10,32 @@
 import argparse
 import json
 import os
-import shutil
-import socket
-import subprocess
 import sys
-import tempfile
 import time
 
 try:
     from PIL import Image
 except ImportError:
     Image = None
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+from qemu_common import (  # noqa: E402
+    DEFAULT_MEMORY,
+    DEFAULT_OVMF_CODE,
+    DEFAULT_OVMF_VARS,
+    DEFAULT_SMP,
+    QemuMonitor,
+    build_qemu_command,
+    choose_monitor_sock_path,
+    extract_last_lines,
+    kvm_available,
+    read_log_text,
+    start_qemu,
+    stop_qemu,
+)
 
 _PILLOW_WARNED = False
 
@@ -36,13 +51,9 @@ def _warn_no_pillow():
 
 
 DEFAULT_TIMEOUT = 600
-DEFAULT_SMP = 2
-DEFAULT_MEMORY = 2048
 SCREENSHOT_INTERVAL = 30.0
 WIZARD_KEY_DELAY = 1.5
 POST_DESKTOP_DELAY = 2.0
-DEFAULT_OVMF_CODE = "/usr/share/OVMF/OVMF_CODE_4M.fd"
-DEFAULT_OVMF_VARS = "/usr/share/OVMF/OVMF_VARS_4M.fd"
 DEFAULT_DESKTOP_MARKER = "Explorer desktop ready"
 DEFAULT_DESKTOP_REFERENCE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "reference", "start_button.png"
@@ -192,126 +203,8 @@ class SilentFallbackTracker:
         self._next_probe_at = elapsed + self.probe_interval
 
 
-def extract_last_lines(text, limit=50):
-    """Return the last `limit` lines of `text` without trailing CRs."""
-    lines = [line.rstrip("\r") for line in text.splitlines()]
-    if len(lines) > limit:
-        return lines[-limit:]
-    return lines
-
-
-def kvm_available(kvm_path="/dev/kvm"):
-    """Return True if /dev/kvm exists and is readable/writable by this process."""
-    return os.path.exists(kvm_path) and os.access(kvm_path, os.R_OK | os.W_OK)
-
-
-def build_qemu_command(
-    iso_path,
-    firmware,
-    out_dir,
-    serial_log_path,
-    monitor_sock_path,
-    smp=DEFAULT_SMP,
-    memory=DEFAULT_MEMORY,
-    ovmf_code=DEFAULT_OVMF_CODE,
-    ovmf_vars=DEFAULT_OVMF_VARS,
-    use_kvm=None,
-):
-    """Build the qemu-system-x86_64 command line for BIOS or UEFI boot."""
-    if use_kvm is None:
-        use_kvm = kvm_available()
-
-    cmd = ["qemu-system-x86_64"]
-
-    if firmware == "uefi":
-        vars_copy = os.path.join(out_dir, "OVMF_VARS_4M.fd")
-        shutil.copyfile(ovmf_vars, vars_copy)
-        os.chmod(vars_copy, 0o644)
-        cmd.extend([
-            "-machine", "q35",
-            "-drive", f"if=pflash,format=raw,readonly=on,file={ovmf_code}",
-            "-drive", f"if=pflash,format=raw,file={vars_copy}",
-        ])
-    elif firmware != "bios":
-        raise ValueError(f"Unsupported firmware: {firmware}")
-
-    if use_kvm:
-        cmd.extend(["-enable-kvm", "-cpu", "host"])
-    else:
-        cmd.extend(["-cpu", "max"])
-
-    cmd.extend([
-        "-m", str(memory),
-        "-smp", str(smp),
-        "-cdrom", iso_path,
-        "-boot", "d",
-        "-display", "none",
-        "-no-reboot",
-        "-serial", f"file:{serial_log_path}",
-        "-monitor", f"unix:{monitor_sock_path},server,nowait",
-    ])
-    return cmd
-
-
-class QemuMonitor:
-    """Minimal HMP monitor client over a Unix domain socket."""
-
-    def __init__(self, sock_path):
-        self.sock_path = sock_path
-        self.sock = None
-        self._buf = b""
-
-    def connect(self, timeout=10.0):
-        deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline:
-            if os.path.exists(self.sock_path):
-                sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-                sock.settimeout(2.0)
-                try:
-                    sock.connect(self.sock_path)
-                    self.sock = sock
-                    self._read_until_prompt(timeout=2.0)
-                    return True
-                except OSError:
-                    sock.close()
-            time.sleep(0.05)
-        return False
-
-    def _read_until_prompt(self, timeout=5.0):
-        if self.sock is None:
-            return b""
-        deadline = time.monotonic() + timeout
-        self.sock.settimeout(0.25)
-        while time.monotonic() < deadline:
-            if b"(qemu) " in self._buf:
-                idx = self._buf.index(b"(qemu) ") + len(b"(qemu) ")
-                out = self._buf[:idx]
-                self._buf = self._buf[idx:]
-                return out
-            try:
-                chunk = self.sock.recv(4096)
-            except socket.timeout:
-                continue
-            except OSError:
-                break
-            if not chunk:
-                break
-            self._buf += chunk
-        out = self._buf
-        self._buf = b""
-        return out
-
-    def command(self, cmd_line, timeout=5.0):
-        if self.sock is None:
-            if not self.connect(timeout=2.0):
-                return False
-        try:
-            self.sock.sendall((cmd_line + "\n").encode("utf-8"))
-            self._read_until_prompt(timeout=timeout)
-            return True
-        except OSError:
-            self.close()
-            return False
+class ScreenshotQemuMonitor(QemuMonitor):
+    """QEMU monitor that can also grab a screenshot."""
 
     def screendump(self, ppm_path):
         """Capture a screenshot via QEMU HMP `screendump`, converting to PNG if Pillow exists."""
@@ -330,41 +223,6 @@ class QemuMonitor:
                 return ppm_path
         return ppm_path
 
-    def quit(self):
-        if self.sock is not None:
-            try:
-                self.sock.sendall(b"quit\n")
-            except OSError:
-                pass
-            self.close()
-
-    def close(self):
-        if self.sock is not None:
-            try:
-                self.sock.close()
-            except OSError:
-                pass
-            self.sock = None
-            self._buf = b""
-
-
-def choose_monitor_sock_path(out_dir):
-    """Return a Unix socket path under the 108-byte sun_path limit."""
-    candidate = os.path.abspath(os.path.join(out_dir, "monitor.sock"))
-    if len(candidate.encode("utf-8")) < 100:
-        return candidate, False
-    fd, tmp_path = tempfile.mkstemp(prefix="qemu-mon-", suffix=".sock", dir="/tmp")
-    os.close(fd)
-    os.unlink(tmp_path)
-    return tmp_path, True
-
-
-def read_log_text(path):
-    if not os.path.exists(path):
-        return ""
-    with open(path, "r", encoding="utf-8", errors="replace") as f:
-        return f.read()
-
 
 def write_result(out_dir, passed, reason, elapsed, last_lines, command=None):
     result = {
@@ -379,21 +237,6 @@ def write_result(out_dir, passed, reason, elapsed, last_lines, command=None):
         json.dump(result, f, indent=2)
         f.write("\n")
     return result_path, result
-
-
-def stop_qemu(proc, monitor):
-    if proc.poll() is None:
-        monitor.quit()
-        try:
-            proc.wait(timeout=5.0)
-        except subprocess.TimeoutExpired:
-            proc.terminate()
-            try:
-                proc.wait(timeout=5.0)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-                proc.wait()
-    monitor.close()
 
 
 def run_boot_test(args):
@@ -435,9 +278,8 @@ def run_boot_test(args):
     )
 
     qemu_stderr_path = os.path.join(out_dir, "qemu.stderr.log")
-    stderr_file = open(qemu_stderr_path, "w", encoding="utf-8")
-    proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=stderr_file)
-    monitor = QemuMonitor(monitor_sock_path)
+    proc, stderr_file = start_qemu(cmd, qemu_stderr_path)
+    monitor = ScreenshotQemuMonitor(monitor_sock_path)
 
     start_time = time.monotonic()
     next_shot_at = args.screenshot_interval
