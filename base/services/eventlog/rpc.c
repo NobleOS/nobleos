@@ -149,7 +149,7 @@ ElfCreateEventLogHandle(PLOGHANDLE* LogHandle,
         }
 
         /* Reset the current record */
-        pLogHandle->CurrentRecord = 0;
+        pLogHandle->CurrentRecord = ELF_INVALID_RECORD_NUMBER;
     }
 
     if (!pLogHandle->LogFile)
@@ -211,7 +211,7 @@ ElfCreateBackupLogHandle(PLOGHANDLE* LogHandle,
     pLogHandle->Flags |= LOG_HANDLE_BACKUP_FILE;
 
     /* Reset the current record */
-    pLogHandle->CurrentRecord = 0;
+    pLogHandle->CurrentRecord = ELF_INVALID_RECORD_NUMBER;
 
 Done:
     if (NT_SUCCESS(Status))

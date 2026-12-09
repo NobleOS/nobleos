@@ -52,6 +52,13 @@ typedef struct _EVENTSOURCE
 /* Log Handle Flags */
 #define LOG_HANDLE_BACKUP_FILE 1
 
+/*
+ * Value of LOGHANDLE::CurrentRecord before the first sequential read.
+ * Record numbers start at 1, so 0 is the position just before the oldest
+ * record and must not be confused with "the read has not started yet".
+ */
+#define ELF_INVALID_RECORD_NUMBER  0xFFFFFFFF
+
 typedef struct _LOGHANDLE
 {
     LIST_ENTRY LogHandleListEntry;
