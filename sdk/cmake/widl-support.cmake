@@ -191,11 +191,14 @@ function(add_idl_reg_scripts TARGET TYPE)
     set(IDL_REGTARGETNAME ${TARGET}${__suffix})
     foreach(IDL_FILE ${ARGN})
         get_filename_component(NAME ${IDL_FILE} NAME_WE)
+        get_filename_component(_idl_abs "${IDL_FILE}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+        get_filename_component(_idl_dir "${_idl_abs}" DIRECTORY)
         add_custom_command(
             OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${NAME}${__suffix}.res
-            COMMAND native-widl ${INCLUDES} ${DEFINES} ${LIBS} ${IDL_FLAGS} -Oicf ${IDL_REGFLAGS} -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}${__suffix}.res ${IDL_FILE}
-            DEPENDS ${IDL_FILE} native-widl
-            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+            # Use a relative -o path so widl does not embed build-tree paths into WINE_REGISTRY resources.
+            COMMAND native-widl -I${CMAKE_CURRENT_SOURCE_DIR} -I${_idl_dir} ${INCLUDES} ${DEFINES} -L${CMAKE_CURRENT_SOURCE_DIR} -L${_idl_dir} ${LIBS} ${IDL_FLAGS} -Oicf ${IDL_REGFLAGS} -o ${NAME}${__suffix}.res ${_idl_abs}
+            DEPENDS ${_idl_abs} native-widl
+            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
         set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/${NAME}${__suffix}.res PROPERTIES
             GENERATED TRUE EXTERNAL_OBJECT TRUE)
 
