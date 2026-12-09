@@ -25,7 +25,7 @@ Rules:
 - **Everyone named on a commit must be known.** Its author and every co-author must be a known AI or match `engineers` in the config. Anyone else is a problem, and `--check` fails. This is also how unmarked AI tools are caught: they can only appear as an unknown name or address.
 - **Old addresses are mapped.** Commit authors are read through `.mailmap`, so a commit made from an engineer's other address counts once `.mailmap` maps it to their IASoft address.
 - **Mechanical commits don't count.** Blame skips commits listed in `.git-blame-ignore-revs`, so their lines keep their earlier author. Each listed commit needs a `Mechanical:` trailer. A past commit without one needs a `[[mechanical]]` entry in the config that gives the reason, for example "Licence headers only". Lines that only a mechanical commit added aren't credited to anyone.
-- **Unmarked AI commits are recorded.** A merged AI commit with no marker can't be changed, so it gets a `[[recorded]]` entry in the config that names the AI and the reason.
+- **Unmarked AI commits are recorded.** A merged AI commit with no marker can't be changed, so it gets a `[[recorded]]` entry in the config that names the AI and the reason. A `[[recorded]]` entry names the AI but doesn't vouch for the people on the commit: an author or co-author address that is neither a known AI nor an IASoft engineer still fails the check, so map it in `.mailmap` first.
 - **Merge commits aren't counted.** Neither are commits that change no counted file, so updating docs or the map doesn't make the map out of date.
 
 ## What's counted
