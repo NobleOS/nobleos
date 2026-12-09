@@ -38,6 +38,21 @@ To build with the same environment in VS Code, open the repository in a dev cont
 docker build -f tools/container/Dockerfile -t ghcr.io/nobleos/toolchain:latest .
 ```
 
+## CI
+
+Every pull request and every push to `main` runs `.github/workflows/build.yml`:
+
+- **Build** builds the `bootcd` target for Debug and Release in the pinned
+  toolchain container, reusing a per-configuration ccache.
+- **Boot** starts each Debug and Release ISO in QEMU under TCG (KVM is not
+  used on hosted runners), on BIOS and UEFI, and fails if the desktop does
+  not come up.
+
+The ISOs are attached to the run as the `bootcd-Debug` and `bootcd-Release`
+artifacts. Each boot job uploads its `serial.log`, screenshots,
+`qemu.stderr.log` and `result.json` as `boot-<config>-<firmware>`. All
+artifacts are kept for 7 days.
+
 ## Contributing and security
 
 - Bug reports, test cases and documentation are welcome: see [CONTRIBUTING.md](https://github.com/NobleOS/.github/blob/main/CONTRIBUTING.md).
