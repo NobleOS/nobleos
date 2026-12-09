@@ -3,18 +3,22 @@
 # PURPOSE:     Container image holding the pinned Linux build toolchain
 # COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
 #
-# Base image digest for library/ubuntu:24.04, linux/amd64 manifest.
+# Base image digest for library/ubuntu:26.04, linux/amd64 manifest.
 # Looked up 2026-12-09 with:
 #   TOKEN=$(curl -fsSL "https://auth.docker.io/token?service=registry.docker.io&scope=repository:library/ubuntu:pull" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 #   curl -fsSL -H "Authorization: Bearer ${TOKEN}" \
 #       -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json' \
-#       "https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04" \
+#       "https://registry-1.docker.io/v2/library/ubuntu/manifests/26.04" \
 #     | python3 -c 'import json,sys; [print(m["digest"]) for m in json.load(sys.stdin)["manifests"] if m["platform"]["os"] == "linux" and m["platform"]["architecture"] == "amd64"]'
-FROM ubuntu:24.04@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+#
+# 26.04 rather than 24.04: the pinned LLVM 23.1.7 release's lldb links
+# libpython3.14.so.1.0, and only 26.04 ships Python 3.14.  lldb is part of the
+# image for the kernel debugger, so the base must be able to load it.
+FROM ubuntu:26.04@sha256:59ece4bf6b7ecc5850550e13c2703fd252715fa4b0108bddb402651f68274c4c
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# CMake: CMakeLists.txt requires 3.17.0 and Ubuntu 24.04 ships 3.28.3, so the
+# CMake: CMakeLists.txt requires 3.17.0 and Ubuntu 26.04 ships 4.2.3, so the
 # distribution package is new enough; no pinned CMake tarball is needed.
 #
 # Extra packages beyond the requested list:
@@ -23,6 +27,10 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 #       compiler on Linux hosts (only Windows hosts reuse clang-cl), and
 #       --no-install-recommends would otherwise drop gcc's libc6-dev
 #       recommendation, leaving no libc headers to compile against.
+#   libpython3.14, libncurses6
+#       The pinned LLVM release's lldb links libpython3.14.so.1.0 and the
+#       ncurses form, panel and terminal libraries; --no-install-recommends
+#       omits both (python3 does not pull the shared Python library).
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         cmake \
@@ -42,6 +50,8 @@ RUN apt-get update \
         gcc \
         g++ \
         libc6-dev \
+        libpython3.14 \
+        libncurses6 \
     && rm -rf /var/lib/apt/lists/*
 
 # fetch-llvm.sh verifies the pinned archive's SHA-256 and unpacks it under
@@ -57,7 +67,7 @@ RUN fetch-llvm.sh >/dev/null \
 # Unprivileged build user.  build.sh and the devcontainer run as uid 1000 so
 # files written into the mounted checkout stay owned by the invoking user on
 # hosts where that uid matches.
-# ubuntu:24.04 ships an "ubuntu" user with uid 1000; remove it first.
+# ubuntu:26.04 ships an "ubuntu" user with uid 1000; remove it first.
 RUN userdel --remove ubuntu \
     && useradd --create-home --uid 1000 --user-group --shell /bin/bash builder \
     && mkdir -p /src \
