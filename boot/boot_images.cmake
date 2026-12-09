@@ -16,6 +16,14 @@ else()
     message(FATAL_ERROR "Unknown ARCH '" ${ARCH} "', cannot generate a valid UEFI boot image filename.")
 endif()
 
+if(NOBLEOS_SOURCE_DATE_EPOCH)
+    set(_FATTEN_CMD ${CMAKE_COMMAND} -E env SOURCE_DATE_EPOCH=${NOBLEOS_SOURCE_DATE_EPOCH} $<TARGET_FILE:native-fatten>)
+    set(_ISOHYBRID_CMD ${CMAKE_COMMAND} -E env SOURCE_DATE_EPOCH=${NOBLEOS_SOURCE_DATE_EPOCH} $<TARGET_FILE:native-isohybrid>)
+else()
+    set(_FATTEN_CMD native-fatten)
+    set(_ISOHYBRID_CMD native-isohybrid)
+endif()
+
 ## efisys.bin
 if(DEFINED EFI_PLATFORM_ID)
     # The FAT boot sector is only built for x86/x64
@@ -25,7 +33,7 @@ if(DEFINED EFI_PLATFORM_ID)
     endif()
 
     add_custom_target(efisys
-        COMMAND native-fatten ${CMAKE_CURRENT_BINARY_DIR}/efisys.bin -format 2880 EFIBOOT
+        COMMAND ${_FATTEN_CMD} ${CMAKE_CURRENT_BINARY_DIR}/efisys.bin -format 2880 EFIBOOT
             ${EFISYS_BOOT_SECTOR}
             -mkdir EFI -mkdir EFI/BOOT -add $<TARGET_FILE:uefildr> EFI/BOOT/boot${EFI_PLATFORM_ID}.efi
         DEPENDS native-fatten ${EFISYS_BOOT_SECTOR_DEPENDS} uefildr
@@ -97,9 +105,9 @@ if(ARCH STREQUAL "i386" OR ARCH STREQUAL "amd64")
 
     set(ISO_HYBRID_DEPENDS isombr native-isohybrid)
     set(ISO_HYBRID_BOOTCD
-        COMMAND native-isohybrid -b ${_isombr_file} -t 0x96 ${REACTOS_BINARY_DIR}/bootcd.iso)
+        COMMAND ${_ISOHYBRID_CMD} -b ${_isombr_file} -t 0x96 ${REACTOS_BINARY_DIR}/bootcd.iso)
     set(ISO_HYBRID_BOOTCDREGTEST
-        COMMAND native-isohybrid -b ${_isombr_file} -t 0x96 ${REACTOS_BINARY_DIR}/bootcdregtest.iso)
+        COMMAND ${_ISOHYBRID_CMD} -b ${_isombr_file} -t 0x96 ${REACTOS_BINARY_DIR}/bootcdregtest.iso)
 endif()
 
 # EFI boot entry
