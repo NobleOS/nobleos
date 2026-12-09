@@ -57,7 +57,9 @@ RUN fetch-llvm.sh >/dev/null \
 # Unprivileged build user.  build.sh and the devcontainer run as uid 1000 so
 # files written into the mounted checkout stay owned by the invoking user on
 # hosts where that uid matches.
-RUN useradd --create-home --uid 1000 --user-group --shell /bin/bash builder \
+# ubuntu:24.04 ships an "ubuntu" user with uid 1000; remove it first.
+RUN userdel --remove ubuntu \
+    && useradd --create-home --uid 1000 --user-group --shell /bin/bash builder \
     && mkdir -p /src \
     && chown builder:builder /src
 
