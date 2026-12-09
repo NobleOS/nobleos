@@ -18,7 +18,7 @@ static const DWORD ProcessActivityTimeout = 170000;
  * Constructs a CWineTest object.
  */
 CWineTest::CWineTest()
-    : m_hFind(NULL), m_ListBuffer(NULL)
+    : m_hFind(NULL), m_ListBuffer(NULL), m_HaveTestPathBaseline(false)
 {
     WCHAR wszDirectory[MAX_PATH];
 
@@ -48,6 +48,142 @@ CWineTest::~CWineTest()
         FindClose(m_hFind);
 }
 
+/* FindFirstFile also returns the "." and ".." entries. */
+static bool
+IsDotEntry(const wstring& Name)
+{
+    return Name == L"." || Name == L"..";
+}
+
+/**
+ * Remembers the contents of the test directory. Called when a module starts:
+ * some tests create files in their working directory, and the next module
+ * enumerates that same directory.
+ */
+void
+CWineTest::SnapshotTestPath()
+{
+    WIN32_FIND_DATAW fd;
+    HANDLE hFind;
+
+    m_TestPathBaseline.clear();
+    m_TestPathOwner = m_CurrentFile;
+    m_HaveTestPathBaseline = true;
+
+    hFind = FindFirstFileW((m_TestPath + L"*").c_str(), &fd);
+    if (hFind == INVALID_HANDLE_VALUE)
+        return;
+
+    do
+    {
+        if (!IsDotEntry(fd.cFileName))
+            m_TestPathBaseline.push_back(fd.cFileName);
+    } while (FindNextFileW(hFind, &fd));
+
+    FindClose(hFind);
+}
+
+static void
+DeleteTestDirectory(const wstring& Path)
+{
+    WIN32_FIND_DATAW fd;
+    HANDLE hFind;
+
+    hFind = FindFirstFileW((Path + L"\\*").c_str(), &fd);
+    if (hFind != INVALID_HANDLE_VALUE)
+    {
+        do
+        {
+            wstring Child;
+
+            if (IsDotEntry(fd.cFileName))
+                continue;
+
+            Child = Path + L"\\" + fd.cFileName;
+
+            if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) &&
+                !(fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT))
+                DeleteTestDirectory(Child);
+            else if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+                RemoveDirectoryW(Child.c_str());
+            else
+                DeleteFileW(Child.c_str());
+        } while (FindNextFileW(hFind, &fd));
+
+        FindClose(hFind);
+    }
+
+    RemoveDirectoryW(Path.c_str());
+}
+
+/**
+ * Removes the files and directories that the module that just finished
+ * created in the test directory. Anything that was already there when the
+ * module started is left alone.
+ */
+void
+CWineTest::CleanupTestPath()
+{
+    WIN32_FIND_DATAW fd;
+    HANDLE hFind;
+    vector<wstring> NewEntries;
+    vector<wstring>::const_iterator it;
+    size_t i;
+
+    if (!m_HaveTestPathBaseline)
+        return;
+
+    hFind = FindFirstFileW((m_TestPath + L"*").c_str(), &fd);
+    if (hFind != INVALID_HANDLE_VALUE)
+    {
+        do
+        {
+            bool WasThere = false;
+
+            if (IsDotEntry(fd.cFileName))
+                continue;
+
+            for (i = 0; i < m_TestPathBaseline.size(); ++i)
+            {
+                if (_wcsicmp(m_TestPathBaseline[i].c_str(), fd.cFileName) == 0)
+                {
+                    WasThere = true;
+                    break;
+                }
+            }
+
+            if (!WasThere)
+                NewEntries.push_back(fd.cFileName);
+        } while (FindNextFileW(hFind, &fd));
+
+        FindClose(hFind);
+    }
+
+    for (it = NewEntries.begin(); it != NewEntries.end(); ++it)
+    {
+        wstring Path = m_TestPath + *it;
+
+        StringOut("Removing " + UnicodeToAscii(*it) + " left behind by " +
+                  UnicodeToAscii(m_TestPathOwner) + "\n");
+
+        {
+            DWORD Attributes = GetFileAttributesW(Path.c_str());
+
+            if ((Attributes & FILE_ATTRIBUTE_DIRECTORY) &&
+                !(Attributes & FILE_ATTRIBUTE_REPARSE_POINT))
+                DeleteTestDirectory(Path);
+            else if (Attributes & FILE_ATTRIBUTE_DIRECTORY)
+                RemoveDirectoryW(Path.c_str());
+            else
+                DeleteFileW(Path.c_str());
+        }
+    }
+
+    m_TestPathBaseline.clear();
+    m_TestPathOwner.clear();
+    m_HaveTestPathBaseline = false;
+}
+
 /**
  * Gets the next module test file using the FindFirstFileW/FindNextFileW API.
  *
@@ -59,6 +195,11 @@ CWineTest::GetNextFile()
 {
     bool FoundFile = false;
     WIN32_FIND_DATAW fd;
+
+    /* If all tests of the current module have run, discard what it left in
+     * the test directory before the next module starts. */
+    if (m_CurrentFile.empty())
+        CleanupTestPath();
 
     /* Reset the test list */
     m_ListBuffer = NULL;
@@ -141,7 +282,10 @@ CWineTest::GetNextFile()
     }
 
     if(FoundFile)
+    {
         m_CurrentFile = fd.cFileName;
+        SnapshotTestPath();
+    }
 
     return FoundFile;
 }
