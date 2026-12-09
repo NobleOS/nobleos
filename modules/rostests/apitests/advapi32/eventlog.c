@@ -7,6 +7,150 @@
 
 #include "precomp.h"
 
+/*
+ * ReadEventLog returns ERROR_INSUFFICIENT_BUFFER with the required size when
+ * the buffer is too small for the next record. A sequential backwards read
+ * must then continue from where the previous read stopped and, once the
+ * oldest record has been returned, report ERROR_HANDLE_EOF instead of
+ * starting over at the newest record.
+ */
+static VOID
+TestReadEventLogBackwards(VOID)
+{
+    static const char Data[] = "test";
+    HANDLE hEventLog;
+    BYTE SmallBuffer[sizeof(EVENTLOGRECORD)];
+    BYTE *Buffer;
+    DWORD BufferSize, Needed, Read, Count, i;
+    DWORD LastRecordNumber = 0;
+    BOOL Ret;
+
+    hEventLog = OpenEventLogW(NULL, L"Application");
+    ok(hEventLog != NULL, "OpenEventLogW(NULL, L\"Application\") failed with error %lu\n", GetLastError());
+    if (!hEventLog)
+        return;
+
+    ok(ClearEventLogW(hEventLog, NULL), "ClearEventLogW failed with error %lu\n", GetLastError());
+
+    for (i = 0; i < 4; i++)
+    {
+        Ret = ReportEventW(hEventLog, EVENTLOG_INFORMATION_TYPE, 1, 100 + i,
+                           NULL, 0, sizeof(Data), NULL, (PVOID)Data);
+        ok(Ret, "ReportEventW(%lu) failed with error %lu\n", i, GetLastError());
+    }
+
+    /* A buffer that is too small for the record must report the needed size. */
+    Read = Needed = 0;
+    SetLastError(0xdeadbeef);
+    Ret = ReadEventLogW(hEventLog,
+                        EVENTLOG_SEQUENTIAL_READ | EVENTLOG_BACKWARDS_READ,
+                        0, SmallBuffer, sizeof(SmallBuffer), &Read, &Needed);
+    ok(!Ret, "ReadEventLogW with a too small buffer succeeded\n");
+    ok(GetLastError() == ERROR_INSUFFICIENT_BUFFER,
+       "Expected ERROR_INSUFFICIENT_BUFFER, got %lu\n", GetLastError());
+    ok(Needed > sizeof(SmallBuffer),
+       "Expected a needed size larger than %lu, got %lu\n",
+       (DWORD)sizeof(SmallBuffer), Needed);
+    ok(Read == 0, "Expected no bytes read, got %lu\n", Read);
+
+    if (Needed < sizeof(EVENTLOGRECORD))
+        Needed = sizeof(EVENTLOGRECORD);
+    BufferSize = Needed;
+    Buffer = HeapAlloc(GetProcessHeap(), 0, BufferSize);
+    ok(Buffer != NULL, "Failed to allocate %lu bytes\n", BufferSize);
+    if (!Buffer)
+    {
+        CloseEventLog(hEventLog);
+        return;
+    }
+
+    /* Retrying with the reported size must return the record. */
+    Read = Needed = 0;
+    SetLastError(0xdeadbeef);
+    Ret = ReadEventLogW(hEventLog,
+                        EVENTLOG_SEQUENTIAL_READ | EVENTLOG_BACKWARDS_READ,
+                        0, Buffer, BufferSize, &Read, &Needed);
+    ok(Ret, "ReadEventLogW with the reported size failed with error %lu\n", GetLastError());
+    if (!Ret)
+    {
+        HeapFree(GetProcessHeap(), 0, Buffer);
+        CloseEventLog(hEventLog);
+        return;
+    }
+    ok(Read >= sizeof(EVENTLOGRECORD), "Expected at least %lu bytes read, got %lu\n",
+       (DWORD)sizeof(EVENTLOGRECORD), Read);
+    ok(Needed == 0, "Expected 0 bytes needed, got %lu\n", Needed);
+
+    Count = 0;
+    GetNumberOfEventLogRecords(hEventLog, &Count);
+
+    /*
+     * Keep reading backwards until the service reports the end of the log.
+     * The record numbers must strictly decrease: a wrap-around shows up as a
+     * jump back to the newest record.
+     */
+    i = 1;
+    for (;;)
+    {
+        EVENTLOGRECORD *Record;
+
+        Read = Needed = 0;
+        SetLastError(0xdeadbeef);
+        Ret = ReadEventLogW(hEventLog,
+                            EVENTLOG_SEQUENTIAL_READ | EVENTLOG_BACKWARDS_READ,
+                            0, Buffer, BufferSize, &Read, &Needed);
+        if (!Ret)
+        {
+            if (GetLastError() == ERROR_INSUFFICIENT_BUFFER)
+            {
+                BYTE *NewBuffer;
+
+                if (Needed < sizeof(EVENTLOGRECORD))
+                    Needed = sizeof(EVENTLOGRECORD);
+                NewBuffer = HeapReAlloc(GetProcessHeap(), 0, Buffer, Needed);
+                ok(NewBuffer != NULL, "Failed to grow the buffer to %lu bytes\n", Needed);
+                if (!NewBuffer)
+                    break;
+                Buffer = NewBuffer;
+                BufferSize = Needed;
+                continue;
+            }
+            break;
+        }
+
+        i++;
+        ok(Read >= sizeof(EVENTLOGRECORD), "Expected at least %lu bytes read, got %lu\n",
+           (DWORD)sizeof(EVENTLOGRECORD), Read);
+        if (Read < sizeof(EVENTLOGRECORD))
+            break;
+
+        Record = (EVENTLOGRECORD *)Buffer;
+        if (LastRecordNumber)
+        {
+            ok(Record->RecordNumber < LastRecordNumber,
+               "Record numbers are not decreasing: %lu after %lu\n",
+               Record->RecordNumber, LastRecordNumber);
+            if (Record->RecordNumber >= LastRecordNumber)
+                break;
+        }
+        LastRecordNumber = Record->RecordNumber;
+
+        if (i > Count + 8)
+        {
+            ok(0, "Read %lu records from a log of %lu; the read wrapped around\n",
+               i, Count);
+            break;
+        }
+    }
+
+    ok(!Ret && GetLastError() == ERROR_HANDLE_EOF,
+       "Expected ERROR_HANDLE_EOF at the end of the log, got %lu\n", GetLastError());
+
+    HeapFree(GetProcessHeap(), 0, Buffer);
+    ClearEventLogW(hEventLog, NULL);
+    CloseEventLog(hEventLog);
+}
+
 START_TEST(eventlog_supp)
 {
     static struct
@@ -46,6 +190,8 @@ START_TEST(eventlog_supp)
     DWORD LastError;
     HANDLE hEventLog;
     PVOID Data;
+
+    TestReadEventLogBackwards();
 
     /* We use the "Application" log for the different tests! */
     hEventLog = OpenEventLogW(NULL, L"Application");
