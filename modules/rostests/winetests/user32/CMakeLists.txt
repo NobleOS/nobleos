@@ -44,7 +44,7 @@ if(MSVC)
     remove_target_compile_option(user32_winetest "/we4477")
 endif()
 
-if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU" OR CMAKE_C_COMPILER_ID STREQUAL "Clang")
     target_compile_options(user32_winetest PRIVATE
     -Wno-format
     -Wno-int-conversion)
