@@ -218,7 +218,7 @@ int main(int argc, char * argv[])
 {
     std::string input, output;
     PlatformType platform = PLATFORM_ANY;
-    srand(time(0));
+    srand((unsigned int)Xml2SdbGetTimestamp());
 
     for (int i = 1; i < argc; ++i)
     {

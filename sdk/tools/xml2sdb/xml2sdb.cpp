@@ -9,6 +9,9 @@
 #include "sdbpapi.h"
 #include "tinyxml2.h"
 #include <time.h>
+#include <stdlib.h>
+#include <errno.h>
+#include <limits.h>
 #include <algorithm>
 #include <sstream>
 
@@ -84,6 +87,21 @@ void RandomGuid(GUID& g)
     BYTE* p = (BYTE*)&g;
     for (size_t n = 0; n < sizeof(GUID); ++n)
         p[n] = (BYTE)(rand() % 0xff);
+}
+
+/** Return SOURCE_DATE_EPOCH if valid, else current wall-clock time. */
+time_t Xml2SdbGetTimestamp(void)
+{
+    const char* sde = getenv("SOURCE_DATE_EPOCH");
+    if (sde && *sde)
+    {
+        char* endptr = NULL;
+        errno = 0;
+        unsigned long long val = strtoull(sde, &endptr, 10);
+        if (errno == 0 && endptr != sde && *endptr == '\0' && val <= (unsigned long long)LONG_MAX)
+            return (time_t)val;
+    }
+    return time(0);
 }
 
 // Given a node, return the node value (safe)
@@ -775,7 +793,7 @@ bool Database::toSdb(LPCWSTR path)
     pdb = SdbCreateDatabase(path, DOS_PATH);
     TAGID tidDatabase = BeginWriteListTag(TAG_DATABASE);
     LARGE_INTEGER li = { 0 };
-    RtlSecondsSince1970ToTime(time(0), &li);
+    RtlSecondsSince1970ToTime((ULONG)Xml2SdbGetTimestamp(), &li);
     WriteQWord(TAG_TIME, li.QuadPart);
     WriteString(TAG_COMPILER_VERSION, szCompilerVersion);
     WriteDWord(TAG_OS_PLATFORM, platform);
