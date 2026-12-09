@@ -1,7 +1,5 @@
 
-if(DBG)
-    add_definitions(-D_DEBUG)
-endif()
+add_compile_definitions("$<${DBG_CONFIG_EXPR}:_DEBUG>")
 
 include_directories(${REACTOS_SOURCE_DIR}/modules/rosapps/include/vfd)
 

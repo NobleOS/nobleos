@@ -229,7 +229,13 @@ Enables run-time type information.
 Enable this if the module uses typeid or dynamic_cast. You will probably need to link yith cpprt as well, if you are not already using STL.]])
 
 
-    if(DBG)
+    if(CMAKE_CONFIGURATION_TYPES)
+        add_compile_definitions(
+            "$<$<CONFIG:Debug>:DBG=1>"
+            "$<$<CONFIG:Debug>:_SEH_ENABLE_TRACE>"
+            "$<$<NOT:$<CONFIG:Debug>>:DBG=0>"
+        )
+    elseif(DBG)
         add_definitions(-DDBG=1 -D_SEH_ENABLE_TRACE)
     else()
         add_definitions(-DDBG=0)

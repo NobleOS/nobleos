@@ -1,7 +1,5 @@
 
-if(DBG)
-    add_definitions(-D_DEBUG=1)
-endif()
+add_compile_definitions("$<${DBG_CONFIG_EXPR}:_DEBUG=1>")
 
 list(APPEND SOURCE
     about.c

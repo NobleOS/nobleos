@@ -29,6 +29,7 @@ add_executable(ntkrnlmp
     ${NTKRNLMP_PCH_SKIP_SOURCE}
     ${REACTOS_SOURCE_DIR}/ntoskrnl/ntoskrnl.rc
     ${CMAKE_CURRENT_BINARY_DIR}/ntkrnlmp.def)
+target_sources(ntkrnlmp PRIVATE "$<${DBG_CONFIG_EXPR}:${REACTOS_SOURCE_DIR}/ntoskrnl/se/debug.c>")
 set_module_type(ntkrnlmp kernel)
 target_compile_definitions(ntkrnlmp PRIVATE CONFIG_SMP)
 
