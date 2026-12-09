@@ -927,6 +927,23 @@ function(add_rc_deps _target_rc)
     set_source_files_properties(${_target_rc} PROPERTIES OBJECT_DEPENDS "${ARGN}")
 endfunction()
 
+# Make a resource depend on a target's output file (embedded with TESTDLL,
+# RCDATA, ...). OBJECT_DEPENDS does not evaluate generator expressions, and a
+# multi-config generator puts the target in a per-config subdirectory, so copy
+# the output to a stable name in this directory and depend on the copy. For
+# single-config builds the target itself already produces that file.
+function(add_rc_target_dep _target_rc _target _filename)
+    if(CMAKE_CONFIGURATION_TYPES)
+        add_custom_command(
+            OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${_filename}
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    $<TARGET_FILE:${_target}> ${CMAKE_CURRENT_BINARY_DIR}/${_filename}
+            DEPENDS ${_target})
+    endif()
+    set_property(SOURCE ${_target_rc} APPEND PROPERTY OBJECT_DEPENDS
+                 ${CMAKE_CURRENT_BINARY_DIR}/${_filename})
+endfunction()
+
 add_custom_target(rostests_install COMMAND ${CMAKE_COMMAND} -DCOMPONENT=rostests -P ${CMAKE_BINARY_DIR}/cmake_install.cmake)
 function(add_rostests_file)
     cmake_parse_arguments(_ROSTESTS "" "RENAME;SUBDIR;TARGET" "FILE" ${ARGN})

@@ -65,16 +65,8 @@ add_executable(kernel32_winetest
     ${SOURCE}
     ${PCH_SKIP_SOURCE}
     resource.rc)
-
-# CMake 3.9 and higher requires to specify this dependency manually
-# see https://gitlab.kitware.com/cmake/cmake/issues/19933
-set_property(SOURCE resource.rc PROPERTY OBJECT_DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/dummy.dll ${CMAKE_CURRENT_BINARY_DIR}/dummy.dll)
-
-# resource.rc: let rc.exe find the dlls in their subdirectory, i.e. Debug.
-if (MSVC_IDE)
-    target_include_directories(kernel32_winetest PRIVATE
-        $<$<COMPILE_LANGUAGE:RC>:$<TARGET_FILE_DIR:kernel32_winetest_dummy>>)
-endif()
+add_dependencies(kernel32_winetest kernel32_winetest_dummy)
+add_rc_target_dep(resource.rc kernel32_winetest_dummy dummy.dll)
 
 if (MSVC)
     # error C4101: unreferenced local variable

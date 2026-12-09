@@ -32,14 +32,7 @@ add_executable(ole32_winetest
     ${SOURCE}
     ${PCH_SKIP_SOURCE})
 
-# CMake 3.9 and higher requires to specify this dependency manually
-# see https://gitlab.kitware.com/cmake/cmake/issues/19933
-set_property(SOURCE ole32_winetest.rc PROPERTY OBJECT_DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/ole32_testlib.dll)
-
-# ole32_winetest.rc: let rc.exe find ole32_testlib.dll in its subdirectory, i.e. Debug.
-if (MSVC_IDE)
-    target_include_directories(ole32_winetest PRIVATE $<$<COMPILE_LANGUAGE:RC>:$<TARGET_FILE_DIR:ole32_testlib>>)
-endif()
+add_rc_target_dep(ole32_winetest.rc ole32_testlib ole32_testlib.dll)
 
 target_link_libraries(ole32_winetest uuid)
 set_module_type(ole32_winetest win32cui)

@@ -30,9 +30,9 @@ list(APPEND PCH_SKIP_SOURCE
     ${CMAKE_CURRENT_BINARY_DIR}/typelib_i.c
     testlist.c)
 
-# CMake 3.9 and higher requires to specify this dependency manually
-# see https://gitlab.kitware.com/cmake/cmake/issues/19933
-set_property(SOURCE msi_winetest.rc PROPERTY OBJECT_DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/custom.dll  ${CMAKE_CURRENT_BINARY_DIR}/selfreg.dll ${CMAKE_CURRENT_BINARY_DIR}/typelib.tlb)
+set_property(SOURCE msi_winetest.rc PROPERTY OBJECT_DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/typelib.tlb)
+add_rc_target_dep(msi_winetest.rc msi_custom custom.dll)
+add_rc_target_dep(msi_winetest.rc msi_selfreg selfreg.dll)
 
 add_executable(msi_winetest
     ${SOURCE}
@@ -53,11 +53,6 @@ endif()
 if (MSVC)
     # Disable warning C5287: operands are different enum types
     target_compile_options(msi_winetest PRIVATE /wd5287)
-endif()
-
-# msi_winetest.rc: let rc.exe find custom.dll in its subdirectory, i.e. Debug.
-if (MSVC_IDE)
-    target_include_directories(msi_winetest PRIVATE $<$<COMPILE_LANGUAGE:RC>:$<TARGET_FILE_DIR:msi_custom>>)
 endif()
 
 target_link_libraries(msi_winetest uuid)

@@ -173,8 +173,8 @@ endif()
 list(APPEND PCH_SKIP_SOURCE
     testlist.c)
 
-add_rc_deps(testdata.rc ${CMAKE_CURRENT_BINARY_DIR}/load_notifications/load_notifications.dll)
-add_rc_deps(testdata.rc ${CMAKE_CURRENT_BINARY_DIR}/empty_dll/empty_dll.dll)
+add_rc_target_dep(testdata.rc load_notifications load_notifications.dll)
+add_rc_target_dep(testdata.rc empty_dll empty_dll.dll)
 
 add_executable(ntdll_apitest
     ${SOURCE}
