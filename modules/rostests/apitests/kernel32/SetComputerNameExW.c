@@ -139,6 +139,15 @@ static void DoTestComputerName(HKEY hKeyHN, HKEY hKeyCN, LPCWSTR pszNewName, BOO
     cbData = (lstrlenW(szComputerNameOld) + 1) * sizeof(WCHAR);
     Error = RegSetValueExW(hKeyCN, L"ComputerName", 0, REG_SZ, (LPBYTE)szComputerNameOld, cbData);
     ok_long(Error, ERROR_SUCCESS);
+
+    /*
+     * SetComputerNameExW flushes its own writes, so the temporarily set name
+     * is already on disk. Flush the restore too: otherwise a crash before the
+     * lazy hive writeback leaves the temporary name behind, and on the next
+     * boot Winlogon copies it from "NV Hostname" to "Hostname".
+     */
+    RegFlushKey(hKeyHN);
+    RegFlushKey(hKeyCN);
 }
 
 START_TEST(SetComputerNameExW)
