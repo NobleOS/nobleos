@@ -1,0 +1,273 @@
+# PROJECT:     NobleOS Build System
+# LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+# PURPOSE:     Build the regression-test CD and gate the suite on known failures
+# COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
+#
+# The job builds the Debug bootcdregtest ISO in the pinned toolchain
+# container and runs its tests in QEMU on the runner.  There is no /dev/kvm on
+# a hosted runner, so the guest runs under TCG (-cpu max).  qemu-regtest.py
+# restarts the guest after each bugcheck and resumes from rosautotest's
+# journal.  The unattended setup occasionally ends at the desktop without a
+# user logon, so a run that never starts the tests is retried once; the failed
+# attempt's result and serial log are kept with the artifacts.  The test gate
+# then compares the JUnit report with tools/testing/known-failures.txt and
+# fails on any unlisted test that did not pass.
+#
+# The container is started with `docker run` rather than a job `container:`
+# so the host can free disk space first and so the container user matches the
+# runner user, which keeps ccache files writable for actions/cache.
+
+name: Regression tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer commit supersedes a running pull request run.  Runs for other
+  # events (push to main, manual) are queued but never cancelled.
+  group: regtest-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TOOLCHAIN_IMAGE: ghcr.io/nobleos/toolchain:latest
+
+jobs:
+  regtest:
+    name: Regression tests (Debug, bios)
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    steps:
+      - name: Check out the tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/share/swift \
+            /usr/local/lib/android \
+            /usr/local/share/boost \
+            /opt/ghc \
+            /opt/hostedtoolcache/CodeQL
+          sudo apt-get clean
+          df -h /
+
+      - name: Pull the toolchain image
+        run: |
+          set -euo pipefail
+          docker pull "${TOOLCHAIN_IMAGE}"
+          docker image inspect --format '{{index .RepoDigests 0}}' "${TOOLCHAIN_IMAGE}"
+
+      # The test build shares most objects with the Debug bootcd build, but it
+      # has its own cache so a changed test tree does not evict the build jobs'
+      # cache.  The key layout follows the build job: the run ID makes every
+      # saved key new, so the newest cache is restored through the prefix.
+      - name: Restore the compiler cache
+        id: ccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-regtest-debug-pch-ts2-${{ hashFiles('tools/container/Dockerfile', 'tools/toolchain/fetch-llvm.sh') }}-${{ github.run_id }}
+          restore-keys: |
+            ccache-regtest-debug-pch-ts2-${{ hashFiles('tools/container/Dockerfile', 'tools/toolchain/fetch-llvm.sh') }}-
+
+      - name: Configure
+        run: |
+          set -euo pipefail
+          mkdir -p .ccache
+          # -fno-pch-timestamp is a cc1 option, so forward it through -Xclang;
+          # see the build job for why Clang PCH builds need it under ccache.
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e CCACHE_DIR=/src/.ccache \
+            -e CCACHE_SLOPPINESS=pch_defines,time_macros,file_stat_matches,include_file_ctime,include_file_mtime \
+            -e CCACHE_COMPRESS=true \
+            -e CCACHE_MAXSIZE=4G \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            bash -c 'ccache --zero-stats &&
+                     cmake --preset amd64-clang-cl \
+                       -DENABLE_ROSTESTS=ON \
+                       -DCMAKE_C_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
+                       -DCMAKE_CXX_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
+                       -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+                       -DCMAKE_CXX_COMPILER_LAUNCHER=ccache'
+
+      - name: Build the regression-test CD
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e CCACHE_DIR=/src/.ccache \
+            -e CCACHE_SLOPPINESS=pch_defines,time_macros,file_stat_matches,include_file_ctime,include_file_mtime \
+            -e CCACHE_COMPRESS=true \
+            -e CCACHE_MAXSIZE=4G \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            cmake --build --preset amd64-clang-cl-debug \
+              --target bootcdregtest -j "$(nproc)"
+          seconds=$(( $(date +%s) - start ))
+          test -f out/build/amd64-clang-cl/bootcdregtest.iso
+          ls -lh out/build/amd64-clang-cl/bootcdregtest.iso
+          echo "Build time: ${seconds} s" >> "${GITHUB_STEP_SUMMARY}"
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e CCACHE_DIR=/src/.ccache \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" ccache --show-stats
+
+      # Only pushes to main save the cache. Pull requests restore main's
+      # cache, and runs on other branches would fill the repository's cache
+      # quota and evict main's entries.
+      - name: Save the compiler cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ${{ steps.ccache.outputs.cache-primary-key }}
+
+      # The toolchain image ships qemu-system-x86 but not qemu-img, which
+      # qemu-regtest.py uses to create the guest disk, so the harness runs on
+      # the runner with the distribution's QEMU and OVMF packages.
+      - name: Install QEMU
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qemu-system-x86 qemu-utils ovmf xz-utils
+          qemu-img --version | head -n 1
+          qemu-system-x86_64 --version | head -n 1
+
+      - name: Run the regression tests
+        id: regtest
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          out=regtest
+          rm -rf "${out}"
+          mkdir -p "${out}"
+          start=$(date +%s)
+          rc=0
+          attempt=1
+          max_attempts=2
+          # A run that never started the tests did not exercise the suite:
+          # the unattended setup can end at the desktop without a user logon,
+          # so the RunOnce entry that starts rosautotest never runs.  Retry
+          # once and keep the failed attempt's evidence.
+          tests_started() {
+            [ -f "${out}/result.json" ] || return 1
+            python3 -c 'import json, sys
+          d = json.load(open(sys.argv[1]))
+          sys.exit(0 if d.get("pass") or d.get("totals", {}).get("tests") else 1)' \
+              "${out}/result.json"
+          }
+          while :; do
+            rc=0
+            # The runner has no /dev/kvm, and --accel tcg makes the choice
+            # explicit.  The guest is restarted after each bugcheck.
+            python3 tools/testing/qemu-regtest.py \
+              out/build/amd64-clang-cl/bootcdregtest.iso \
+              --firmware bios --accel tcg --out "${out}" \
+              --timeout 7200 || rc=$?
+            if [ "${rc}" -eq 0 ] || tests_started; then
+              break
+            fi
+            if [ "${attempt}" -ge "${max_attempts}" ]; then
+              break
+            fi
+            mkdir -p "${out}/attempt-${attempt}"
+            mv "${out}/result.json" \
+              "${out}/attempt-${attempt}/result.json" 2>/dev/null || true
+            if [ -f "${out}/serial.log" ]; then
+              xz -T0 -c "${out}/serial.log" \
+                > "${out}/attempt-${attempt}/serial.log.xz"
+              rm -f "${out}/serial.log"
+            fi
+            rm -f "${out}/junit.xml"
+            echo "::warning::attempt ${attempt} did not start the tests; retrying"
+            attempt=$((attempt + 1))
+          done
+          seconds=$(( $(date +%s) - start ))
+          echo "Regression test time: ${seconds} s (${attempt} attempt(s))" \
+            >> "${GITHUB_STEP_SUMMARY}"
+          if [ -f "${out}/result.json" ]; then
+            python3 - "${out}/result.json" "${GITHUB_STEP_SUMMARY}" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as result_file:
+              result = json.load(result_file)
+          phases = result.get("phases", {})
+          summary = [
+              "",
+              "| Phase | Seconds |",
+              "| --- | ---: |",
+              "| install | %s |" % phases.get("install"),
+              "| first boot | %s |" % phases.get("first_boot"),
+              "| tests | %s |" % phases.get("tests"),
+              "| **total** | **%s** |" % result.get("seconds"),
+              "",
+              "Restarts: %s (%s)" % (
+                  result.get("restarts"), result.get("reason")),
+              "Acceleration: %s" % result.get("accel"),
+              "",
+          ]
+          with open(sys.argv[2], "a", encoding="utf-8") as summary_file:
+              summary_file.write("\n".join(summary) + "\n")
+          print("\n".join(summary))
+          if result.get("accel") != "tcg":
+              sys.exit("qemu-regtest.py did not run under TCG")
+          PY
+          else
+            echo "::error::qemu-regtest.py wrote no result.json"
+          fi
+          exit "${rc}"
+
+      - name: Gate the results
+        if: always()
+        run: |
+          set -euo pipefail
+          summary="regtest/gate-summary.md"
+          if [ ! -f regtest/result.json ]; then
+            echo "::error::the gate has no result.json to check"
+            exit 1
+          fi
+          rc=0
+          python3 tools/testing/check-known-failures.py regtest/junit.xml \
+            --result regtest/result.json \
+            --known-failures tools/testing/known-failures.txt \
+            --summary "${summary}" || rc=$?
+          if [ -f "${summary}" ]; then
+            cat "${summary}" >> "${GITHUB_STEP_SUMMARY}"
+          fi
+          exit "${rc}"
+
+      - name: Compress the serial log
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ -f regtest/serial.log ]; then
+            xz -T0 -f regtest/serial.log
+          fi
+
+      - name: Upload regression-test artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: regtest-Debug-bios
+          path: |
+            regtest/result.json
+            regtest/junit.xml
+            regtest/gate-summary.md
+            regtest/serial.log.xz
+            regtest/attempt-*/
+          retention-days: 7
+          if-no-files-found: warn
