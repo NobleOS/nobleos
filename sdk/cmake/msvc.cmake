@@ -236,6 +236,9 @@ if(RUNTIME_CHECKS)
 endif()
 
 add_link_options(/MANIFEST:NO /INCREMENTAL:NO /SAFESEH:NO /NODEFAULTLIB /RELEASE ${_hotpatch_link_flag} /IGNORE:4039)
+if(CMAKE_LINKER MATCHES "lld-link")
+    add_link_options(/Brepro)
+endif()
 
 set(CMAKE_MSVC_RUNTIME_LIBRARY "")
 
