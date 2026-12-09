@@ -236,6 +236,9 @@ StartWithDesktop(IN HINSTANCE hInstance)
 
     if (Tray != NULL)
     {
+#if DBG && !WIN7_DEBUG_MODE
+        if (hShellDesktop != NULL) DbgPrint("Explorer desktop ready\n");
+#endif
         TrayMessageLoop(Tray);
 #if !WIN7_DEBUG_MODE
         HideMinimizedWindows(FALSE);
