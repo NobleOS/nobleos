@@ -608,6 +608,10 @@ LocaleDlgProc(
             /* In unattended mode, advance to the next page */
             if (pState->Unattend->bEnabled)
                 SendMessageW(hwndDlg, WM_COMMAND, MAKEWPARAM(IDOK, BN_CLICKED), 0);
+#if DBG
+            else
+                OutputDebugStringA("userinit: LiveCD locale page ready\n");
+#endif
             return TRUE;
         }
 
@@ -751,6 +755,12 @@ StartDlgProc(
                 /* Click on "Install" */
                 SendMessageW(hwndDlg, WM_COMMAND, MAKEWPARAM(IDC_INSTALL, BN_CLICKED), 0);
             }
+#if DBG
+            else
+            {
+                OutputDebugStringA("userinit: LiveCD start page ready\n");
+            }
+#endif
             return TRUE;
         }
 
