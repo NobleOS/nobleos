@@ -131,8 +131,6 @@ START_TEST(bind)
 {
     WSADATA WsaData;
     int Error;
-    CHAR LocalHostName[128];
-    struct hostent *Hostent;
     IN_ADDR Address = { 0 };
     SOCKET Socket;
     struct sockaddr_in Addr = { AF_INET };
@@ -150,21 +148,17 @@ START_TEST(bind)
     Error = WSAStartup(MAKEWORD(2, 2), &WsaData);
     ok_dec(Error, 0);
 
-    /* initialize LocalAddress for tests */
-    Error = gethostname(LocalHostName, sizeof(LocalHostName));
-    ok_dec(Error, 0);
-    ok_dec(WSAGetLastError(), 0);
-    trace("Local host name is '%s'\n", LocalHostName);
-    Hostent = gethostbyname(LocalHostName);
-    ok(Hostent != NULL, "gethostbyname failed with %d\n", WSAGetLastError());
-    if (Hostent && Hostent->h_addr_list[0] && Hostent->h_length == sizeof(IN_ADDR))
-    {
-        memcpy(&Address, Hostent->h_addr_list[0], sizeof(Address));
-        strcpy(LocalAddress, inet_ntoa(Address));
-    }
+    /*
+     * Initialize LocalAddress for the tests. Use an address owned by a local
+     * adapter rather than resolving the machine's host name: the host name is
+     * just a configuration value and is not required to be resolvable.
+     */
+    if (!GetLocalIpv4Address(LocalAddress, sizeof(LocalAddress)))
+        strcpy(LocalAddress, "127.0.0.1");
     trace("Local address is '%s'\n", LocalAddress);
     ok(LocalAddress[0] != '\0',
        "Could not determine local address. Following test results may be wrong.\n");
+    Address.S_un.S_addr = inet_addr(LocalAddress);
 
     /* parameter tests */
     StartSeh()

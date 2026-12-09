@@ -202,8 +202,6 @@ START_TEST(getaddrinfo)
     PADDRINFOW AddrInfoW;
     ADDRINFOA Hints;
     ADDRINFOW HintsW;
-    CHAR LocalHostName[128];
-    struct hostent *Hostent;
 
     /* not yet initialized */
     StartSeh()
@@ -226,19 +224,13 @@ START_TEST(getaddrinfo)
     Error = WSAStartup(MAKEWORD(2, 2), &WsaData);
     ok_dec(Error, 0);
 
-    /* initialize LocalAddress for tests */
-    Error = gethostname(LocalHostName, sizeof(LocalHostName));
-    ok_dec(Error, 0);
-    ok_dec(WSAGetLastError(), 0);
-    trace("Local host name is '%s'\n", LocalHostName);
-    Hostent = gethostbyname(LocalHostName);
-    ok(Hostent != NULL, "gethostbyname failed with %d\n", WSAGetLastError());
-    if (Hostent && Hostent->h_addr_list[0] && Hostent->h_length == sizeof(IN_ADDR))
-    {
-        IN_ADDR Address;
-        memcpy(&Address, Hostent->h_addr_list[0], sizeof(Address));
-        strcpy(LocalAddress, inet_ntoa(Address));
-    }
+    /*
+     * Initialize LocalAddress for the tests using an address owned by a local
+     * adapter. Resolving the machine's host name would make the results depend
+     * on the configured name, which is not required to be resolvable.
+     */
+    if (!GetLocalIpv4Address(LocalAddress, sizeof(LocalAddress)))
+        strcpy(LocalAddress, "127.0.0.1");
     trace("Local address is '%s'\n", LocalAddress);
     ok(LocalAddress[0] != '\0',
        "Could not determine local address. Following test results may be wrong.\n");
