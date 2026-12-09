@@ -164,6 +164,36 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(results[2].status, junit.PASSED)
         self.assertEqual(results[2].skipped, 3)
 
+    def test_child_summary_before_crash(self):
+        # A child process prints a summary with the test's name, then the
+        # guest crashes before the parent reports completion.
+        log = "\n".join([
+            running("user32", "msg"),
+            summary("msg", 3, 0, 0, 0),
+            "msg.c:100: more output from the parent",
+            "*** Fatal System Error: 0x0000001e",
+            "Loading journal file...",
+            running("user32", "next"),
+            summary("next", 5, 0, 0, 0),
+            completed("next", 0.2),
+        ]) + "\n"
+        results = junit.parse_serial_log(log)
+        self.assertEqual([r.status for r in results], [junit.ERROR, junit.PASSED])
+        self.assertEqual(results[0].message, "crash after summary")
+        self.assertEqual(results[0].executed, 3)
+        self.assertIn("Fatal System Error", results[0].detail)
+
+    def test_summary_without_completion_at_end_of_log(self):
+        log = "\n".join([
+            running("user32", "input"),
+            summary("input", 50, 0, 2, 0),
+        ]) + "\n"
+        results = junit.parse_serial_log(log)
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].status, junit.ERROR)
+        self.assertEqual(results[0].message, "no completion line (crashed or hung)")
+        self.assertEqual(results[0].failures, 2)
+
     def test_repeated_attempts_collapse(self):
         log = "\n".join([
             running("kernel32", "heap"),
