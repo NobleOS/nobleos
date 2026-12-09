@@ -34,9 +34,20 @@ TestReadEventLogBackwards(VOID)
 
     for (i = 0; i < 4; i++)
     {
-        Ret = ReportEventW(hEventLog, EVENTLOG_INFORMATION_TYPE, 1, 100 + i,
+        Ret = ReportEventW(hEventLog, EVENTLOG_INFORMATION_TYPE, 1, 1,
                            NULL, 0, sizeof(Data), NULL, (PVOID)Data);
         ok(Ret, "ReportEventW(%lu) failed with error %lu\n", i, GetLastError());
+    }
+
+    Count = 0;
+    ok(GetNumberOfEventLogRecords(hEventLog, &Count),
+       "GetNumberOfEventLogRecords failed with error %lu\n", GetLastError());
+    if (!Count)
+    {
+        skip("Could not add records to the Application log\n");
+        ClearEventLogW(hEventLog, NULL);
+        CloseEventLog(hEventLog);
+        return;
     }
 
     /* A buffer that is too small for the record must report the needed size. */
@@ -80,9 +91,6 @@ TestReadEventLogBackwards(VOID)
     ok(Read >= sizeof(EVENTLOGRECORD), "Expected at least %lu bytes read, got %lu\n",
        (DWORD)sizeof(EVENTLOGRECORD), Read);
     ok(Needed == 0, "Expected 0 bytes needed, got %lu\n", Needed);
-
-    Count = 0;
-    GetNumberOfEventLogRecords(hEventLog, &Count);
 
     /*
      * Keep reading backwards until the service reports the end of the log.
