@@ -1,0 +1,315 @@
+#
+# PROJECT:     NobleOS
+# LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+# PURPOSE:     Unit tests for tools/testing/check-known-failures.py
+# COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
+#
+"""Run with: python3 -m unittest discover -s tools/tests (from the root)."""
+
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+
+SCRIPT_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "testing",
+    "check-known-failures.py",
+)
+
+
+def load_gate():
+    spec = importlib.util.spec_from_file_location("check_known_failures", SCRIPT_PATH)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+gate = load_gate()
+
+KNOWN = """\
+# a comment with no reason
+# reason: bugchecks the kernel
+kernel32:JobObject
+ntdll:file
+
+# reason: fails for another reason
+user32:dialog
+"""
+
+
+def write_junit(path, cases):
+    """Write a minimal JUnit file; cases is a list of (module, test, status).
+
+    status is "passed", "failed", "error" or "failure-attribute".
+    """
+    suites = ET.Element("testsuites")
+    suite = ET.SubElement(suites, "testsuite", {"name": "all"})
+    for module, test, status in cases:
+        case = ET.SubElement(suite, "testcase", {
+            "classname": module, "name": test,
+            "failures": "0",
+        })
+        if status == "failed":
+            ET.SubElement(case, "failure", {"message": "1 failure"})
+            case.set("failures", "1")
+        elif status == "failure-attribute":
+            case.set("failures", "3")
+        elif status == "error":
+            ET.SubElement(case, "error", {"message": "crash"})
+    ET.ElementTree(suites).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def write_result(path, passed=True, reason="checkpoint"):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"pass": passed, "reason": reason}, f)
+
+
+class ParseKnownFailuresTest(unittest.TestCase):
+    def test_reasons_apply_to_following_entries(self):
+        known = gate.parse_known_failures(KNOWN)
+        self.assertEqual(known, {
+            "kernel32:JobObject": "bugchecks the kernel",
+            "ntdll:file": "bugchecks the kernel",
+            "user32:dialog": "fails for another reason",
+        })
+
+    def test_entry_without_reason_is_rejected(self):
+        with self.assertRaises(gate.KnownFailuresError):
+            gate.parse_known_failures("kernel32:JobObject\n")
+
+    def test_duplicate_is_rejected(self):
+        text = "# reason: r\nkernel32:file\nkernel32:file\n"
+        with self.assertRaises(gate.KnownFailuresError):
+            gate.parse_known_failures(text)
+
+    def test_malformed_entry_is_rejected(self):
+        with self.assertRaises(gate.KnownFailuresError):
+            gate.parse_known_failures("# reason: r\nkernel32\n")
+
+    def test_empty_reason_is_rejected(self):
+        with self.assertRaises(gate.KnownFailuresError):
+            gate.parse_known_failures("# reason:\nkernel32:file\n")
+
+
+class EvaluateTest(unittest.TestCase):
+    def setUp(self):
+        self.known = gate.parse_known_failures(KNOWN)
+
+    def evaluate(self, cases, passed=True, reason="checkpoint"):
+        return gate.evaluate(cases, self.known,
+                             {"pass": passed, "reason": reason})
+
+    def test_listed_failures_pass_the_gate(self):
+        report = self.evaluate({
+            "kernel32:JobObject": True,
+            "ntdll:file": True,
+            "user32:dialog": True,
+            "kernel32:actctx": False,
+        })
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["new_failures"], [])
+        self.assertEqual(report["newly_passing"], [])
+
+    def test_unlisted_failure_fails_the_gate(self):
+        report = self.evaluate({
+            "kernel32:JobObject": True,
+            "ntdll:file": True,
+            "user32:dialog": True,
+            "kernel32:actctx": True,
+        })
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["new_failures"], ["kernel32:actctx"])
+
+    def test_listed_test_that_passes_is_reported(self):
+        report = self.evaluate({
+            "kernel32:JobObject": True,
+            "ntdll:file": False,
+            "user32:dialog": True,
+        })
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["newly_passing"], ["ntdll:file"])
+
+    def test_run_without_checkpoint_fails_the_gate(self):
+        report = self.evaluate(
+            {"kernel32:JobObject": True, "ntdll:file": True,
+             "user32:dialog": True},
+            passed=False, reason="too_many_restarts")
+        self.assertFalse(report["passed"])
+        self.assertFalse(report["reached_checkpoint"])
+        self.assertEqual(report["run_reason"], "too_many_restarts")
+
+    def test_module_without_results_fails_the_gate(self):
+        report = self.evaluate({
+            "kernel32:JobObject": True,
+            "user32:dialog": True,
+        })
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["missing_modules"], ["ntdll"])
+
+    def test_error_counts_as_failure(self):
+        report = self.evaluate({
+            "kernel32:JobObject": True,
+            "ntdll:file": True,
+            "user32:dialog": True,
+            "ntdll:crash": True,
+        })
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["new_failures"], ["ntdll:crash"])
+
+
+class ParseJunitTest(unittest.TestCase):
+    def test_failure_and_error_children_are_failures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "junit.xml")
+            write_junit(path, [
+                ("kernel32", "ok", "passed"),
+                ("kernel32", "bad", "failed"),
+                ("kernel32", "crash", "error"),
+                ("kernel32", "attr", "failure-attribute"),
+            ])
+            cases = gate.parse_junit(path)
+        self.assertEqual(cases, {
+            "kernel32:ok": False,
+            "kernel32:bad": True,
+            "kernel32:crash": True,
+            "kernel32:attr": True,
+        })
+
+    def test_repeated_test_case_is_a_failure_if_any_attempt_failed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "junit.xml")
+            suites = ET.Element("testsuites")
+            suite = ET.SubElement(suites, "testsuite", {"name": "ntdll"})
+            for tag in ("error", None):
+                case = ET.SubElement(
+                    suite, "testcase",
+                    {"classname": "ntdll", "name": "unwind", "failures": "0"})
+                if tag:
+                    ET.SubElement(case, tag, {"message": tag})
+            ET.ElementTree(suites).write(path, encoding="utf-8")
+            cases = gate.parse_junit(path)
+        self.assertEqual(cases, {"ntdll:unwind": True})
+
+
+class SummaryAndMainTest(unittest.TestCase):
+    def make_files(self, tmp, cases, passed=True, reason="checkpoint",
+                   known=KNOWN):
+        junit_path = os.path.join(tmp, "junit.xml")
+        result_path = os.path.join(tmp, "result.json")
+        known_path = os.path.join(tmp, "known-failures.txt")
+        summary_path = os.path.join(tmp, "summary.md")
+        write_junit(junit_path, cases)
+        write_result(result_path, passed, reason)
+        with open(known_path, "w", encoding="utf-8") as f:
+            f.write(known)
+        return junit_path, result_path, known_path, summary_path
+
+    def run_gate(self, *args):
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        with contextlib.redirect_stdout(stdout), \
+                contextlib.redirect_stderr(stderr):
+            code = gate.main(list(args))
+        return code, stdout.getvalue(), stderr.getvalue()
+
+    def test_passing_run_exits_zero_and_writes_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.make_files(tmp, [
+                ("kernel32", "JobObject", "failed"),
+                ("ntdll", "file", "error"),
+                ("user32", "dialog", "passed"),
+            ])
+            code, _, stderr = self.run_gate(
+                paths[0], "--known-failures", paths[2],
+                "--result", paths[1], "--summary", paths[3])
+            with open(paths[3], encoding="utf-8") as f:
+                summary = f.read()
+        self.assertEqual(code, 0)
+        self.assertIn("now passes: user32:dialog", stderr)
+        self.assertIn("**pass**", summary)
+        self.assertIn("Test cases: 3", summary)
+        self.assertIn("user32:dialog", summary)
+
+    def test_new_failure_exits_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.make_files(tmp, [
+                ("kernel32", "JobObject", "failed"),
+                ("ntdll", "file", "failed"),
+                ("user32", "dialog", "failed"),
+                ("kernel32", "actctx", "failed"),
+            ])
+            code, _, stderr = self.run_gate(
+                paths[0], "--known-failures", paths[2],
+                "--result", paths[1], "--summary", paths[3])
+        self.assertEqual(code, 1)
+        self.assertIn("unlisted failing test: kernel32:actctx", stderr)
+
+    def test_missing_checkpoint_exits_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.make_files(tmp, [
+                ("kernel32", "JobObject", "failed"),
+                ("ntdll", "file", "failed"),
+                ("user32", "dialog", "failed"),
+            ], passed=False, reason="timeout")
+            code, _, stderr = self.run_gate(
+                paths[0], "--known-failures", paths[2],
+                "--result", paths[1], "--summary", paths[3])
+        self.assertEqual(code, 1)
+        self.assertIn("did not reach its checkpoint", stderr)
+
+    def test_malformed_known_failures_exits_two(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.make_files(
+                tmp, [("kernel32", "JobObject", "passed")],
+                known="kernel32:JobObject\n")
+            code, _, stderr = self.run_gate(
+                paths[0], "--known-failures", paths[2],
+                "--result", paths[1], "--summary", paths[3])
+        self.assertEqual(code, 2)
+        self.assertIn("has no reason", stderr)
+
+    def test_setup_failure_without_junit_is_a_checkpoint_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.make_files(
+                tmp, [], passed=False, reason="setup_timeout")
+            os.remove(paths[0])
+            code, _, stderr = self.run_gate(
+                paths[0], "--known-failures", paths[2],
+                "--result", paths[1], "--summary", paths[3])
+            with open(paths[3], encoding="utf-8") as f:
+                summary = f.read()
+        self.assertEqual(code, 1)
+        self.assertIn("did not reach its checkpoint", stderr)
+        self.assertIn("setup_timeout", summary)
+        self.assertNotIn("Modules with no results", summary)
+
+    def test_checkpoint_without_junit_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.make_files(tmp, [], passed=True)
+            os.remove(paths[0])
+            code, _, stderr = self.run_gate(
+                paths[0], "--known-failures", paths[2],
+                "--result", paths[1], "--summary", paths[3])
+        self.assertEqual(code, 2)
+        self.assertIn("cannot read JUnit XML", stderr)
+
+    def test_missing_module_exits_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.make_files(tmp, [
+                ("kernel32", "JobObject", "failed"),
+                ("user32", "dialog", "failed"),
+            ])
+            code, _, stderr = self.run_gate(
+                paths[0], "--known-failures", paths[2],
+                "--result", paths[1], "--summary", paths[3])
+        self.assertEqual(code, 1)
+        self.assertIn("no results for module: ntdll", stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
