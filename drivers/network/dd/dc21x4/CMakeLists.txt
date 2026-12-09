@@ -25,14 +25,9 @@ list(APPEND SOURCE
     send.c
     util.h)
 
-if(DBG)
-    list(APPEND SOURCE debug.c)
-endif()
-
 add_library(dc21x4 MODULE ${SOURCE} dc21x4.rc)
-if(DBG)
-    target_link_libraries(dc21x4 memcmp)
-endif()
+target_sources(dc21x4 PRIVATE "$<${DBG_CONFIG_EXPR}:${CMAKE_CURRENT_SOURCE_DIR}/debug.c>")
+target_link_libraries(dc21x4 "$<${DBG_CONFIG_EXPR}:memcmp>")
 add_pch(dc21x4 dc21x4.h SOURCE)
 set_module_type(dc21x4 kernelmodedriver)
 add_importlibs(dc21x4 ndis ntoskrnl hal)

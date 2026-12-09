@@ -68,12 +68,18 @@ set(GDB FALSE CACHE BOOL
 Mainly used for cloud-based ReactOS development using Gitpod and Docker.
 If you don't use GDB, don't enable this.")
 
-if(CMAKE_BUILD_TYPE STREQUAL "Release")
-    set(DBG FALSE CACHE BOOL
-"Whether to compile for debugging.")
+if(CMAKE_CONFIGURATION_TYPES)
+    # Multi-config generators (Ninja Multi-Config, Visual Studio) evaluate DBG per-config.
+    set(DBG_CONFIG_EXPR "$<CONFIG:Debug>")
 else()
-    set(DBG TRUE CACHE BOOL
+    if(CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
+        set(DBG FALSE CACHE BOOL
 "Whether to compile for debugging.")
+    else()
+        set(DBG TRUE CACHE BOOL
+"Whether to compile for debugging.")
+    endif()
+    set(DBG_CONFIG_EXPR "$<BOOL:${DBG}>")
 endif()
 
 if(MSVC)
@@ -82,13 +88,13 @@ if(MSVC)
     # Default clang-cl builds to plain-text serial logging instead of WinDbg
     # KD protocol because CI and agents need a readable serial log without an
     # attached debugger; the WinDbg flow remains opt-in via -D_WINKD_=TRUE.
-    if(CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    if(CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo" OR CMAKE_C_COMPILER_ID STREQUAL "Clang")
         set(_WINKD_ FALSE CACHE BOOL "Whether to compile with the KD protocol.")
     else()
         set(_WINKD_ TRUE CACHE BOOL "Whether to compile with the KD protocol.")
     endif()
 else()
-    if(CMAKE_BUILD_TYPE STREQUAL "Release")
+    if(CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
         set(KDBG FALSE CACHE BOOL "Whether to compile in the integrated kernel debugger.")
     else()
         set(KDBG TRUE CACHE BOOL "Whether to compile in the integrated kernel debugger.")

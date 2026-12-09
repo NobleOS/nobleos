@@ -1,8 +1,6 @@
 PROJECT(SHELL)
 
-if(DBG)
-    add_definitions(-D_DEBUG=1) # CORE-17505
-endif()
+add_compile_definitions("$<${DBG_CONFIG_EXPR}:_DEBUG=1>") # CORE-17505
 
 list(APPEND SOURCE
     appbar.cpp

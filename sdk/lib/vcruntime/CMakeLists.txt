@@ -7,9 +7,7 @@ include_directories(${REACTOS_SOURCE_DIR}/sdk/include/ucrt)
 
 include_directories(inc)
 
-if(DBG)
-    add_compile_definitions(_DEBUG) # TODO: define this globally
-endif()
+add_compile_definitions("$<${DBG_CONFIG_EXPR}:_DEBUG>") # TODO: define this globally
 
 add_compile_definitions(
     _CORECRT_BUILD

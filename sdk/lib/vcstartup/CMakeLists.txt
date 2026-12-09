@@ -7,9 +7,7 @@ include_directories(${REACTOS_SOURCE_DIR}/sdk/include/ucrt)
 
 include_directories(inc)
 
-if(DBG)
-    add_compile_definitions(_DEBUG) # TODO: define this globally
-endif()
+add_compile_definitions("$<${DBG_CONFIG_EXPR}:_DEBUG>") # TODO: define this globally
 
 # Silence GCC/Clang warnings
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU" OR
