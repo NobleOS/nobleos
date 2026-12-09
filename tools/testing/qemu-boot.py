@@ -22,6 +22,19 @@ try:
 except ImportError:
     Image = None
 
+_PILLOW_WARNED = False
+
+
+def _warn_no_pillow():
+    """Say once that screenshot detection is off: non-DBG builds can't pass."""
+    global _PILLOW_WARNED
+    if not _PILLOW_WARNED:
+        _PILLOW_WARNED = True
+        print("warning: Pillow (python3-pil) is not installed; screenshot "
+              "desktop detection is disabled, so builds without DBG serial "
+              "markers cannot pass", file=sys.stderr)
+
+
 DEFAULT_TIMEOUT = 600
 DEFAULT_SMP = 2
 DEFAULT_MEMORY = 2048
@@ -89,7 +102,10 @@ def is_desktop_screenshot(
     marker; matching the bottom-left Start button crop detects desktop arrival
     independently of serial markers or PaintDesktopVersion watermarks.
     """
-    if Image is None or not image_path or not reference_path:
+    if Image is None:
+        _warn_no_pillow()
+        return False
+    if not image_path or not reference_path:
         return False
     if not os.path.isfile(image_path) or not os.path.isfile(reference_path):
         return False

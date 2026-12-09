@@ -27,6 +27,9 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 #       compiler on Linux hosts (only Windows hosts reuse clang-cl), and
 #       --no-install-recommends would otherwise drop gcc's libc6-dev
 #       recommendation, leaving no libc headers to compile against.
+#   python3-pil
+#       tools/testing/qemu-boot.py detects the desktop from screenshots for
+#       builds without DBG serial markers (Release, RelWithDebInfo).
 #   libpython3.14, libncurses6
 #       The pinned LLVM release's lldb links libpython3.14.so.1.0 and the
 #       ncurses form, panel and terminal libraries; --no-install-recommends
@@ -52,6 +55,7 @@ RUN apt-get update \
         libc6-dev \
         libpython3.14 \
         libncurses6 \
+        python3-pil \
     && rm -rf /var/lib/apt/lists/*
 
 # fetch-llvm.sh verifies the pinned archive's SHA-256 and unpacks it under
