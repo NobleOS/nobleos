@@ -79,7 +79,10 @@ endif()
 if(MSVC)
     set(KDBG FALSE CACHE BOOL
 "Whether to compile in the integrated kernel debugger.")
-    if(CMAKE_BUILD_TYPE STREQUAL "Release")
+    # Default clang-cl builds to plain-text serial logging instead of WinDbg
+    # KD protocol because CI and agents need a readable serial log without an
+    # attached debugger; the WinDbg flow remains opt-in via -D_WINKD_=TRUE.
+    if(CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_C_COMPILER_ID STREQUAL "Clang")
         set(_WINKD_ FALSE CACHE BOOL "Whether to compile with the KD protocol.")
     else()
         set(_WINKD_ TRUE CACHE BOOL "Whether to compile with the KD protocol.")
