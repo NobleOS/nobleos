@@ -36,15 +36,10 @@ target_link_libraries(wine.combase.test wine)
 set_module_type(wine.combase.test win32dll IMAGEBASE default)
 add_importlibs(wine.combase.test combase msvcrt kernel32 ntdll)
 
-# combase_winetest.rc: let rc.exe find wine.combase.test.dll in its subdirectory, i.e. Debug.
-if (MSVC_IDE)
-    target_include_directories(combase_winetest PRIVATE $<$<COMPILE_LANGUAGE:RC>:$<TARGET_FILE_DIR:wine.combase.test>>)
-endif()
+add_rc_target_dep(combase.rc wine.combase.test wine.combase.test.dll)
 
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
 	target_compile_options(wine.combase.test PRIVATE -Wno-discarded-qualifiers)
 endif()
-
-set_source_files_properties(combase.rc OBJECT_DEPENDS wine.combase.test)
 
 add_rostests_file(TARGET wine.combase.test)

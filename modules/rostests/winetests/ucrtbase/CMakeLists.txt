@@ -16,18 +16,6 @@ if(MSVC)
 endif()
 add_importlibs(threaddll ucrtbase kernel32)
 
-# Hacks to make it work with MSVC IDE / MSBUILD
-if(MSVC_IDE)
-    if(DBG)
-        set(THREADDLL_OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}/Debug)
-    else()
-        set(THREADDLL_OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}/Release)
-    endif()
-    message(STATUS "threaddll.dll output directory: ${THREADDLL_OUTPUT_DIR}")
-
-    set(CMAKE_RC_FLAGS "${CMAKE_RC_FLAGS} /I${THREADDLL_OUTPUT_DIR}")
-endif()
-
 # Hack to replace the old CRT include directory with the UCRT include directory
 get_property(INCLUDE_DIRS DIRECTORY . PROPERTY INCLUDE_DIRECTORIES)
 list(REMOVE_ITEM INCLUDE_DIRS "${REACTOS_SOURCE_DIR}/sdk/include/crt")
@@ -54,9 +42,8 @@ list(APPEND SOURCE
     ucrtbase_winetest.rc
 )
 
-set_source_files_properties(ucrtbase_winetest.rc OBJECT_DEPENDS threaddll)
-
 add_executable(ucrtbase_winetest ${SOURCE})
+add_rc_target_dep(ucrtbase_winetest.rc threaddll threaddll.dll)
 if(NOT MSVC)
     #set_target_properties(ucrtbase_winetest PROPERTIES LINK_FLAGS "-Wl,--major-os-version,6")
     target_compile_options(ucrtbase_winetest PRIVATE -Wno-format)
