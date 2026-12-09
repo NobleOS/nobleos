@@ -54,8 +54,11 @@ list(APPEND PCH_SKIP_SOURCE
     testlist.c)
 
 if (MSVC AND ARCH STREQUAL "amd64")
+    # Assemble through add_asm_files so a MASM source is converted when the
+    # build uses an assembler that cannot read MASM syntax.
+    add_asm_files(kernel32_winetest_asm get_fpu_cw.asm)
     list(APPEND SOURCE
-    get_fpu_cw.asm)
+    ${kernel32_winetest_asm})
 endif()
 
 add_executable(kernel32_winetest
