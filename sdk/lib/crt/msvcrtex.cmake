@@ -32,6 +32,8 @@ if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
         math/roundf.c
         math/exp2.c
         math/exp2f.c
+        math/trunc.c
+        math/truncf.c
         )
 endif()
 
