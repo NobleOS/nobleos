@@ -36,15 +36,34 @@ function(add_message_headers _type)
     else()
         set(_flag "-A")
     endif()
+    if(CMAKE_RC_COMPILER MATCHES "llvm-rc")
+        # llvm-rc treats the MESSAGETABLE keyword as a string resource type
+        # instead of RT_MESSAGETABLE (ID 11), so FormatMessage cannot find
+        # the table. Rewrite windmc's output to use the numeric type.
+        set(_llvm_rc_message_fix ${CMAKE_BINARY_DIR}/CMakeFiles/fix_messagetable.cmake)
+        file(WRITE "${_llvm_rc_message_fix}" [=[
+file(READ "${rc}" _content)
+string(REPLACE "MESSAGETABLE" "11" _content "${_content}")
+file(WRITE "${rc}" "${_content}")
+]=])
+    endif()
     foreach(_file ${ARGN})
         get_filename_component(_file_name ${_file} NAME_WE)
         set(_converted_file ${CMAKE_CURRENT_BINARY_DIR}/${_file}) ## ${_file_name}.mc
         set(_source_file ${CMAKE_CURRENT_SOURCE_DIR}/${_file})    ## ${_file_name}.mc
         utf16le_convert(${_source_file} ${_converted_file} nobom)
         macro_mc(${_flag} ${_converted_file})
+        if(CMAKE_RC_COMPILER MATCHES "llvm-rc")
+            set(_fix_message_table COMMAND "${CMAKE_COMMAND}"
+                "-Drc=${CMAKE_CURRENT_BINARY_DIR}/${_file_name}.rc"
+                -P "${_llvm_rc_message_fix}")
+        else()
+            set(_fix_message_table)
+        endif()
         add_custom_command(
             OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${_file_name}.h ${CMAKE_CURRENT_BINARY_DIR}/${_file_name}.rc
             COMMAND ${COMMAND_MC}
+            ${_fix_message_table}
             DEPENDS "${_converted_file}")
         set_source_files_properties(
             ${CMAKE_CURRENT_BINARY_DIR}/${_file_name}.h ${CMAKE_CURRENT_BINARY_DIR}/${_file_name}.rc
