@@ -123,5 +123,131 @@ class QemuBootClassifierTest(unittest.TestCase):
             self.assertIn(f"if=pflash,format=raw,file={vars_copy}", uefi_cmd)
 
 
+class SilentFallbackTrackerTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        import os
+
+        repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+        mod_path = os.path.join(repo_root, "tools", "testing", "qemu-boot.py")
+        spec = importlib.util.spec_from_file_location("qemu_boot_silent", mod_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        cls.qb = mod
+
+    def test_empty_serial_waits_initial_delay_then_repeats(self):
+        tracker = self.qb.SilentFallbackTracker(
+            initial_delay=20.0, idle_delay=4.0, key_interval=5.0, probe_interval=2.0
+        )
+        tracker.note_serial("", 10.0)
+        self.assertFalse(tracker.due_probe(19.5))
+        self.assertFalse(tracker.due_keystroke(19.5))
+
+        tracker.note_serial("", 20.0)
+        self.assertTrue(tracker.due_probe(20.0))
+        self.assertTrue(tracker.due_keystroke(20.0))
+
+        tracker.record_keystroke(20.0)
+        self.assertFalse(tracker.due_probe(21.5))
+        self.assertTrue(tracker.due_probe(22.0))
+        self.assertFalse(tracker.due_keystroke(24.9))
+        self.assertTrue(tracker.due_keystroke(25.0))
+
+    def test_non_dbg_serial_fires_once_wizard_idles(self):
+        tracker = self.qb.SilentFallbackTracker(
+            initial_delay=20.0, idle_delay=4.0, key_interval=5.0, probe_interval=2.0
+        )
+        tracker.note_serial("err:(comctl32) line1\n", 18.0)
+        self.assertFalse(tracker.due_keystroke(21.5))
+        self.assertTrue(tracker.due_keystroke(22.0))
+
+        tracker.record_keystroke(22.0)
+        # Even if late err: output prints on serial, probe and second key still fire on schedule.
+        tracker.note_serial("err:(comctl32) line1\nerr:(explorer) line2\n", 23.0)
+        self.assertTrue(tracker.due_probe(24.0))
+        self.assertTrue(tracker.due_keystroke(27.0))
+
+    def test_streaming_or_serial_markers_disable_fallback(self):
+        tracker = self.qb.SilentFallbackTracker(
+            initial_delay=20.0, idle_delay=4.0, key_interval=5.0, probe_interval=2.0
+        )
+        tracker.note_serial("line1\n", 19.0)
+        tracker.note_serial("line1\nline2\n", 21.0)
+        self.assertFalse(tracker.due_keystroke(22.0))
+
+        tracker.note_serial(
+            "line1\nline2\nuserinit: LiveCD locale page ready\n",
+            22.0,
+            has_serial_markers=True,
+        )
+        self.assertFalse(tracker.due_probe(30.0))
+        self.assertFalse(tracker.due_keystroke(30.0))
+
+
+class DesktopScreenshotDetectionTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        import os
+
+        repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+        mod_path = os.path.join(repo_root, "tools", "testing", "qemu-boot.py")
+        spec = importlib.util.spec_from_file_location("qemu_boot_shot", mod_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        cls.qb = mod
+        cls.repo_root = repo_root
+
+    def test_matches_desktop_with_start_button_png_and_ppm(self):
+        import os
+        import tempfile
+        from PIL import Image
+
+        ref_path = self.qb.DEFAULT_DESKTOP_REFERENCE
+        self.assertTrue(os.path.isfile(ref_path))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with Image.open(ref_path) as ref:
+                rw, rh = ref.size
+                desktop = Image.new("RGB", (800, 600), (58, 110, 165))
+                desktop.paste(ref.convert("RGB"), (0, 600 - rh))
+
+                png_path = os.path.join(tmp, "desktop.png")
+                ppm_path = os.path.join(tmp, "desktop.ppm")
+                desktop.save(png_path, format="PNG")
+                desktop.save(ppm_path, format="PPM")
+                self.assertTrue(self.qb.is_desktop_screenshot(png_path))
+                self.assertTrue(self.qb.is_desktop_screenshot(ppm_path))
+
+                # Small color shift (e.g. 16-bit framebuffer rounding) still passes.
+                shifted = desktop.point(lambda c: min(255, max(0, c + 6)))
+                shifted_path = os.path.join(tmp, "shifted.png")
+                shifted.save(shifted_path, format="PNG")
+                self.assertTrue(self.qb.is_desktop_screenshot(shifted_path))
+
+                # Negative screens must not false-positive.
+                blue = Image.new("RGB", (800, 600), (58, 110, 165))
+                blue_path = os.path.join(tmp, "blue.png")
+                blue.save(blue_path, format="PNG")
+                self.assertFalse(self.qb.is_desktop_screenshot(blue_path))
+
+                grey = Image.new("RGB", (800, 600), (212, 208, 200))
+                grey_path = os.path.join(tmp, "grey.png")
+                grey.save(grey_path, format="PNG")
+                self.assertFalse(self.qb.is_desktop_screenshot(grey_path))
+
+                small = Image.new("RGB", (rw - 1, rh), (212, 208, 200))
+                small_path = os.path.join(tmp, "small.png")
+                small.save(small_path, format="PNG")
+                self.assertFalse(self.qb.is_desktop_screenshot(small_path))
+
+    def test_missing_files_and_silent_args(self):
+        self.assertFalse(self.qb.is_desktop_screenshot("/nonexistent/shot.png"))
+        args = self.qb.parse_args(["bootcd.iso", "--silent-delay", "15.5"])
+        self.assertEqual(args.silent_delay, 15.5)
+        self.assertEqual(args.reference, self.qb.DEFAULT_DESKTOP_REFERENCE)
+
+
 if __name__ == "__main__":
     unittest.main()
