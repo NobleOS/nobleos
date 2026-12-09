@@ -15,9 +15,9 @@ permissions:
 
 jobs:
   check:
-    # OWNER, MEMBER and COLLABORATOR are IASoft staff. Staff whose organization
-    # membership is private should also be added as repository collaborators,
-    # because the event may otherwise report them as CONTRIBUTOR.
+    # OWNER, MEMBER and COLLABORATOR are IASoft staff. The event reports staff
+    # with private organization membership as CONTRIBUTOR, so the first step
+    # also asks the API for the author's permission on this repository.
     if: ${{ !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -25,8 +25,21 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
+      AUTHOR: ${{ github.event.pull_request.user.login }}
     steps:
+      - name: Skip staff
+        id: staff
+        run: |
+          set -euo pipefail
+          permission=$(gh api "repos/$GH_REPO/collaborators/$AUTHOR/permission" --jq .permission 2>/dev/null || echo none)
+          echo "Author $AUTHOR has permission: $permission"
+          case "$permission" in
+            admin|maintain|write) echo "staff=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "staff=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+
       - name: Allow documentation changes only
+        if: steps.staff.outputs.staff != 'true'
         run: |
           set -euo pipefail
           policy='^(SECURITY|CONTRIBUTING|CODING_STYLE|AI-Human-Map)\.md$|^LICENSE|^COPYING|^CREDITS'
