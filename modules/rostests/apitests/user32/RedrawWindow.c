@@ -14,6 +14,7 @@ static BOOL got_paint;
 BOOL resultWmEraseGnd = FALSE;
 BOOL resultWmNcPaint = FALSE;
 int paintIndex = 0;
+static int childPaintIndex = 0;
 const wchar_t CHILD_CLASS_NAME[] = L"ChildWindowClass";
 
 static
@@ -151,6 +152,7 @@ LRESULT CALLBACK ChildWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPa
             FillRect(hdc, &ps.rcPaint, brush);
             DeleteObject(brush);
             EndPaint(hwnd, &ps);
+            childPaintIndex++;
             break;
         }
         case WM_PAINT:
@@ -161,6 +163,7 @@ LRESULT CALLBACK ChildWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPa
             FillRect(hdc, &ps.rcPaint, brush);
             DeleteObject(brush);
             EndPaint(hwnd, &ps);
+            childPaintIndex++;
             break;
         }
         case WM_DESTROY:
@@ -236,6 +239,34 @@ void ServeSomeMessages(int messageTime, int messageCount)
     }
 }
 
+/*
+ * Pump messages until the initial painting of the window (and, when there is
+ * one, of the child) has been processed. The first WM_PAINT is delivered
+ * asynchronously, so a fixed sleep is not enough on a loaded machine: that
+ * paint can still be pending when RedrawWindow(RDW_VALIDATE) cancels the
+ * update region, which then changes both the expected paint count and the
+ * pixel colors.
+ */
+static void ServeMessagesUntilInitialPaint(BOOL expectChild)
+{
+    DWORD startTime = GetTickCount();
+    MSG msg;
+
+    while ((paintIndex < 1 || (expectChild && childPaintIndex < 1)) &&
+           GetTickCount() - startTime < 5000)
+    {
+        if (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE))
+        {
+            TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+        else
+        {
+            Sleep(1);
+        }
+    }
+}
+
 void TestRedrawWindow(STRUCT_TestRedrawWindow* ptestRW)
 {
     DWORD style;
@@ -248,6 +279,7 @@ void TestRedrawWindow(STRUCT_TestRedrawWindow* ptestRW)
     resultWmEraseGnd = FALSE;
     resultWmNcPaint = FALSE;
     paintIndex = 0;
+    childPaintIndex = 0;
 
     WNDCLASSW wc = { 0 };
     wc.lpfnWndProc = WindowProc;
@@ -311,7 +343,7 @@ void TestRedrawWindow(STRUCT_TestRedrawWindow* ptestRW)
 
     if (ptestRW->testChild)
     {
-        ServeSomeMessages(10, 10);
+        ServeMessagesUntilInitialPaint(TRUE);
     }
 
     ptestRW->resultRedraw = RedrawWindow(hwnd, prect, RgnUpdate, ptestRW->flags);
