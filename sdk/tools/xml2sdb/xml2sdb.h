@@ -11,6 +11,7 @@
 #include <list>
 #include <vector>
 #include <map>
+#include <time.h>
 
 #include <typedefs.h>
 #include <guiddef.h>
@@ -54,6 +55,7 @@ struct str_to_flag
 extern str_to_flag platform_to_flag[];
 
 DWORD str_to_enum(const std::string &str, const str_to_flag *table);
+time_t Xml2SdbGetTimestamp(void);
 
 struct InExclude
 {
