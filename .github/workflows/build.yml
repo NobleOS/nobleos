@@ -4,13 +4,14 @@
 # COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
 #
 # Every run builds the bootcd target of both configurations in the pinned
-# toolchain container, then boots the four resulting images in QEMU.  The
-# boot jobs use TCG: the container is not given /dev/kvm, so qemu-boot.py
-# falls back to TCG (-cpu max).  A boot job fails when the desktop does not
-# come up, and when QEMU did not actually run under TCG.
+# toolchain container with ccache, then boots the four resulting images in
+# QEMU.  The boot jobs use TCG: the container is not given /dev/kvm, so
+# qemu-boot.py falls back to TCG (-cpu max).  A boot job fails when the
+# desktop does not come up, and when QEMU did not actually run under TCG.
 #
 # The container is started with `docker run` rather than a job `container:`
-# so the host can free disk space first.
+# so the host can free disk space first and so the container user matches the
+# runner user, which keeps ccache files writable for actions/cache.
 
 name: Build and boot
 
@@ -69,14 +70,47 @@ jobs:
           docker pull "${TOOLCHAIN_IMAGE}"
           docker image inspect --format '{{index .RepoDigests 0}}' "${TOOLCHAIN_IMAGE}"
 
+      - name: Restore the compiler cache
+        id: ccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          # The cache depends on the compiler, so the key follows the image
+          # sources (LLVM pin and Dockerfile).  A changed tree still hits the
+          # cache: ccache keys the preprocessed output, not the source path.
+          # "pch-ts2" keeps caches built with different compile commands
+          # apart, so a cache from before the PCH timestamp fix is not reused.
+          # The run ID makes every saved key new, so the newest cache is
+          # always restored through the prefix and a refreshed cache can be
+          # saved; an exact key would be saved once and never updated.
+          key: ccache-${{ matrix.config }}-pch-ts2-${{ hashFiles('tools/container/Dockerfile', 'tools/toolchain/fetch-llvm.sh') }}-${{ github.run_id }}
+          restore-keys: |
+            ccache-${{ matrix.config }}-pch-ts2-${{ hashFiles('tools/container/Dockerfile', 'tools/toolchain/fetch-llvm.sh') }}-
+
       - name: Configure
         run: |
           set -euo pipefail
+          mkdir -p .ccache
+          # -fno-pch-timestamp is what ccache requires for Clang PCH builds:
+          # a PCH otherwise records the mtime of its generated source, and a
+          # fresh checkout changes that mtime, so a restored PCH is rejected
+          # ("has been modified since the precompiled header was built").
+          # It is a cc1 option, so forward it through -Xclang; clang-cl
+          # ignores a plain -fno-pch-timestamp with a warning.
           docker run --rm --user "$(id -u):$(id -g)" \
             -e HOME=/tmp \
+            -e CCACHE_DIR=/src/.ccache \
+            -e CCACHE_SLOPPINESS=pch_defines,time_macros,file_stat_matches,include_file_ctime,include_file_mtime \
+            -e CCACHE_COMPRESS=true \
+            -e CCACHE_MAXSIZE=4G \
             -v "${GITHUB_WORKSPACE}:/src" -w /src \
             "${TOOLCHAIN_IMAGE}" \
-            cmake --preset amd64-clang-cl
+            bash -c 'ccache --zero-stats &&
+                     cmake --preset amd64-clang-cl \
+                       -DCMAKE_C_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
+                       -DCMAKE_CXX_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
+                       -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+                       -DCMAKE_CXX_COMPILER_LAUNCHER=ccache'
 
       - name: Build bootcd
         run: |
@@ -84,6 +118,10 @@ jobs:
           start=$(date +%s)
           docker run --rm --user "$(id -u):$(id -g)" \
             -e HOME=/tmp \
+            -e CCACHE_DIR=/src/.ccache \
+            -e CCACHE_SLOPPINESS=pch_defines,time_macros,file_stat_matches,include_file_ctime,include_file_mtime \
+            -e CCACHE_COMPRESS=true \
+            -e CCACHE_MAXSIZE=4G \
             -v "${GITHUB_WORKSPACE}:/src" -w /src \
             "${TOOLCHAIN_IMAGE}" \
             cmake --build --preset "${{ matrix.preset }}" --target bootcd -j "$(nproc)"
@@ -91,6 +129,20 @@ jobs:
           test -f out/build/amd64-clang-cl/bootcd.iso
           ls -lh out/build/amd64-clang-cl/bootcd.iso
           echo "Build time: ${seconds} s" >> "${GITHUB_STEP_SUMMARY}"
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e CCACHE_DIR=/src/.ccache \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" ccache --show-stats
+
+      # Only main (and manual runs) save the cache, so pull requests restore
+      # the cache of main and the repository's cache storage holds one
+      # current cache per configuration (4 GiB each, under the 10 GiB limit).
+      - name: Save the compiler cache
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ${{ steps.ccache.outputs.cache-primary-key }}
 
       - name: Upload bootcd.iso
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
