@@ -759,11 +759,17 @@ LogfReadEvents(PLOGFILE LogFile,
     RtlAcquireResourceShared(&LogFile->Lock, TRUE);
 
     /*
-     * In sequential read mode, a record number of 0 means we need
-     * to determine where to start the read operation. Otherwise
-     * we just use the provided record number.
+     * In sequential read mode, a record number of ELF_INVALID_RECORD_NUMBER
+     * means that no read has been done on this handle yet and we need to
+     * determine where to start the read operation. Otherwise we just use
+     * the provided record number. Note that 0 is a valid position: it is
+     * the one before the oldest record (record numbers start at 1). Treating
+     * 0 as "not started" would make a backwards sequential read restart at
+     * the newest record after it has consumed the oldest one, and the caller
+     * would never see STATUS_END_OF_FILE.
      */
-    if ((Flags & EVENTLOG_SEQUENTIAL_READ) && (*RecordNumber == 0))
+    if ((Flags & EVENTLOG_SEQUENTIAL_READ) &&
+        (*RecordNumber == ELF_INVALID_RECORD_NUMBER))
     {
         if (Flags & EVENTLOG_FORWARDS_READ)
         {
@@ -848,7 +854,11 @@ Quit:
     /* Unlock the log file */
     RtlReleaseResource(&LogFile->Lock);
 
-    if (!NT_SUCCESS(Status))
+    /*
+     * STATUS_BUFFER_TOO_SMALL is how a caller asks for the size of the
+     * record that did not fit; it is not a failure of the read itself.
+     */
+    if (!NT_SUCCESS(Status) && (Status != STATUS_BUFFER_TOO_SMALL))
         DPRINT1("LogfReadEvents failed (Status 0x%08lx)\n", Status);
 
     return Status;
