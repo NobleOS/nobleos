@@ -1298,6 +1298,7 @@ IopUnloadDriver(PUNICODE_STRING DriverServiceName, BOOLEAN UnloadPnpDrivers)
     USHORT LastBackslash;
     BOOLEAN SafeToUnload = TRUE;
     KPROCESSOR_MODE PreviousMode;
+    PWCHAR TerminatedServicePath;
     UNICODE_STRING CapturedServiceName;
 
     PAGED_CODE();
@@ -1414,11 +1415,37 @@ IopUnloadDriver(PUNICODE_STRING DriverServiceName, BOOLEAN UnloadPnpDrivers)
     QueryTable[0].Flags = RTL_QUERY_REGISTRY_DIRECT;
     QueryTable[0].EntryContext = &ImagePath;
 
+    /*
+     * RtlQueryRegistryValues takes a NUL-terminated path, but DriverServiceName
+     * is not guaranteed to be terminated: the registry path passed to a
+     * driver's DriverEntry is exactly the one returned by ZwQueryKey, whose
+     * Length and MaximumLength do not include a terminator. Reading past the
+     * end of that buffer depends on whatever the adjacent pool bytes contain,
+     * so the query can fail for a service key that exists. Build a terminated
+     * copy first.
+     */
+    TerminatedServicePath = ExAllocatePoolWithTag(PagedPool,
+                                                  CapturedServiceName.Length + sizeof(WCHAR),
+                                                  TAG_IO);
+    if (!TerminatedServicePath)
+    {
+        ReleaseCapturedUnicodeString(&CapturedServiceName, PreviousMode);
+        ObDereferenceObject(DriverObject);
+        return STATUS_INSUFFICIENT_RESOURCES;
+    }
+
+    RtlCopyMemory(TerminatedServicePath,
+                  CapturedServiceName.Buffer,
+                  CapturedServiceName.Length);
+    TerminatedServicePath[CapturedServiceName.Length / sizeof(WCHAR)] = UNICODE_NULL;
+
     Status = RtlQueryRegistryValues(RTL_REGISTRY_ABSOLUTE,
-                                    CapturedServiceName.Buffer,
+                                    TerminatedServicePath,
                                     QueryTable,
                                     NULL,
                                     NULL);
+
+    ExFreePoolWithTag(TerminatedServicePath, TAG_IO);
 
     /* We no longer need service name */
     ReleaseCapturedUnicodeString(&CapturedServiceName, PreviousMode);
