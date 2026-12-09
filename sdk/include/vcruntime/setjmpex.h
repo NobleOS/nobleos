@@ -22,4 +22,11 @@
 #endif
 
 #include <setjmp.h>
+
+#if defined(__clang__) && !(defined(_X86_) && !defined(__x86_64))
+/* clang-cl maps setjmp to _setjmpex, but this header did not declare it and
+ * clang's MSVC-compatible builtin takes only the jump buffer. Matches the
+ * declaration in the ReactOS msvcrt <setjmp.h>. */
+int __cdecl _setjmpex(jmp_buf _Buf);
+#endif
 #endif
