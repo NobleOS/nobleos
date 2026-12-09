@@ -16,6 +16,9 @@ SCRIPT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 CONFIG = """
 fork_point = "upstream-fork-point"
+upstream_name = "ReactOS Contributors"
+upstream_trailer = "Upstream"
+excluded_label = "Wine and other third-party code"
 engineers = ["*@iasoft.example"]
 excluded = ["wine/**"]
 not_code = ["docs/**", "**/*.md"]
@@ -38,6 +41,7 @@ MAP = """# AI-Human-Map
 ROS = ("ReactOS Dev", "dev@reactos.example")
 ENGINEER = ("Engi Neer", "engineer@iasoft.example")
 CLAUDE_TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+GEMINI_TRAILER = "Co-Authored-By: Gemini 4 Hydrogen <noreply@google.com>"
 
 
 class Repo:
@@ -136,6 +140,33 @@ class AuthorshipMapTest(unittest.TestCase):
         _, run = self.repo.measure()
         self.assertNotEqual(run.returncode, 0)
 
+    def test_mechanical_entry_skips_a_merged_commit(self):
+        change = self.repo.commit("[NTOS] Header only", {"kernel/ob.c": "a\nb\n\nc\nd\n"}, author=ENGINEER)
+        data, run = self.repo.measure()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.area(data, "Kernel"), {"ReactOS Contributors": 3, "IASoft Engineers": 1})
+        self.repo.write("authorship.toml", CONFIG
+                        + f'\n[[mechanical]]\ncommit = "{change}"\nreason = "Licence headers only"\n')
+        self.repo.git("commit", "-q", "-am", "Mark the commit mechanical", author=ENGINEER)
+        data, run = self.repo.measure()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.area(data, "Kernel"), {"ReactOS Contributors": 3})
+        self.assertEqual(data["mechanical_lines"], 1)
+        self.assertEqual(data["commits"], {})
+
+    def test_recorded_entry_credits_a_merged_commit(self):
+        change = self.repo.commit("[NTOS] Unmarked change", {"kernel/ob.c": "a\nb\n\nc\nd\n"}, author=ENGINEER)
+        data, run = self.repo.measure()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.area(data, "Kernel"), {"ReactOS Contributors": 3, "IASoft Engineers": 1})
+        self.repo.write("authorship.toml", CONFIG + f'\n[[recorded]]\ncommit = "{change}"\nauthor = "Claude"\n'
+                        'reason = "Written by Claude; the commit has no Co-Authored-By trailer"\n')
+        self.repo.git("commit", "-q", "-am", "Record the commit", author=ENGINEER)
+        data, run = self.repo.measure()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.area(data, "Kernel"), {"ReactOS Contributors": 3, "Claude": 1})
+        self.assertEqual(data["commits"], {"Claude": 1})
+
     def test_upstream_cherry_pick_is_reactos(self):
         self.repo.commit("[NTOS] Upstream fix\n\nUpstream: reactos 0123456789ab", {"kernel/ob.c": "a\nb\n\nc\nd\n"})
         data, run = self.repo.measure()
@@ -146,24 +177,31 @@ class AuthorshipMapTest(unittest.TestCase):
         self.repo.commit("[NTOS] Stranger", {"kernel/ob.c": "a\nb\n\nc\nd\n"}, author=("Some One", "x@example.com"))
         _, run = self.repo.measure()
         self.assertNotEqual(run.returncode, 0)
-        self.assertIn("neither Claude nor a listed IASoft engineer", run.stdout + run.stderr)
+        self.assertIn("neither a known AI nor a listed IASoft engineer", run.stdout + run.stderr)
 
-    def test_other_ai_co_author_fails(self):
-        self.repo.commit("[NTOS] Other AI\n\nCo-Authored-By: Copilot <copilot@users.noreply.github.com>",
-                         {"kernel/ob.c": "a\nb\n\nc\nd\n"}, author=ENGINEER)
-        _, run = self.repo.measure()
-        self.assertNotEqual(run.returncode, 0)
+    def test_gemini_only_commit_gets_its_own_column(self):
+        self.repo.commit(f"[NTOS] Gemini change\n\n{GEMINI_TRAILER}",
+                         {"kernel/ob.c": "a\nb\n\nc\ng\n"}, author=ENGINEER)
+        data, run = self.repo.measure()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.area(data, "Kernel"), {"ReactOS Contributors": 3, "Gemini": 1})
+        self.assertEqual(data["commits"], {"Gemini": 1})
+        self.assertEqual(self.repo.run().returncode, 0)
+        with open(os.path.join(self.repo.root, "AI-Human-Map.md"), encoding="utf-8") as f:
+            text = f.read()
+        self.assertIn("| | Lines | ReactOS Contributors | Claude | Gemini | IASoft Engineers |", text)
+        self.assertIn("| Kernel | 4 | 75.0% | 0.0% | 25.0% | 0.0% | ReactOS Contributors |", text)
 
     def test_check_and_write(self):
         run = self.repo.run("--check")
         self.assertNotEqual(run.returncode, 0)
         self.assertIn("out of date", run.stdout)
-        self.assertIn("Commits assisted by other models: none", run.stdout)
         run = self.repo.run()
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         with open(os.path.join(self.repo.root, "AI-Human-Map.md"), encoding="utf-8") as f:
             text = f.read()
-        self.assertIn("Commits assisted by other models: none", text)
+        self.assertIn("| Commits |", text)
+        self.assertNotIn("Commits assisted by other models", text)  # printed only when there are some
         self.assertIn("| Kernel | 3 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |", text)
         self.repo.git("commit", "-q", "-am", "Update map", author=ENGINEER)
         run = self.repo.run("--check")
@@ -283,7 +321,7 @@ class AuthorshipMapTest(unittest.TestCase):
         self.repo.commit("Rogue docs", {"docs/readme.md": "stranger\n"}, author=("Some One", "x@example.com"))
         _, run = self.repo.measure()
         self.assertNotEqual(run.returncode, 0)
-        self.assertIn("neither Claude nor a listed IASoft engineer", run.stdout + run.stderr)
+        self.assertIn("neither a known AI nor a listed IASoft engineer", run.stdout + run.stderr)
 
     def test_docs_only_assisted_without_claude_fails(self):
         h = self.repo.commit(
