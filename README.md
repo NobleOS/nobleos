@@ -53,6 +53,15 @@ artifacts. Each boot job uploads its `serial.log`, screenshots,
 `qemu.stderr.log` and `result.json` as `boot-<config>-<firmware>`. All
 artifacts are kept for 7 days.
 
+`.github/workflows/test.yml` builds the Debug `bootcdregtest` CD and runs the
+full regression suite in QEMU under TCG on BIOS. The gate compares the JUnit
+report with `tools/testing/known-failures.txt` and fails if the run did not
+reach its checkpoint or if a test that is not listed fails, crashes, times
+out or produces no result. If the unattended setup does not start the tests,
+the job retries it once. A listed test that starts passing is reported as a
+warning; remove it from the file then. Add a new entry, under a `# reason:`
+line, only for a failure that is understood.
+
 ## Contributing and security
 
 - Bug reports, test cases and documentation are welcome: see [CONTRIBUTING.md](https://github.com/NobleOS/.github/blob/main/CONTRIBUTING.md).
