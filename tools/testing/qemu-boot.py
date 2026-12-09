@@ -366,11 +366,12 @@ def read_log_text(path):
         return f.read()
 
 
-def write_result(out_dir, passed, reason, elapsed, last_lines):
+def write_result(out_dir, passed, reason, elapsed, last_lines, command=None):
     result = {
         "pass": bool(passed),
         "reason": reason,
         "seconds": round(elapsed, 2),
+        "command": command,
         "last_lines": last_lines,
     }
     result_path = os.path.join(out_dir, "result.json")
@@ -561,7 +562,8 @@ def run_boot_test(args):
     total_seconds = time.monotonic() - start_time
     final_text = read_log_text(serial_log_path)
     last_lines = extract_last_lines(final_text, limit=50)
-    _, result = write_result(out_dir, passed, reason, total_seconds, last_lines)
+    _, result = write_result(out_dir, passed, reason, total_seconds, last_lines,
+                             command=cmd)
     print(json.dumps(result))
     return 0 if passed else 1
 
