@@ -16,6 +16,22 @@ NobleOS is a fork of [ReactOS](https://reactos.org), and is built on decades of 
 - [AI-Human-Map.md](AI-Human-Map.md) shows who wrote the code: ReactOS Contributors, Claude, or IASoft Engineers.
 - [CODING_STYLE.md](CODING_STYLE.md) covers style and the rules for safe code.
 
+## Building with the container
+
+The pinned Linux toolchain (LLVM 23.1.7, clang-cl, LLD, CMake, Ninja, mingw-w64 binutils, QEMU and OVMF) is published as the image `ghcr.io/nobleos/toolchain`. `tools/container/build.sh` mounts the checkout at `/src` and runs the `amd64-clang-cl` preset:
+
+```sh
+bash tools/container/build.sh              # configure and build the bootcd target
+bash tools/container/build.sh -j 4         # choose the number of parallel jobs
+bash tools/container/build.sh -- <command> # run another command in the image
+```
+
+To build with the same environment in VS Code, open the repository in a dev container. `.devcontainer/devcontainer.json` builds `tools/container/Dockerfile` and runs as the non-root `builder` user. To build the image locally instead:
+
+```sh
+docker build -f tools/container/Dockerfile -t ghcr.io/nobleos/toolchain:latest .
+```
+
 ## Contributing and security
 
 - Bug reports, test cases and documentation are welcome: see [CONTRIBUTING.md](https://github.com/NobleOS/.github/blob/main/CONTRIBUTING.md).
