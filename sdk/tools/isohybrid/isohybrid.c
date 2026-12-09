@@ -34,6 +34,7 @@
 #include <signal.h>
 #include <stdlib.h>
 #include <string.h>
+#include <repro_epoch.h>
 //#include <unistd.h>
 #include <sys/stat.h>
 //#include <inttypes.h>
@@ -997,7 +998,13 @@ main(int argc, char *argv[])
 	errx(1, "%s: --offset is invalid with UEFI images\n", argv[0]);
 #endif
 
-    srand((unsigned int)time(NULL) << (getppid() << getpid()));
+    {
+        time_t epoch;
+        if (NobleOsParseSourceDateEpoch(&epoch))
+            srand((unsigned int)epoch);
+        else
+            srand((unsigned int)time(NULL) << (getppid() << getpid()));
+    }
 
     if (!(fp = fopen(argv[0], "rb+")))
         err(1, "could not open file `%s'", argv[0]);

@@ -18,6 +18,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
+#include <repro_epoch.h>
 #if !defined(_WIN32)
 # include <dirent.h>
 # include <sys/stat.h>
@@ -2879,6 +2881,23 @@ ULONG CCabinet::GetFileTimes(FILE* FileHandle, PCFFILE_NODE File)
  *     Status of operation
  */
 {
+    time_t epoch;
+    if (NobleOsParseSourceDateEpoch(&epoch))
+    {
+        struct tm* timedef = gmtime(&epoch);
+        if (timedef)
+        {
+            int year = timedef->tm_year >= 80 ? timedef->tm_year - 80 : 0;
+            File->File.FileDate = (USHORT)((timedef->tm_mday << 0)
+                | ((timedef->tm_mon + 1) << 5)
+                | (year << 9));
+            File->File.FileTime = (USHORT)(((timedef->tm_sec / 2) << 0)
+                | (timedef->tm_min << 5)
+                | (timedef->tm_hour << 11));
+            return CAB_STATUS_SUCCESS;
+        }
+    }
+
 #if defined(_WIN32)
     FILETIME FileTime;
     HANDLE FileNo = UlongToHandle(_fileno(FileHandle));

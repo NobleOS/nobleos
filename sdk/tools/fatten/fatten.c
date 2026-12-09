@@ -9,6 +9,7 @@
 #include <string.h>
 #include <time.h>
 #include <ctype.h>
+#include <repro_epoch.h>
 #include "fatfs/ff.h"
 #include "fatfs/diskio.h"
 
@@ -23,12 +24,18 @@ DWORD get_fattime(void)
     /* 15-11: Hour(0-23), 10-5: Minute(0-59), 4-0: Second(0-29 *2) */
 
     time_t rawtime;
-    struct tm * timeinfo;
+    struct tm * timeinfo = NULL;
 
-    time(&rawtime);
-    timeinfo = localtime(&rawtime);
+    if (NobleOsParseSourceDateEpoch(&rawtime))
+        timeinfo = gmtime(&rawtime);
+    if (!timeinfo)
+    {
+        time(&rawtime);
+        timeinfo = localtime(&rawtime);
+    }
 
     {
+    int year = timeinfo->tm_year >= 80 ? timeinfo->tm_year - 80 : 0;
     union FatTime {
         struct {
             DWORD Second : 5; // div 2
@@ -46,7 +53,7 @@ DWORD get_fattime(void)
             timeinfo->tm_hour,
             timeinfo->tm_mday,
             timeinfo->tm_mon  +  1,
-            timeinfo->tm_year - 80,
+            year,
         }
     };
 
