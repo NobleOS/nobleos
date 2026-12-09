@@ -1,0 +1,102 @@
+# PROJECT:     NobleOS Build System
+# LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+# PURPOSE:     Build, smoke-test and publish the pinned toolchain container image
+# COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
+#
+
+name: Toolchain image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/container/**'
+      - 'tools/toolchain/**'
+  pull_request:
+    paths:
+      - 'tools/container/**'
+      - 'tools/toolchain/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # Pull requests and manual runs on other branches only build and test;
+    # only main publishes.
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compute image tags
+        id: tags
+        run: echo "short=${GITHUB_SHA::7}" >> "${GITHUB_OUTPUT}"
+
+      - name: Build the image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: tools/container/Dockerfile
+          push: false
+          load: true
+          tags: |
+            ghcr.io/nobleos/toolchain:llvm-23.1.7
+            ghcr.io/nobleos/toolchain:sha-${{ steps.tags.outputs.short }}
+            ghcr.io/nobleos/toolchain:latest
+
+      - name: Smoke-test the toolchain tools
+        run: |
+          docker run --rm \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            "ghcr.io/nobleos/toolchain:sha-${{ steps.tags.outputs.short }}" \
+            bash -c 'set -euo pipefail
+              clang-cl --version
+              lld-link --version
+              cmake --version
+              ninja --version
+              x86_64-w64-mingw32-windmc --version'
+
+      - name: Smoke-test the amd64-clang-cl configure
+        run: |
+          docker run --rm \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "ghcr.io/nobleos/toolchain:sha-${{ steps.tags.outputs.short }}" \
+            cmake --preset amd64-clang-cl
+
+  publish:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out the tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compute image tags
+        id: tags
+        run: echo "short=${GITHUB_SHA::7}" >> "${GITHUB_OUTPUT}"
+
+      - name: Log in to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s\n' "${GHCR_TOKEN}" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
+
+      - name: Build and push the image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: tools/container/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/nobleos/toolchain:llvm-23.1.7
+            ghcr.io/nobleos/toolchain:sha-${{ steps.tags.outputs.short }}
+            ghcr.io/nobleos/toolchain:latest
