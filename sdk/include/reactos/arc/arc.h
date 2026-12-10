@@ -722,24 +722,7 @@ typedef struct _PPC_LOADER_BLOCK
 
 typedef struct _ARM_LOADER_BLOCK
 {
-#ifdef _ARM_
-    ULONG InterruptStack;
-    ULONG FirstLevelDcacheSize;
-    ULONG FirstLevelDcacheFillSize;
-    ULONG FirstLevelIcacheSize;
-    ULONG FirstLevelIcacheFillSize;
-    ULONG GpBase;
-    ULONG PanicStack;
-    ULONG PcrPage;
-    ULONG PdrPage;
-    ULONG SecondLevelDcacheSize;
-    ULONG SecondLevelDcacheFillSize;
-    ULONG SecondLevelIcacheSize;
-    ULONG SecondLevelIcacheFillSize;
-    ULONG PcrPage2;
-#else
     ULONG PlaceHolder;
-#endif
 } ARM_LOADER_BLOCK, *PARM_LOADER_BLOCK;
 
 //

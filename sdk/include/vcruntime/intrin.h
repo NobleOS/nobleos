@@ -19,10 +19,6 @@
 //#include <mm3dnow.h>
 #endif /* _M_IX86 */
 
-#if defined(_M_ARM)
-//#include <arm_neon.h>
-#include <armintr.h>
-#endif /* _M_ARM */
 
 #if defined(_M_ARM64)
 #include <arm64intr.h>
@@ -838,7 +834,7 @@ void _mm_stream_si64x(__int64 *, __int64);
 #endif
 #endif /* _M_X64 */
 
-#if defined(_M_ARM) || defined(_M_X64)
+#if defined(_M_X64)
 
 __int64 _InterlockedAnd64(_Interlocked_operand_ __int64 volatile * _Value, __int64 _Mask);
 __int64 _InterlockedDecrement64(_Interlocked_operand_ __int64 volatile * _Addend);
@@ -850,168 +846,6 @@ __int64 _InterlockedXor64(_Interlocked_operand_ __int64 volatile * _Value, __int
 
 #endif /* _M_ARM || _M_X64 */
 
-#if defined(_M_ARM)
-
-int _AddSatInt(int, int);
-double _CopyDoubleFromInt64(__int64);
-float _CopyFloatFromInt32(__int32);
-__int32 _CopyInt32FromFloat(float);
-__int64 _CopyInt64FromDouble(double);
-unsigned int _CountLeadingOnes(unsigned long);
-unsigned int _CountLeadingOnes64(unsigned __int64);
-unsigned int _CountLeadingSigns(long);
-unsigned int _CountLeadingSigns64(__int64);
-unsigned int _CountLeadingZeros(unsigned long);
-unsigned int _CountLeadingZeros64(unsigned __int64);
-unsigned int _CountOneBits(unsigned long);
-unsigned int _CountOneBits64(unsigned __int64);
-int _DAddSatInt(int, int);
-int _DSubSatInt(int, int);
-long _InterlockedAdd(_Interlocked_operand_ long volatile * _Addend, long _Value);
-__int64 _InterlockedAdd64(_Interlocked_operand_ __int64 volatile * _Addend, __int64 _Value);
-__int64 _InterlockedAdd64_acq(__int64 volatile * _Addend, __int64 _Value);
-__int64 _InterlockedAdd64_nf(__int64 volatile * _Addend, __int64 _Value);
-__int64 _InterlockedAdd64_rel(__int64 volatile * _Addend, __int64 _Value);
-long _InterlockedAdd_acq(long volatile * _Addend, long _Value);
-long _InterlockedAdd_nf(long volatile * _Addend, long _Value);
-long _InterlockedAdd_rel(long volatile * _Addend, long _Value);
-short _InterlockedAnd16_acq(short volatile * _Value, short _Mask);
-short _InterlockedAnd16_nf(short volatile * _Value, short _Mask);
-short _InterlockedAnd16_rel(short volatile * _Value, short _Mask);
-__int64 _InterlockedAnd64_acq(__int64 volatile * _Value, __int64 _Mask);
-__int64 _InterlockedAnd64_nf(__int64 volatile * _Value, __int64 _Mask);
-__int64 _InterlockedAnd64_rel(__int64 volatile * _Value, __int64 _Mask);
-char _InterlockedAnd8_acq(char volatile * _Value, char _Mask);
-char _InterlockedAnd8_nf(char volatile * _Value, char _Mask);
-char _InterlockedAnd8_rel(char volatile * _Value, char _Mask);
-long _InterlockedAnd_acq(long volatile * _Value, long _Mask);
-long _InterlockedAnd_nf(long volatile * _Value, long _Mask);
-long _InterlockedAnd_rel(long volatile * _Value, long _Mask);
-short _InterlockedCompareExchange16_acq(short volatile * _Destination, short _Exchange, short _Comparand);
-short _InterlockedCompareExchange16_nf(short volatile * _Destination, short _Exchange, short _Comparand);
-short _InterlockedCompareExchange16_rel(short volatile * _Destination, short _Exchange, short _Comparand);
-__int64 _InterlockedCompareExchange64_acq(__int64 volatile * _Destination, __int64 _Exchange, __int64 _Comparand);
-__int64 _InterlockedCompareExchange64_nf(__int64 volatile * _Destination, __int64 _Exchange, __int64 _Comparand);
-__int64 _InterlockedCompareExchange64_rel(__int64 volatile * _Destination, __int64 _Exchange, __int64 _Comparand);
-char _InterlockedCompareExchange8_acq(char volatile * _Destination, char _Exchange, char _Comparand);
-char _InterlockedCompareExchange8_nf(char volatile * _Destination, char _Exchange, char _Comparand);
-char _InterlockedCompareExchange8_rel(char volatile * _Destination, char _Exchange, char _Comparand);
-void * _InterlockedCompareExchangePointer_acq(void * volatile * _Destination, void * _Exchange, void * _Comparand);
-void * _InterlockedCompareExchangePointer_nf(void * volatile * _Destination, void * _Exchange, void * _Comparand);
-void * _InterlockedCompareExchangePointer_rel(void * volatile * _Destination, void * _Exchange, void * _Comparand);
-long _InterlockedCompareExchange_acq(long volatile * _Destination, long _Exchange, long _Comparand);
-long _InterlockedCompareExchange_nf(long volatile * _Destination, long _Exchange, long _Comparand);
-long _InterlockedCompareExchange_rel(long volatile * _Destination, long _Exchange, long _Comparand);
-short _InterlockedDecrement16_acq(short volatile * _Addend);
-short _InterlockedDecrement16_nf(short volatile * _Addend);
-short _InterlockedDecrement16_rel(short volatile * _Addend);
-__int64 _InterlockedDecrement64_acq(__int64 volatile * _Addend);
-__int64 _InterlockedDecrement64_nf(__int64 volatile * _Addend);
-__int64 _InterlockedDecrement64_rel(__int64 volatile * _Addend);
-long _InterlockedDecrement_acq(long volatile * _Addend);
-long _InterlockedDecrement_nf(long volatile * _Addend);
-long _InterlockedDecrement_rel(long volatile * _Addend);
-short _InterlockedExchange16_acq(short volatile * _Target, short _Value);
-short _InterlockedExchange16_nf(short volatile * _Target, short _Value);
-__int64 _InterlockedExchange64_acq(__int64 volatile * _Target, __int64 _Value);
-__int64 _InterlockedExchange64_nf(__int64 volatile * _Target, __int64 _Value);
-char _InterlockedExchange8_acq(char volatile * _Target, char _Value);
-char _InterlockedExchange8_nf(char volatile * _Target, char _Value);
-short _InterlockedExchangeAdd16_acq(short volatile * _Addend, short _Value);
-short _InterlockedExchangeAdd16_nf(short volatile * _Addend, short _Value);
-short _InterlockedExchangeAdd16_rel(short volatile * _Addend, short _Value);
-__int64 _InterlockedExchangeAdd64_acq(__int64 volatile * _Addend, __int64 _Value);
-__int64 _InterlockedExchangeAdd64_nf(__int64 volatile * _Addend, __int64 _Value);
-__int64 _InterlockedExchangeAdd64_rel(__int64 volatile * _Addend, __int64 _Value);
-char _InterlockedExchangeAdd8_acq(char volatile * _Addend, char _Value);
-char _InterlockedExchangeAdd8_nf(char volatile * _Addend, char _Value);
-char _InterlockedExchangeAdd8_rel(char volatile * _Addend, char _Value);
-long _InterlockedExchangeAdd_acq(long volatile * _Addend, long _Value);
-long _InterlockedExchangeAdd_nf(long volatile * _Addend, long _Value);
-long _InterlockedExchangeAdd_rel(long volatile * _Addend, long _Value);
-void * _InterlockedExchangePointer_acq(void * volatile * _Target, void * _Value);
-void * _InterlockedExchangePointer_nf(void * volatile * _Target, void * _Value);
-long _InterlockedExchange_acq(long volatile * _Target, long _Value);
-long _InterlockedExchange_nf(long volatile * _Target, long _Value);
-short _InterlockedIncrement16_acq(short volatile * _Addend);
-short _InterlockedIncrement16_nf(short volatile * _Addend);
-short _InterlockedIncrement16_rel(short volatile * _Addend);
-__int64 _InterlockedIncrement64_acq(__int64 volatile * _Addend);
-__int64 _InterlockedIncrement64_nf(__int64 volatile * _Addend);
-__int64 _InterlockedIncrement64_rel(__int64 volatile * _Addend);
-long _InterlockedIncrement_acq(long volatile * _Addend);
-long _InterlockedIncrement_nf(long volatile * _Addend);
-long _InterlockedIncrement_rel(long volatile * _Addend);
-short _InterlockedOr16_acq(short volatile * _Value, short _Mask);
-short _InterlockedOr16_nf(short volatile * _Value, short _Mask);
-short _InterlockedOr16_rel(short volatile * _Value, short _Mask);
-__int64 _InterlockedOr64_acq(__int64 volatile * _Value, __int64 _Mask);
-__int64 _InterlockedOr64_nf(__int64 volatile * _Value, __int64 _Mask);
-__int64 _InterlockedOr64_rel(__int64 volatile * _Value, __int64 _Mask);
-char _InterlockedOr8_acq(char volatile * _Value, char _Mask);
-char _InterlockedOr8_nf(char volatile * _Value, char _Mask);
-char _InterlockedOr8_rel(char volatile * _Value, char _Mask);
-long _InterlockedOr_acq(long volatile * _Value, long _Mask);
-long _InterlockedOr_nf(long volatile * _Value, long _Mask);
-long _InterlockedOr_rel(long volatile * _Value, long _Mask);
-short _InterlockedXor16_acq(short volatile * _Value, short _Mask);
-short _InterlockedXor16_nf(short volatile * _Value, short _Mask);
-short _InterlockedXor16_rel(short volatile * _Value, short _Mask);
-__int64 _InterlockedXor64_acq(__int64 volatile * _Value, __int64 _Mask);
-__int64 _InterlockedXor64_nf(__int64 volatile * _Value, __int64 _Mask);
-__int64 _InterlockedXor64_rel(_Interlocked_operand_ __int64 volatile * _Value, __int64 _Mask);
-char _InterlockedXor8_acq(char volatile * _Value, char _Mask);
-char _InterlockedXor8_nf(char volatile * _Value, char _Mask);
-char _InterlockedXor8_rel(char volatile * _Value, char _Mask);
-long _InterlockedXor_acq(long volatile * _Value, long _Mask);
-long _InterlockedXor_nf(long volatile * _Value, long _Mask);
-long _InterlockedXor_rel(long volatile * _Value, long _Mask);
-#if _MSC_FULL_VER >= 170040825
-unsigned int _MoveFromCoprocessor(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-unsigned int _MoveFromCoprocessor2(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-#else
-int _MoveFromCoprocessor(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-int _MoveFromCoprocessor2(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-#endif
-unsigned __int64 _MoveFromCoprocessor64(unsigned int, unsigned int, unsigned int);
-void _MoveToCoprocessor(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-void _MoveToCoprocessor2(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-void _MoveToCoprocessor64(unsigned __int64, unsigned int, unsigned int, unsigned int);
-long _MulHigh(long, long);
-unsigned long _MulUnsignedHigh(unsigned long, unsigned long);
-int _ReadStatusReg(int);
-int _SubSatInt(int, int);
-void _WriteStatusReg(int, int, int);
-void __emit(unsigned __int32);
-__int64 __ldrexd(__int64 volatile *);
-void __cdecl __prefetch(const void *);
-unsigned __int64 __rdpmccntr64(void);
-void __sev(void);
-void __static_assert(int, const char *);
-unsigned int __swi(unsigned int, ...);
-unsigned int __hvc(unsigned int, ...);
-int __trap(int, ...);
-__int16 __iso_volatile_load16(const volatile __int16 *);
-__int32 __iso_volatile_load32(const volatile __int32 *);
-__int64 __iso_volatile_load64(const volatile __int64 *);
-__int8 __iso_volatile_load8(const volatile __int8 *);
-void __iso_volatile_store16(volatile __int16 *, __int16);
-void __iso_volatile_store32(volatile __int32 *, __int32);
-void __iso_volatile_store64(volatile __int64 *, __int64);
-void __iso_volatile_store8(volatile __int8 *, __int8);
-void __wfe(void);
-void __wfi(void);
-void __yield(void);
-unsigned char _interlockedbittestandreset_acq(long volatile *, long);
-unsigned char _interlockedbittestandreset_nf(long volatile *, long);
-unsigned char _interlockedbittestandreset_rel(long volatile *, long);
-unsigned char _interlockedbittestandset_acq(long volatile *, long);
-unsigned char _interlockedbittestandset_nf(long volatile *, long);
-unsigned char _interlockedbittestandset_rel(long volatile *, long);
-int _isunordered(double, double);
-int _isunorderedf(float, float);
-
-#endif /* _M_ARM */
 
 #if defined(_M_ARM64)
 void __break(int);

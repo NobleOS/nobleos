@@ -92,7 +92,7 @@ typedef PVOID PFLT_CONTEXT;
 typedef struct _KTRANSACTION *PKTRANSACTION;
 #endif
 
-#if !defined(_AMD64_) && !defined(_IA64_) && !defined(_ARM_)
+#if !defined(_AMD64_) && !defined(_IA64_)
 #include "pshpack4.h"
 #endif
 
@@ -396,7 +396,7 @@ typedef union _FLT_PARAMETERS {
   } Others;
 } FLT_PARAMETERS, *PFLT_PARAMETERS;
 
-#if !defined(_AMD64_) && !defined(_IA64_) && !defined(_ARM_)
+#if !defined(_AMD64_) && !defined(_IA64_)
 #include "poppack.h"
 #endif
 

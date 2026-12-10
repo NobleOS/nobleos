@@ -50,11 +50,6 @@
 #endif
 
 // Verify that the ARM Desktop SDK is available when building an ARM Desktop app
-#ifdef _M_ARM
-    #if _CRT_BUILD_DESKTOP_APP && !_ARM_WINAPI_PARTITION_DESKTOP_SDK_AVAILABLE
-        #error Compiling Desktop applications for the ARM platform is not supported.
-    #endif
-#endif
 
 //-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 //

@@ -430,7 +430,7 @@ typedef ERROR_SEVERITY
 
 #endif
 
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
 
 struct _KTRAP_FRAME;
 struct _KEXCEPTION_FRAME;

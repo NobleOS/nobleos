@@ -107,7 +107,7 @@
 #endif
 
 // short string optimization bug under evc3, evc4 using ARM compiler
-#if _MSC_VER < 1400 && (defined (ARM) || defined (_ARM_))
+#if _MSC_VER < 1400 && defined(ARM)
 #  define _STLP_DONT_USE_SHORT_STRING_OPTIM
 #endif
 
@@ -165,33 +165,6 @@
 #        define _STLP_NATIVE_INCLUDE_PATH ../Emulator
 #      else
 #        define _STLP_NATIVE_INCLUDE_PATH ../X86
-#      endif
-#    elif defined (_ARM_)
-#      if _MSC_VER < 1400
-         // eVC3/4
-#        if defined (ARMV4)
-#          define _STLP_NATIVE_INCLUDE_PATH ../Armv4
-#        elif defined (ARMV4I)
-#          define _STLP_NATIVE_INCLUDE_PATH ../Armv4i
-#        elif defined (ARMV4T)
-#          define _STLP_NATIVE_INCLUDE_PATH ../Armv4t
-#        else
-#          error Unknown ARM SDK.
-#        endif
-#      else
-         // VC8 crosscompiling for CE
-#        if defined (ARMV4)
-           // VC8 bundled Pocket PC 2003 SDK don't have a target CPU subfolder.
-#          if defined(WIN32_PLATFORM_PSPC)
-#            define _STLP_NATIVE_INCLUDE_PATH ../Include
-#          else
-#            define _STLP_NATIVE_INCLUDE_PATH ../Armv4
-#          endif
-#        elif defined(ARMV4I) || defined(ARMV4T)
-#          define _STLP_NATIVE_INCLUDE_PATH ../Armv4i
-#        else
-#          error Unknown ARM SDK.
-#        endif
 #      endif
 #    elif defined (_MIPS_)
 #      if defined (MIPS16)

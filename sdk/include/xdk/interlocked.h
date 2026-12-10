@@ -17,7 +17,7 @@
 #define BitTestAndReset64 _bittestandreset64
 #endif /* _WIN64 */
 
-#if defined(_M_ARM) || defined(_M_IA64)
+#if defined(_M_IA64)
 #define __ACQ_(x) x##_acq
 #define __REL_(x) x##_rel
 #define __NF_(x) x##_nf
@@ -80,35 +80,21 @@ _InlineInterlockedAdd(
 #define InterlockedAndNoFence __NF_(_InterlockedAnd)
 
 #define InterlockedAnd8 _InterlockedAnd8
-#ifdef _M_ARM
-#define InterlockedAndAcquire8 _InterlockedAnd8_acq
-#define InterlockedAndRelease8 _InterlockedAnd8_rel
-#define InterlockedAndNoFence8 _InterlockedAnd8_nf
-#elif defined(_M_IA64)
+#if defined(_M_IA64)
 #define InterlockedAnd8Acquire  _InterlockedAnd8_acq
 #define InterlockedAnd8Release  _InterlockedAnd8_rel
-#endif // _M_ARM
+#endif
 
 #define InterlockedAnd16 _InterlockedAnd16
-#ifdef _M_ARM
-#define InterlockedAndAcquire16 _InterlockedAnd16_acq
-#define InterlockedAndRelease16 _InterlockedAnd16_rel
-#define InterlockedAndNoFence16 _InterlockedAnd16_nf
-#elif defined(_M_IA64)
+#if defined(_M_IA64)
 #define InterlockedAnd16Acquire _InterlockedAnd16_acq
 #define InterlockedAnd16Release _InterlockedAnd16_rel
-#endif // _M_ARM
+#endif
 
 #define InterlockedAnd64 _InterlockedAnd64
-#ifdef _M_ARM
-#define InterlockedAndAcquire64 __ACQ_(_InterlockedAnd64)
-#define InterlockedAndRelease64 __REL_(_InterlockedAnd64)
-#define InterlockedAndNoFence64 __NF_(_InterlockedAnd64)
-#else // _M_ARM
 #define InterlockedAnd64Acquire __ACQ_(_InterlockedAnd64)
 #define InterlockedAnd64Release __REL_(_InterlockedAnd64)
 #define InterlockedAnd64NoFence __NF_(_InterlockedAnd64)
-#endif // _M_ARM
 
 #ifdef _WIN64
 #define InterlockedAndAffinity InterlockedAnd64
@@ -242,35 +228,23 @@ _InlineInterlockedAdd(
 #define InterlockedOrNoFence __NF_(_InterlockedOr)
 
 #define InterlockedOr8 _InterlockedOr8
-#ifdef _M_ARM
-#define InterlockedOrAcquire8 _InterlockedOr8_acq
-#define InterlockedOrRelease8 _InterlockedOr8_rel
-#define InterlockedOrNoFence8 _InterlockedOr8_nf
-#elif defined(_M_IA64)
+#if defined(_M_IA64)
 #define InterlockedOr8Acquire  _InterlockedOr8_acq
 #define InterlockedOr8Release  _InterlockedOr8_rel
-#endif // _M_ARM
+#endif
 
 #define InterlockedOr16 _InterlockedOr16
-#ifdef _M_ARM
-#define InterlockedOrAcquire16 _InterlockedOr16_acq
-#define InterlockedOrRelease16 _InterlockedOr16_rel
-#define InterlockedOrNoFence16 _InterlockedOr16_nf
-#elif defined(_M_IA64)
+#if defined(_M_IA64)
 #define InterlockedOr16Acquire _InterlockedOr16_acq
 #define InterlockedOr16Release _InterlockedOr16_rel
-#endif // _M_ARM
+#endif
 
 #define InterlockedOr64 _InterlockedOr64
-#ifdef _M_ARM
-#define InterlockedOrAcquire64 _InterlockedOr64_acq
-#define InterlockedOrRelease64 _InterlockedOr64_rel
-#define InterlockedOrNoFence64 _InterlockedOr64_nf
-#elif defined(_M_IA64) || defined(_M_AMD64)
+#if defined(_M_IA64) || defined(_M_AMD64)
 #define InterlockedOr64Acquire __ACQ_(_InterlockedOr64)
 #define InterlockedOr64Release __REL_(_InterlockedOr64)
 #define InterlockedOr64NoFence __NF_(_InterlockedOr64)
-#endif // _M_ARM
+#endif
 
 #ifdef _WIN64
 #define InterlockedOrAffinity InterlockedOr64
@@ -284,35 +258,23 @@ _InlineInterlockedAdd(
 #define InterlockedXorNoFence __NF_(_InterlockedXor)
 
 #define InterlockedXor8 _InterlockedXor8
-#ifdef _M_ARM
-#define InterlockedXorAcquire8 _InterlockedXor8_acq
-#define InterlockedXorRelease8 _InterlockedXor8_rel
-#define InterlockedXorNoFence8 _InterlockedXor8_nf
-#elif defined(_M_IA64)
+#if defined(_M_IA64)
 #define InterlockedXor8Acquire _InterlockedXor8_acq
 #define InterlockedXor8Release _InterlockedXor8_rel
-#endif /* _M_ARM */
+#endif
 
 #define InterlockedXor16 _InterlockedXor16
-#ifdef _M_ARM
-#define InterlockedXorAcquire16 _InterlockedXor16_acq
-#define InterlockedXorRelease16 _InterlockedXor16_rel
-#define InterlockedXorNoFence16 _InterlockedXor16_nf
-#elif defined(_M_IA64)
+#if defined(_M_IA64)
 #define InterlockedXor16Acquire _InterlockedXor16_acq
 #define InterlockedXor16Release _InterlockedXor16_rel
-#endif /* _M_ARM */
+#endif
 
 #define InterlockedXor64 _InterlockedXor64
-#ifdef _M_ARM
-#define InterlockedXorAcquire64 _InterlockedXor64_acq
-#define InterlockedXorRelease64 _InterlockedXor64_rel
-#define InterlockedXorNoFence64 _InterlockedXor64_nf
-#elif defined(_M_IA64) || defined(_M_AMD64)
+#if defined(_M_IA64) || defined(_M_AMD64)
 #define InterlockedXor64Acquire __ACQ_(_InterlockedXor64)
 #define InterlockedXor64Release __REL_(_InterlockedXor64)
 #define InterlockedXor64NoFence __NF_(_InterlockedXor64)
-#endif /* _M_ARM */
+#endif
 
 #ifdef _M_IX86
 

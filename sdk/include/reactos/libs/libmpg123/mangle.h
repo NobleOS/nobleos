@@ -76,8 +76,7 @@
 #if defined(__USER_LABEL_PREFIX__)
 #define ASM_NAME(a) MANGLE_MACROCAT(__USER_LABEL_PREFIX__,a)
 #define ASM_VALUE(a) MANGLE_MACROCAT($,ASM_NAME(a))
-#elif defined(__CYGWIN__) || defined(_WIN32) && !defined (_WIN64) && !defined (_M_ARM) || defined(__OS2__) || \
-   (defined(__OpenBSD__) && !defined(__ELF__)) || defined(__APPLE__)
+#elif defined(__CYGWIN__) || (defined(_WIN32) && !defined(_WIN64)) || defined(__OS2__) || (defined(__OpenBSD__) && !defined(__ELF__)) || defined(__APPLE__)
 #define ASM_NAME(a) MANGLE_MACROCAT(_,a)
 #define ASM_VALUE(a) MANGLE_MACROCAT($_,a)
 #else
@@ -154,20 +153,12 @@ Lpic_base: \
 #endif
 
 /* armasm for WIN32 UWP */
-#ifdef _M_ARM
-#define GLOBAL_SYMBOL EXPORT
-#else
 #define GLOBAL_SYMBOL .globl
-#endif
 
 /* Mark non-executable stack.
    It's mainly for GNU on Linux... who else does (not) like this? */
 #if !defined(__SUNPRO_C) && defined(__linux__) && defined(__ELF__)
-#if defined(__arm__)
-#define NONEXEC_STACK .section .note.GNU-stack,"",%progbits
-#else
 #define NONEXEC_STACK .section .note.GNU-stack,"",@progbits
-#endif
 #else
 #define NONEXEC_STACK
 #endif

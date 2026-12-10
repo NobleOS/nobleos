@@ -19,13 +19,6 @@
  #if !defined(_M_X64)
   #define _M_X64 1
  #endif
-#elif defined(__arm__)
- #if !defined(_ARM_)
-  #define _ARM_ 1
- #endif
- #if !defined(_M_ARM)
-  #define _M_ARM 1
- #endif
 #elif defined(__arm64__)
  #if !defined(_ARM64_)
   #define _ARM64_ 1
