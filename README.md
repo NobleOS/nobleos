@@ -40,6 +40,35 @@ To build with the same environment in VS Code, open the repository in a dev cont
 docker build -f tools/container/Dockerfile -t ghcr.io/nobleos/toolchain:latest .
 ```
 
+## Running the host tests
+
+`tests/host` is a standalone CMake project for every test that runs on the
+build host: the Python tool tests, the spec2def golden-output test, the RC
+UTF-8 check, and C unit tests for the host builds of cmlib and inflib. It
+builds the host tools and libraries from the tree, so their sources are not
+listed twice.
+
+```sh
+cmake -S tests/host -B out/host-tests -G Ninja
+cmake --build out/host-tests
+ctest --test-dir out/host-tests --output-on-failure
+```
+
+Add `-DNOBLEOS_HOST_SANITIZE=ON` to build the host libraries and C tests with
+`-fsanitize=address,undefined`. Add `-DNOBLEOS_HOST_FUZZ=ON` (with Clang) to
+build the libFuzzer targets for the hive reader, the INF parser and the spec
+parser; each runs 10,000 iterations under CTest. The CI job runs all of it in
+the toolchain container:
+
+```sh
+bash tools/container/build.sh -j 8 -- bash -c '
+  cmake -S tests/host -B out/host-tests -G Ninja \
+    -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
+    -DNOBLEOS_HOST_SANITIZE=ON -DNOBLEOS_HOST_FUZZ=ON &&
+  cmake --build out/host-tests -j 8 &&
+  ctest --test-dir out/host-tests --output-on-failure'
+```
+
 ## CI
 
 Every pull request and every push to `main` runs `.github/workflows/build.yml`:
@@ -63,6 +92,9 @@ out or produces no result. If the unattended setup does not start the tests,
 the job retries it once. A listed test that starts passing is reported as a
 warning; remove it from the file then. Add a new entry, under a `# reason:`
 line, only for a failure that is understood.
+
+`.github/workflows/host-tests.yml` runs the host tests above on every pull
+request, with sanitizers and the short fuzzer runs enabled.
 
 ## Contributing and security
 
