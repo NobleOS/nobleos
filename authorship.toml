@@ -20,6 +20,7 @@ excluded = [
     "base/applications/cmdutils/xcopy/**",
     "base/applications/extrac32/**",
     "base/applications/mstsc/**",
+    "base/applications/notepad/**",
     "base/applications/regedit/regedit.c",
     "base/applications/regedit/regproc.c",
     "base/ctf/msctf/**",
