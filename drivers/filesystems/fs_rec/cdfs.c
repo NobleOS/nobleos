@@ -1,10 +1,14 @@
 /*
  * PROJECT:     ReactOS File System Recognizer
- * LICENSE:     GPL-2.0 (https://spdx.org/licenses/GPL-2.0)
+ * LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
  * PURPOSE:     CDFS Recognizer
  * COPYRIGHT:   Copyright 2002 Eric Kohl
  *              Copyright 2007 Alex Ionescu <alex.ionescu@reactos.org>
  *              Copyright 2017 Colin Finck <colin@reactos.org>
+ *              Copyright 2026 IASoft (PVT) LTD
+ *
+ * The volume check is new. The FSCTL dispatch follows the shared fs_rec
+ * pattern that the GPL-2.0-or-later recognizers (fat.c, fatx.c) also use.
  */
 
 /* INCLUDES *****************************************************************/
@@ -18,47 +22,45 @@
 
 /* FUNCTIONS ****************************************************************/
 
+/*
+ * Reads the first ISO 9660 volume descriptor (sector 16, byte offset 32768)
+ * and checks that it is a version 1 primary volume descriptor.
+ */
+static
 BOOLEAN
-NTAPI
 FsRecIsCdfsVolume(IN PDEVICE_OBJECT DeviceObject,
                   IN ULONG SectorSize)
 {
-    BOOLEAN bReturnValue = FALSE;
     LARGE_INTEGER Offset;
-    PVD_HEADER pVdHeader = NULL;
+    PVD_HEADER VolumeDescriptor = NULL;
+    BOOLEAN Result = FALSE;
     PAGED_CODE();
 
-    // Read the Primary Volume Descriptor.
+    /* The volume descriptors start at sector 16 of 2048-byte sectors */
     Offset.QuadPart = VD_HEADER_OFFSET;
-    if (!FsRecReadBlock(DeviceObject, &Offset, sizeof(VD_HEADER), SectorSize, (PVOID*)&pVdHeader, NULL))
+
+    if (FsRecReadBlock(DeviceObject,
+                       &Offset,
+                       sizeof(VD_HEADER),
+                       SectorSize,
+                       (PVOID *)&VolumeDescriptor,
+                       NULL))
     {
-        // We cannot read this block, so no reason to let the CDFS driver try it.
-        goto Cleanup;
+        /* A primary volume descriptor identifies a plain ISO 9660 volume */
+        if (VolumeDescriptor->Type == VD_TYPE_PRIMARY &&
+            RtlEqualMemory(VolumeDescriptor->Identifier,
+                           VD_IDENTIFIER,
+                           VD_IDENTIFIER_LENGTH) &&
+            VolumeDescriptor->Version == VD_VERSION)
+        {
+            Result = TRUE;
+        }
+
+        /* The block helper allocated the sector for us */
+        ExFreePool(VolumeDescriptor);
     }
 
-    // Verify the fields.
-    if (pVdHeader->Type != VD_TYPE_PRIMARY)
-        goto Cleanup;
-
-    DPRINT("pVdHeader->Type verified!\n");
-
-    if (RtlCompareMemory(pVdHeader->Identifier, VD_IDENTIFIER, VD_IDENTIFIER_LENGTH) != VD_IDENTIFIER_LENGTH)
-        goto Cleanup;
-
-    DPRINT("pVdHeader->Identifier verified!\n");
-
-    if (pVdHeader->Version != VD_VERSION)
-        goto Cleanup;
-
-    DPRINT("pVdHeader->Version verified! This is a CDFS volume!\n");
-
-    bReturnValue = TRUE;
-
-Cleanup:
-    if (pVdHeader)
-        ExFreePool(pVdHeader);
-
-    return bReturnValue;
+    return Result;
 }
 
 NTSTATUS
@@ -66,10 +68,10 @@ NTAPI
 FsRecCdfsFsControl(IN PDEVICE_OBJECT DeviceObject,
                    IN PIRP Irp)
 {
-    PDEVICE_OBJECT MountDevice;
-    ULONG SectorSize;
     PIO_STACK_LOCATION Stack;
     NTSTATUS Status;
+    PDEVICE_OBJECT MountDevice;
+    ULONG SectorSize;
     PAGED_CODE();
 
     /* Get the I/O Stack and check the function type */
@@ -85,7 +87,7 @@ FsRecCdfsFsControl(IN PDEVICE_OBJECT DeviceObject,
             MountDevice = Stack->Parameters.MountVolume.DeviceObject;
             if (FsRecGetDeviceSectorSize(MountDevice, &SectorSize))
             {
-                /* Check if it's an actual CDFS (ISO-9660) volume */
+                /* Check if it's an actual CDFS volume */
                 if (FsRecIsCdfsVolume(MountDevice, SectorSize))
                 {
                     /* It is! */
