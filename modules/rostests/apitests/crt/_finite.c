@@ -5,7 +5,7 @@
  * COPYRIGHT:   Copyright 2025 Timo Kreuzer <timo.kreuzer@reactos.org>
  */
 
-#if !defined(_CRTBLD) && !defined(_M_IX86)
+#if !defined(_CRTBLD)
 #define _CRTBLD // we don't want inline _finitef!
 #endif
 #include "math_helpers.h"
@@ -58,7 +58,6 @@ void Test__finite(void)
     }
 }
 
-#ifndef _M_IX86
 static TESTENTRY_FLT s_finitef_tests[] =
 {
     /* Special values */
@@ -105,12 +104,9 @@ void Test__finitef(void)
         ok(r == s_finitef_tests[i].result, "Wrong result for %f [0x%08lx]. Expected %d, got %d\n", x, s_finitef_tests[i].x, s_finitef_tests[i].result, r);
     }
 }
-#endif // !_MIX86
 
 START_TEST(_finite)
 {
     Test__finite();
-#ifndef _M_IX86
     Test__finitef();
-#endif // !_MIX86
 }

@@ -2133,24 +2133,7 @@ START_TEST(db)
     test_write_ex();
     test_stringtable();
     test_CheckDatabaseManually();
-#ifdef _M_IX86
-    switch (validate_SDBQUERYRESULT_size())
-    {
-    case 1:
-        test_MatchApplications<SDBQUERYRESULT_2k3>();
-        test_MatchApplicationsEx<SDBQUERYRESULT_2k3>();
-        break;
-    case 2:
-        test_MatchApplications<SDBQUERYRESULT_VISTA>();
-        test_MatchApplicationsEx<SDBQUERYRESULT_VISTA>();
-        break;
-    default:
-        skip("Skipping tests with SDBQUERYRESULT due to a wrong size reported\n");
-        break;
-    }
-#else
     skip("FIXME: We need a new db test for non-x86!\n");
-#endif
     test_TagRef();
     test_Data();
     skip("test_SecondaryDB()\n");

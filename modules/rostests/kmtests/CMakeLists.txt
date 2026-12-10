@@ -26,9 +26,7 @@ list(APPEND COMMON_SOURCE
     rtl/RtlStrSafe.c
     rtl/RtlUnicodeString.c)
 
-if(ARCH STREQUAL "i386")
-
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     add_asm_files(kmtest_common_asm ../apitests/rtl/amd64/RtlCaptureContext-asm.s)
     list(APPEND COMMON_SOURCE
         ../apitests/rtl/amd64/RtlCaptureContext.c
@@ -122,7 +120,7 @@ list(APPEND KMTEST_DRV_SOURCE
 
     kmtest_drv/kmtest_drv.rc)
 
-if(ARCH STREQUAL "i386" OR ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     add_asm_files(KMTEST_DRV_ASM
         kmtest_drv/vm_detect.S)
     list(APPEND KMTEST_DRV_SOURCE

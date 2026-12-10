@@ -5,7 +5,7 @@
  * COPYRIGHT:   Copyright 2021 Timo Kreuzer <timo.kreuzer@reactos.org>
  */
 
-#if !defined(_CRTBLD) && !defined(_M_IX86)
+#if !defined(_CRTBLD)
 #define _CRTBLD // we don't want inline acos!
 #endif
 #include "math_helpers.h"
@@ -14,11 +14,7 @@
 #pragma function(acos)
 #endif
 
-#if !defined(_M_IX86)
 #define HAS_ACOSF
-#elif (defined(TEST_UCRTBASE) || defined(TEST_STATIC_CRT))
-#define HAS_LIBM_SSE2
-#endif
 
 
 // These are expected to match exactly

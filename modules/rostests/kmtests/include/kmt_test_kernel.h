@@ -58,7 +58,7 @@ VOID KmtSetIrql(IN KIRQL NewIrql)
 
 BOOLEAN KmtAreInterruptsEnabled(VOID)
 {
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     return (__readeflags() & EFLAGS_INTERRUPT_MASK) != 0;
 #else
 #pragma message(__FILE__ ": warning : 'KmtAreInterruptsEnabled()' is UNIMPLEMENTED for this architecture")

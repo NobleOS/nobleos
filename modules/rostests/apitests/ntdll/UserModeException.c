@@ -227,13 +227,6 @@ void Test_SingleInstruction(
     _SEH2_END;
 
     Flags = TestEntry->Flags;
-#ifdef _M_IX86
-    if (Flags & FL_INVLS)
-    {
-        ExpectedStatus = STATUS_INVALID_LOCK_SEQUENCE;
-    }
-    else
-#endif
     if (((g_CpuVendor == CPU_VENDOR_INTEL) && !(Flags & FL_INTEL)) ||
         ((g_CpuVendor == CPU_VENDOR_AMD) && !(Flags & FL_AMD)) ||
         ((g_CpuVendor == CPU_VENDOR_CYRIX) && !(Flags & FL_CYRIX)) ||

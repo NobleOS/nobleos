@@ -747,9 +747,6 @@ static void Test_Access(void)
     Test_InfoClass_Access(ThreadBasePriority, NTDDI_WIN2K, NTDDI_WINXP, sizeof(ULONG), 0, 0);
     Test_InfoClass_Access(ThreadAffinityMask, NTDDI_WIN2K, NTDDI_WINXP, sizeof(ULONG_PTR), 0, 0);
     Test_InfoClass_Access(ThreadImpersonationToken, NTDDI_WIN2K, NTDDI_WINXP, sizeof(HANDLE), 0, 0);
-#ifdef _M_IX86
-    Test_InfoClass_Access(ThreadDescriptorTableEntry, NTDDI_WIN2K, MAXULONG, sizeof(THREAD_DESCRIPTOR_INFORMATION), THREAD_QUERY_INFORMATION, 0);
-#endif
     Test_InfoClass_Access(ThreadEnableAlignmentFaultFixup, NTDDI_WIN2K, NTDDI_WINXP, sizeof(BOOLEAN), THREAD_QUERY_INFORMATION, 0);
     Test_InfoClass_Access(ThreadEventPair_Reusable, NTDDI_WIN2K, NTDDI_WINXP, sizeof(BOOLEAN), THREAD_QUERY_INFORMATION, 0);
     Test_InfoClass_Access(ThreadQuerySetWin32StartAddress, NTDDI_WIN2K, MAXULONG, sizeof(ULONG_PTR), THREAD_QUERY_INFORMATION, 0);

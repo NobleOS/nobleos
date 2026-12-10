@@ -5,7 +5,7 @@
  * COPYRIGHT:   Copyright 2021 Timo Kreuzer <timo.kreuzer@reactos.org>
  */
 
-#if !defined(_CRTBLD) && !defined(_M_IX86)
+#if !defined(_CRTBLD)
 #define _CRTBLD // we don't want inline ceilf!
 #endif
 #include "math_helpers.h"
@@ -59,7 +59,6 @@ void Test_ceil(void)
     }
 }
 
-#ifndef _M_IX86
 static TESTENTRY_FLT s_ceilf_tests[] =
 {
     /* Special values */
@@ -102,12 +101,9 @@ void Test_ceilf(void)
         ok_eq_flt_exact("ceilf", s_ceilf_tests[i].x, z, s_ceilf_tests[i].result);
     }
 }
-#endif
 
 START_TEST(ceil)
 {
     Test_ceil();
-#ifndef _M_IX86
     Test_ceilf();
-#endif
 }

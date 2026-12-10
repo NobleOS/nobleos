@@ -51,9 +51,6 @@ void Test___argc(void)
 
     #undef __argc
     ok_ptr(&__argc, p);
-#ifdef _M_IX86
-    ok_ptr(__p___argc(), p);
-#endif
 }
 
 void Test___argv(void)
@@ -63,9 +60,6 @@ void Test___argv(void)
 
     #undef __argv
     ok_ptr(&__argv, p);
-#ifdef _M_IX86
-    ok_ptr(__p___argv(), p);
-#endif
 }
 
 void Test___badioinfo(void)
@@ -80,10 +74,6 @@ void Test___initenv(void)
     _CRTIMP extern char** __initenv;
     ok(__initenv != NULL, "__initenv is NULL\n");
     ok(*__initenv != NULL, "*__initenv is NULL\n");
-#ifdef _M_IX86
-    _CRTIMP char*** __p___initenv(void);
-    ok_ptr(__p___initenv(), &__initenv);
-#endif
 }
 
 void Test___lc_codepage(void)
@@ -129,25 +119,14 @@ void Test___mb_cur_max(void)
     ok_ptr(&__mb_cur_max, p);
 
     ok_int(___mb_cur_max_func(), 1);
-#ifdef _M_IX86
-    _CRTIMP int* __p___mb_cur_max(void);
-    ok_int(*__p___mb_cur_max(), 1);
-#endif
     __mb_cur_max++;
     if (s_osvi.dwMajorVersion >= 6)
     {
         ok_int(___mb_cur_max_func(), 1);
-#ifdef _M_IX86
-        ok_int(*__p___mb_cur_max(), 1);
-#endif
     }
     else
     {
         todo_ros ok_int(___mb_cur_max_func(), 2);
-#ifdef _M_IX86
-        todo_ros ok_ptr(__p___mb_cur_max(), p); // wine code handles it like on Vista+
-        todo_ros ok_int(*__p___mb_cur_max(), 2);
-#endif
     }
 
     __mb_cur_max--;
@@ -188,38 +167,20 @@ void Test___wargv(void)
     #undef __wargv
     _CRTIMP extern wchar_t ** __wargv;
     ok_ptr(&__wargv, p);
-#ifdef _M_IX86
-    ok_ptr(__p___wargv(), p);
-#endif
 }
 
 void Test___winitenv(void)
 {
     _CRTIMP extern wchar_t** __winitenv;
     ok(__winitenv == NULL, "__winitenv is not NULL\n");
-#ifdef _M_IX86
-    _CRTIMP wchar_t*** __p___winitenv(void);
-    ok_ptr(__p___winitenv(), &__winitenv);
-#endif
 }
 
 void Test__acmdln(void)
 {
     _CRTIMP extern char* _acmdln;
     ok(_acmdln != NULL, "__winitenv is NULL\n");
-#ifdef _M_IX86
-    _CRTIMP char** __p__acmdln(void);
-    ok_ptr(__p__acmdln(), &_acmdln);
-#endif
 }
 
-#ifdef _M_IX86
-void Test__adjust_fdiv(void)
-{
-    _CRTIMP extern int _adjust_fdiv;
-    ok_int(_adjust_fdiv, 0);
-}
-#endif
 
 void Test__aexit_rtn(void)
 {
@@ -245,9 +206,6 @@ void Test__commode(void)
     #undef _commode
     _CRTIMP extern int _commode;
     ok_ptr(&_commode, p);
-#ifdef _M_IX86
-    ok_ptr(__p__commode(), &_commode);
-#endif
 }
 
 void Test__ctype(void)
@@ -271,10 +229,6 @@ void Test__ctype(void)
     ok(__pctype_func() != _ctype, "__pctype_func() should not match _ctype\n");
     ok_int(__pctype_func()[0], _CONTROL);
     ok_int(__pctype_func()[1], _CONTROL);
-#ifdef _M_IX86
-    _CRTIMP const unsigned short** __cdecl __p__pctype(void);
-    ok_ptr(*__p__pctype(), __pctype_func());
-#endif
 }
 
 void Test__wctype(void)
@@ -289,10 +243,6 @@ void Test__wctype(void)
     ok(__pwctype_func() != _wctype, "__pwctype_func() == _wctype\n");
     ok_int(__pctype_func()[0], _CONTROL);
     ok_int(__pctype_func()[1], _CONTROL);
-#ifdef _M_IX86
-    _CRTIMP const unsigned short** __cdecl __p__pwctype(void);
-    ok_ptr(*__p__pwctype(), __pwctype_func());
-#endif
 }
 
 void Test__daylight(void)
@@ -304,10 +254,6 @@ void Test__daylight(void)
     _CRTIMP extern int _daylight;
     ok_ptr(&_daylight, p);
 
-#ifdef _M_IX86
-    _CRTIMP void* __p__daylight(void);
-    ok_ptr(__p__daylight(), &_daylight);
-#endif
     if (p__daylight != NULL)
     {
         ok_ptr(p__daylight(), &_daylight);
@@ -322,10 +268,6 @@ void Test__dstbias(void)
     #undef _dstbias
     _CRTIMP extern long _dstbias;
     ok_ptr(&_dstbias, p);
-#ifdef _M_IX86
-    _CRTIMP long* __cdecl __p__dstbias(void);
-    ok_ptr(__p__dstbias(), &_dstbias);
-#endif
     if (p__dstbias != NULL)
     {
         ok_ptr(p__dstbias(), &_dstbias);
@@ -340,9 +282,6 @@ void Test__environ(void)
     #undef _environ
     _CRTIMP extern char** _environ;
     ok_ptr(&_environ, p);
-#ifdef _M_IX86
-    ok_ptr(__p__environ(), &_environ);
-#endif
     if (p_get_environ != NULL)
     {
         char** result_environ;
@@ -356,10 +295,6 @@ void Test__fileinfo(void)
     _CRTIMP extern int _fileinfo;
     ok_int(_fileinfo, -1);
 
-#ifdef _M_IX86
-    _CRTIMP int* __p__fileinfo();
-    ok_ptr(__p__fileinfo(), &_fileinfo);
-#endif
 }
 
 void Test__fmode(void)
@@ -372,10 +307,6 @@ void Test__fmode(void)
     _CRTIMP extern int _fmode;
     ok_ptr(&_fmode, p);
 
-#ifdef _M_IX86
-    _CRTIMP int* __cdecl __p__fmode();
-    ok_ptr(__p__fmode(), p);
-#endif
 
     if (p_get_fmode != NULL)
     {
@@ -402,10 +333,6 @@ void Test__iob(void)
 
     ok_ptr(__iob_func(), &_iob);
 
-#ifdef _M_IX86
-    _CRTIMP int* __cdecl __p__iob();
-    ok_ptr(__p__iob(), p);
-#endif
 }
 
 void Test__mbcasemap(void)
@@ -416,10 +343,6 @@ void Test__mbcasemap(void)
     #undef _mbcasemap
     ok_ptr(_mbcasemap, p);
 
-#ifdef _M_IX86
-    _CRTIMP unsigned char* __cdecl __p__mbcasemap();
-    ok_ptr(__p__mbcasemap(), &_mbcasemap);
-#endif
 }
 
 void Test__mbctype(void)
@@ -430,10 +353,6 @@ void Test__mbctype(void)
     #undef _mbctype
     ok_ptr(&_mbctype, p);
 
-#ifdef _M_IX86
-    _CRTIMP unsigned char* __cdecl __p__mbctype();
-    todo_ros ok_ptr(__p__mbctype(), &_mbctype); // wine implements thiss like on Vista
-#endif
 }
 
 void Test__osplatform(void)
@@ -451,10 +370,6 @@ void Test__osver(void)
 {
     ok_int(_osver, s_osvi.dwBuildNumber);
 
-#ifdef _M_IX86
-    _CRTIMP int* __cdecl __p__osver();
-    ok_ptr(__p__osver(), &_osver);
-#endif
 }
 
 void Test__pgmptr(void)
@@ -465,9 +380,6 @@ void Test__pgmptr(void)
     #undef _pgmptr
     _CRTIMP extern char* _pgmptr;
     ok_ptr(&_pgmptr, p);
-#ifdef _M_IX86
-    ok_ptr(__p__pgmptr(), &_pgmptr);
-#endif
     if (p_get_pgmptr != NULL)
     {
         char *result_pgmptr;
@@ -506,10 +418,6 @@ void Test__timezone(void)
     _CRTIMP extern long _timezone;
     ok_ptr(&_timezone, p);
 
-#ifdef _M_IX86
-    _CRTIMP char** __p__timezone();
-    ok_ptr(__p__timezone(), &_timezone);
-#endif
 }
 
 void Test__tzname(void)
@@ -523,19 +431,11 @@ void Test__tzname(void)
     _CRTIMP extern char * _tzname[2];
     ok_ptr(_tzname, p);
 
-#ifdef _M_IX86
-    _CRTIMP char** __p__tzname();
-    ok_ptr(__p__tzname(), &_tzname);
-#endif
 }
 
 void Test__wcmdln(void)
 {
     _CRTIMP extern wchar_t* _wcmdln;
-#ifdef _M_IX86
-    _CRTIMP wchar_t** __p__wcmdln(void);
-    ok_ptr(__p__wcmdln(), &_wcmdln);
-#endif
 }
 
 void Test__wenviron(void)
@@ -546,9 +446,6 @@ void Test__wenviron(void)
     #undef _wenviron
     _CRTIMP extern wchar_t** _wenviron;
     ok_ptr(&_wenviron, p);
-#ifdef _M_IX86
-    ok_ptr(__p__wenviron(), &_wenviron);
-#endif
 
 #if 0 // FIXME: This returns an error / NULL on Windows 10
     if (p_get_wenviron != NULL)
@@ -563,10 +460,6 @@ void Test__wenviron(void)
 void Test__winmajor(void)
 {
     ok_int(_winmajor, s_osvi.dwMajorVersion);
-#ifdef _M_IX86
-    _CRTIMP unsigned int* __cdecl __p__winmajor();
-    ok_ptr(__p__winmajor(), &_winmajor);
-#endif
     if (p_get_winmajor != NULL)
     {
         unsigned int result_winmajor;
@@ -578,10 +471,6 @@ void Test__winmajor(void)
 void Test__winminor(void)
 {
     ok_int(_winminor, s_osvi.dwMinorVersion);
-#ifdef _M_IX86
-    _CRTIMP unsigned int* __cdecl __p__winminor();
-    ok_ptr(__p__winminor(), &_winminor);
-#endif
     if (p_get_winminor != NULL)
     {
         unsigned int result_winminor;
@@ -593,10 +482,6 @@ void Test__winminor(void)
 void Test__winver(void)
 {
     ok_int(_winver, (s_osvi.dwMajorVersion << 8) | s_osvi.dwMinorVersion);
-#ifdef _M_IX86
-    _CRTIMP unsigned int* __cdecl __p__winver();
-    ok_ptr(__p__winver(), &_winver);
-#endif
     if (p_get_winver != NULL)
     {
         unsigned int result_winver;
@@ -613,10 +498,6 @@ void Test__wpgmptr(void)
     #undef _wpgmptr
     ok_ptr(_wpgmptr, p);
 
-#ifdef _M_IX86
-    _CRTIMP wchar_t ** __cdecl __p__wpgmptr();
-    ok_ptr(__p__wpgmptr(), &_wpgmptr);
-#endif
 
 #if 0 // FIXME: This returns an error on Windows 10
     if (p_get_wpgmptr != NULL)
@@ -681,9 +562,6 @@ START_TEST(crtdata)
     Test___wargv();
     Test___winitenv();
     Test__acmdln();
-#ifdef _M_IX86
-    Test__adjust_fdiv();
-#endif
     Test__aexit_rtn();
     Test__commode();
     Test__ctype();

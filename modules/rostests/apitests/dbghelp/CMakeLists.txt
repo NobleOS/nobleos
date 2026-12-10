@@ -3,7 +3,6 @@ add_definitions(-DWINETEST_USE_DBGSTR_LONGLONG)
 
 list(APPEND SOURCE
     pdb.c
-    rsym.c
     data.c
     testlist.c)
 

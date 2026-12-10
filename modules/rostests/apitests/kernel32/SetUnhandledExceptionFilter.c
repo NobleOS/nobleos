@@ -54,9 +54,7 @@ static LONG WINAPI ExceptionFilterSSESupport(LPEXCEPTION_POINTERS exp)
 
     ok((ctx->ContextFlags & CONTEXT_CONTROL) == CONTEXT_CONTROL, "Context does not contain control register.\n");
 
-#ifdef _M_IX86
-    ctx->Eip += 3;
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     ctx->Rip += 3;
 #else
 #error Architecture not handled
@@ -91,9 +89,7 @@ static LONG WINAPI ExceptionFilterSSEException(LPEXCEPTION_POINTERS exp)
 
     ExceptionCaught = TRUE;
 
-#ifdef _M_IX86
-    ctx->Eip += 3;
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     ctx->Rip += 3;
 #else
 #error Architecture not handled

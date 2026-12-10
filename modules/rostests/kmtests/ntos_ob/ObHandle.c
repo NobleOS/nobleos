@@ -63,13 +63,8 @@ TestDuplicate(
 
     if (GetNTVersion() >= _WIN32_WINNT_WIN8)
     {
-#ifdef _M_IX86
-        PtrCnt1 = 65UL;
-        PtrCnt2 = 31UL;
-#else
         PtrCnt1 = 65537UL;
         PtrCnt2 = 32767UL;
-#endif
     }
 
     else
@@ -183,11 +178,7 @@ START_TEST(ObHandle)
     {
         ok(IsUserHandle(UserDirectoryHandle), "User handle = %p\n", UserDirectoryHandle);
         if (GetNTVersion() >= _WIN32_WINNT_WIN8)
-#ifdef _M_IX86
-            CheckObject(UserDirectoryHandle, 33UL, 1UL, 0UL, DIRECTORY_ALL_ACCESS);
-#else
             CheckObject(UserDirectoryHandle, 32769UL, 1UL, 0UL, DIRECTORY_ALL_ACCESS);
-#endif
         else
             CheckObject(UserDirectoryHandle, 2UL, 1UL, 0UL, DIRECTORY_ALL_ACCESS);
 
@@ -210,11 +201,7 @@ START_TEST(ObHandle)
     {
         ok(IsKernelHandle(KernelDirectoryHandle), "Kernel handle = %p\n", KernelDirectoryHandle);
         if (GetNTVersion() >= _WIN32_WINNT_WIN8)
-#ifdef _M_IX86
-            CheckObject(KernelDirectoryHandle, 33UL, 1UL, 0UL, DIRECTORY_ALL_ACCESS);
-#else
             CheckObject(KernelDirectoryHandle, 32769UL, 1UL, 0UL, DIRECTORY_ALL_ACCESS);
-#endif
         else
             CheckObject(KernelDirectoryHandle, 2UL, 1UL, 0UL, DIRECTORY_ALL_ACCESS);
 
@@ -223,11 +210,7 @@ START_TEST(ObHandle)
         Status = ObCloseHandle(KernelDirectoryHandle, UserMode);
         ok_eq_hex(Status, STATUS_INVALID_HANDLE);
         if (GetNTVersion() >= _WIN32_WINNT_WIN8)
-#ifdef _M_IX86
-            CheckObject(KernelDirectoryHandle, 17UL, 1UL, 0UL, DIRECTORY_ALL_ACCESS);
-#else
             CheckObject(KernelDirectoryHandle, 32753UL, 1UL, 0UL, DIRECTORY_ALL_ACCESS);
-#endif
         else
             CheckObject(KernelDirectoryHandle, 2UL, 1UL, 0UL, DIRECTORY_ALL_ACCESS);
 

@@ -54,9 +54,6 @@ START_TEST(ExSequencedList)
     KIRQL Irql;
 
     KeInitializeSpinLock(&SpinLock);
-#ifdef _M_IX86
-    pSpinLock = NULL;
-#endif
 
     /* make sure stuff is as un-aligned as possible ;) */
     Buffer = ExAllocatePoolWithTag(NonPagedPool, sizeof *ListHead + EntriesSize + 1, 'TLqS');

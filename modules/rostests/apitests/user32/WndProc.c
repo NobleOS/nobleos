@@ -51,15 +51,6 @@ static LRESULT WINAPI redraw_window_procA(
             asm ("movl $0, %eax\n\t"
                  "leave\n\t"
                  "ret");
-#elif defined(_M_IX86)
-//#ifdef _MSC_VER
-            trace("Executing MSVC x86 stack corruption code\n");
-            __asm
-              {
-                 mov eax, 0
-                 leave
-                 ret
-              }
 #else
             ok(FALSE, "FIXME: stack corruption code is unimplemented\n");
 #endif

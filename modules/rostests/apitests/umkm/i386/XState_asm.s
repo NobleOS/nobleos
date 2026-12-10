@@ -7,18 +7,7 @@
 
 #include <asm.inc>
 
-#ifdef _M_IX86
-#define rcx ecx
-#define get_SSE_state @get_SSE_state@4
-#define set_SSE_state @set_SSE_state@4
-#define get_AVX_state @get_AVX_state@4
-#define set_AVX_state @set_AVX_state@4
-#define get_AVX512_state @get_AVX512_state@4
-#define set_AVX512_state @set_AVX512_state@4
-.code
-#else
 .code64
-#endif
 
 // void __fastcall get_SSE_state(__m128i data[16]);
 PUBLIC get_SSE_state
@@ -31,7 +20,6 @@ get_SSE_state:
     movaps [rcx + 5 * 16], xmm5
     movaps [rcx + 6 * 16], xmm6
     movaps [rcx + 7 * 16], xmm7
-#ifndef _M_IX86
     movaps [rcx + 8 * 16], xmm8
     movaps [rcx + 9 * 16], xmm9
     movaps [rcx + 10 * 16], xmm10
@@ -40,7 +28,6 @@ get_SSE_state:
     movaps [rcx + 13 * 16], xmm13
     movaps [rcx + 14 * 16], xmm14
     movaps [rcx + 15 * 16], xmm15
-#endif
     ret
 
 // void __fastcall set_SSE_state(__m128i data[16]);
@@ -54,7 +41,6 @@ set_SSE_state:
     movaps xmm5, [rcx + 5 * 16]
     movaps xmm6, [rcx + 6 * 16]
     movaps xmm7, [rcx + 7 * 16]
-#ifndef _M_IX86
     movaps xmm8, [rcx + 8 * 16]
     movaps xmm9, [rcx + 9 * 16]
     movaps xmm10, [rcx + 10 * 16]
@@ -63,7 +49,6 @@ set_SSE_state:
     movaps xmm13, [rcx + 13 * 16]
     movaps xmm14, [rcx + 14 * 16]
     movaps xmm15, [rcx + 15 * 16]
-#endif
     ret
 
 
@@ -78,7 +63,6 @@ get_AVX_state:
     vmovaps [rcx + 5 * 32], ymm5
     vmovaps [rcx + 6 * 32], ymm6
     vmovaps [rcx + 7 * 32], ymm7
-#ifndef _M_IX86
     vmovaps [rcx + 8 * 32], ymm8
     vmovaps [rcx + 9 * 32], ymm9
     vmovaps [rcx + 10 * 32], ymm10
@@ -87,7 +71,6 @@ get_AVX_state:
     vmovaps [rcx + 13 * 32], ymm13
     vmovaps [rcx + 14 * 32], ymm14
     vmovaps [rcx + 15 * 32], ymm15
-#endif
     ret
 
 // void __fastcall set_AVX_state(__m256i data[16]);
@@ -101,7 +84,6 @@ set_AVX_state:
     vmovaps ymm5, [rcx + 5 * 32]
     vmovaps ymm6, [rcx + 6 * 32]
     vmovaps ymm7, [rcx + 7 * 32]
-#ifndef _M_IX86
     vmovaps ymm8, [rcx + 8 * 32]
     vmovaps ymm9, [rcx + 9 * 32]
     vmovaps ymm10, [rcx + 10 * 32]
@@ -110,7 +92,6 @@ set_AVX_state:
     vmovaps ymm13, [rcx + 13 * 32]
     vmovaps ymm14, [rcx + 14 * 32]
     vmovaps ymm15, [rcx + 15 * 32]
-#endif
     ret
 
 
@@ -125,7 +106,6 @@ get_AVX512_state:
     vmovaps [rcx + 5 * 64], zmm5
     vmovaps [rcx + 6 * 64], zmm6
     vmovaps [rcx + 7 * 64], zmm7
-#ifndef _M_IX86
     vmovaps [rcx + 8 * 64], zmm8
     vmovaps [rcx + 9 * 64], zmm9
     vmovaps [rcx + 10 * 64], zmm10
@@ -150,7 +130,6 @@ get_AVX512_state:
     vmovaps [rcx + 29 * 64], zmm29
     vmovaps [rcx + 30 * 64], zmm30
     vmovaps [rcx + 31 * 64], zmm31
-#endif
     ret
 
 // void __fastcall set_AVX512_state(const M512U64 data[16]);
@@ -164,7 +143,6 @@ set_AVX512_state:
     vmovaps zmm5, [rcx + 5 * 64]
     vmovaps zmm6, [rcx + 6 * 64]
     vmovaps zmm7, [rcx + 7 * 64]
-#ifndef _M_IX86
     vmovaps zmm8, [rcx + 8 * 64]
     vmovaps zmm9, [rcx + 9 * 64]
     vmovaps zmm10, [rcx + 10 * 64]
@@ -189,7 +167,6 @@ set_AVX512_state:
     vmovaps zmm29, [rcx + 29 * 64]
     vmovaps zmm30, [rcx + 30 * 64]
     vmovaps zmm31, [rcx + 31 * 64]
-#endif
     ret
 
 END
