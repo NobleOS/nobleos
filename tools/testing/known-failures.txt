@@ -265,7 +265,6 @@ kmtest:ZwAllocateVirtualMemory
 kmtest:ZwCreateSection
 kmtest:ZwMapViewOfSection
 mlang:mlang
-mpr:mpr
 mscoree:metahost
 mscoree:mscoree
 msctf:inputprocessor
@@ -307,7 +306,6 @@ ntdll:NtUnloadDriver
 ntdll:NtWriteFile
 ntdll:RtlCaptureContext
 ntdll:RtlCriticalSection
-ntdll:RtlDebugInformation
 ntdll:RtlDosApplyFileIsolationRedirection_Ustr
 ntdll:RtlDosSearchPath_Ustr
 ntdll:RtlFls
@@ -335,7 +333,6 @@ odbccp32:misc
 ole32:clipboard
 ole32:initializespy
 ole32:storage32
-oleacc:main
 oleaut32:olefont
 oleaut32:typelib
 oleaut32:vartest
@@ -387,9 +384,7 @@ shell32:SHGetAttributesFromDataObject
 shell32:ShellHook
 shell32:ShellState
 shell32:appbar
-shell32:autocomplete
 shell32:menu
-shell32:progman_dde
 shell32:shelldispatch
 shell32:shelllink
 shell32:shellole
@@ -440,7 +435,6 @@ user32:clipboard
 user32:combo
 user32:cursoricon
 user32:dce
-user32:dde
 user32:desktop
 user32:edit
 user32:listbox
@@ -494,7 +488,6 @@ winmm:mcicda
 winmm:midi
 winmm:mmio
 winmm:wave
-winspool:GetPrinterData
 wintrust:crypt
 wlanapi:wlanapi
 wldap32:parse
@@ -512,6 +505,9 @@ regedit:regedit
 
 # reason: intermittent (run 48377139793)
 shell32:SHChangeNotify
+
+# reason: intermittent: waits time out on the slow emulated CPU of hosted runners (STATUS_TIMEOUT from KeWaitForMultipleObjects)
+kmtest:KeEvent
 
 # reason: order-dependent: fails when its shard runs it without the modules that precede it in a full run (report 25)
 user32:AttachThreadInput
