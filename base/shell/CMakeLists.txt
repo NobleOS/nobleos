@@ -1,5 +1,5 @@
 
 add_subdirectory(cmd)
-add_subdirectory(explorer)
-add_subdirectory(filebrowser)
-add_subdirectory(rshell)
+nobleos_desktop_subdirectory(explorer)
+nobleos_desktop_subdirectory(filebrowser)
+nobleos_desktop_subdirectory(rshell)
