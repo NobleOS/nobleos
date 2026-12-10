@@ -1332,7 +1332,7 @@ ProcessKeyEvent(WORD wVk, WORD wScanCode, DWORD dwFlags, BOOL bInjected, DWORD d
             if (bWasSimpleDown)
                 Msg.lParam |= KF_REPEAT << 16;
             if (!bIsDown)
-                Msg.lParam |= KF_UP << 16;
+                Msg.lParam |= (ULONG_PTR)KF_UP << 16;
             /* FIXME: Set KF_DLGMODE and KF_MENUMODE when needed */
             if (pFocusQueue->QF_flags & QF_DIALOGACTIVE)
                 Msg.lParam |= KF_DLGMODE << 16;
