@@ -331,18 +331,47 @@ HvpCreateHiveFreeCellList(
         FreeOffset = sizeof(HBIN);
         while (FreeOffset < Bin->Size)
         {
+            LONG CellSize;
+
             FreeBlock = (PHCELL)((ULONG_PTR)Bin + FreeOffset);
-            if (FreeBlock->Size > 0)
+            CellSize = FreeBlock->Size;
+
+            /*
+             * A zero-sized cell makes no progress and would loop forever,
+             * and a cell that claims to be larger than the bin is corrupt.
+             * Reject both instead of walking outside the bin.
+             */
+            if (CellSize == 0)
             {
+                DPRINT1("Zero-sized cell at bin offset 0x%lx\n", (unsigned long)FreeOffset);
+                return STATUS_REGISTRY_CORRUPT;
+            }
+
+            if (CellSize > 0)
+            {
+                if ((ULONG)CellSize > Bin->Size - FreeOffset)
+                {
+                    DPRINT1("Cell at bin offset 0x%lx overruns the bin\n", (unsigned long)FreeOffset);
+                    return STATUS_REGISTRY_CORRUPT;
+                }
+
                 Status = HvpAddFree(Hive, FreeBlock, Bin->FileOffset + FreeOffset);
                 if (!NT_SUCCESS(Status))
                     return Status;
 
-                FreeOffset += FreeBlock->Size;
+                FreeOffset += (ULONG)CellSize;
             }
             else
             {
-                FreeOffset -= FreeBlock->Size;
+                ULONG FreeSize = (ULONG)(-(LONGLONG)CellSize);
+
+                if (FreeSize > Bin->Size - FreeOffset)
+                {
+                    DPRINT1("Free cell at bin offset 0x%lx overruns the bin\n", (unsigned long)FreeOffset);
+                    return STATUS_REGISTRY_CORRUPT;
+                }
+
+                FreeOffset += FreeSize;
             }
         }
 
