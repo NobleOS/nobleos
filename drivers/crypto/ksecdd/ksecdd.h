@@ -35,7 +35,7 @@ typedef struct _KSEC_CONNECTION_INFO
     ULONG Flags;
 } KSEC_CONNECTION_INFO;
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 typedef struct _KSEC_MACHINE_SPECIFIC_COUNTERS
 {
     ULONG64 Tsc;

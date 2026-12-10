@@ -1,7 +1,6 @@
 #define NATIVE 0
 
 #if NATIVE
-#define _X86_
 #include "ntndk.h"
 #else
 #include "stdio.h"

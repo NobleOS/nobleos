@@ -19,21 +19,11 @@ VOID NTAPI RtlpBreakWithStatusInstruction(VOID);
 //
 // Apply the KIPCR WDK workaround for x86 and AMD64
 //
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 #define KPCR KIPCR
 #endif
 
-#if defined(_M_IX86)
-
-#define KPCR_SELF_PCR_OFFSET           FIELD_OFFSET(KPCR, SelfPcr)
-#define KPCR_CURRENT_PRCB_OFFSET       FIELD_OFFSET(KPCR, Prcb)
-#define KPCR_CONTAINED_PRCB_OFFSET     FIELD_OFFSET(KPCR, PrcbData)
-#define KPCR_INITIAL_STACK_OFFSET      0
-#define KPCR_STACK_LIMIT_OFFSET        0
-#define KPRCB_PCR_PAGE_OFFSET          0
-#define CBSTACK_FRAME_POINTER          Ebp
-
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
 
 #define KPCR_SELF_PCR_OFFSET           FIELD_OFFSET(KPCR, Self)
 #define KPCR_CURRENT_PRCB_OFFSET       FIELD_OFFSET(KPCR, CurrentPrcb)
@@ -639,21 +629,7 @@ KDDEBUGGER_DATA64 KdDebuggerDataBlock =
     KPCR_STACK_LIMIT_OFFSET,
     KPRCB_PCR_PAGE_OFFSET,
     FIELD_OFFSET(KPRCB, ProcessorState.SpecialRegisters),
-#if defined(_M_IX86)
-    //
-    // x86 GDT/LDT/TSS constants
-    //
-    KGDT_R0_CODE,
-    KGDT_R0_DATA,
-    KGDT_R0_PCR,
-    KGDT_R3_CODE,
-    KGDT_R3_DATA,
-    KGDT_R3_TEB,
-    KGDT_LDT,
-    KGDT_TSS,
-    0,
-    0,
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     //
     // AMD64 GDT/LDT/TSS constants
     //

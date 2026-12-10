@@ -18,12 +18,7 @@
 #define MINIMUM_PAGEFILE_SIZE       (256ULL * PAGE_SIZE)
 
 /* Maximum pagefile sizes for different architectures */
-#if defined(_M_IX86) && !defined(_X86PAE_)
-/* Around 4 GB */
-    #define MAXIMUM_PAGEFILE_SIZE   ((1ULL * 1024 * 1024 - 1) * PAGE_SIZE)
-                                 // PAGE_ROUND_DOWN(4ULL * GIGABYTE - 1)
-/* PAE uses the same size as x64 */
-#elif (defined(_M_IX86) && defined(_X86PAE_)) || defined (_M_AMD64) || defined(_M_ARM64)
+#if defined(_M_AMD64) || defined(_M_ARM64)
 /* Around 16 TB */
     #if (NTDDI_VERSION >= NTDDI_WIN10)
     #define MAXIMUM_PAGEFILE_SIZE   ((4ULL * 1024 * 1024 * 1024 - 2) * PAGE_SIZE)

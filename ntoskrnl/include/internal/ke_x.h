@@ -1668,7 +1668,7 @@ KiReleaseNmiListLock(IN KIRQL OldIrql)
     KeReleaseSpinLock(&KiNmiCallbackListLock, OldIrql);
 }
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 FORCEINLINE
 VOID
 KiCpuId(
@@ -1687,7 +1687,7 @@ KiCpuIdEx(
 {
     __cpuidex((INT*)CpuInfo->AsUINT32, Function, SubFunction);
 }
-#endif /* _M_IX86 || _M_AMD64 */
+#endif /* _M_AMD64 */
 
 FORCEINLINE
 ULONG64

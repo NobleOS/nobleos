@@ -67,23 +67,6 @@ RtlAppendUnicodeToString(
     PWCHAR tmp;
     USHORT i;
 
-#ifdef _X86_
-
-    __asm push  ebx
-    __asm push  esi
-    __asm xor   ebx,ebx
-    __asm mov   esi,Str2
-Scan_1:
-    __asm cmp   [word ptr esi+ebx],0
-    __asm je    EO_Scan
-    __asm add   ebx,2
-    __asm jmp   Scan_1
-EO_Scan:
-    __asm mov   i,bx
-    __asm pop   esi
-    __asm pop   ebx
-
-#else   // NO X86 optimization, use generic C/C++
 
     i=0;
     while(Str2[i]) {
@@ -91,7 +74,6 @@ EO_Scan:
     }
     i *= sizeof(WCHAR);
 
-#endif // _X86_
 
     tmp = Str1->Buffer;
     ASSERT(Str1->MaximumLength);
@@ -128,23 +110,6 @@ MyInitUnicodeString(
 
     USHORT i;
 
-#ifdef _X86_
-
-    __asm push  ebx
-    __asm push  esi
-    __asm xor   ebx,ebx
-    __asm mov   esi,Str2
-Scan_1:
-    __asm cmp   [word ptr esi+ebx],0
-    __asm je    EO_Scan
-    __asm add   ebx,2
-    __asm jmp   Scan_1
-EO_Scan:
-    __asm mov   i,bx
-    __asm pop   esi
-    __asm pop   ebx
-
-#else   // NO X86 optimization, use generic C/C++
 
     i=0;
     while(Str2[i]) {
@@ -152,7 +117,6 @@ EO_Scan:
     }
     i *= sizeof(WCHAR);
 
-#endif // _X86_
 
     Str1->MaximumLength = STRING_BUFFER_ALIGN((Str1->Length = i) + sizeof(WCHAR));
     Str1->Buffer = (PWCHAR)MyAllocatePool__(NonPagedPool, Str1->MaximumLength);

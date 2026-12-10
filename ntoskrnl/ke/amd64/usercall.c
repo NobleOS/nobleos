@@ -213,12 +213,7 @@ KiSetupUserCalloutFrame(
     _In_ PVOID Buffer,
     _In_ ULONG BufferLength)
 {
-#ifdef _M_IX86
-    CalloutFrame->Reserved = 0;
-    CalloutFrame->ApiNumber = ApiNumber;
-    CalloutFrame->Buffer = (ULONG_PTR)NewStack;
-    CalloutFrame->Length = ArgumentLength;
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     UserCalloutFrame->Buffer = (PVOID)(UserCalloutFrame + 1);
     UserCalloutFrame->Length = BufferLength;
     UserCalloutFrame->ApiNumber = ApiNumber;
@@ -243,9 +238,6 @@ KeUserModeCallback(
     PUCALLOUT_FRAME CalloutFrame;
     PULONG_PTR UserStackPointer;
     NTSTATUS CallbackStatus;
-#ifdef _M_IX86
-    PEXCEPTION_REGISTRATION_RECORD ExceptionList;
-#endif // _M_IX86
     PTEB Teb;
     ULONG GdiBatchCount = 0;
     ASSERT(KeGetCurrentThread()->ApcState.KernelApcInProgress == FALSE);
@@ -284,19 +276,12 @@ KeUserModeCallback(
 
         /* Save the exception list */
         Teb = KeGetCurrentThread()->Teb;
-#ifdef _M_IX86
-        ExceptionList = Teb->NtTib.ExceptionList;
-#endif // _M_IX86
 
         /* Jump to user mode */
         *UserStackPointer = (ULONG_PTR)CalloutFrame;
         CallbackStatus = KiCallUserMode(Result, ResultLength);
         if (CallbackStatus != STATUS_CALLBACK_POP_STACK)
         {
-#ifdef _M_IX86
-            /* Only restore the exception list if we didn't crash in ring 3 */
-            Teb->NtTib.ExceptionList = ExceptionList;
-#endif // _M_IX86
         }
         else
         {

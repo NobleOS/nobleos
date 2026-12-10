@@ -157,29 +157,7 @@ public:
     }
 };
 
-#if defined(_M_IX86)
-
-#pragma pack(push,1)
-struct thunkCode
-{
-    DWORD  m_mov; /* mov dword ptr [esp+4], m_this */
-    DWORD  m_this;
-    BYTE   m_jmp; /* jmp relproc */
-    DWORD  m_relproc;
-
-    void
-    Init(WNDPROC proc, void *pThis)
-    {
-        m_mov = 0x042444C7;
-        m_this = PtrToUlong(pThis);
-        m_jmp = 0xe9;
-        m_relproc = DWORD(reinterpret_cast<char*>(proc) - (reinterpret_cast<char*>(this) + sizeof(thunkCode)));
-        FlushInstructionCache(GetCurrentProcess(), this, sizeof(thunkCode));
-    }
-};
-#pragma pack(pop)
-
-#elif defined(_AMD64_)
+#if defined(_AMD64_)
 
 #pragma pack(push,1)
 struct thunkCode

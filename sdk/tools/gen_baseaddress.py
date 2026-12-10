@@ -184,7 +184,6 @@ EXCLUDE = (
     'kbdne.dll',
     'kbdnec.dll',
     'kbdnec95.dll',
-    'kbdnecat.dll',
     'kbdnecnt.dll',
     'kbdno.dll',
     'kbdpl.dll',

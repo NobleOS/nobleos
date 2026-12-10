@@ -55,7 +55,7 @@ NTAPI
 KsecReadMachineSpecificCounters(
     _Out_ PKSEC_MACHINE_SPECIFIC_COUNTERS MachineSpecificCounters)
 {
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     /* Check if RDTSC is available */
     if (ExIsProcessorFeaturePresent(PF_RDTSC_INSTRUCTION_AVAILABLE))
     {

@@ -436,7 +436,7 @@ RtlAssert(
 //
 
 // begin_winnt begin_ntndis
-#if defined(_M_IX86) || defined(_M_MRX000) || defined(_M_ALPHA)
+#if defined(_M_MRX000) || defined(_M_ALPHA)
 
 #if defined(_M_MRX000)
 NTSYSAPI

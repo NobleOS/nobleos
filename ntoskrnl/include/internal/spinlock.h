@@ -6,11 +6,6 @@
 * PROGRAMMERS:     Alex Ionescu (alex.ionescu@reactos.org)
 */
 
-#if defined(_M_IX86)
-VOID
-NTAPI
-Kii386SpinOnSpinLock(PKSPIN_LOCK SpinLock, ULONG Flags);
-#endif
 
 //
 // Spinlock Acquisition at IRQL >= DISPATCH_LEVEL
@@ -39,17 +34,12 @@ KxAcquireSpinLock(
     /* Try to acquire the lock */
     while (InterlockedBitTestAndSet((PLONG)SpinLock, 0))
     {
-#if defined(_M_IX86) && DBG
-        /* On x86 debug builds, we use a much slower but useful routine */
-        Kii386SpinOnSpinLock(SpinLock, 5);
-#else
         /* It's locked... spin until it's unlocked */
         while (*(volatile KSPIN_LOCK *)SpinLock & 1)
         {
                 /* Yield and keep looping */
                 YieldProcessor();
         }
-#endif
     }
 #endif
 

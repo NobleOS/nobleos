@@ -170,9 +170,6 @@ acpi_system_restore_state(
 		/* TBD: call arch dependant reinitialization of the
 		 * interrupts.
 		 */
-#ifdef _X86_
-		//init_8259A(0);
-#endif
 		/* wait for power to come back */
 		KeStallExecutionProcessor(100);
 

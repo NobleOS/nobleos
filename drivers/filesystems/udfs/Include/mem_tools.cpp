@@ -6,24 +6,12 @@
 
 #ifdef MY_USE_INTERNAL_MEMMANAGER
 
-#ifdef _X86_
-
-__inline VOID DbgTouch(IN PVOID addr)
-{
-    __asm {
-        mov  eax,addr
-        mov  al,[byte ptr eax]
-    }
-}
-
-#else   // NO X86 optimization , use generic C/C++
 
 __inline VOID DbgTouch(IN PVOID addr)
 {
     UCHAR a = ((PUCHAR)addr)[0];
 }
 
-#endif // _X86_
 
 //MEM_ALLOC_DESC Allocs[MY_HEAP_MAX_BLOCKS];
 

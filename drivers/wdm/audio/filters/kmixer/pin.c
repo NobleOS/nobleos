@@ -300,9 +300,6 @@ PerformQualityConversion(
           {
               Sample = Buffer[Index];
               Sample *= 2;
-#ifdef _X86_
-              Sample = _byteswap_ushort(Sample);
-#endif
               BufferOut[Index] = Sample;
           }
           *Result = BufferOut;
@@ -319,9 +316,6 @@ PerformQualityConversion(
           {
               Sample = Buffer[Index];
               Sample *= 16777216;
-#ifdef _X86_
-              Sample = _byteswap_ulong(Sample);
-#endif
               BufferOut[Index] = Sample;
           }
           *Result = BufferOut;
@@ -339,9 +333,6 @@ PerformQualityConversion(
           {
               Sample = BufferIn[Index];
               Sample *= 65536;
-#ifdef _X86_
-              Sample = _byteswap_ulong(Sample);
-#endif
               BufferOut[Index] = Sample;
           }
           *Result = BufferOut;
@@ -359,9 +350,6 @@ PerformQualityConversion(
           for(Index = 0; Index < Samples; Index++)
           {
               Sample = BufferIn[Index];
-#ifdef _X86_
-              Sample = _byteswap_ushort(Sample);
-#endif
               Sample /= 256;
               BufferOut[Index] = (Sample & 0xFF);
           }
@@ -379,9 +367,6 @@ PerformQualityConversion(
           for(Index = 0; Index < Samples; Index++)
           {
               Sample = BufferIn[Index];
-#ifdef _X86_
-              Sample = _byteswap_ulong(Sample);
-#endif
               Sample /= 16777216;
               BufferOut[Index] = (Sample & 0xFF);
           }
@@ -399,9 +384,6 @@ PerformQualityConversion(
           for(Index = 0; Index < Samples; Index++)
           {
               Sample = BufferIn[Index];
-#ifdef _X86_
-              Sample = _byteswap_ulong(Sample);
-#endif
               Sample /= 65536;
               BufferOut[Index] = (Sample & 0xFFFF);
           }

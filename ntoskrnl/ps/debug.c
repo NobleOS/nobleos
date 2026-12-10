@@ -59,43 +59,7 @@ PspDumpThreads(BOOLEAN IncludeSystem)
                    Thread->Tcb.State == Standby ||
                    Thread->Tcb.State == Waiting)
                 {
-#ifdef _M_IX86
-                    ULONG i = 0;
-                    PULONG Esp = (PULONG)Thread->Tcb.KernelStack;
-                    PULONG Ebp = (PULONG)Esp[4];
-
-                    /* Print EBP */
-                    DbgPrint("Ebp %p\n", Ebp);
-
-                    /* Walk it */
-                    while(Ebp != 0 && Ebp >= (PULONG)Thread->Tcb.StackLimit)
-                    {
-                        ULONG EbpContent[2];
-                        ULONG MemoryCopied;
-                        NTSTATUS Status;
-
-                        /* Get stack frame content */
-                        Status = KdpCopyMemoryChunks((ULONG64)(ULONG_PTR)Ebp,
-                                                     EbpContent,
-                                                     sizeof(EbpContent),
-                                                     sizeof(EbpContent),
-                                                     MMDBG_COPY_UNSAFE,
-                                                     &MemoryCopied);
-                        if (!NT_SUCCESS(Status) || (MemoryCopied < sizeof(EbpContent)))
-                        {
-                            break;
-                        }
-
-                        DbgPrint("%.8X %.8X%s", EbpContent[0], EbpContent[1], (i % 8) == 7 ? "\n" : "  ");
-                        Ebp = (PULONG)EbpContent[0];
-                        i++;
-                    }
-
-                    /* Print a new line if there's nothing */
-                    if((i % 8) != 0) DbgPrint("\n");
-#else
                     DbgPrint("FIXME: Backtrace skipped on non-x86\n");
-#endif
                 }
 
                 /* Move to the next Thread */
@@ -133,15 +97,6 @@ PsGetContextThread(IN PETHREAD Thread,
         /* Read the flags */
         Flags = ProbeForReadUlong(&ThreadContext->ContextFlags);
 
-#ifdef _M_IX86
-        /* Check if the caller wanted extended registers */
-        if ((Flags & CONTEXT_EXTENDED_REGISTERS) !=
-            CONTEXT_EXTENDED_REGISTERS)
-        {
-            /* Cut them out of the size */
-            Size = FIELD_OFFSET(CONTEXT, ExtendedRegisters);
-        }
-#endif
 
         /* Check if we came from user mode */
         if (PreviousMode != KernelMode)
@@ -255,15 +210,6 @@ PsSetContextThread(IN PETHREAD Thread,
         /* Read the flags */
         Flags = ProbeForReadUlong(&ThreadContext->ContextFlags);
 
-#ifdef _M_IX86
-        /* Check if the caller wanted extended registers */
-        if ((Flags & CONTEXT_EXTENDED_REGISTERS) !=
-            CONTEXT_EXTENDED_REGISTERS)
-        {
-            /* Cut them out of the size */
-            Size = FIELD_OFFSET(CONTEXT, ExtendedRegisters);
-        }
-#endif
 
         /* Check if we came from user mode */
         if (PreviousMode != KernelMode)

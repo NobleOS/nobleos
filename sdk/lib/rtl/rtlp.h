@@ -50,17 +50,6 @@ NTAPI
 RtlpGetStackLimits(PULONG_PTR LowLimit,
                    PULONG_PTR HighLimit);
 
-#ifdef _M_IX86
-
-PEXCEPTION_REGISTRATION_RECORD
-NTAPI
-RtlpGetExceptionList(VOID);
-
-VOID
-NTAPI
-RtlpSetExceptionList(PEXCEPTION_REGISTRATION_RECORD NewExceptionList);
-
-#endif /* _M_IX86 */
 
 /* For heap.c */
 VOID
@@ -82,12 +71,6 @@ RtlCallVectoredContinueHandlers(
     IN PCONTEXT Context
 );
 
-#ifdef _M_IX86
-typedef struct _DISPATCHER_CONTEXT
-{
-    PEXCEPTION_REGISTRATION_RECORD RegistrationPointer;
-} DISPATCHER_CONTEXT, *PDISPATCHER_CONTEXT;
-#endif
 
 #endif /* !_BLDR_ */
 
@@ -176,23 +159,6 @@ RtlpClearInDbgPrint(
 
 /* i386/except.S */
 
-#ifdef _M_IX86
-EXCEPTION_DISPOSITION
-NTAPI
-RtlpExecuteHandlerForException(PEXCEPTION_RECORD ExceptionRecord,
-                               PEXCEPTION_REGISTRATION_RECORD RegistrationFrame,
-                               PCONTEXT Context,
-                               PVOID DispatcherContext,
-                               PEXCEPTION_ROUTINE ExceptionHandler);
-
-EXCEPTION_DISPOSITION
-NTAPI
-RtlpExecuteHandlerForUnwind(PEXCEPTION_RECORD ExceptionRecord,
-                            PEXCEPTION_REGISTRATION_RECORD RegistrationFrame,
-                            PCONTEXT Context,
-                            PVOID DispatcherContext,
-                            PEXCEPTION_ROUTINE ExceptionHandler);
-#else
 EXCEPTION_DISPOSITION
 NTAPI
 RtlpExecuteHandlerForUnwind(
@@ -201,7 +167,6 @@ RtlpExecuteHandlerForUnwind(
     _Inout_ struct _CONTEXT *ContextRecord,
     _In_ PVOID DispatcherContext);
 
-#endif
 
 VOID
 NTAPI

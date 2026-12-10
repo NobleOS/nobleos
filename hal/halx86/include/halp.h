@@ -577,7 +577,7 @@ HalInitializeBios(
 #endif // _M_AMD64
 
 #ifdef _MINIHAL_
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 /* Use intrinsics for IA-32 and amd64 */
 #include <ioaccess.h>
 

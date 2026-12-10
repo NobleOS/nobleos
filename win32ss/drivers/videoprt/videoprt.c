@@ -809,24 +809,6 @@ IntLoadRegistryParameters(VOID)
         ZwClose(KeyHandle);
     }
 
-#ifdef _M_IX86
-    /* Check whether we need to use the 32-bit x86 emulator instead of V86 mode */
-    RtlInitUnicodeString(&KeyPath, L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\GraphicsDrivers\\DisableEmulator");
-    InitializeObjectAttributes(&ObjectAttributes,
-                               &KeyPath,
-                               OBJ_CASE_INSENSITIVE | OBJ_KERNEL_HANDLE,
-                               NULL,
-                               NULL);
-    Status = ZwOpenKey(&KeyHandle,
-                       KEY_QUERY_VALUE,
-                       &ObjectAttributes);
-    if (NT_SUCCESS(Status))
-    {
-        VideoPortDisableX86Emulator = TRUE;
-        ZwClose(KeyHandle);
-    }
-    DPRINT1("Using %s\n", VideoPortDisableX86Emulator ? "V86 mode" : "x86 emulator");
-#endif // _M_IX86
 
     /* Initialize object attributes with the path we want */
     RtlInitUnicodeString(&KeyPath, L"\\Registry\\Machine\\System\\CurrentControlSet\\Control");

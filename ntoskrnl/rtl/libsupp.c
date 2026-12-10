@@ -379,13 +379,7 @@ RtlWalkFrameChain(OUT PVOID *Callers,
     PKTRAP_FRAME TrapFrame;
 
     /* Get current EBP */
-#if defined(_M_IX86)
-#if defined __GNUC__
-    __asm__("mov %%ebp, %0" : "=r" (Stack) : );
-#elif defined(_MSC_VER)
-    __asm mov Stack, ebp
-#endif
-#elif defined(_M_MIPS)
+#if defined(_M_MIPS)
         __asm__("move $sp, %0" : "=r" (Stack) : );
 #elif defined(_M_PPC)
     __asm__("mr %0,1" : "=r" (Stack) : );
@@ -428,9 +422,7 @@ RtlWalkFrameChain(OUT PVOID *Callers,
             /* Get the stack limits */
             StackBegin = (ULONG_PTR)Teb->NtTib.StackLimit;
             StackEnd = (ULONG_PTR)Teb->NtTib.StackBase;
-#ifdef _M_IX86
-            Stack = TrapFrame->Ebp;
-#elif defined(_M_PPC)
+#if defined(_M_PPC)
             Stack = TrapFrame->Gpr1;
 #else
 #error Unknown architecture
@@ -512,12 +504,7 @@ RtlpGetStackLimits(
 {
     PKTHREAD CurrentThread = KeGetCurrentThread();
     *LowLimit = (ULONG_PTR)CurrentThread->StackLimit;
-#ifdef _M_IX86
-    *HighLimit = (ULONG_PTR)CurrentThread->InitialStack -
-        sizeof(FX_SAVE_AREA);
-#else
     *HighLimit = (ULONG_PTR)CurrentThread->InitialStack;
-#endif
 }
 
 /* RTL Atom Tables ************************************************************/
