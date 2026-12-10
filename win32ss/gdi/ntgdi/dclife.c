@@ -265,7 +265,7 @@ DC_vInitDc(
     /* Setup path */
 	pdc->dclevel.hPath = NULL;
     pdc->dclevel.flPath = 0;
-//	pdc->dclevel.lapath:
+    pdc->dclevel.laPath.eMiterLimit = 10.0f;
 
     /* Setup colors */
 	pdc->dcattr.crBackgroundClr = RGB(0xff, 0xff, 0xff);
