@@ -29,10 +29,6 @@ list(APPEND SOURCE
     pdo.c
     power.c)
 
-if(ARCH STREQUAL "i386")
-    add_definitions(-DATA_DETECT_LEGACY_DEVICES)
-    list(APPEND SOURCE chipset/pata_legacy.c)
-endif()
 
 add_library(pciidex MODULE
     ${SOURCE}

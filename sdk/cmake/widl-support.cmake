@@ -5,9 +5,7 @@
 # current directory, so every widl command runs in the binary directory and
 # gets absolute input paths. The source directory is added to the include
 # path so imports that relied on it being the current directory still work.
-if(ARCH STREQUAL "i386")
-    set(IDL_FLAGS -m32 --win32 -b i386-x-y -nostdinc)
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     set(IDL_FLAGS -m64 --win64 -b amd64-x-y -nostdinc)
 else()
     set(IDL_FLAGS -b ${ARCH}-x-y -nostdinc)

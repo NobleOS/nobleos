@@ -10,9 +10,6 @@ include_directories(
 add_definitions(-DLANGPACK)
 spec2def(gdi32.dll gdi32.spec ADD_IMPORTLIB)
 
-if(ARCH STREQUAL "i386")
-    list(APPEND SOURCE objects/efloat.c)
-endif()
 
 list(APPEND SOURCE
     main/dllmain.c

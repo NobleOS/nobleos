@@ -181,13 +181,7 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
                     -DDLL_EXPORT_VERSION=${DLL_EXPORT_VERSION})
 
     # Arch Options
-    if(ARCH STREQUAL "i386")
-        # clang-cl defines this one for itself
-        if(NOT (MSVC AND CMAKE_C_COMPILER_ID STREQUAL "Clang"))
-            add_definitions(-D_M_IX86)
-        endif()
-        add_definitions(-D_X86_ -D__i386__ -Di386)
-    elseif(ARCH STREQUAL "amd64")
+    if(ARCH STREQUAL "amd64")
         # clang-cl defines this one for itself
         if (NOT (MSVC AND CMAKE_C_COMPILER_ID STREQUAL "Clang"))
             add_compile_definitions(_M_AMD64 _M_X64)
@@ -200,9 +194,7 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
 
     # Other
     add_definitions(-D_NEW_DELETE_OPERATORS_)
-    if(ARCH STREQUAL "i386")
-        add_definitions(-DUSE_COMPILER_EXCEPTIONS -D_USE_32BIT_TIME_T)
-    elseif(ARCH STREQUAL "amd64")
+    if(ARCH STREQUAL "amd64")
         add_compile_definitions(USE_COMPILER_EXCEPTIONS)
     elseif(ARCH STREQUAL "arm64")
         add_compile_definitions(USE_COMPILER_EXCEPTIONS)

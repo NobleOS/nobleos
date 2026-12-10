@@ -1,8 +1,5 @@
 
-if(ARCH STREQUAL "i386")
-    set(SARCH "pc" CACHE STRING
-    "Sub-architecture to build for.")
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     set(SARCH "" CACHE STRING
     "Sub-architecture to build for.")
 elseif(ARCH STREQUAL "arm64")
@@ -13,11 +10,7 @@ elseif(ARCH STREQUAL "arm64")
     "Sub-architecture (board) to build for.")
 endif()
 
-if(ARCH STREQUAL "i386")
-    set(OARCH "pentium" CACHE STRING
-    "Generate instructions for this CPU type. Specify one of:
-     pentium, pentiumpro")
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     set(OARCH "athlon64" CACHE STRING
     "Generate instructions for this CPU type. Specify one of:
      k8 opteron athlon64 athlon-fx")
@@ -29,7 +22,7 @@ elseif(ARCH STREQUAL "arm64")
      armv8-a armv8.1-a armv8.2-a armv8.3-a armv8.4-a armv8.5-a armv8.6-a")
 endif()
 
-if(ARCH STREQUAL "i386" OR ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     set(TUNE "generic" CACHE STRING
     "Which CPU ReactOS should be optimized for.")
 elseif(ARCH STREQUAL "arm64")
