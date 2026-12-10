@@ -4,6 +4,17 @@
 #include <string.h>
 #include <stdarg.h>
 
+#ifdef SPEC2DEF_FUZZ
+#include <setjmp.h>
+
+/*
+ * The parser reports malformed input by calling Fatal(), which exits.
+ * Under libFuzzer that would end the process on the first mutation, so the
+ * fuzz build jumps back to the harness instead.
+ */
+jmp_buf g_Spec2DefFuzzJmp;
+#endif
+
 #ifdef _MSC_VER
 #define strcasecmp(_String1, _String2) _stricmp(_String1, _String2)
 #define strncasecmp(_String1, _String2, _MaxCount) _strnicmp(_String1, _String2, _MaxCount)
@@ -32,6 +43,11 @@ typedef struct
     unsigned nEndVersion;
     int bVersionIncluded;
 } EXPORT;
+
+#ifdef SPEC2DEF_FUZZ
+/* Frees the parse array if Fatal() longjmps out of ParseFile(). */
+EXPORT *g_Spec2DefFuzzExports;
+#endif
 
 #if 0 // Debug helper function
 void
@@ -893,6 +909,11 @@ Fatalv(
     unsigned i, errorpos, len;
     const char* pcLineEnd;
 
+#ifdef SPEC2DEF_FUZZ
+    /* A rejected input is normal for the fuzzer; do not print or exit. */
+    longjmp(g_Spec2DefFuzzJmp, 1);
+#endif
+
     /* Get the length of the line */
     pcLineEnd = strpbrk(pcLine, "\r\n");
     len = (unsigned)(pcLineEnd - pcLine);
@@ -974,6 +995,9 @@ ParseFile(char* pcStart, FILE *fileDest, unsigned *cExports)
         fprintf(stderr, "ERROR: %s: failed to allocate EXPORT array of %u elements\n", pszSourceFileName, cLines);
         return NULL;
     }
+#ifdef SPEC2DEF_FUZZ
+    g_Spec2DefFuzzExports = pexports;
+#endif
 
     /* Loop all lines */
     nLine = 1;
@@ -1475,6 +1499,40 @@ ParseFile(char* pcStart, FILE *fileDest, unsigned *cExports)
     return pexports;
 }
 
+#ifdef SPEC2DEF_FUZZ
+int
+Spec2DefFuzzOne(
+    const char *Data,
+    size_t Size)
+{
+    char *Copy;
+    unsigned cExports;
+
+    Copy = malloc(Size + 1);
+    if (Copy == NULL)
+        return 0;
+    memcpy(Copy, Data, Size);
+    Copy[Size] = 0;
+
+    /* ParseFile() reads these globals; main() normally sets them. */
+    pszSourceFileName = "fuzz.spec";
+    pszDllName = "fuzz.dll";
+    pszArchString2 = "win64";
+    gbNotPrivateNoWarn = 1;
+
+    g_Spec2DefFuzzExports = NULL;
+    if (setjmp(g_Spec2DefFuzzJmp) == 0)
+        ParseFile(Copy, NULL, &cExports);
+
+    /* Fatal() may have longjmped out after the array was allocated. */
+    free(g_Spec2DefFuzzExports);
+    g_Spec2DefFuzzExports = NULL;
+
+    free(Copy);
+    return 0;
+}
+#endif /* SPEC2DEF_FUZZ */
+
 int
 ApplyOrdinals(EXPORT* pexports, unsigned cExports)
 {
@@ -1560,6 +1618,7 @@ void usage(void)
            "  --with-tracing          generate wine-like \"+relay\" trace trampolines (needs -s)\n");
 }
 
+#ifndef SPEC2DEF_NO_MAIN
 int main(int argc, char *argv[])
 {
     size_t nFileSize;
@@ -1834,3 +1893,4 @@ int main(int argc, char *argv[])
 
     return 0;
 }
+#endif /* SPEC2DEF_NO_MAIN */
