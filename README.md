@@ -26,6 +26,8 @@ bash tools/container/build.sh -j 4         # choose the number of parallel jobs
 bash tools/container/build.sh -- <command> # run another command in the image
 ```
 
+The container is capped at 10 GB of memory (`NOBLEOS_MEMORY`, `0` for no cap), so a build that runs out of memory is stopped without affecting the rest of the machine. Compiler output is cached in `~/.cache/nobleos-ccache` (`NOBLEOS_CCACHE_DIR`), shared by every checkout and worktree; commands run with `--` can pass `$NOBLEOS_CONFIGURE_ARGS` to their configure step to use it.
+
 The image ships only the LLVM tools the build, tests and debugger use: `clang`
 (and `clang-cl`), `lld-link` (and `ld.lld`), `llvm-lib`, `llvm-rc`, `llvm-mt`,
 `lldb`, `llvm-symbolizer`, `clang-tidy`, `clang-format`, `llvm-profdata` and

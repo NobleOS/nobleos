@@ -30,6 +30,16 @@ bootcd target.
 
 The container engine is $NOBLEOS_CONTAINER_ENGINE when set, otherwise the
 first of docker and podman found in PATH.
+
+The container's memory is capped at $NOBLEOS_MEMORY (default 10g; "0"
+disables the cap), so a build that runs out of memory is killed inside its
+own container instead of putting the rest of the machine under pressure.
+Swap is not added on top of the cap.
+
+Compiler output is cached with ccache in $NOBLEOS_CCACHE_DIR (default
+~/.cache/nobleos-ccache), shared by every checkout and worktree, so building
+a second worktree reuses the objects of the first.  Set NOBLEOS_CCACHE_DIR
+to an empty string to build without ccache.
 EOF
 }
 
@@ -77,6 +87,9 @@ if [[ -z "${engine}" ]]; then
     fi
 fi
 
+memory="${NOBLEOS_MEMORY-10g}"
+ccache_dir="${NOBLEOS_CCACHE_DIR-${HOME}/.cache/nobleos-ccache}"
+
 run_args=(
     run --rm
     --user "$(id -u):$(id -g)"
@@ -84,12 +97,29 @@ run_args=(
     -e NOBLEOS_JOBS="${jobs}"
     -v "${REPO_ROOT}:/src"
     -w /src
-    "${image}"
 )
+if [[ -n "${memory}" && "${memory}" != "0" ]]; then
+    run_args+=(--memory "${memory}" --memory-swap "${memory}")
+fi
+configure_args=""
+if [[ -n "${ccache_dir}" ]]; then
+    mkdir -p "${ccache_dir}"
+    # Same settings as CI (.github/workflows/build.yml): ccache needs PCH
+    # timestamps off and these sloppiness options to hit with Clang PCHs.
+    run_args+=(
+        -v "${ccache_dir}:/ccache"
+        -e CCACHE_DIR=/ccache
+        -e CCACHE_SLOPPINESS=pch_defines,time_macros,file_stat_matches,include_file_ctime,include_file_mtime
+        -e CCACHE_COMPRESS=true
+        -e CCACHE_MAXSIZE=30G
+    )
+    configure_args='-DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache "-DCMAKE_C_FLAGS=/clang:-Xclang /clang:-fno-pch-timestamp" "-DCMAKE_CXX_FLAGS=/clang:-Xclang /clang:-fno-pch-timestamp"'
+fi
+run_args+=(-e NOBLEOS_CONFIGURE_ARGS="${configure_args}" "${image}")
 
 if [[ "$#" -eq 0 ]]; then
     exec "${engine}" "${run_args[@]}" bash -c \
-        'set -euo pipefail; cmake --preset amd64-clang-cl; cmake --build --preset amd64-clang-cl -j "${NOBLEOS_JOBS}" --target bootcd'
+        'set -euo pipefail; eval "cmake --preset amd64-clang-cl ${NOBLEOS_CONFIGURE_ARGS}"; cmake --build --preset amd64-clang-cl -j "${NOBLEOS_JOBS}" --target bootcd'
 fi
 
 exec "${engine}" "${run_args[@]}" "$@"
