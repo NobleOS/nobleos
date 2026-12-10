@@ -35,6 +35,38 @@ BOOL FASTCALL UserIsCTFIMEEnabled(VOID)
     return UserIsIMMEnabled();
 }
 
+/*
+ * The maximized and full-screen metrics describe the work area of the
+ * primary monitor, so they have to follow SPI_SETWORKAREA and mode changes.
+ * A maximized window covers the work area plus its sizing frame; the
+ * full-screen client area is the work area without the caption.
+ */
+VOID
+NTAPI
+UserUpdateWorkAreaMetrics(VOID)
+{
+    INT *piSysMet = gpsi->aiSysMet;
+    PMONITOR pMonitor = UserGetPrimaryMonitor();
+    INT cxWork, cyWork;
+
+    if (pMonitor)
+    {
+        cxWork = pMonitor->rcWork.right - pMonitor->rcWork.left;
+        cyWork = pMonitor->rcWork.bottom - pMonitor->rcWork.top;
+    }
+    else
+    {
+        /* No monitor yet: the work area is the whole screen */
+        cxWork = piSysMet[SM_CXSCREEN];
+        cyWork = piSysMet[SM_CYSCREEN];
+    }
+
+    piSysMet[SM_CXMAXIMIZED] = cxWork + 2 * piSysMet[SM_CXFRAME];
+    piSysMet[SM_CYMAXIMIZED] = cyWork + 2 * piSysMet[SM_CYFRAME];
+    piSysMet[SM_CXFULLSCREEN] = cxWork;
+    piSysMet[SM_CYFULLSCREEN] = cyWork - piSysMet[SM_CYCAPTION];
+}
+
 BOOL
 NTAPI
 InitMetrics(VOID)
@@ -104,10 +136,7 @@ InitMetrics(VOID)
                          + 4 * gspv.tmCaptionFont.tmAveCharWidth
                          + 2 * piSysMet[SM_CXFRAME];
     piSysMet[SM_CYMIN] = piSysMet[SM_CYCAPTION] + 2 * piSysMet[SM_CYFRAME]; // 27
-    piSysMet[SM_CXMAXIMIZED] = piSysMet[SM_CXSCREEN] + 2 * piSysMet[SM_CXFRAME];
-    piSysMet[SM_CYMAXIMIZED] = piSysMet[SM_CYSCREEN] - 20;
-    piSysMet[SM_CXFULLSCREEN] = piSysMet[SM_CXSCREEN];
-    piSysMet[SM_CYFULLSCREEN] = piSysMet[SM_CYMAXIMIZED] - piSysMet[SM_CYMIN];
+    UserUpdateWorkAreaMetrics();
     piSysMet[SM_CYKANJIWINDOW] = 0;
     piSysMet[SM_CXMINIMIZED] = gspv.mm.iWidth + 6;
     piSysMet[SM_CYMINIMIZED] = piSysMet[SM_CYCAPTION] + 5;

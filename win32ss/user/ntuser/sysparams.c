@@ -1120,6 +1120,9 @@ SpiGetSet(UINT uiAction, UINT uiParam, PVOID pvParam, FLONG fl)
             if (!SpiSet(&pmonitor->rcWork, pvParam, sizeof(RECTL), fl))
                 return 0;
 
+            /* The maximized and full-screen metrics follow the work area */
+            UserUpdateWorkAreaMetrics();
+
             if (fl & SPIF_UPDATEINIFILE)
             {
                 // FIXME: What to do?
