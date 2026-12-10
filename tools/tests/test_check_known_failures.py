@@ -359,3 +359,30 @@ class AbsentSuiteProfileTest(unittest.TestCase):
                     "--result", result_path, "--profile", "desktop"])
         self.assertEqual(code, 1)
         self.assertIn("no results for module: advpack", stderr.getvalue())
+
+
+class CoreOnlyReasonTest(unittest.TestCase):
+    TEXT = ("# reason: fails everywhere\nkernel32:file\n"
+            "# reason (core): needs the print spooler\nwinspool:OpenPrinter\n"
+            "# reason: fails again everywhere\nuser32:dialog\n")
+
+    def test_core_only_entries_are_known_in_core_runs(self):
+        known = gate.parse_known_failures(self.TEXT, "core")
+        self.assertEqual(known["winspool:OpenPrinter"],
+                         "needs the print spooler")
+        self.assertIn("user32:dialog", known)
+
+    def test_core_only_entries_are_unknown_in_desktop_runs(self):
+        known = gate.parse_known_failures(self.TEXT, "desktop")
+        self.assertNotIn("winspool:OpenPrinter", known)
+        self.assertEqual(set(known), {"kernel32:file", "user32:dialog"})
+
+    def test_without_a_profile_every_entry_is_kept(self):
+        self.assertIn("winspool:OpenPrinter",
+                      gate.parse_known_failures(self.TEXT))
+
+    def test_duplicate_across_scopes_is_rejected(self):
+        text = self.TEXT + "winspool:OpenPrinter\n"
+        for profile in (None, "core", "desktop"):
+            with self.assertRaises(gate.KnownFailuresError):
+                gate.parse_known_failures(text, profile)

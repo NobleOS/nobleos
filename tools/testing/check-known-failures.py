@@ -16,8 +16,11 @@ removed from the list.
 
 The known-failures file holds one ``module:test`` per line.  A line
 ``# reason: ...`` applies to every entry below it until the next reason line;
-blank lines and other comments are ignored.  An entry before any reason, a
-duplicate entry or a malformed line is rejected (exit 2).
+blank lines and other comments are ignored.  A line ``# reason (core): ...``
+starts entries that are known failures only in core runs, because the test
+needs a component that only the desktop profile ships; a desktop run treats
+them as unlisted.  An entry before any reason, a duplicate entry or a
+malformed line is rejected (exit 2).
 
 Usage:
     check-known-failures.py junit.xml --result result.json \
@@ -31,7 +34,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-REASON_RE = re.compile(r"^#\s*reason:\s*(?P<reason>.*)$")
+REASON_RE = re.compile(
+    r"^#\s*reason(?:\s*\((?P<profile>core)\))?:\s*(?P<reason>.*)$")
 ABSENT_RE = re.compile(r"^#\s*absent-on-core:\s*(?P<module>[^\s:]+)$")
 ENTRY_RE = re.compile(r"^[^\s:]+:[^\s:]+$")
 
@@ -40,10 +44,16 @@ class KnownFailuresError(Exception):
     """The known-failures file is malformed."""
 
 
-def parse_known_failures(text):
-    """Return an ordered dict mapping ``module:test`` to its reason."""
+def parse_known_failures(text, profile=None):
+    """Return an ordered dict mapping ``module:test`` to its reason.
+
+    Entries under a ``# reason (core):`` line are left out when `profile`
+    is given and is not ``core``.
+    """
     entries = {}
+    skipped = set()
     reason = None
+    scope = None
     for lineno, raw_line in enumerate(text.splitlines(), 1):
         line = raw_line.strip()
         if not line:
@@ -52,6 +62,7 @@ def parse_known_failures(text):
             match = REASON_RE.match(line)
             if match:
                 reason = match.group("reason").strip()
+                scope = match.group("profile")
                 if not reason:
                     raise KnownFailuresError(
                         "line %d: empty reason" % lineno)
@@ -62,9 +73,12 @@ def parse_known_failures(text):
         if not ENTRY_RE.match(line):
             raise KnownFailuresError(
                 "line %d: %r is not module:test" % (lineno, line))
-        if line in entries:
+        if line in entries or line in skipped:
             raise KnownFailuresError(
                 "line %d: duplicate entry %r" % (lineno, line))
+        if scope is not None and profile is not None and scope != profile:
+            skipped.add(line)
+            continue
         entries[line] = reason
     return entries
 
@@ -223,7 +237,8 @@ def parse_args(argv=None):
     parser.add_argument(
         "--profile", choices=("core", "desktop"), default="core",
         help="Build profile of the run; core ignores suites marked "
-             "'# absent-on-core' (default: core)")
+             "'# absent-on-core', desktop ignores entries under "
+             "'# reason (core):' (default: core)")
     return parser.parse_args(argv)
 
 
@@ -233,7 +248,7 @@ def main(argv=None):
     try:
         with open(args.known_failures, "r", encoding="utf-8") as f:
             known_text = f.read()
-        known = parse_known_failures(known_text)
+        known = parse_known_failures(known_text, args.profile)
         absent = parse_absent_modules(known_text)
     except (OSError, UnicodeError) as e:
         print("error: cannot read %s: %s" % (args.known_failures, e),
