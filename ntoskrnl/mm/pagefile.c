@@ -36,19 +36,6 @@
 /* Around 32 TB */
     #define MAXIMUM_PAGEFILE_SIZE   ((8ULL * 1024 * 1024 * 1024 - 1) * PAGE_SIZE)
                                  // PAGE_ROUND_DOWN(32ULL * TERABYTE - 1)
-#elif defined(_M_ARM)
-/* Around 2 GB */
-    #if (NTDDI_VERSION >= NTDDI_WIN10)
-    #define MAXIMUM_PAGEFILE_SIZE   ((512ULL * 1024 - 2) * PAGE_SIZE)
-                                 // PAGE_ROUND_DOWN(2ULL * GIGABYTE - PAGE_SIZE - 1)
-    #elif (NTDDI_VERSION >= NTDDI_WINBLUE) // NTDDI_WIN81
-    #define MAXIMUM_PAGEFILE_SIZE   ((512ULL * 1024 - 1) * PAGE_SIZE)
-                                 // PAGE_ROUND_DOWN(2ULL * GIGABYTE - 1)
-    #else
-/* Around 4 GB */
-    #define MAXIMUM_PAGEFILE_SIZE   ((1ULL * 1024 * 1024 - 1) * PAGE_SIZE)
-                                 // PAGE_ROUND_DOWN(4ULL * GIGABYTE - 1)
-    #endif
 #else
 #error Unknown architecture
 #endif
