@@ -42,14 +42,6 @@
 #elif defined (_M_IA64)
 /* Around 32 TB */
     #define MAXIMUM_PAGEFILE_SIZE       (32UL * 1024 * 1024 - 1)
-#elif defined(_M_ARM)
-/* Around 2 GB */
-    #if (NTDDI_VERSION >= NTDDI_WINBLUE) // NTDDI_WIN81
-    #define MAXIMUM_PAGEFILE_SIZE       (2UL * 1024 - 1)
-    #else
-/* Around 4 GB */
-    #define MAXIMUM_PAGEFILE_SIZE       MAXIMUM_PAGEFILE_SIZE32
-    #endif
 #else
 /* On unknown architectures, default to either one of the 32 or 64 bit sizes */
 #pragma message("Unknown architecture")
