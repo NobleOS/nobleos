@@ -184,6 +184,13 @@ if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
     # /X suppresses system/SDK includes (-nostdsysteminc) while keeping
     # clang's resource-dir headers reachable via #include_next.
     add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/X>")
+    # MSVC always compiles __try/__except with asynchronous exceptions, so a
+    # hardware fault such as an access violation inside __try is caught.
+    # clang-cl only does that with async exceptions enabled; without them a
+    # __try around plain memory accesses gets no handler at all. Enable them
+    # at the cc1 level, so C++ catch(...) keeps its /EHsc meaning (/EHa would
+    # also make it catch SEH exceptions).
+    add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:SHELL:-Xclang -fasync-exceptions>")
     add_compile_options(
         -Wno-unknown-warning-option
         -Wno-multichar
