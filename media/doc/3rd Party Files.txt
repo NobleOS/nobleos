@@ -249,13 +249,6 @@ Used Version: 1.2.13
 License: Zlib (https://spdx.org/licenses/Zlib.html)
 URL: http://www.zlib.net
 
-Title: chmc and lzxcomp
-Path: sdk/tools/hhpcomp/chmc
-Path: sdk/tools/hhpcomp/lzx_compress
-Used Version: ??? (Imported on 2015.08.11: 65780ec (r68685))
-License: GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later.html)
-URL: https://sourceforge.net/projects/chmc/
-
 Title: Schily Tools, mkisofs
 Path: sdk/tools/mkisofs/schilytools
 Used Version: schily-2017-09-07
