@@ -6,10 +6,6 @@ if(ARCH STREQUAL "i386")
 elseif(ARCH STREQUAL "amd64")
     set(SARCH "" CACHE STRING
     "Sub-architecture to build for.")
-elseif(ARCH STREQUAL "arm")
-    set(SARCH "omap3-zoom2" CACHE STRING
-    "Sub-architecture (board) to build for. Specify one of:
-     kurobox versatile omap3-zoom2 omap3-beagle")
 elseif(ARCH STREQUAL "arm64")
     # By design, arm64 kernels and OSes should be intercompatible, but
     # due to SoC vendors seemingly not being able to follow ARM design guidelines
@@ -26,10 +22,6 @@ elseif(ARCH STREQUAL "amd64")
     set(OARCH "athlon64" CACHE STRING
     "Generate instructions for this CPU type. Specify one of:
      k8 opteron athlon64 athlon-fx")
-elseif(ARCH STREQUAL "arm")
-    set(OARCH "armv7-a" CACHE STRING
-    "Generate instructions for this CPU type. Specify one of:
-     armv5te armv7-a")
 elseif(ARCH STREQUAL "arm64")
     # This should not be bumped unless REALLY needed, because (as of 2021)
     # there are still new designs using the original A53 cores w/ armv8.0.
@@ -40,9 +32,6 @@ endif()
 
 if(ARCH STREQUAL "i386" OR ARCH STREQUAL "amd64")
     set(TUNE "generic" CACHE STRING
-    "Which CPU ReactOS should be optimized for.")
-elseif(ARCH STREQUAL "arm")
-    set(TUNE "generic-armv7-a" CACHE STRING
     "Which CPU ReactOS should be optimized for.")
 elseif(ARCH STREQUAL "arm64")
     set(TUNE "generic" CACHE STRING

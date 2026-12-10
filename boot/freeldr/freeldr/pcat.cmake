@@ -141,13 +141,6 @@ elseif(ARCH STREQUAL "amd64")
         arch/i386/pc/pcvideo.c
         arch/hwpci.c)
 
-elseif(ARCH STREQUAL "arm")
-    list(APPEND PCATLDR_COMMON_ASM_SOURCE
-        arch/arm/boot.S)
-
-    list(APPEND PCATLDR_ARC_SOURCE
-        arch/arm/entry.c
-        arch/arm/macharm.c)
 else()
     #TBD
 endif()
@@ -198,16 +191,12 @@ set_target_properties(freeldr_pe
     DEFINE_SYMBOL "")
 
 if(MSVC)
-    if(ARCH STREQUAL "arm")
-        target_link_options(freeldr_pe PRIVATE /ignore:4078 /ignore:4254 /DRIVER)
+    target_link_options(freeldr_pe PRIVATE /ignore:4078 /ignore:4254 /DYNAMICBASE:NO /FIXED /FILEALIGN:512 /ALIGN:512)
+    if(CMAKE_LINKER MATCHES "lld-link")
+        add_linker_script(freeldr_pe freeldr_i386.lld.lds)
+        target_link_options(freeldr_pe PRIVATE "/SECTIONLAYOUT:${CMAKE_CURRENT_SOURCE_DIR}/freeldr_i386.lld.layout")
     else()
-        target_link_options(freeldr_pe PRIVATE /ignore:4078 /ignore:4254 /DYNAMICBASE:NO /FIXED /FILEALIGN:512 /ALIGN:512)
-        if(CMAKE_LINKER MATCHES "lld-link")
-            add_linker_script(freeldr_pe freeldr_i386.lld.lds)
-            target_link_options(freeldr_pe PRIVATE "/SECTIONLAYOUT:${CMAKE_CURRENT_SOURCE_DIR}/freeldr_i386.lld.layout")
-        else()
-            add_linker_script(freeldr_pe freeldr_i386.msvc.lds)
-        endif()
+        add_linker_script(freeldr_pe freeldr_i386.msvc.lds)
     endif()
     # We don't need hotpatching
     remove_target_compile_option(freeldr_pe "/hotpatch")
@@ -251,14 +240,10 @@ if(SARCH STREQUAL "pc98")
         VERBATIM)
 endif()
 
-if(NOT ARCH STREQUAL "arm")
-    concatenate_files(
-        ${CMAKE_CURRENT_BINARY_DIR}/freeldr.sys
-        ${CMAKE_CURRENT_BINARY_DIR}/frldr16.bin
-        $<TARGET_FILE:freeldr_pe>)
-    add_custom_target(freeldr ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/freeldr.sys)
-else()
-    add_custom_target(freeldr ALL DEPENDS freeldr_pe)
-endif()
+concatenate_files(
+    ${CMAKE_CURRENT_BINARY_DIR}/freeldr.sys
+    ${CMAKE_CURRENT_BINARY_DIR}/frldr16.bin
+    $<TARGET_FILE:freeldr_pe>)
+add_custom_target(freeldr ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/freeldr.sys)
 
 add_cd_file(TARGET freeldr FILE ${CMAKE_CURRENT_BINARY_DIR}/freeldr.sys DESTINATION loader NO_CAB FOR bootcd testcd)

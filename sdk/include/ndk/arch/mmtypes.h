@@ -26,8 +26,6 @@ Author:
 #include <i386/mmtypes.h>
 #elif defined(_M_PPC)
 #include <powerpc/mmtypes.h>
-#elif defined(_M_ARM)
-#include <arm/mmtypes.h>
 #elif  defined(_M_AMD64)
 #include <amd64/mmtypes.h>
 #elif  defined(_M_ARM64)

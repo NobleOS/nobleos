@@ -41,11 +41,4 @@ if(ARCH STREQUAL "i386" OR ARCH STREQUAL "amd64")
     add_cd_file(TARGET isoboot FILE ${CMAKE_CURRENT_BINARY_DIR}/isoboot.bin DESTINATION loader NO_CAB FOR bootcd)
     add_cd_file(TARGET isobtrt FILE ${CMAKE_CURRENT_BINARY_DIR}/isobtrt.bin DESTINATION loader NO_CAB FOR bootcd testcd)
     add_cd_file(TARGET isombr FILE ${CMAKE_CURRENT_BINARY_DIR}/isombr.bin DESTINATION loader NO_CAB FOR bootcd)
-elseif(ARCH STREQUAL "arm")
-    add_custom_target(fat
-        COMMAND exit 1
-        COMMENT "arm fat target not implemented yet")
-    add_custom_target(fat32
-        COMMAND exit 1
-        COMMENT "arm fat32 target not implemented yet")
 endif()

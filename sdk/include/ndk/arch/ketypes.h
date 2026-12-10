@@ -28,8 +28,6 @@ Author:
 #include <amd64/ketypes.h>
 #elif defined(_M_PPC)
 #include <powerpc/ketypes.h>
-#elif defined(_M_ARM)
-#include <arm/ketypes.h>
 #elif defined(_M_ARM64)
 #include <arm64/ketypes.h>
 #else

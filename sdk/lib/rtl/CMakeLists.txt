@@ -126,12 +126,6 @@ elseif(ARCH STREQUAL "amd64")
         amd64/unwind.c
         amd64/stubs.c
         mem.c)
-elseif(ARCH STREQUAL "arm")
-    list(APPEND ASM_SOURCE arm/debug_asm.S)
-    list(APPEND SOURCE
-        arm/except.c
-        byteswap.c
-        mem.c)
 endif()
 
 add_asm_files(rtl_asm ${ASM_SOURCE})
