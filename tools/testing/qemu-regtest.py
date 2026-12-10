@@ -75,6 +75,10 @@ DEFAULT_TEST_TIMEOUT = 20 * 60
 DEFAULT_POWERDOWN_TIMEOUT = 3 * 60
 DISK_SIZE = "8G"
 MAX_SETUP_BOOTS = 4
+# Consecutive test-phase boots that crash or hang before rosautotest resumes.
+# Such a boot makes no progress (a corrupt registry hive after a hard reset,
+# for example, bugchecks every boot), so restarting it again is pointless.
+MAX_FAILED_BOOTS = 3
 
 CHECKPOINT = "SYSREG_CHECKPOINT:THIRDBOOT_COMPLETE"
 # rosautotest prints CHECKPOINT after every invocation, so a subset run needs
@@ -882,6 +886,7 @@ def run_shard(args):
     tests_finished_at = None
     setup_boots = 0
     boots = 0
+    failed_boots = 0
     failure_reason = None
     timed_out_test = None
     if args.firmware == "uefi":
@@ -992,6 +997,14 @@ def run_shard(args):
         else:
             failure_reason = "tests_" + run["reason"]
             break
+        if (in_tests and started_marker is None
+                and run["reason"] in ("crash", "hang")):
+            failed_boots += 1
+            if failed_boots >= MAX_FAILED_BOOTS:
+                failure_reason = "boot_loop"
+                break
+        else:
+            failed_boots = 0
         if len(restart_reasons) > args.max_restarts:
             failure_reason = "too_many_restarts"
             break
@@ -1102,6 +1115,7 @@ def run_regtest(args):
     tests_finished_at = None
     setup_boots = 0
     boots = 0
+    failed_boots = 0
     failure_reason = None
     timed_out_test = None
 
@@ -1226,6 +1240,14 @@ def run_regtest(args):
         else:
             failure_reason = "tests_" + run["reason"]
             break
+        if (in_tests and started_marker is None
+                and run["reason"] in ("crash", "hang")):
+            failed_boots += 1
+            if failed_boots >= MAX_FAILED_BOOTS:
+                failure_reason = "boot_loop"
+                break
+        else:
+            failed_boots = 0
         if len(restart_reasons) > args.max_restarts:
             failure_reason = "too_many_restarts"
             break
