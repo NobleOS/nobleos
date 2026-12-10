@@ -19,20 +19,19 @@
 
 name: Regression tests
 
+# Run by hand only (Actions tab, or `gh workflow run test.yml --ref <branch>`)
+# until the core profile and sharded runs make it fast enough for every pull
+# request.
 on:
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  # A newer commit supersedes a running pull request run.  Runs for other
-  # events (push to main, manual) are queued but never cancelled.
-  group: regtest-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # One run per branch at a time; a second request is queued.
+  group: regtest-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   TOOLCHAIN_IMAGE: ghcr.io/nobleos/toolchain:latest
@@ -124,11 +123,11 @@ jobs:
             -v "${GITHUB_WORKSPACE}:/src" -w /src \
             "${TOOLCHAIN_IMAGE}" ccache --show-stats
 
-      # Only pushes to main save the cache. Pull requests restore main's
-      # cache, and runs on other branches would fill the repository's cache
-      # quota and evict main's entries.
+      # Only runs on main save the cache. Runs on other branches restore
+      # main's cache; saving theirs would fill the repository's cache quota
+      # and evict main's entries.
       - name: Save the compiler cache
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .ccache
