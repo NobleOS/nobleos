@@ -1591,12 +1591,7 @@ MiGetFileObjectForVad(
         }
         else
         {
-#ifdef NEWCC
-            ASSERT(MemoryArea->Type == MEMORY_AREA_CACHE);
-            DPRINT1("VAD is a cache section!\n");
-#else
             ASSERT(FALSE);
-#endif
             return NULL;
         }
     }
