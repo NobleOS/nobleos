@@ -824,16 +824,8 @@ function(create_registry_hives)
         ${_registry_inf}
         ${CMAKE_SOURCE_DIR}/boot/bootdata/livecd.inf
         ${CMAKE_SOURCE_DIR}/boot/bootdata/caroots.inf)
-    if(SARCH STREQUAL "xbox")
-        list(APPEND _livecd_inf_files
-            ${CMAKE_SOURCE_DIR}/boot/bootdata/hiveinst_xbox.inf)
-    elseif(SARCH STREQUAL "pc98")
-        list(APPEND _livecd_inf_files
-            ${CMAKE_SOURCE_DIR}/boot/bootdata/hiveinst_pc98.inf)
-    else()
-        list(APPEND _livecd_inf_files
-            ${CMAKE_SOURCE_DIR}/boot/bootdata/hiveinst.inf)
-    endif()
+    list(APPEND _livecd_inf_files
+        ${CMAKE_SOURCE_DIR}/boot/bootdata/hiveinst.inf)
 
     add_custom_command(
         OUTPUT ${CMAKE_BINARY_DIR}/boot/bootdata/system
@@ -862,21 +854,19 @@ function(create_registry_hives)
         FOR livecd)
 
     # BCD hive (for EFI-compatible platforms)
-    if(NOT ARCH STREQUAL "i386" OR NOT (SARCH STREQUAL "pc98" OR SARCH STREQUAL "xbox"))
-        add_custom_command(
-            OUTPUT ${CMAKE_BINARY_DIR}/boot/bootdata/BCD
-            COMMAND native-mkhive -h:BCD -u -d:${CMAKE_BINARY_DIR}/boot/bootdata ${CMAKE_BINARY_DIR}/boot/bootdata/hivebcd_utf16.inf
-            DEPENDS native-mkhive ${CMAKE_BINARY_DIR}/boot/bootdata/hivebcd_utf16.inf)
+    add_custom_command(
+        OUTPUT ${CMAKE_BINARY_DIR}/boot/bootdata/BCD
+        COMMAND native-mkhive -h:BCD -u -d:${CMAKE_BINARY_DIR}/boot/bootdata ${CMAKE_BINARY_DIR}/boot/bootdata/hivebcd_utf16.inf
+        DEPENDS native-mkhive ${CMAKE_BINARY_DIR}/boot/bootdata/hivebcd_utf16.inf)
 
-        add_custom_target(bcd_hive
-            DEPENDS ${CMAKE_BINARY_DIR}/boot/bootdata/BCD)
+    add_custom_target(bcd_hive
+        DEPENDS ${CMAKE_BINARY_DIR}/boot/bootdata/BCD)
 
-        add_cd_file(
-            FILE ${CMAKE_BINARY_DIR}/boot/bootdata/BCD
-            TARGET bcd_hive
-            DESTINATION efi/boot
-            NO_CAB FOR bootcd testcd)
-    endif()
+    add_cd_file(
+        FILE ${CMAKE_BINARY_DIR}/boot/bootdata/BCD
+        TARGET bcd_hive
+        DESTINATION efi/boot
+        NO_CAB FOR bootcd testcd)
 
 endfunction()
 
