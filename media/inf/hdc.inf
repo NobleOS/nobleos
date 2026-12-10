@@ -331,32 +331,11 @@ HKR, , Installer32,    0, "syssetup.dll,HdcClassInstaller"
 %*PNP0600.PriDeviceDesc%=Atapi_Inst, Primary_IDE_Channel
 %*PNP0600.SecDeviceDesc%=Atapi_Inst, Secondary_IDE_Channel
 %*PNP0600.DeviceDesc%=Atapi_Inst, *PNP0600                            ; Generic_ESDI_Hard_Disk_Controller   (BAD_IDE)
-%UniATA_Name%=PciIde_Inst
 
 ;---------------------------- ATA BUS DRIVER ----------------------------
 
-[PciIde_Inst.NT]
-CopyFiles = PciIde_CopyFiles.NT
-AddReg = StorPropAddReg
-
 [StorPropAddReg]
 HKR,,EnumPropPages32,,"storprop.dll,IdePropPageProvider"
-
-[PciIde_CopyFiles.NT]
-atapi.sys
-pciide.sys
-pciidex.sys
-storprop.dll
-
-[PciIde_Inst.NT.Services]
-AddService = pciide, 0x00000002, pciide_Service_Inst
-
-[pciide_Service_Inst]
-ServiceType    = 1
-StartType      = 0
-ErrorControl   = 1
-ServiceBinary  = %12%\pciide.sys
-LoadOrderGroup = System Bus Extender
 
 ;---------------------------- ATA PORT DRIVER ---------------------------
 

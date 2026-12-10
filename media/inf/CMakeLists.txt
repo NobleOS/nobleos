@@ -3,11 +3,8 @@ list(APPEND INF_FILES
     audio.inf
     battery.inf
     bda.inf
-    bth.inf
     c_image.inf
     display.inf
-    fdc.inf
-    flpydisk.inf
     hal.inf
     hdc.inf
     input.inf

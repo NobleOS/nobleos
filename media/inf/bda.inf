@@ -97,23 +97,11 @@ HKLM,%PsisDecd.Reg%,"EnableNetwkProvider",1,01,00,00,00
 HKLM,%PsisDecd.Reg%,"GraphFile",,"\\psistest.grf"
 
 [BDA.RegisterDlls]
-11,,BdaPlgin.ax,1
-11,,MsDvbNp.ax,1
 11,,Mpeg2Data.ax,1
 11,,PsisRndr.ax,1
 11,,PsisDecd.dll,1
 
 [BDA.PluginRegistration]
-HKCR,CLSID\%GUID.BdaDeviceControl%,,,%PlugIn_BdaDevice%
-HKCR,CLSID\%GUID.BdaDeviceControl%\InprocServer32,,,BdaPlgin.ax
-HKCR,CLSID\%GUID.BdaDeviceControl%\InprocServer32,ThreadingModel,,Both
-HKLM,%MediaInterfaces%\%GUID.BdaDeviceControl%,,,%PlugIn_BdaDevice%
-HKLM,%MediaInterfaces%\%GUID.BdaDeviceControl%,IID,1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
-HKCR,CLSID\%GUID.BdaPinControl%,,,%PlugIn_BdaDevice%
-HKCR,CLSID\%GUID.BdaPinControl%\InprocServer32,,,BdaPlgin.ax
-HKCR,CLSID\%GUID.BdaPinControl%\InprocServer32,ThreadingModel,,Both
-HKLM,%MediaInterfaces%\%GUID.BdaPinControl%,,,%PlugIn_BdaDevice%
-HKLM,%MediaInterfaces%\%GUID.BdaPinControl%,IID,1,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
 HKCR,CLSID\%GUID.BdaCAControl%,,,%PlugIn_BdaDevice%
 HKCR,CLSID\%GUID.BdaCAControl%\InprocServer32,,,CaPlgin.ax
 HKCR,CLSID\%GUID.BdaCAControl%\InprocServer32,ThreadingModel,,Both
@@ -124,12 +112,10 @@ HKLM,%MediaInterfaces%\%GUID.BdaCAControl%,IID,1,00,00,00,00,00,00,00,00,00,00,0
 BdaSup.sys,,,COPYFLG_NO_VERSION_DIALOG
 
 [BdaFilter.Files]
-MSDvbNP.ax,,,COPYFLG_NO_VERSION_DIALOG
 PsisRndr.ax,,,COPYFLG_NO_VERSION_DIALOG
 PsisDecd.dll,,,COPYFLG_NO_VERSION_DIALOG
 
 [BdaPlugIn.Files]
-BdaPlgIn.ax,,,COPYFLG_NO_VERSION_DIALOG
 
 [Strings]
 ; Non-localizable
@@ -144,8 +130,6 @@ VBIcatID="{07DAD660-22F1-11d1-A9F4-00C04FBBDE8F}"
 GUID.BdaTuner="{71985F48-1CA1-11d3-9CC8-00C04F7971E0}"
 GUID.BdaComponent="{FD0A5AF4-B41D-11d2-9C95-00C04F7971E0}"
 GUID.BdaRenderer= "{71985F4A-1CA1-11d3-9CC8-00C04F7971E0}"
-GUID.BdaDeviceControl="{FD0A5AF3-B41D-11d2-9C95-00C04F7971E0}"
-GUID.BdaPinControl="{0DED49D5-A8B7-4d5d-97A1-12B0C195874D}"
 GUID.BdaCAControl="{B0693766-5278-4ec6-B9E1-3CE40560EF5A}"
 GUID.IPSinkPlugin="{3F4DC8E2-4050-11d3-8F4B-00C04F7971E2}"
 NdisIP.GUID.BDANetInterface = "{9aa4a2cc-81e0-4cfd-802f-0f74526d2bd3}"

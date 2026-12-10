@@ -7,5 +7,4 @@ Signature = "$Windows NT$"
 ;
 ; Display driver section
 
-; pc98vid video miniport driver
 HKLM,"SYSTEM\CurrentControlSet\Services\vga","Start",0x00010001,0x00000001

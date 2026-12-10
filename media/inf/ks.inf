@@ -12,7 +12,7 @@ Provider   = %ReactOS%
 DriverVer  = 10/19/1999,5.00.2157.1
 
 [KS.Registration]
-AddReg=ProxyRegistration, TopologyRegistration, PlugRegistration, PinRegistration, AudRegistration
+AddReg=TopologyRegistration, PinRegistration, AudRegistration
 CopyFiles=KSProxy.Files, KSDriver.Files
 
 [Stream.Registration]
@@ -25,11 +25,6 @@ KSDriver.Files=10,system32\drivers
 KSProxy.DelFiles=11
 StreamDriver.Files=10,system32\drivers
 
-[ProxyRegistration]
-HKCR,%Proxy.FilterId%,,,%Proxy.FilterDesc%
-HKCR,%Proxy.FilterId%\InprocServer32,,,ksproxy.ax
-HKCR,%Proxy.FilterId%\InprocServer32,ThreadingModel,,Both
-
 [KSDriver.Files]
 ks.sys
 
@@ -38,7 +33,6 @@ stream.sys
 
 [KSProxy.Files]
 ksuser.dll
-;ksproxy.ax
 
 [TopologyRegistration]
 HKLM,%MediaCategories%\%GUID.Bridge%,Name,,%Node.Bridge%
@@ -309,35 +303,6 @@ HKLM,%MediaCategories%\%GUID_AFN.Video%,Name,,%AudFName.Video%
 HKLM,%MediaCategories%\%GUID_AFN.Video%,Display,1,00,00,00,00
 HKLM,%MediaCategories%\%GUID_AFN.Peakmeter%,Name,,%AudFName.Peakmeter%
 HKLM,%MediaCategories%\%GUID_AFN.Peakmeter%,Display,1,00,00,00,00
-
-[PlugRegistration]
-HKCR,CLSID\{1A8766A0-62CE-11CF-A5D6-28DB04C10000},,,%PlugIn_InterfaceHandler%
-HKCR,CLSID\{1A8766A0-62CE-11CF-A5D6-28DB04C10000}\InprocServer32,,,ksproxy.ax
-HKCR,CLSID\{1A8766A0-62CE-11CF-A5D6-28DB04C10000}\InprocServer32,ThreadingModel,,Both
-HKCR,CLSID\{73647561-0000-0010-8000-00aa00389b71},,,%PlugIn_DataHandler%
-HKCR,CLSID\{73647561-0000-0010-8000-00aa00389b71}\InprocServer32,,,ksproxy.ax
-HKCR,CLSID\{73647561-0000-0010-8000-00aa00389b71}\InprocServer32,ThreadingModel,,Both
-HKCR,CLSID\{877E4351-6FEA-11d0-B863-00AA00A216A1},,,%PlugIn_IKsClock%
-HKCR,CLSID\{877E4351-6FEA-11d0-B863-00AA00A216A1}\InprocServer32,,,ksproxy.ax
-HKCR,CLSID\{877E4351-6FEA-11d0-B863-00AA00A216A1}\InprocServer32,ThreadingModel,,Both
-HKCR,Interface\{877E4352-6FEA-11d0-B863-00AA00A216A1}\Distributor,,,{877E4351-6FEA-11d0-B863-00AA00A216A1}
-HKCR,CLSID\{E05592E4-C0B5-11D0-A439-00A0C9223196},,,%PlugIn_IKsQualityForwarder%
-HKCR,CLSID\{E05592E4-C0B5-11D0-A439-00A0C9223196}\InprocServer32,,,ksproxy.ax
-HKCR,CLSID\{E05592E4-C0B5-11D0-A439-00A0C9223196}\InprocServer32,ThreadingModel,,Both
-HKCR,Interface\{97EBAACB-95BD-11D0-A3EA-00A0C9223196}\Distributor,,,{E05592E4-C0B5-11D0-A439-00A0C9223196}
-HKCR,CLSID\{BC29A660-30E3-11d0-9E69-00C04FD7C15B},,,%PlugIn_VPE%
-HKCR,CLSID\{BC29A660-30E3-11d0-9E69-00C04FD7C15B}\InprocServer32,,,ksproxy.ax
-HKCR,CLSID\{BC29A660-30E3-11d0-9E69-00C04FD7C15B}\InprocServer32,ThreadingModel,,Both
-HKCR,CLSID\{b9f8ac3e-0f71-11d2-b72c-00c04fb6bd3d},,,%PlugIn_IBasicAudio%
-HKCR,CLSID\{b9f8ac3e-0f71-11d2-b72c-00c04fb6bd3d}\InprocServer32,,,ksproxy.ax
-HKCR,CLSID\{b9f8ac3e-0f71-11d2-b72c-00c04fb6bd3d}\InprocServer32,ThreadingModel,,Both
-HKLM,System\CurrentControlSet\Control\MediaInterfaces\{BC29A660-30E3-11d0-9E69-00C04FD7C15B},,,%PlugIn_VPE%
-HKLM,System\CurrentControlSet\Control\MediaInterfaces\{BC29A660-30E3-11d0-9E69-00C04FD7C15B},IID,1,60,A6,29,BC,E3,30,d0,11,9E,69,00,C0,4F,D7,C1,5B
-HKCR,CLSID\{EC529B00-1A1F-11D1-BAD9-00609744111A},,,%PlugIn_VPEVBI%
-HKCR,CLSID\{EC529B00-1A1F-11D1-BAD9-00609744111A}\InprocServer32,,,ksproxy.ax
-HKCR,CLSID\{EC529B00-1A1F-11D1-BAD9-00609744111A}\InprocServer32,ThreadingModel,,Both
-HKLM,System\CurrentControlSet\Control\MediaInterfaces\{EC529B00-1A1F-11D1-BAD9-00609744111A},,,%PlugIn_VPEVBI%
-HKLM,System\CurrentControlSet\Control\MediaInterfaces\{EC529B00-1A1F-11D1-BAD9-00609744111A},IID,1,00,9B,52,EC,1F,1A,D1,11,BA,D9,00,60,97,44,11,1A
 
 [Strings]
 ; Non-localizable
