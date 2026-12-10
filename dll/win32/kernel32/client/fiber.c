@@ -515,9 +515,16 @@ FlsGetValue(DWORD dwFlsIndex)
     PRTL_FLS_DATA pFlsData;
 
     pFlsData = NtCurrentTeb()->FlsData;
-    if (!dwFlsIndex || dwFlsIndex >= FLS_MAXIMUM_AVAILABLE || !pFlsData)
+    if (!dwFlsIndex || dwFlsIndex >= FLS_MAXIMUM_AVAILABLE)
     {
         SetLastError(ERROR_INVALID_PARAMETER);
+        return NULL;
+    }
+
+    if (!pFlsData)
+    {
+        /* The thread has no FLS data yet, so all slots are NULL */
+        SetLastError(ERROR_SUCCESS);
         return NULL;
     }
 
