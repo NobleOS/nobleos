@@ -2746,6 +2746,7 @@ NtGdiGetMiterLimit(
     _Out_ PDWORD pdwOut)
 {
     DC *pDc;
+    gxf_long worker;
     BOOL bResult = TRUE;
 
     if (!(pDc = DC_LockDc(hdc)))
@@ -2754,10 +2755,12 @@ NtGdiGetMiterLimit(
         return FALSE;
     }
 
+    worker.f = pDc->dclevel.laPath.eMiterLimit;
+
     _SEH2_TRY
     {
         ProbeForWrite(pdwOut, sizeof(DWORD), 1);
-        *pdwOut = pDc->dclevel.laPath.eMiterLimit;
+        *pdwOut = worker.l;
     }
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
