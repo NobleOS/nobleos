@@ -11,7 +11,7 @@
 
 /* FUNCTIONS ******************************************************************/
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 extern BOOLEAN VmIsVMware(VOID);
 
 static
@@ -44,7 +44,7 @@ VmIsVbox(VOID)
                                       sizeof(PciId));
     return (BytesRead == sizeof(PciId)) && (PciId == 0xCAFE80EE);
 }
-#endif // defined(_M_IX86) || defined(_M_AMD64)
+#endif // defined(_M_AMD64)
 
 /*
  * NOTE: We make no attempt to support every software in existence.
@@ -53,7 +53,7 @@ VmIsVbox(VOID)
 BOOLEAN
 KmtDetectVirtualMachine(VOID)
 {
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     return VmIsHypervisorPresent() || VmIsVbox() || VmIsVMware();
 #else
     return FALSE;

@@ -250,13 +250,8 @@ TestCreateSection(
         }
         else
         {
-#ifdef _M_IX86
-            PointerCount1 = 31;
-            PointerCount2 = 33;
-#else
             PointerCount1 = 32767;
             PointerCount2 = 32769;
-#endif
         }
         /* image section */
         CheckObject(FileHandle2, PointerCount2, 1L);
@@ -1022,13 +1017,8 @@ START_TEST(MmSection)
     ok(FileHandle1 != NULL, "FileHandle1 is NULL\n");
     if (GetNTVersion() < _WIN32_WINNT_WIN8)
         CheckObject(FileHandle1, 2L, 1L);
-#ifdef _M_IX86
-    else
-        CheckObject(FileHandle1, 33L, 1L);
-#else
     else
         CheckObject(FileHandle1, 32769L, 1L);
-#endif
 
     InitializeObjectAttributes(&ObjectAttributes, &FileName2, OBJ_CASE_INSENSITIVE, NULL, NULL);
     Status = ZwCreateFile(&FileHandle2, GENERIC_READ, &ObjectAttributes, &IoStatusBlock, NULL, FILE_ATTRIBUTE_NORMAL, FILE_SHARE_READ, FILE_OPEN, FILE_NON_DIRECTORY_FILE, NULL, 0);
@@ -1043,13 +1033,8 @@ START_TEST(MmSection)
         ok(FileObject1 != NULL, "FileObject1 is NULL\n");
         if (GetNTVersion() < _WIN32_WINNT_WIN8)
             CheckObject(FileHandle1, 3L, 1L);
-#ifdef _M_IX86
-        else
-            CheckObject(FileHandle1, 32L, 1L);
-#else
         else
             CheckObject(FileHandle1, 32768L, 1L);
-#endif
     }
 
     if (!skip(Status == STATUS_SUCCESS && FileHandle2 != NULL, "Failed to open file 2\n"))

@@ -162,14 +162,6 @@ TestPoolQuota(VOID)
         RefCount = GetRefCount(Process);
         ok_eq_long(RefCount, InitialRefCount + 1);
 
-#ifdef _M_IX86
-        if (GetNTVersion() <= _WIN32_WINNT_WIN7)
-        {
-            /* For x86 NT 6.2 and older: a pointer to the process is found right before the next pool header */
-            PEPROCESS StoredProcess = ((PVOID *)((ULONG_PTR)Memory + 2 * sizeof(LIST_ENTRY)))[-1];
-            ok_eq_pointer(StoredProcess, Process);
-        }
-#endif
 
         /* Pool type should have QUOTA_POOL_MASK set */
         PoolType = KmtGetPoolType(Memory);

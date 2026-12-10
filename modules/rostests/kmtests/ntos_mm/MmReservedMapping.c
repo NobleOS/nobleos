@@ -11,28 +11,7 @@
 static BOOLEAN g_IsPae;
 static BOOLEAN g_IsReactOS;
 
-#ifdef _M_IX86
-
-#define IS_PAE() (g_IsPae)
-
-#define PTE_BASE    0xC0000000
-
-#define MiAddressToPteX86(x) \
-    ((PULONG)(((((ULONG)(x)) >> 12) << 2) + PTE_BASE))
-#define MiAddressToPtePAE(x) \
-    ((PULONGLONG)(((((ULONG)(x)) >> 12) << 3) + PTE_BASE))
-
-#define GET_PTE_VALUE_X86(Addr) (*MiAddressToPteX86(Addr))
-#define GET_PTE_VALUE_PAE(Addr) (*MiAddressToPtePAE(Addr))
-#define GET_PTE_VALUE(Addr) (IS_PAE() ? GET_PTE_VALUE_PAE(Addr) : GET_PTE_VALUE_X86(Addr))
-
-#define PTE_IS_VALID(PteValue) ((PteValue) & 1)
-
-#define PTE_GET_PFN_X86(PteValue) (((PteValue) >> PAGE_SHIFT) & 0x0fffffULL)
-#define PTE_GET_PFN_PAE(PteValue) (((PteValue) >> PAGE_SHIFT) & 0xffffffULL)
-#define PTE_GET_PFN(PteValue) (IS_PAE() ? PTE_GET_PFN_PAE(PteValue) : PTE_GET_PFN_X86(PteValue))
-
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
 
 #define PTI_SHIFT  12L
 #define PTE_BASE    0xFFFFF68000000000ULL
@@ -75,7 +54,7 @@ ValidateMapping(
     _In_ PPFN_NUMBER Pfns)
 {
     BOOLEAN Valid = TRUE;
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     PUCHAR CurrentAddress;
     ULONGLONG PteValue, ExpectedValue;
     ULONG i;

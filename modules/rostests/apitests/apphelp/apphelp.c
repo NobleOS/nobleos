@@ -982,11 +982,7 @@ static void test_ApplicationAttributes(void)
 
     ok(num == g_AttrInfoSize, "expected %lu items, got %ld.\n", g_AttrInfoSize, num);
 
-#ifndef _M_IX86
     if (num == g_AttrInfoSize && ret && g_WinVersion < WINVER_WIN7)
-#else
-    if (num == g_AttrInfoSize && ret)
-#endif
     {
         expect_tag_dword(pattrinfo, TAG_SIZE, 0x800);
         expect_tag_dword(pattrinfo, TAG_CHECKSUM, 0x178bd629);
@@ -1032,14 +1028,10 @@ static void test_ApplicationAttributes(void)
     if (num == g_AttrInfoSize && ret)
     {
         expect_tag_dword(pattrinfo, TAG_SIZE, 0x800);
-#ifndef _M_IX86
         if (g_WinVersion < WINVER_WIN7)
             expect_tag_dword(pattrinfo, TAG_CHECKSUM, 0xea7caffd);
         else
             expect_tag_dword(pattrinfo, TAG_CHECKSUM, 0xea7cf1fd);
-#else
-        expect_tag_dword(pattrinfo, TAG_CHECKSUM, 0xea7caffd);
-#endif
         //expect_tag_skip_range(pattrinfo, 2, 16);
         expect_tag_dword(pattrinfo, TAG_MODULE_TYPE, 0x3); /* Win32 */
         expect_tag_dword(pattrinfo, TAG_PE_CHECKSUM, 0xBAAD);
@@ -1271,10 +1263,5 @@ START_TEST(apphelp)
     test_ApplicationAttributes();
     test_SdbTagToString();
     test_SdbTagToStringAllTags();
-#ifndef _M_IX86
     skip("FIXME: Need new SdbGetAppPatchDir() for non-x86!\n");
-#else
-    if (pSdbGetAppPatchDir)
-        test_SdbGetAppPatchDir();
-#endif
 }

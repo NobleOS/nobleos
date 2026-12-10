@@ -5,7 +5,7 @@
  * COPYRIGHT:   Copyright 2021 Timo Kreuzer <timo.kreuzer@reactos.org>
  */
 
-#if !defined(_CRTBLD) && !defined(_M_IX86)
+#if !defined(_CRTBLD)
 #define _CRTBLD // we don't want inline floorf!
 #endif
 #include "math_helpers.h"

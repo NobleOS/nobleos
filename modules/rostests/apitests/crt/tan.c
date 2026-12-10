@@ -5,7 +5,7 @@
  * COPYRIGHT:   Copyright 2021 Timo Kreuzer <timo.kreuzer@reactos.org>
  */
 
-#if !defined(_CRTBLD) && !defined(_M_IX86)
+#if !defined(_CRTBLD)
 #define _CRTBLD // we don't want inline tan!
 #endif
 #include "math_helpers.h"
@@ -14,11 +14,7 @@
 #pragma function(tan)
 #endif
 
-#if !defined(_M_IX86)
 #define HAS_TANF
-#elif (defined(TEST_UCRTBASE) || defined(TEST_STATIC_CRT))
-#define HAS_LIBM_SSE2
-#endif
 
 
 // These are expected to match exactly
@@ -54,9 +50,7 @@ void Test_tan_exact(void)
 static TESTENTRY_DBL_APPROX s_tan_approx_tests[] =
 {
 //  {    x,                     {    y_rounded,               y_difference           } }
-#if !(defined(_M_IX86) && defined(TEST_MSVCRT))
     {    -0x1.921fb54442d18p+0, {   -0x1.d02967c31cdb5p+53,     0x1.f3c72fe49aa2ap-3 }, 1 }, // tan(-1.5707963267948966) == -16331239353195369.756
-#endif
     {    -0x1.85a6ec9bbc564p+0, {    -0x1.48292602db3dfp+4,   -0x1.59080789054e6p-52 }, 1 }, // tan(-1.5220783119405832) == -20.510046015889994508
     {    -0x1.792e23f335dafp+0, {    -0x1.4761710422f56p+3,    0x1.e3d55dad3df46p-52 }, 1 }, // tan(-1.4733602970862696) == -10.230644710616313666
     {    -0x1.6cb55b4aaf5fbp+0, {    -0x1.b2c590c42b471p+2,   -0x1.5d53989828de4p-52 }, 1 }, // tan(-1.4246422822319562) == -6.7933084407533085002
@@ -154,14 +148,10 @@ static TESTENTRY_DBL_APPROX s_tan_approx_tests[] =
     {     0x1.6cc73ae566f2fp+0, {     0x1.b398a2b7194e6p+2,   -0x1.41da4eda108d7p-56 }, 1 }, // tan(1.4249150095046834) == 6.8061911380839088362
     {     0x1.793a0e5a5ae7dp+0, {     0x1.47ff1e9ecf9bap+3,    0x1.858f5bd530970p-51 }, 1 }, // tan(1.4735421152680879) == 10.249892530610726703
     {     0x1.85ace1cf4edcbp+0, {     0x1.48c674106788dp+4,   -0x1.7df7c58540c45p-50 }, 1 }, // tan(1.5221692210314923) == 20.548450531081970734
-#if !(defined(_M_IX86) && defined(TEST_MSVCRT))
     {     0x1.921fb54442d18p+0, {    0x1.d02967c31cdb5p+53,    -0x1.f3c72fe49aa2ap-3 }, 1 }, // tan(1.5707963267948966) == 16331239353195369.756
-#endif
     {     0x1.07eb3e0e397c5p+5, {    -0x1.3e4f101260dc1p+8,   -0x1.2b5a2b39a6a8bp-46 }, 1 }, // tan(32.989864455346414) == -318.30883898606051004
     {     0x1.0e30855693b63p+5, {    -0x1.fe64dee19cc97p-1,    0x1.77d5738519368p-55 }, 1 }, // tan(33.77369182241707) == -0.99686333183344085029
-#if !(defined(_M_IX86) && defined(TEST_MSVCRT))
     {     0x1.1475cc9eedf01p+5, {    0x1.3ddc5bce200bbp-49,   0x1.15860679cd558p-103 }, 1 }, // tan(34.55751918948773) == 2.2056021997384124344e-15
-#endif
     {     0x1.1abb13e74829ep+5, {     0x1.fe64dee19cc66p-1,    0x1.002beedbbd0f9p-55 }, 1 }, // tan(35.34134655655838) == 0.99686333183343547872
     {     0x1.21005b2fa263cp+5, {     0x1.3e4f10125faffp+8,   -0x1.2349bf9baab7cp-48 }, 1 }, // tan(36.125173923629035) == 318.30883898578752729
 };

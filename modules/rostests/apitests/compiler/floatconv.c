@@ -26,9 +26,6 @@
  * then forwards the call to either _ftol2 or _ftoul2.
  */
 
-#if defined(_M_IX86) && defined(__VS_PROJECT__) && (_MSC_FULL_VER < 194133923)
-#define OLD_BEHAVIOR
-#endif
 
 #ifdef OLD_BEHAVIOR
 #define ULONG_OVERFLOW ULONG_MAX

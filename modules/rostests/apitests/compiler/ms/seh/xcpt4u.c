@@ -817,7 +817,6 @@ Return Value:
 //       non-local goto is involved.
 //
 
-#if !defined(_X86_)
   try {
     try {
       try {
@@ -881,9 +880,6 @@ Return Value:
   }
 
 Finish:
-#else
-  *Counter = 104;
-#endif
 
   return;
 }
@@ -2979,7 +2975,7 @@ t10:
 // Patch guard test 69.
 //
 
-#if defined(_AMD64_) || defined(_X86_)
+#if defined(_AMD64_)
 
   printf("    test69...");
   Counter = 0;

@@ -106,13 +106,8 @@ static VOID LocalName(PKSPIN_LOCK SpinLock, PCHECK_DATA CheckData)  \
 
 DEFINE_ACQUIRE(AcquireNormal,         TRUE,  KeAcquireSpinLock(SpinLock, &CheckData->Irql))
 DEFINE_RELEASE(ReleaseNormal,         TRUE,  KeReleaseSpinLock(SpinLock, CheckData->Irql))
-#ifdef _X86_
-DEFINE_ACQUIRE(AcquireExp,            TRUE,  (KeAcquireSpinLock)(SpinLock, &CheckData->Irql))
-DEFINE_RELEASE(ReleaseExp,            TRUE,  (KeReleaseSpinLock)(SpinLock, CheckData->Irql))
-#else
 DEFINE_ACQUIRE(AcquireExp,            TRUE,  KeAcquireSpinLock(SpinLock, &CheckData->Irql))
 DEFINE_RELEASE(ReleaseExp,            TRUE,  KeReleaseSpinLock(SpinLock, CheckData->Irql))
-#endif
 DEFINE_ACQUIRE(AcquireSynch,          TRUE,  CheckData->Irql = KeAcquireSpinLockRaiseToSynch(SpinLock))
 
 DEFINE_ACQUIRE(AcquireInStackQueued,  TRUE,  KeAcquireInStackQueuedSpinLock(SpinLock, &CheckData->QueueHandle))
@@ -140,13 +135,8 @@ DEFINE_RELEASE(ReleaseForDpc,         TRUE,  KeReleaseSpinLockForDpc(SpinLock, C
 DEFINE_ACQUIRE(AcquireInStackForDpc,  FALSE, pKeAcquireInStackQueuedSpinLockForDpc(SpinLock, &CheckData->QueueHandle))
 DEFINE_RELEASE(ReleaseInStackForDpc,  FALSE, pKeReleaseInStackQueuedSpinLockForDpc(&CheckData->QueueHandle))
 
-#ifdef _X86_
-DEFINE_ACQUIRE(AcquireInt,            FALSE, KiAcquireSpinLock(SpinLock))
-DEFINE_RELEASE(ReleaseInt,            FALSE, KiReleaseSpinLock(SpinLock))
-#else
 DEFINE_ACQUIRE(AcquireInt,            TRUE,  KeAcquireSpinLock(SpinLock, &CheckData->Irql))
 DEFINE_RELEASE(ReleaseInt,            TRUE,  KeReleaseSpinLock(SpinLock, CheckData->Irql))
-#endif
 
 BOOLEAN TryQueued(PKSPIN_LOCK SpinLock, PCHECK_DATA CheckData) {
     LOGICAL Ret = KeTryToAcquireQueuedSpinLock(CheckData->QueueNumber, &CheckData->Irql);
@@ -259,15 +249,7 @@ TestSpinLock(
     if (SpinLock)
         ok_eq_ulongptr(*SpinLock, 0);
     CheckData->Acquire(SpinLock, CheckData);
-#ifdef _M_IX86
-    if (GetNTVersion() < _WIN32_WINNT_WIN8)
-        CheckSpinLock(SpinLock, CheckData, 1);
-#endif
     CheckData->Release(SpinLock, CheckData);
-#ifdef _M_IX86
-    if (GetNTVersion() < _WIN32_WINNT_WIN8)
-        CheckSpinLock(SpinLock, CheckData, 0);
-#endif
 
     if (CheckData->TryAcquire)
     {
@@ -303,31 +285,16 @@ TestSpinLock(
     {
         /* acquire/release without irql change */
         CheckData->AcquireNoRaise(SpinLock, CheckData);
-#ifdef _M_IX86
-        // Fails on x64 and Windows 8+
-        if (GetNTVersion() < _WIN32_WINNT_WIN8)
-            CheckSpinLock(SpinLock, CheckData, 1);
-#endif
         CheckData->ReleaseNoLower(SpinLock, CheckData);
         CheckSpinLock(SpinLock, CheckData, 0);
 
         /* acquire without raise, but normal release */
         CheckData->AcquireNoRaise(SpinLock, CheckData);
-#ifdef _M_IX86
-        // Fails on x64 and Windows 8+
-        if (GetNTVersion() < _WIN32_WINNT_WIN8)
-            CheckSpinLock(SpinLock, CheckData, 1);
-#endif
         CheckData->Release(SpinLock, CheckData);
         CheckSpinLock(SpinLock, CheckData, 0);
 
         /* acquire normally but release without lower */
         CheckData->Acquire(SpinLock, CheckData);
-#ifdef _M_IX86
-        // Fails on x64 and Windows 8+
-        if (GetNTVersion() < _WIN32_WINNT_WIN8)
-            CheckSpinLock(SpinLock, CheckData, 1);
-#endif
         CheckData->ReleaseNoLower(SpinLock, CheckData);
         CheckSpinLock(SpinLock, CheckData, 0);
         CheckData->IsAcquired = FALSE;

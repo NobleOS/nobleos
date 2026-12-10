@@ -37,15 +37,9 @@ typedef struct _DECLSPEC_INTRIN_TYPE _CRT_ALIGN(64) _M512U64
     unsigned __int64 u64[8];
 } M512U64;
 
-#ifdef _M_IX86
-#define REG_COUNT_SSE 8
-#define REG_COUNT_AVX 8
-#define REG_COUNT_AVX512 8
-#else
 #define REG_COUNT_SSE 16
 #define REG_COUNT_AVX 16
 #define REG_COUNT_AVX512 32
-#endif
 
 void __fastcall set_SSE_state(const M128U64 data[REG_COUNT_SSE]);
 void __fastcall get_SSE_state(M128U64 data[REG_COUNT_SSE]);

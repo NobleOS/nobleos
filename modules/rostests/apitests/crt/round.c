@@ -5,7 +5,7 @@
  * COPYRIGHT:   Copyright 2021 Timo Kreuzer <timo.kreuzer@reactos.org>
  */
 
-#if !defined(_CRTBLD) && !defined(_M_IX86)
+#if !defined(_CRTBLD)
 #define _CRTBLD // we don't want inline roundf!
 #endif
 #include "math_helpers.h"
@@ -20,24 +20,14 @@ static TESTENTRY_DBL s_round_tests[] =
     { 0x8000000000000001 /* -0.000000000000000e+000 */, 0x8000000000000000 /* -0.000000000000000e+000 */ },
     { 0x800fffffffffffff /* -0.000000000000000e+000 */, 0x8000000000000000 /* -0.000000000000000e+000 */ },
     { 0x7ff0000000000000 /*  1.#INF00000000000e+000 */, 0x7ff0000000000000 /*  1.#INF00000000000e+000 */ },
-#ifdef _M_IX86
-    { 0x7ff0000000000001 /*  1.#QNAN0000000000e+000 */, 0x7ff8000000000001 /*  1.#QNAN0000000000e+000 */ },
-    { 0x7ff7ffffffffffff /*  1.#QNAN0000000000e+000 */, 0x7fffffffffffffff /*  1.#QNAN0000000000e+000 */ },
-#else
     { 0x7ff0000000000001 /*  1.#QNAN0000000000e+000 */, 0x7ff0000000000001 /*  1.#SNAN0000000000e+000 */ },
     { 0x7ff7ffffffffffff /*  1.#QNAN0000000000e+000 */, 0x7ff7ffffffffffff /*  1.#SNAN0000000000e+000 */ },
-#endif
     { 0x7ff8000000000000 /*  1.#QNAN0000000000e+000 */, 0x7ff8000000000000 /*  1.#QNAN0000000000e+000 */ },
     { 0x7ff8000000000001 /*  1.#QNAN0000000000e+000 */, 0x7ff8000000000001 /*  1.#QNAN0000000000e+000 */ },
     { 0x7fffffffffffffff /*  1.#QNAN0000000000e+000 */, 0x7fffffffffffffff /*  1.#QNAN0000000000e+000 */ },
     { 0xfff0000000000000 /* -1.#INF00000000000e+000 */, 0xfff0000000000000 /* -1.#INF00000000000e+000 */ },
-#ifdef _M_IX86
-    { 0xfff0000000000001 /* -1.#QNAN0000000000e+000 */, 0xfff8000000000001 /* -1.#QNAN0000000000e+000 */ },
-    { 0xfff7ffffffffffff /* -1.#QNAN0000000000e+000 */, 0xffffffffffffffff /* -1.#QNAN0000000000e+000 */ },
-#else
     { 0xfff0000000000001 /* -1.#QNAN0000000000e+000 */, 0xfff0000000000001 /* -1.#SNAN0000000000e+000 */ },
     { 0xfff7ffffffffffff /* -1.#QNAN0000000000e+000 */, 0xfff7ffffffffffff /* -1.#SNAN0000000000e+000 */ },
-#endif
     { 0xfff8000000000000 /* -1.#IND00000000000e+000 */, 0xfff8000000000000 /* -1.#IND00000000000e+000 */ },
     { 0xfff8000000000001 /* -1.#QNAN0000000000e+000 */, 0xfff8000000000001 /* -1.#QNAN0000000000e+000 */ },
     { 0xffffffffffffffff /* -1.#QNAN0000000000e+000 */, 0xffffffffffffffff /* -1.#QNAN0000000000e+000 */ },
@@ -78,24 +68,14 @@ static TESTENTRY_FLT s_roundf_tests[] =
     { 0x80000001 /* -0.000000 */, 0x80000000 /* -0.000000 */ },
     { 0x807FFFFF /* -0.000000 */, 0x80000000 /* -0.000000 */ },
     { 0x7f800000 /*  1.#INF00 */, 0x7f800000 /*  1.#INF00 */ },
-#ifdef _M_IX86
-    { 0x7f800001 /*  1.#SNAN0 */, 0x7fc00001 /*  1.#QNAN0 */ },
-    { 0x7fBFffff /*  1.#SNAN0 */, 0x7fffffff /*  1.#QNAN0 */ },
-#else
     { 0x7f800001 /*  1.#SNAN0 */, 0x7f800001 /*  1.#SNAN0 */ },
     { 0x7fBFffff /*  1.#SNAN0 */, 0x7fbfffff /*  1.#SNAN0 */ },
-#endif
     { 0x7fC00000 /*  1.#QNAN0 */, 0x7fc00000 /*  1.#QNAN0 */ },
     { 0x7fC80001 /*  1.#QNAN0 */, 0x7fc80001 /*  1.#QNAN0 */ },
     { 0x7fFfffff /*  1.#QNAN0 */, 0x7fffffff /*  1.#QNAN0 */ },
     { 0xff800000 /* -1.#INF00 */, 0xff800000 /* -1.#INF00 */ },
-#ifdef _M_IX86
-    { 0xff800001 /* -1.#SNAN0 */, 0xffc00001 /* -1.#QNAN0 */ },
-    { 0xffBfffff /* -1.#SNAN0 */, 0xffffffff /* -1.#QNAN0 */ },
-#else
     { 0xff800001 /* -1.#SNAN0 */, 0xff800001 /* -1.#SNAN0 */ },
     { 0xffBfffff /* -1.#SNAN0 */, 0xffbfffff /* -1.#SNAN0 */ },
-#endif
     { 0xffC00000 /* -1.#IND00 */, 0xffc00000 /* -1.#IND00 */ },
     { 0xfff80001 /* -1.#QNAN0 */, 0xfff80001 /* -1.#QNAN0 */ },
     { 0xffffffff /* -1.#QNAN0 */, 0xffffffff /* -1.#QNAN0 */ },

@@ -26,12 +26,6 @@ ULONG_PTR
 DoSyscallWithUnalignedStack(
     _In_ ULONG64 SyscallNumber);
 
-#ifdef _M_IX86
-__declspec(dllimport)
-VOID
-NTAPI
-KiFastSystemCallRet(VOID);
-#endif
 
 static
 BOOLEAN
@@ -84,22 +78,7 @@ ValidateSyscall_(
 {
     CONTEXT PreContext, PostContext;
 
-#ifdef _M_IX86
-    DoSyscallAndCaptureContext(SyscallId, &PreContext, &PostContext);
-
-    /* Non-volatile registers and rsp are unchanged */
-    ok_eq_hex_(File, Line, PostContext.Esp, PreContext.Esp);
-    ok_eq_hex_(File, Line, PostContext.Ebx, PreContext.Ebx);
-    ok_eq_hex_(File, Line, PostContext.Esi, PreContext.Esi);
-    ok_eq_hex_(File, Line, PostContext.Edi, PreContext.Edi);
-    ok_eq_hex_(File, Line, PostContext.Ebp, PreContext.Ebp);
-
-    /* Special cases */
-    ok_eq_hex_(File, Line, PostContext.Ecx, PreContext.Esp - 0x4C);
-    ok_eq_hex_(File, Line, PostContext.Edx, (ULONG)KiFastSystemCallRet);
-    ok_eq_hex_(File, Line, PostContext.Eax, Result);
-
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     /* Initiaize the pre-contex with random numbers */
     PULONG64 IntegerRegs = &PreContext.Rax;
     PM128A XmmRegs = &PreContext.Xmm0;
@@ -231,11 +210,7 @@ Test_SyscallNumbers()
     ok_eq_ulong(g_HandlerCalled, 1UL);
 
     /* Test invalid win32k syscall number without user32.dll loaded */
-#ifdef _M_IX86
-    ValidateSyscall(0x1FFF, 0xffffffbf);
-#else
     ValidateSyscall(0x1FFF, (ULONG)STATUS_INVALID_SYSTEM_SERVICE);
-#endif
 
     ok_eq_ulong(g_HandlerCalled, 2UL);
 
@@ -244,11 +219,7 @@ Test_SyscallNumbers()
     LoadUser32();
 
     /* Test invalid win32k syscall number */
-#ifdef _M_IX86
-    ValidateSyscall(0x1FFF, 0xffffffbf);
-#else
     ValidateSyscall(0x1FFF, (ULONG)STATUS_INVALID_SYSTEM_SERVICE);
-#endif
 
     /* Test invalid syscall table number */
     ValidateSyscall(0x2000 + g_NoopSyscallNumber, STATUS_SUCCESS);

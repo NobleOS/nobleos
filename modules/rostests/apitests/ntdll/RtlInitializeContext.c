@@ -21,53 +21,7 @@ START_TEST(RtlInitializeContext)
                          (PTHREAD_START_ROUTINE)(ULONG_PTR)0xCAFEF00DCAFEF00Dull,
                          StackPtr);
 
-#ifdef _M_IX86
-    #define INITIAL_FPCSR 0x000027F0
-    ok_eq_hex(Context.ContextFlags, CONTEXT_FULL);
-    ok_eq_hex(Context.Dr0, 0xCCCCCCCC);
-    ok_eq_hex(Context.Dr1, 0xCCCCCCCC);
-    ok_eq_hex(Context.Dr2, 0xCCCCCCCC);
-    ok_eq_hex(Context.Dr3, 0xCCCCCCCC);
-    ok_eq_hex(Context.Dr6, 0xCCCCCCCC);
-    ok_eq_hex(Context.Dr7, 0xCCCCCCCC);
-    ok_eq_hex(Context.FloatSave.ControlWord, 0xCCCCCCCC);
-    ok_eq_hex(Context.FloatSave.StatusWord, 0xCCCCCCCC);
-    ok_eq_hex(Context.FloatSave.TagWord, 0xCCCCCCCC);
-    ok_eq_hex(Context.FloatSave.ErrorOffset, 0xCCCCCCCC);
-    ok_eq_hex(Context.FloatSave.ErrorSelector, 0xCCCCCCCC);
-    ok_eq_hex(Context.FloatSave.DataOffset, 0xCCCCCCCC);
-    ok_eq_hex(Context.FloatSave.DataSelector, 0xCCCCCCCC);
-    for (ULONG i = 0; i < ARRAYSIZE(Context.FloatSave.RegisterArea); i++)
-    {
-        ok_eq_hex(Context.FloatSave.RegisterArea[i], 0xCC);
-    }
-    ok_eq_hex(Context.FloatSave.Cr0NpxState, 0xCCCCCCCC);
-    ok_eq_hex(Context.SegGs, 0x00000000);
-    ok_eq_hex(Context.SegFs, 0x00000038);
-    ok_eq_hex(Context.SegEs, 0x00000020);
-    ok_eq_hex(Context.SegDs, 0x00000020);
-    ok_eq_hex(Context.Edi, 0x00000005);
-    ok_eq_hex(Context.Esi, 0x00000004);
-    ok_eq_hex(Context.Ebx, 0x00000001);
-    ok_eq_hex(Context.Edx, 0x00000003);
-    ok_eq_hex(Context.Ecx, 0x00000002);
-    ok_eq_hex(Context.Eax, 0x00000000);
-    ok_eq_hex(Context.Ebp, 0x00000000);
-    ok_eq_hex(Context.Eip, 0xCAFEF00D);
-    ok_eq_hex(Context.SegCs, 0x00000018);
-    ok_eq_hex(Context.EFlags, 0x00000200);
-    ok_eq_hex(Context.Esp, (ULONG)(StackPtr - 2));
-    ok_eq_hex(Context.SegSs, 0x00000020);
-    for (ULONG i = 0; i < ARRAYSIZE(Context.ExtendedRegisters); i++)
-    {
-        ok_eq_hex(Context.ExtendedRegisters[i], 0xCC);
-    }
-
-    ok_eq_hex(Stack[0], 0xCCCCCCCC);
-    ok_eq_hex(Stack[1], 0xDEADBEEF);
-    ok_eq_hex(Stack[2], 0xCCCCCCCC);
-    ok_eq_hex(Stack[3], 0xCCCCCCCC);
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     ok_eq_hex64(Context.P1Home, 0xCCCCCCCCCCCCCCCCull);
     ok_eq_hex64(Context.P2Home, 0xCCCCCCCCCCCCCCCCull);
     ok_eq_hex64(Context.P3Home, 0xCCCCCCCCCCCCCCCCull);

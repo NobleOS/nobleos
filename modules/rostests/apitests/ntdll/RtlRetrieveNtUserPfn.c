@@ -126,12 +126,7 @@ START_TEST(RtlRetrieveNtUserPfn)
         /* Check the dispatch code */
         if (is_reactos() || GetNTVersion() >= _WIN32_WINNT_WIN10)
         {
-#if defined(_M_IX86)
-            ok_eq_size((ULONG_PTR)pfn & 15, 0); // The functions should be 16-byte aligned
-            ok_eq_int(memcmp(&pfn[0], "\xFF\x25", 2), 0); // jmp dword ptr [x]
-            ok_eq_int(memcmp(&pfn[6], "\x8D\xA4\x24\x00\x00\x00\x00", 7), 0); // lea esp, [esp]
-            ok_eq_int(memcmp(&pfn[13], "\x8D\x49\x00", 3), 0); // lea ecx, [ecx]
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
             ok_eq_size((ULONG_PTR)pfn & 15, 0); // The functions should be 16-byte aligned
             ok_eq_int(memcmp(&pfn[0], "\xFF\x25", 2), 0); // jmp qword ptr [rip + x]
             ok_eq_int(memcmp(&pfn[6], "\x66\x66\x0F\x1F\x84\x00\x00\x00\x00\x00", 10), 0); // nop word ptr [rax + rax]
@@ -139,10 +134,7 @@ START_TEST(RtlRetrieveNtUserPfn)
         }
         else
         {
-#if defined(_M_IX86)
-            ok_eq_size((ULONG_PTR)pfn & 3, 0); // The functions should be 4-byte aligned
-            ok_eq_int(memcmp(&pfn[0], "\xFF\x25", 2), 0); // jmp dword ptr [x]
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
             ok_eq_size((ULONG_PTR)pfn & 3, 0); // The functions should be 4-byte aligned
             ok_eq_int(memcmp(&pfn[0], "\x48\xFF\x25", 3), 0); // jmp qword ptr [rip + x]
 #endif

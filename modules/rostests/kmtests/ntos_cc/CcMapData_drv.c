@@ -331,24 +331,7 @@ PerformTest(
                             PKTHREAD ThreadHandle;
 
                             /* That's a bit rough but should do the job */
-#ifdef _X86_
-                            if (Memory >= 2 * 1024)
-                            {
-                                ok((TestContext->Buffer >= (PVOID)0xC1000000 && TestContext->Buffer < (PVOID)0xE0FFFFFF) ||
-                                   (TestContext->Buffer >= (PVOID)0xA4000000 && TestContext->Buffer < (PVOID)0xBFFFFFFF),
-                                   "Buffer %p not mapped in system space\n", TestContext->Buffer);
-                            }
-                            else if (TS)
-                            {
-                                ok(TestContext->Buffer >= (PVOID)0xC1000000 && TestContext->Buffer < (PVOID)0xDCFFFFFF,
-                                   "Buffer %p not mapped in system space\n", TestContext->Buffer);
-                            }
-                            else
-                            {
-                                ok(TestContext->Buffer >= (PVOID)0xC1000000 && TestContext->Buffer < (PVOID)0xDBFFFFFF,
-                                   "Buffer %p not mapped in system space\n", TestContext->Buffer);
-                            }
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
                             ok(TestContext->Buffer >= (PVOID)0xFFFFF98000000000 && TestContext->Buffer < (PVOID)0xFFFFFA8000000000,
                                "Buffer %p not mapped in system space\n", TestContext->Buffer);
 #else

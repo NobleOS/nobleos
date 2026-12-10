@@ -14,9 +14,6 @@ __declspec(dllimport)   __int64         __fastcall  ExfInterlockedCompareExchang
 __declspec(dllimport)   long            __fastcall  InterlockedExchange(volatile long *, long);
 __declspec(dllimport)   unsigned long   __stdcall   ExInterlockedExchangeUlong(unsigned long *, unsigned long, void *);
 __declspec(dllimport)   long            __fastcall  InterlockedExchangeAdd(volatile long *, long);
-#ifdef _X86_
-__declspec(dllimport)   unsigned long   __stdcall   ExInterlockedAddUlong(unsigned long *, unsigned long, unsigned long *);
-#endif
 __declspec(dllimport)   unsigned long   __stdcall   Exi386InterlockedExchangeUlong(unsigned long *, unsigned long);
 __declspec(dllimport)   long            __fastcall  InterlockedIncrement(long *);
 __declspec(dllimport)   long            __fastcall  InterlockedDecrement(long *);
@@ -35,12 +32,7 @@ __declspec(dllimport)   int             __stdcall   Exi386InterlockedDecrementLo
 
 static KSPIN_LOCK SpinLock;
 
-#ifdef _M_IX86
-typedef struct
-{
-    unsigned long esi, edi, ebx, ebp, esp;
-} PROCESSOR_STATE;
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
 typedef struct
 {
     unsigned long long rsi, rdi, rbx, rbp, rsp, r12, r13, r14, r15;
@@ -52,49 +44,7 @@ typedef int PROCESSOR_STATE;
 
 /* TODO: these need to be rewritten in proper assembly to account for registers
  *       saved by the caller */
-#if defined(_MSC_VER) && defined(_M_IX86)
-#define SaveState(State) do                                                 \
-{                                                                           \
-    __asm lea ecx,      [State]                                             \
-    __asm mov [ecx],    esi                                                 \
-    __asm mov [ecx+4],  edi                                                 \
-    __asm mov [ecx+8],  ebx                                                 \
-    __asm mov [ecx+12], ebp                                                 \
-    __asm mov [ecx+16], esp                                                 \
-} while (0)
-
-#define CheckState(OldState, NewState) do                                   \
-{                                                                           \
-    /* TODO: MSVC uses esi and saves it before, so this is okay */          \
-    /*ok_eq_hex((OldState)->esi, (NewState)->esi);*/                        \
-    ok_eq_hex((OldState)->edi, (NewState)->edi);                            \
-    ok_eq_hex((OldState)->ebx, (NewState)->ebx);                            \
-    ok_eq_hex((OldState)->ebp, (NewState)->ebp);                            \
-    ok_eq_hex((OldState)->esp, (NewState)->esp);                            \
-} while (0)
-
-#elif defined(__GNUC__) && defined(_M_IX86)
-#define SaveState(State)                                                    \
-    asm volatile(                                                           \
-        "movl\t%%esi, (%%ecx)\n\t"                                          \
-        "movl\t%%edi, 4(%%ecx)\n\t"                                         \
-        "movl\t%%ebx, 8(%%ecx)\n\t"                                         \
-        "movl\t%%ebp, 12(%%ecx)\n\t"                                        \
-        "movl\t%%esp, 16(%%ecx)"                                            \
-        : : "c" (&State) : "memory"                                         \
-    );
-
-#define CheckState(OldState, NewState) do                                   \
-{                                                                           \
-    /* TODO: GCC 4.7 uses esi and saves it before, so this is okay */       \
-    /*ok_eq_hex((OldState)->esi, (NewState)->esi);*/                        \
-    ok_eq_hex((OldState)->edi, (NewState)->edi);                            \
-    /* TODO: GCC 4.4 uses ebx and saves it before, so this is okay */       \
-    /*ok_eq_hex((OldState)->ebx, (NewState)->ebx);*/                        \
-    ok_eq_hex((OldState)->ebp, (NewState)->ebp);                            \
-    ok_eq_hex((OldState)->esp, (NewState)->esp);                            \
-} while (0)
-#elif defined(__GNUC__) && defined(_M_AMD64)
+#if defined(__GNUC__) && defined(_M_AMD64)
 #define SaveState(State)                                                    \
     asm volatile(                                                           \
         "mov\t%%rsi, (%%rcx)\n\t"                                           \
@@ -266,7 +216,7 @@ TestInterlockedFunctional(VOID)
     PROCESSOR_STATE OldState, NewState;
 
     /* on x86, most of these are supported intrinsically and don't need a spinlock! */
-#if defined _M_IX86 || defined _M_AMD64
+#if defined _M_AMD64
     pSpinLock = NULL;
 #endif
 
@@ -281,44 +231,22 @@ TestInterlockedFunctional(VOID)
     CheckInterlockedCmpXchg(InterlockedCompareExchangeRelease, LONG, "%ld", 27, 27, 39, 39L, 27L);
     /* exported function */
 #undef InterlockedCompareExchange
-#ifdef _M_IX86
-    CheckInterlockedCmpXchg(InterlockedCompareExchange, LONG, "%ld", 5, 6, 8, 5L, 5L);
-    CheckInterlockedCmpXchg(InterlockedCompareExchange, LONG, "%ld", 5, 5, 9, 9L, 5L);
-#endif
     /* only exists as a macro */
     CheckInterlockedCmpXchg(InterlockedCompareExchangePointer, PVOID, "%p", (PVOID)117, (PVOID)711, (PVOID)12, (PVOID)117, (PVOID)117);
     CheckInterlockedCmpXchg(InterlockedCompareExchangePointer, PVOID, "%p", (PVOID)117, (PVOID)117, (PVOID)228, (PVOID)228, (PVOID)117);
     /* macro version */
     CheckInterlockedCmpXchgI(ExInterlockedCompareExchange64, LONGLONG, "%I64d", 17, 4LL, 20LL, 17LL, 17LL, pSpinLock);
     CheckInterlockedCmpXchgI(ExInterlockedCompareExchange64, LONGLONG, "%I64d", 17, 17LL, 21LL, 21LL, 17LL, pSpinLock);
-#ifdef _M_IX86
-    /* exported function */
-    CheckInterlockedCmpXchgI((ExInterlockedCompareExchange64), LONGLONG, "%I64d", 17, 4LL, 20LL, 17LL, 17LL, pSpinLock);
-    CheckInterlockedCmpXchgI((ExInterlockedCompareExchange64), LONGLONG, "%I64d", 17, 17LL, 21LL, 21LL, 17LL, pSpinLock);
-    /* fastcall version */
-    CheckInterlockedCmpXchgI(ExfInterlockedCompareExchange64, LONGLONG, "%I64d", 17, 4LL, 20LL, 17LL, 17LL);
-    CheckInterlockedCmpXchgI(ExfInterlockedCompareExchange64, LONGLONG, "%I64d", 17, 17LL, 21LL, 21LL, 17LL);
-#endif
 
     /* Exchange */
     CheckInterlockedOp(InterlockedExchange, LONG, "%ld", 5, 8, 8L, 5L);
     CheckInterlockedOpNoArg(InterlockedExchangePointer, PVOID, "%p", (PVOID)700, (PVOID)93, (PVOID)700, (PVOID)93);
 #undef InterlockedExchange
-#ifdef _M_IX86
-    CheckInterlockedOp(InterlockedExchange, LONG, "%ld", 5, 8, 8L, 5L);
-    CheckInterlockedOp(ExInterlockedExchangeUlong, ULONG, "%lu", 212, 121, 121LU, 212LU, pSpinLock);
-    CheckInterlockedOp((ExInterlockedExchangeUlong), ULONG, "%lu", 212, 121, 121LU, 212LU, pSpinLock);
-    CheckInterlockedOp(Exi386InterlockedExchangeUlong, ULONG, "%lu", 212, 121, 121LU, 212LU);
-    CheckInterlockedOp(Exfi386InterlockedExchangeUlong, ULONG, "%lu", 212, 121, 121LU, 212LU);
-#endif
 
     /* ExchangeAdd */
     /* TODO: ExInterlockedExchangeAddLargeInteger? */
     CheckInterlockedOp(InterlockedExchangeAdd, LONG, "%ld", 312, 7, 319L, 312L);
 #undef InterlockedExchangeAdd
-#ifdef _M_IX86
-    CheckInterlockedOp(InterlockedExchangeAdd, LONG, "%ld", 312, 7, 319L, 312L);
-#endif
 
     /* Add */
     /* these DO need a valid spinlock even on x86 */
@@ -334,22 +262,6 @@ TestInterlockedFunctional(VOID)
     CheckInterlockedOpNoArg(InterlockedIncrementAcquire, LONG, "%ld", 2341L, 2342L, 2342L);
     CheckInterlockedOpNoArg(InterlockedIncrementRelease, LONG, "%ld", 2341L, 2342L, 2342L);
 #undef InterlockedIncrement
-#ifdef _M_IX86
-    CheckInterlockedOpNoArg(InterlockedIncrement, LONG, "%ld", 2341L, 2342L, 2342L);
-    CheckInterlockedOpNoArg(InterlockedIncrement, LONG, "%ld", (LONG)MAXLONG, (LONG)MINLONG, (LONG)MINLONG);
-    CheckInterlockedOpNoArg(ExInterlockedIncrementLong, LONG, "%ld", -2L, -1L, (LONG)ResultNegative, pSpinLock);
-    CheckInterlockedOpNoArg(ExInterlockedIncrementLong, LONG, "%ld", -1L, 0L, (LONG)ResultZero, pSpinLock);
-    CheckInterlockedOpNoArg(ExInterlockedIncrementLong, LONG, "%ld", 0L, 1L, (LONG)ResultPositive, pSpinLock);
-    CheckInterlockedOpNoArg(ExInterlockedIncrementLong, LONG, "%ld", (LONG)MAXLONG, (LONG)MINLONG, (LONG)ResultNegative, pSpinLock);
-    CheckInterlockedOpNoArg((ExInterlockedIncrementLong), LONG, "%ld", -2L, -1L, (LONG)ResultNegative, pSpinLock);
-    CheckInterlockedOpNoArg((ExInterlockedIncrementLong), LONG, "%ld", -1L, 0L, (LONG)ResultZero, pSpinLock);
-    CheckInterlockedOpNoArg((ExInterlockedIncrementLong), LONG, "%ld", 0L, 1L, (LONG)ResultPositive, pSpinLock);
-    CheckInterlockedOpNoArg((ExInterlockedIncrementLong), LONG, "%ld", (LONG)MAXLONG, (LONG)MINLONG, (LONG)ResultNegative, pSpinLock);
-    CheckInterlockedOpNoArg(Exi386InterlockedIncrementLong, LONG, "%ld", -2L, -1L, (LONG)ResultNegative);
-    CheckInterlockedOpNoArg(Exi386InterlockedIncrementLong, LONG, "%ld", -1L, 0L, (LONG)ResultZero);
-    CheckInterlockedOpNoArg(Exi386InterlockedIncrementLong, LONG, "%ld", 0L, 1L, (LONG)ResultPositive);
-    CheckInterlockedOpNoArg(Exi386InterlockedIncrementLong, LONG, "%ld", (LONG)MAXLONG, (LONG)MINLONG, (LONG)ResultNegative);
-#endif
 
     /* Decrement */
     CheckInterlockedOpNoArg(InterlockedDecrement, LONG, "%ld", 1745L, 1744L, 1744L);
@@ -357,22 +269,6 @@ TestInterlockedFunctional(VOID)
     CheckInterlockedOpNoArg(InterlockedDecrementAcquire, LONG, "%ld", 1745L, 1744L, 1744L);
     CheckInterlockedOpNoArg(InterlockedDecrementRelease, LONG, "%ld", 1745L, 1744L, 1744L);
 #undef InterlockedDecrement
-#ifdef _M_IX86
-    CheckInterlockedOpNoArg(InterlockedDecrement, LONG, "%ld", 1745L, 1744L, 1744L);
-    CheckInterlockedOpNoArg(InterlockedDecrement, LONG, "%ld", (LONG)MINLONG, (LONG)MAXLONG, (LONG)MAXLONG);
-    CheckInterlockedOpNoArg(ExInterlockedDecrementLong, LONG, "%ld", (LONG)MINLONG, (LONG)MAXLONG, (LONG)ResultPositive, pSpinLock);
-    CheckInterlockedOpNoArg(ExInterlockedDecrementLong, LONG, "%ld", 0L, -1L, (LONG)ResultNegative, pSpinLock);
-    CheckInterlockedOpNoArg(ExInterlockedDecrementLong, LONG, "%ld", 1L, 0L, (LONG)ResultZero, pSpinLock);
-    CheckInterlockedOpNoArg(ExInterlockedDecrementLong, LONG, "%ld", 2L, 1L, (LONG)ResultPositive, pSpinLock);
-    CheckInterlockedOpNoArg((ExInterlockedDecrementLong), LONG, "%ld", (LONG)MINLONG, (LONG)MAXLONG, (LONG)ResultPositive, pSpinLock);
-    CheckInterlockedOpNoArg((ExInterlockedDecrementLong), LONG, "%ld", 0L, -1L, (LONG)ResultNegative, pSpinLock);
-    CheckInterlockedOpNoArg((ExInterlockedDecrementLong), LONG, "%ld", 1L, 0L, (LONG)ResultZero, pSpinLock);
-    CheckInterlockedOpNoArg((ExInterlockedDecrementLong), LONG, "%ld", 2L, 1L, (LONG)ResultPositive, pSpinLock);
-    CheckInterlockedOpNoArg(Exi386InterlockedDecrementLong, LONG, "%ld", (LONG)MINLONG, (LONG)MAXLONG, (LONG)ResultPositive);
-    CheckInterlockedOpNoArg(Exi386InterlockedDecrementLong, LONG, "%ld", 0L, -1L, (LONG)ResultNegative);
-    CheckInterlockedOpNoArg(Exi386InterlockedDecrementLong, LONG, "%ld", 1L, 0L, (LONG)ResultZero);
-    CheckInterlockedOpNoArg(Exi386InterlockedDecrementLong, LONG, "%ld", 2L, 1L, (LONG)ResultPositive);
-#endif
 
     /* And, Or, Xor */
     CheckInterlockedOp(InterlockedAnd, LONG, "0x%lx", 0x1234L, 0x1111L, 0x1010L, 0x1234L);

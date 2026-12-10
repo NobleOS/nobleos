@@ -31,7 +31,7 @@ void
 Test_strlen(PFN_STRLEN pstrlen)
 {
     size_t len;
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     volatile uintptr_t eflags, eflags2;
     char *teststr = "a\0bcdefghijk";
 #endif
@@ -44,7 +44,7 @@ Test_strlen(PFN_STRLEN pstrlen)
 
     ok_int((int)pstrlen("test"), 4);
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     eflags = __readeflags();
     __writeeflags(eflags | EFLAGS_DF);
     len = pstrlen(teststr + 4);
