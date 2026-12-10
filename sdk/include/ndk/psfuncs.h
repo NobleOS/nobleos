@@ -468,9 +468,6 @@ FORCEINLINE struct _TEB * NtCurrentTeb(VOID)
     return (struct _TEB *)__readfsdword(0x18);
 #elif defined (_M_AMD64)
     return (struct _TEB *)__readgsqword(FIELD_OFFSET(NT_TIB, Self));
-#elif defined (_M_ARM)
-    // return (struct _TEB *)KeGetPcr()->Used_Self;
-    return (struct _TEB *)(ULONG_PTR)_MoveFromCoprocessor(CP15_TPIDRURW);
 #elif defined (_M_ARM64)
     /* x18 is the PCR here, the context switch keeps its NtTib.Self on the TEB */
     return (struct _TEB *)__readx18qword(FIELD_OFFSET(NT_TIB, Self));

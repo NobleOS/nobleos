@@ -91,8 +91,6 @@
 #include "intrin_ppc.h"
 #elif defined(_MIPS_)
 #include "intrin_mips.h"
-#elif defined(_M_ARM)
-#include "intrin_arm.h"
 #elif defined(_M_ARM64) || defined(__aarch64__)
 #include "intrin_arm64.h"
 #elif defined(__x86_64__)

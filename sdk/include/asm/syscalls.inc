@@ -1,52 +1,4 @@
 
-#ifdef _M_ARM
-
-#include <ksarm.h>
-
-    GBLA SyscallId
-
-SyscallId SETA 0
-
-	MACRO
-	STUB_K $Name
-	LCLS ZwFuncName
-	LCLS ZwFuncEndName
-ZwFuncName    SETS "Zw$Name"
-ZwFuncEndName SETS "$ZwFuncName":CC:"_end"
-	ALIGN 2
-	EXPORT $ZwFuncName [FUNC]
-$ZwFuncName
-	ROUT
-    mov r12, #SyscallId
-    svc #1
-    bx lr
-$ZwFuncEndName
-    MEND
-
-	MACRO
-	STUB_U $Name
-	LCLS NtFuncName
-	LCLS NtFuncEndName
-	LCLS ZwFuncName
-	LCLS ZwFuncEndName
-NtFuncName    SETS "Nt$Name"
-NtFuncEndName SETS "$NtFuncName":CC:"_end"
-ZwFuncName    SETS "Zw$Name"
-ZwFuncEndName SETS "$ZwFuncName":CC:"_end"
-	ALIGN 2
-	EXPORT $NtFuncName [FUNC]
-$NtFuncName
-	EXPORT $ZwFuncName [FUNC]
-$ZwFuncName
-	ROUT
-    mov r12, #SyscallId
-    svc #1
-    bx lr
-$NtFuncEndName
-$ZwFuncEndName
-    MEND
-
-#else
 
 #include <asm.inc>
 
@@ -207,4 +159,3 @@ MACRO(STUB_K, Name, ArgCount)
     SyscallId = SyscallId + 1
 ENDM
 
-#endif

@@ -21,15 +21,6 @@ extern "C" {
 #endif
 #if defined(_M_AMD64)
 #pragma intrinsic(__faststorefence)
-#elif defined(_M_ARM)
-#pragma intrinsic(__iso_volatile_load16)
-#pragma intrinsic(__iso_volatile_load32)
-#pragma intrinsic(__iso_volatile_load64)
-#pragma intrinsic(__iso_volatile_load8)
-#pragma intrinsic(__iso_volatile_store16)
-#pragma intrinsic(__iso_volatile_store32)
-#pragma intrinsic(__iso_volatile_store64)
-#pragma intrinsic(__iso_volatile_store8)
 #endif
 
 /*** Atomic operations ***/
@@ -89,11 +80,9 @@ extern "C" {
 #pragma intrinsic(_InterlockedXor8_np)
 #pragma intrinsic(_InterlockedXor_np)
 #pragma intrinsic(_InterlockedOr64_np)
-#elif defined(_M_ARM)
-
 #endif
 
-#if defined(_M_AMD64) || defined(_M_ARM)
+#if defined(_M_AMD64)
 #endif
 
 /*** String operations ***/
@@ -189,8 +178,6 @@ extern "C" {
 #pragma intrinsic(_bittestandset64)
 #pragma intrinsic(__lzcnt64)
 #pragma intrinsic(__popcnt64)
-#elif defined(_M_ARM)
-
 #endif
 
 /*** 64/128-bit math ***/
@@ -204,20 +191,9 @@ extern "C" {
 #pragma intrinsic(__umulh)
 #pragma intrinsic(_mul128)
 #pragma intrinsic(_umul128)
-#elif defined(_M_ARM)
-#pragma intrinsic(_MulHigh)
-#pragma intrinsic(_MulUnsignedHigh)
 #endif
 
 /** Floating point stuff **/
-#if defined(_M_ARM)
-#pragma intrinsic(_isunordered)
-#pragma intrinsic(_isunorderedf)
-#pragma intrinsic(_CopyDoubleFromInt64)
-#pragma intrinsic(_CopyFloatFromInt32)
-#pragma intrinsic(_CopyInt32FromFloat)
-#pragma intrinsic(_CopyInt64FromDouble)
-#endif
 
 /*** Port I/O ***/
 #if defined(_M_IX86) || defined(_M_AMD64)
@@ -283,8 +259,6 @@ void __fastfail(unsigned int Code);
 #endif // defined(_M_IX86)
 #endif
 #endif
-#if defined(_M_ARM)
-#endif
 
 /*** Protected memory management ***/
 #if defined(_M_IX86) || defined(_M_AMD64)
@@ -329,8 +303,6 @@ void  __forceinline __invlpg_fixed(void * Address)
 #pragma intrinsic(__readcr8)
 #pragma intrinsic(__readdr)
 #pragma intrinsic(__writedr)
-#elif defined(_M_ARM)
-#pragma intrinsic(__prefetch)
 #endif
 
 /*** System operations ***/
@@ -361,24 +333,6 @@ void _sgdt(void *Destination);
 #endif
 #pragma intrinsic(_mm_pause)
 #endif
-#if defined(_M_ARM)
-#pragma intrinsic(_MoveFromCoprocessor)
-#pragma intrinsic(_MoveFromCoprocessor2)
-#pragma intrinsic(_MoveFromCoprocessor64)
-#pragma intrinsic(_MoveToCoprocessor)
-#pragma intrinsic(_MoveToCoprocessor2)
-#pragma intrinsic(_MoveToCoprocessor64)
-#pragma intrinsic(_ReadStatusReg)
-#pragma intrinsic(_WriteStatusReg)
-#pragma intrinsic(__yield)
-#pragma intrinsic(__wfe)
-#pragma intrinsic(__wfi)
-#pragma intrinsic(__swi)
-#pragma intrinsic(__hvc)
-#pragma intrinsic(__ldrexd)
-#pragma intrinsic(__rdpmccntr64)
-#pragma intrinsic(__sev)
-#endif
 
 #if defined(_M_ARM64)
 #pragma intrinsic(__getReg)
@@ -407,14 +361,6 @@ void _sgdt(void *Destination);
 #pragma intrinsic(__nop)
 #if (_MSC_VER >= 1700)
 #pragma intrinsic(__code_seg)
-#endif
-#ifdef _M_ARM
-#pragma intrinsic(_AddSatInt)
-#pragma intrinsic(_DAddSatInt)
-#pragma intrinsic(_DSubSatInt)
-#pragma intrinsic(_SubSatInt)
-#pragma intrinsic(__emit)
-#pragma intrinsic(__static_assert)
 #endif
 
 #ifdef __cplusplus

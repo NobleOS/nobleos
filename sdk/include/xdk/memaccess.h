@@ -14,7 +14,7 @@ $endif()
 #define PF_NON_TEMPORAL_LEVEL_ALL _MM_HINT_NTA
 #define _AcquireBarrier()
 #define _ReleaseBarrier()
-#elif defined(_M_ARM) || defined(_M_ARM64)
+#elif defined(_M_ARM64)
 #define PreFetchCacheLine(l,a)               __prefetch((const void *) (a))
 #define PrefetchForWrite(p)                  __prefetch((const void *) (p))
 #define PF_TEMPORAL_LEVEL_1         0
@@ -41,12 +41,6 @@ MemoryBarrier (
 #define MemoryBarrier                         __faststorefence
 #define PrefetchForWrite(p)                   _m_prefetchw(p)
 #define ReadForWriteAccess(p)                 (_m_prefetchw(p), *(p))
-#elif defined(_M_ARM)
-# define MemoryBarrier()                      __dmb(_ARM_BARRIER_SY)
-# define _AcquireBarrier()                    __dmb(_ARM_BARRIER_ISH)
-# define _ReleaseBarrier()                    __dmb(_ARM_BARRIER_ISH)
-# define _DataSynchronizationBarrier()        __dsb(_ARM_BARRIER_SY)
-# define _InstructionSynchronizationBarrier() __isb(_ARM_BARRIER_SY)
 #elif defined(_M_ARM64)
 # define MemoryBarrier()                      __dmb(_ARM64_BARRIER_SY)
 # define _AcquireBarrier()                    __dmb(_ARM64_BARRIER_ISH)
@@ -55,7 +49,7 @@ MemoryBarrier (
 # define _InstructionSynchronizationBarrier() __isb(_ARM64_BARRIER_SY)
 #else
 #error Unsupported architecture
-#endif /* _M_ARM */
+#endif
 
 #if defined(_M_IX86) || defined(_M_AMD64)
 #define __iso_volatile_load8(p) (*(volatile char*)(p))

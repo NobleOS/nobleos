@@ -156,12 +156,10 @@ CONSTANT(LockQueueDispatcherLock), /// FIXE: obsolete
 //CONSTANT(PERF_INTERRUPT_FLAG),
 //CONSTANT(PERF_SYSCALL_OFFSET),
 //CONSTANT(PERF_SYSCALL_FLAG),
-#ifndef _M_ARM
 //CONSTANT(PERF_PROFILE_OFFSET), /// FIXE: obsolete
 //CONSTANT(PERF_PROFILE_FLAG), /// FIXE: obsolete
 //CONSTANT(PERF_SPINLOCK_OFFSET), /// FIXE: obsolete
 //CONSTANT(PERF_SPINLOCK_FLAG), /// FIXE: obsolete
-#endif
 #ifdef _M_IX86
 //CONSTANT(PERF_IPI_OFFSET), // 00008H
 //CONSTANT(PERF_IPI_FLAG), // 0400000H
@@ -219,9 +217,7 @@ CONSTANT(STATUS_IN_PAGE_ERROR),
 CONSTANT(STATUS_KERNEL_APC),
 CONSTANT(STATUS_LONGJUMP),
 CONSTANT(STATUS_NO_CALLBACK_ACTIVE),
-#ifndef _M_ARM
 CONSTANT(STATUS_NO_EVENT_PAIR), /// FIXME: obsolete
-#endif
 CONSTANT(STATUS_PRIVILEGED_INSTRUCTION),
 CONSTANT(STATUS_SINGLE_STEP),
 CONSTANT(STATUS_STACK_BUFFER_OVERRUN),
@@ -266,11 +262,6 @@ CONSTANT(Running),
 CONSTANT(Standby),
 CONSTANT(Terminated),
 CONSTANT(Waiting),
-#ifdef _M_ARM
-CONSTANT(Transition),
-CONSTANT(DeferredReady),
-//CONSTANT(GateWaitObsolete),
-#endif // _M_ARM
 
 HEADER("Wait type / reason"),
 CONSTANT(WrExecutive),
@@ -337,7 +328,7 @@ CONSTANT(DBG_STATUS_CONTROL_C),
 //CONSTANT(KI_SLIST_FAULT_COUNT_MAXIMUM), // i386
 //CONSTANTUSER_CALLBACK_FILTER),
 
-#if !defined(_M_ARM) && !defined(_M_ARM64)
+#if !defined(_M_ARM64)
 CONSTANT(MAXIMUM_IDTVECTOR),
 //CONSTANT(MAXIMUM_PRIMARY_VECTOR),
 CONSTANT(PRIMARY_VECTOR_BASE),
@@ -484,10 +475,8 @@ OFFSET(FmContention, FAST_MUTEX, Contention),
 //OFFSET(FmGate, FAST_MUTEX, Gate), // obsolete
 OFFSET(FmOldIrql, FAST_MUTEX, OldIrql),
 
-#ifndef _M_ARM
 HEADER("GETSETCONTEXT offsets"), // GET_SET_CTX_CONTEXT
 OFFSET(GetSetCtxContextPtr, GETSETCONTEXT, Context),
-#endif // _M_ARM
 
 HEADER("KINTERRUPT"),
 OFFSET(InType, KINTERRUPT, Type),
@@ -617,9 +606,7 @@ OFFSET(PrSize, KPROCESS, Header.Size),
 OFFSET(PrSignalState, KPROCESS, Header.SignalState),
 OFFSET(PrProfileListHead, KPROCESS, ProfileListHead),
 OFFSET(PrDirectoryTableBase, KPROCESS, DirectoryTableBase),
-#ifdef _M_ARM
-//OFFSET(PrPageDirectory, KPROCESS, PageDirectory),
-#elif defined(_M_IX86)
+#if defined(_M_IX86)
 OFFSET(PrLdtDescriptor, KPROCESS, LdtDescriptor),
 OFFSET(PrInt21Descriptor, KPROCESS, Int21Descriptor),
 #endif
@@ -639,7 +626,7 @@ OFFSET(PrCycleTime, KPROCESS, CycleTime),
 #endif
 OFFSET(PrKernelTime, KPROCESS, KernelTime),
 OFFSET(PrUserTime, KPROCESS, UserTime),
-#if defined(_M_AMD64) || defined(_M_ARM)
+#if defined(_M_AMD64)
 //OFFSET(PrInstrumentationCallback, KPROCESS, InstrumentationCallback),
 #elif defined(_M_IX86)
 OFFSET(PrVdmTrapcHandler, KPROCESS, VdmTrapcHandler),
@@ -780,9 +767,6 @@ OFFSET(ThWaitTime, KTHREAD, WaitTime),
 OFFSET(ThCombinedApcDisable, KTHREAD, CombinedApcDisable),
 OFFSET(ThKernelApcDisable, KTHREAD, KernelApcDisable),
 OFFSET(ThSpecialApcDisable, KTHREAD, SpecialApcDisable),
-#if defined(_M_ARM)
-//OFFSET(ThVfpState, KTHREAD, VfpState),
-#endif
 OFFSET(ThNextProcessor, KTHREAD, NextProcessor),
 //OFFSET(ThProcess, KTHREAD, Process),
 OFFSET(ThPreviousMode, KTHREAD, PreviousMode),
@@ -917,12 +901,10 @@ CONSTANT(PS_MITIGATION_OPTION_MASK),
 CONSTANT(PS_MITIGATION_OPTION_RETURN_FLOW_GUARD),
 CONSTANT(PS_MITIGATION_OPTION_RESTRICT_SET_THREAD_CONTEXT),
 
-#ifndef _M_ARM
 HEADER("Bounds Callback Status Codes"),
 CONSTANT(BoundExceptionContinueSearch),
 CONSTANT(BoundExceptionHandled),
 CONSTANT(BoundExceptionError),
-#endif
 
 HEADER("PS_SYSTEM_DLL_INIT_BLOCK"),
 OFFSET(IbCfgBitMap, PS_SYSTEM_DLL_INIT_BLOCK, CfgBitMap),
@@ -943,7 +925,6 @@ OFFSET(EcOriginalReturn, ???, OriginalReturn),
 OFFSET(EcFramePointer, ???, FramePointer),
 OFFSET(EcReturnAddress, ???, ReturnAddress),
 
-#ifndef _M_ARM
 HEADER("Enlightenment"),
 OFFSET(HeEnlightenments, ???, Enlightenments),
 OFFSET(HeHypervisorConnected, ???, HypervisorConnected),
@@ -951,7 +932,6 @@ OFFSET(HeEndOfInterrupt, ???, EndOfInterrupt),
 OFFSET(HeApicWriteIcr, ???, ApicWriteIcr),
 OFFSET(HeSpinCountMask, ???, SpinCountMask),
 OFFSET(HeLongSpinWait, ???, LongSpinWait),
-#endif
 
 HEADER("Processor Descriptor Area"),
 OFFSET(PdaGdt, ????, ),

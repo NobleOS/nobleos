@@ -35,8 +35,6 @@
 #define HIGH_LEVEL 31
 #elif defined(_AMD64_)
 #define HIGH_LEVEL 15
-#elif defined(_ARM_)
-#define HIGH_LEVEL 15
 #elif defined(_IA64_)
 #define HIGH_LEVEL 15
 #elif defined(_ARM64_)

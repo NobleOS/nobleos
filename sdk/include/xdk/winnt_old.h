@@ -2115,134 +2115,6 @@ typedef struct _CONTEXT {
     DWORD Fill[2];
 
 } CONTEXT;
-#elif defined(_ARM_)
-
-#ifndef PAGE_SIZE
-#define PAGE_SIZE                         0x1000 // FIXME: This should probably go elsewhere
-#endif
-
-/* The following flags control the contents of the CONTEXT structure. */
-
-#define CONTEXT_ARM             0x200000L
-#define CONTEXT_CONTROL         (CONTEXT_ARM | 0x00000001L)
-#define CONTEXT_INTEGER         (CONTEXT_ARM | 0x00000002L)
-#define CONTEXT_FLOATING_POINT  (CONTEXT_ARM | 0x00000004L)
-#define CONTEXT_DEBUG_REGISTERS (CONTEXT_ARM | 0x00000008L)
-#define CONTEXT_FULL            (CONTEXT_CONTROL | CONTEXT_INTEGER | CONTEXT_FLOATING_POINT)
-
-#define EXCEPTION_READ_FAULT    0
-#define EXCEPTION_WRITE_FAULT   1
-#define EXCEPTION_EXECUTE_FAULT 8
-
-typedef struct _NEON128
-{
-    ULONGLONG Low;
-    LONGLONG High;
-} NEON128, *PNEON128;
-
-#define ARM_MAX_BREAKPOINTS 8
-#define ARM_MAX_WATCHPOINTS 1
-
-typedef struct _CONTEXT
-{
-    /* The flags values within this flag control the contents of
-       a CONTEXT record.
-
-       If the context record is used as an input parameter, then
-       for each portion of the context record controlled by a flag
-       whose value is set, it is assumed that that portion of the
-       context record contains valid context. If the context record
-       is being used to modify a thread's context, then only that
-       portion of the threads context will be modified.
-
-       If the context record is used as an IN OUT parameter to capture
-       the context of a thread, then only those portions of the thread's
-       context corresponding to set flags will be returned.
-
-       The context record is never used as an OUT only parameter. */
-    DWORD ContextFlags;
-
-    /* This section is specified/returned if the ContextFlags word contains
-       the flag CONTEXT_INTEGER. */
-    DWORD R0;
-    DWORD R1;
-    DWORD R2;
-    DWORD R3;
-    DWORD R4;
-    DWORD R5;
-    DWORD R6;
-    DWORD R7;
-    DWORD R8;
-    DWORD R9;
-    DWORD R10;
-    DWORD R11;
-    DWORD R12;
-
-    DWORD Sp;
-    DWORD Lr;
-    DWORD Pc;
-    DWORD Cpsr;
-
-    /* Floating Point/NEON Registers */
-    DWORD Fpscr;
-    DWORD Padding;
-    union
-    {
-        NEON128 Q[16];
-        ULONGLONG D[32];
-        DWORD S[32];
-    } DUMMYUNIONNAME;
-
-    /* Debug registers */
-    DWORD Bvr[ARM_MAX_BREAKPOINTS];
-    DWORD Bcr[ARM_MAX_BREAKPOINTS];
-    DWORD Wvr[ARM_MAX_WATCHPOINTS];
-    DWORD Wcr[ARM_MAX_WATCHPOINTS];
-
-    DWORD Padding2[2];
-} CONTEXT, *PCONTEXT;
-
-typedef struct _IMAGE_ARM_RUNTIME_FUNCTION_ENTRY
-{
-    DWORD BeginAddress;
-    union
-    {
-        DWORD UnwindData;
-        struct
-        {
-            DWORD Flag : 2;
-            DWORD FunctionLength : 11;
-            DWORD Ret : 2;
-            DWORD H : 1;
-            DWORD Reg : 3;
-            DWORD R : 1;
-            DWORD L : 1;
-            DWORD C : 1;
-            DWORD StackAdjust : 10;
-        } DUMMYSTRUCTNAME;
-    } DUMMYUNIONNAME;
-} IMAGE_ARM_RUNTIME_FUNCTION_ENTRY, *PIMAGE_ARM_RUNTIME_FUNCTION_ENTRY;
-typedef IMAGE_ARM_RUNTIME_FUNCTION_ENTRY RUNTIME_FUNCTION, *PRUNTIME_FUNCTION;
-
-typedef SCOPE_TABLE_ARM SCOPE_TABLE, *PSCOPE_TABLE;
-
-typedef struct _DISPATCHER_CONTEXT
-{
-    DWORD ControlPc;
-    DWORD ImageBase;
-    PRUNTIME_FUNCTION FunctionEntry;
-    DWORD EstablisherFrame;
-    DWORD TargetPc;
-    PCONTEXT ContextRecord;
-    PEXCEPTION_ROUTINE LanguageHandler;
-    PVOID HandlerData;
-    struct _UNWIND_HISTORY_TABLE *HistoryTable;
-    DWORD ScopeIndex;
-    BOOLEAN ControlPcIsUnwound;
-    PBYTE  NonVolatileRegisters;
-    DWORD Reserved;
-} DISPATCHER_CONTEXT, *PDISPATCHER_CONTEXT;
-
 #elif defined(_ARM64_)
 
 #define CONTEXT_ARM64   0x00400000L
@@ -4703,24 +4575,6 @@ FORCEINLINE PVOID GetCurrentFiber(VOID)
     return (PVOID)__readgsqword(FIELD_OFFSET(NT_TIB, FiberData));
 #endif
 }
-#elif defined (_M_ARM)
-#define CP15_PMSELR      15, 0,  9, 12, 5
-#define CP15_PMXEVCNTR   15, 0,  9, 13, 2
-#define CP15_TPIDRURW    15, 0, 13,  0, 2
-#define CP15_TPIDRURO    15, 0, 13,  0, 3
-#define CP15_TPIDRPRW    15, 0, 13,  0, 4
-FORCEINLINE struct _TEB * NtCurrentTeb(VOID)
-{
-    return (struct _TEB *)(ULONG_PTR)_MoveFromCoprocessor(CP15_TPIDRURW);
-}
-FORCEINLINE PVOID GetCurrentFiber(VOID)
-{
-#ifdef NONAMELESSUNION
-    return ((PNT_TIB)(ULONG_PTR)_MoveFromCoprocessor(CP15_TPIDRURW))->DUMMYUNIONNAME.FiberData;
-#else
-    return ((PNT_TIB)(ULONG_PTR)_MoveFromCoprocessor(CP15_TPIDRURW))->FiberData;
-#endif
-}
 #elif defined (_M_ARM64)
 FORCEINLINE struct _TEB * NtCurrentTeb(VOID)
 {
@@ -4775,8 +4629,6 @@ DbgRaiseAssertionFailure(VOID)
 #define YieldProcessor() __asm__ __volatile__("nop");
 #elif defined(_M_MIPS)
 #define YieldProcessor() __asm__ __volatile__("nop");
-#elif defined(_M_ARM)
-#define YieldProcessor __yield
 #elif defined(_M_ARM64)
 #define YieldProcessor __yield
 #else

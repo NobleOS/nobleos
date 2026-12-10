@@ -916,7 +916,7 @@ typedef enum _KAPC_ENVIRONMENT
 
 typedef struct _KTIMER_TABLE_ENTRY
 {
-#if (NTDDI_VERSION >= NTDDI_LONGHORN) || defined(_M_ARM) || defined(_M_AMD64)
+#if NTDDI_VERSION >= NTDDI_LONGHORN || defined(_M_AMD64)
     KSPIN_LOCK Lock;
 #endif
     LIST_ENTRY Entry;
@@ -996,13 +996,13 @@ typedef struct _KDPC_DATA
     LIST_ENTRY DpcListHead;
 #endif
     ULONG_PTR DpcLock;
-#if defined(_M_AMD64) || defined(_M_ARM)
+#if defined(_M_AMD64)
     volatile LONG DpcQueueDepth;
 #else
     volatile ULONG DpcQueueDepth;
 #endif
     ULONG DpcCount;
-#if (NTDDI_VERSION >= NTDDI_LONGHORN) || defined(_M_ARM)
+#if NTDDI_VERSION >= NTDDI_LONGHORN
     PKDPC ActiveDpc;
 #endif
 } KDPC_DATA, *PKDPC_DATA;
