@@ -84,7 +84,9 @@ artifacts. Each boot job uploads its `serial.log`, screenshots,
 `qemu.stderr.log` and `result.json` as `boot-<config>-<firmware>`. All
 artifacts are kept for 7 days.
 
-`.github/workflows/test.yml` builds the Debug `bootcdregtest` CD and runs the
+`.github/workflows/test.yml` is started by hand (from the Actions tab, or
+`gh workflow run test.yml --ref <branch>`); it doesn't run on pull requests
+until the suite is fast enough. It builds the Debug `bootcdregtest` CD and runs the
 full regression suite in QEMU under TCG on BIOS. The gate compares the JUnit
 report with `tools/testing/known-failures.txt` and fails if the run did not
 reach its checkpoint or if a test that is not listed fails, crashes, times
