@@ -173,7 +173,6 @@ gdi32:AddFontResource
 gdi32:CombineTransform
 gdi32:CreateDIBitmap
 gdi32:CreateFontIndirect
-gdi32:CreateIconIndirect
 gdi32:DPtoLP
 gdi32:EnumFontFamilies
 gdi32:ExtCreateRegion
@@ -451,7 +450,6 @@ user32_dynamic:load
 usp10:usp10
 utildll:CachedGetUserFromSid
 uxtheme:GetThemeParseErrorInfo
-vbscript:run
 version:info
 version:install
 win32u:NtGdiCreateBitmap
