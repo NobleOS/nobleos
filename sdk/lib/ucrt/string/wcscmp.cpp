@@ -19,7 +19,7 @@
 
 
 
-#if defined _M_X64 || defined _M_IX86 || defined _M_ARM || defined _M_ARM64
+#if defined(_M_X64) || defined(_M_IX86) || defined(_M_ARM64)
     #pragma warning(disable: 4163)
     #pragma function(wcscmp)
 #endif

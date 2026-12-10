@@ -6,7 +6,7 @@
 
 #include <math.h>
 
-#if defined(_MSC_VER) && (defined(_M_ARM) || defined(_M_AMD64))
+#if defined(_MSC_VER) && defined(_M_AMD64)
 #pragma function(cosf)
 #endif /* _MSC_VER */
 

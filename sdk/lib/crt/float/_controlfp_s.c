@@ -10,11 +10,7 @@
 #include <precomp.h>
 #include <float.h>
 
-#ifdef _M_ARM
-#define INVALID_MASK ~(_MCW_EM | _MCW_RC | _MCW_DN)
-#else
 #define INVALID_MASK ~(_MCW_EM | _MCW_IC | _MCW_RC | _MCW_PC | _MCW_DN)
-#endif
 
 int CDECL _controlfp_s(unsigned int* cur, unsigned int newval, unsigned int mask)
 {

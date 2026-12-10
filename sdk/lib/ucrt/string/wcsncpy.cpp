@@ -12,7 +12,7 @@
 #pragma warning(disable:__WARNING_POSTCONDITION_NULLTERMINATION_VIOLATION) // 26036
 
 
-#if defined(_MSC_VER) && (defined(_M_ARM) || _MSC_VER >= 1950)
+#if defined(_MSC_VER) && _MSC_VER >= 1950
     #pragma function(wcsncpy)
 #endif
 

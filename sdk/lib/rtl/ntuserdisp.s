@@ -59,17 +59,6 @@ MACRO(DEFINE_NTUSER_PFN_THUNK, Index)
 ENDM
 #endif
 
-#elif defined(_M_ARM)
-
-    MACRO
-    DEFINE_NTUSER_PFN_THUNK $Index
-        LEAF_ENTRY RtlpNtUserPfnDispatch$Index
-            ldr r12, =RtlpNtUserPfns + (Index * 4)
-            ldr r12, [r12]
-            bx  r12
-        LEAF_END RtlpNtUserPfnDispatch$Index
-    MEND
-
 #elif defined(_M_ARM64)
 
     MACRO(DEFINE_NTUSER_PFN_THUNK, Index)
@@ -94,13 +83,11 @@ ENDM
 #endif
 
 /* Generate the thunk functions */
-#ifndef _M_ARM
 Index = 0
 REPEAT RTL_NUMBER_OF_NTUSER_PFNS
     DEFINE_NTUSER_PFN_THUNK %Index
     Index = Index + 1
 ENDR
-#endif
 
 /* DISPATCH POINTER TABLE ****************************************************/
 
@@ -147,7 +134,7 @@ REPEAT RTL_NUMBER_OF_NTUSER_PFNS
 ENDR
 
 
-#elif defined(_M_ARM) || defined(_M_ARM64)
+#elif defined(_M_ARM64)
 
 // TODO Implement this
 
