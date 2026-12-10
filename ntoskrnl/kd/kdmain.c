@@ -390,8 +390,8 @@ KdDebuggerInitialize1(
 
     /**
      * We want to be able to perform I/O-related initialization (starting a
-     * logger thread for file log debugging, loading the KDBinit file,
-     * etc.). A good place for this would be as early as possible, once the
+     * logger thread for file log debugging, etc.).
+     * A good place for this would be as early as possible, once the
      * I/O Manager has started the storage and the boot filesystem drivers.
      *
      * Here is an overview of the initialization steps of the NT Kernel and
