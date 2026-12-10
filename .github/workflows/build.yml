@@ -110,6 +110,7 @@ jobs:
             "${TOOLCHAIN_IMAGE}" \
             bash -c 'ccache --zero-stats &&
                      cmake --preset amd64-clang-cl \
+                       -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
                        -DCMAKE_C_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
                        -DCMAKE_CXX_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
                        -DCMAKE_C_COMPILER_LAUNCHER=/src/tools/container/ccache-launch.sh \
@@ -147,6 +148,36 @@ jobs:
             -e HOME=/tmp -e CCACHE_DIR=/src/.ccache \
             -v "${GITHUB_WORKSPACE}:/src" -w /src \
             "${TOOLCHAIN_IMAGE}" ccache --show-stats
+
+      # Lint the lines a change touches.  This runs in the Debug job so it
+      # reuses that configured and built tree: clang-tidy needs the generated
+      # headers and the Debug PCHs from the compile database.  It costs no
+      # second build, and .clang-tidy turns every finding into an error, so
+      # clang-tidy exits non-zero and the job fails.
+      - name: Run clang-tidy on the changed C and C++ lines
+        if: matrix.config == 'Debug' && (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'))
+        run: |
+          set -euo pipefail
+          # A pull request is checked against the base commit its merge was
+          # built from; a manual run on a branch is checked against main.
+          if [ "${GITHUB_EVENT_NAME}" = pull_request ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+            base_ref="${{ github.event.pull_request.base.ref }}"
+          else
+            base="$(git rev-parse --verify --quiet 'origin/main^{commit}' || true)"
+            base_ref=main
+          fi
+          if [ -z "${base}" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            # The shallow checkout has only the checked-out commit.
+            git fetch --no-tags --depth=1 origin "${base:-${base_ref}}" \
+              || { git fetch --no-tags --depth=1 origin "${base_ref}"; }
+            base="$(git rev-parse FETCH_HEAD)"
+          fi
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            tools/testing/run-clang-tidy.py --base "${base}"
 
       # Only pushes to main save the cache. Pull requests restore main's
       # cache, and runs on other branches would fill the repository's 10 GiB
