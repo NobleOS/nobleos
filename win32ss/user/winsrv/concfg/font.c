@@ -153,10 +153,12 @@ FindSuitableFontProc(
             return TRUE;
         }
 
-        /* NOTE: We are making the font enumeration at fixed CharSet,
-         * with the one specified in the parameter block. */
-        ASSERT(lplf->lfCharSet == SearchFont->CharSet);
-
+        /* NOTE: We request the enumeration at a fixed CharSet, but a
+         * TrueType face can be reported for more than one character set
+         * (and the reported lfCharSet is the one the font supports, not
+         * necessarily the requested one). Do not assert on that here: the
+         * mismatch is rejected below for the fonts where it matters. A
+         * minimal font set (the core profile) makes it reproducible. */
         if ((FontType != TRUETYPE_FONTTYPE) && // !TM_IS_TT_FONT(lpntm->tmPitchAndFamily)
             (lplf->lfCharSet != SearchFont->CharSet) &&
             !(lplf->lfCharSet == OEM_CHARSET && IsCJKCodePage(Param->CodePage))) // g_fEastAsianSystem

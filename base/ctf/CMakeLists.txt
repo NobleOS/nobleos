@@ -1,6 +1,6 @@
 
 add_subdirectory(cicero)
-add_subdirectory(ctfmon)
+nobleos_desktop_subdirectory(ctfmon)
 add_subdirectory(msctf)
 add_subdirectory(msctfime)
-add_subdirectory(msutb)
+nobleos_desktop_subdirectory(msutb)
