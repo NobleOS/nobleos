@@ -78,6 +78,7 @@ add_host_tool(mkisofs
     schilytools/mkisofs/stream.c
     schilytools/mkisofs/tree.c
     schilytools/mkisofs/write.c)
+target_include_directories(mkisofs PRIVATE ${REACTOS_SOURCE_DIR}/sdk/include/host)
 target_link_libraries(mkisofs libmdigest libschily libsiconv)
 
 if(MSVC)

@@ -41,6 +41,7 @@ static	UConst char sccsid[] =
 #include <schily/fcntl.h>
 #include <schily/device.h>
 #include <schily/schily.h>
+#include <repro_epoch.h>
 
 #ifdef UDF
 #include "udf.h"
@@ -2974,9 +2975,16 @@ EXPORT void
 init_fstatbuf()
 {
 	struct timeval	current_time;
+	time_t		source_date_epoch;
 
 	if (fstatbuf.st_ctime == 0) {
-		gettimeofday(&current_time, NULL);
+		/* Reproducible builds: dates of entries without a stat come from the epoch. */
+		if (NobleOsParseSourceDateEpoch(&source_date_epoch)) {
+			current_time.tv_sec = source_date_epoch;
+			current_time.tv_usec = 0;
+		} else {
+			gettimeofday(&current_time, NULL);
+		}
 		if (rationalize_uid)
 			fstatbuf.st_uid = uid_to_use;
 		else
