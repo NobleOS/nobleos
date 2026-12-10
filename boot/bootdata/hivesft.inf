@@ -4,11 +4,6 @@ Signature = "$Windows NT$"
 [AddReg]
 
 ; Applications
-HKLM,"SOFTWARE\Classes\Applications\notepad.exe\shell\open\command","",0x00020000,"%SystemRoot%\system32\notepad.exe ""%1"""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\shell\open\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
-HKLM,"SOFTWARE\Classes\Applications\wordpad.exe\shell\open\command","",0x00020000,"%SystemRoot%\system32\wordpad.exe ""%1"""
-HKLM,"SOFTWARE\Classes\Applications\iexplore.exe\shell\open\command","",0x00020000,"""%programfiles%\Internet Explorer\iexplore.exe"" ""%1"""
-HKLM,"SOFTWARE\Classes\Applications\mplay32.exe\shell\open\command","",0x00020000,"%SystemRoot%\system32\mplay32.exe ""%1"""
 
 ; Applications NoOpenWith
 HKLM,"SOFTWARE\Classes\Applications\accwiz.exe","NoOpenWith",0x00000000,""
@@ -17,7 +12,6 @@ HKLM,"SOFTWARE\Classes\Applications\awdvstub.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\cag.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\cchat.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\cdfview.exe","NoOpenWith",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\clipbrd.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\cmmgr32.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\cryptext.dll","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\datainst.exe","NoOpenWith",0x00000000,""
@@ -27,12 +21,10 @@ HKLM,"SOFTWARE\Classes\Applications\dsquery.dll","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\explorer.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\faxcover.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\finder.exe","NoOpenWith",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\fontview.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\fpidcwiz.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\graflink.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\grpconv.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\helpctr.exe","NoOpenWith",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\hh.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\inetcpl.cpl","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\isignup.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\kodakprv.exe","NoOpenWith",0x00000000,""
@@ -40,7 +32,6 @@ HKLM,"SOFTWARE\Classes\Applications\mmc.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\mnyimprt.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\msconf.dll","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\msdxm.ocx","NoOpenWith",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mshta.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\msiexec.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\msimn.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\msinfo32.exe","NoOpenWith",0x00000000,""
@@ -64,7 +55,6 @@ HKLM,"SOFTWARE\Classes\Applications\ttxmpc97.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\url.dll","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\wab.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\wb32.exe","NoOpenWith",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\winhlp32.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\wltmime.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\wpnpinst.exe","NoOpenWith",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\wscript.exe","NoOpenWith",0x00000000,""
@@ -77,48 +67,21 @@ HKLM,"SOFTWARE\Classes\Applications\inoculan.exe","NoStartPage",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\mobsync.exe","NoStartPage",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\navwnt.exe","NoStartPage",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\realmon.exe","NoStartPage",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\sndvol32.exe","NoStartPage",0x00000000,""
 HKLM,"SOFTWARE\Classes\Applications\xpsviewer.exe","NoStartPage",0x00000000,""
 
-; mspaint.exe SupportedTypes
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".bmp",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".dib",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".jpg",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".jpeg",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".jpe",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".jfif",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".gif",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".emf",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".wmf",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".tif",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".tiff",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mspaint.exe\SupportedTypes",".png",0x00000000,""
-
-; mplay32.exe SupportedTypes
-HKLM,"SOFTWARE\Classes\Applications\mplay32.exe\SupportedTypes",".wav",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mplay32.exe\SupportedTypes",".mid",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mplay32.exe\SupportedTypes",".midi",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mplay32.exe\SupportedTypes",".cda",0x00000000,""
-HKLM,"SOFTWARE\Classes\Applications\mplay32.exe\SupportedTypes",".avi",0x00000000,""
 
 HKLM,"SOFTWARE\Classes\ftp","",0x00000000,"URL:File Transfer Protocol"
 HKLM,"SOFTWARE\Classes\ftp\Source Filter","",0x00000000,"{E436EBB6-524F-11CE-9F53-0020AF0BA770}"
 HKLM,"SOFTWARE\Classes\ftp","URL Protocol",0x00000000,""
-HKLM,"SOFTWARE\Classes\ftp\shell\open\command","",0x00020000,"""%programfiles%\Internet Explorer\iexplore.exe"" ""%1"""
 
 HKLM,"SOFTWARE\Classes\gopher","",0x00000000,"URL:Gopher Protocol"
 HKLM,"SOFTWARE\Classes\gopher\Source Filter","",0x00000000,"{E436EBB6-524F-11CE-9F53-0020AF0BA770}"
 HKLM,"SOFTWARE\Classes\gopher","URL Protocol",0x00000000,""
-;see http
-;HKLM,"SOFTWARE\Classes\gopher\shell\open\command","",0x00020000,"""%programfiles%\Internet Explorer\iexplore.exe"" -nohome"
-HKLM,"SOFTWARE\Classes\gopher\shell\open\command","",0x00020000,"""%programfiles%\Internet Explorer\iexplore.exe"" ""%1"""
 
 HKLM,"SOFTWARE\Classes\http","",0x00000000,"URL:HyperText Transfer Protocol"
 HKLM,"SOFTWARE\Classes\http\DefaultIcon","",0x00020000,"%SystemRoot%\system32\url.dll,0"
 HKLM,"SOFTWARE\Classes\http\Source Filter","",0x00000000,"{E436EBB6-524F-11CE-9F53-0020AF0BA770}"
 HKLM,"SOFTWARE\Classes\http","URL Protocol",0x00000000,""
-HKLM,"SOFTWARE\Classes\http\shell\open\command","",0x00020000,"""%programfiles%\Internet Explorer\iexplore.exe"" ""%1"""
-;TODO : iexplore should use DDE
 ;HKLM,"SOFTWARE\Classes\http\shell\open\ddeexec","",0x00000000,"""%1"",,-1,0,,,,"
 ;HKLM,"SOFTWARE\Classes\http\shell\open\ddeexec","NoActivateHandler",0x00000000,""
 ;HKLM,"SOFTWARE\Classes\http\shell\open\ddeexec\Application","",0x00000000,"IExplore"
@@ -128,15 +91,7 @@ HKLM,"SOFTWARE\Classes\https","",0x00000000,"URL:HyperText Transfer Protocol wit
 HKLM,"SOFTWARE\Classes\https\DefaultIcon","",0x00000000,"%SystemRoot%\system32\url.dll,0"
 HKLM,"SOFTWARE\Classes\https\Source Filter","",0x00000000,"{E436EBB6-524F-11CE-9F53-0020AF0BA770}"
 HKLM,"SOFTWARE\Classes\https","URL Protocol",0x00000000,""
-;see http
-;HKLM,"SOFTWARE\Classes\https\shell\open\command","",0x00020000,"""%programfiles%\Internet Explorer\iexplore.exe"" -nohome"
-HKLM,"SOFTWARE\Classes\https\shell\open\command","",0x00020000,"""%programfiles%\Internet Explorer\iexplore.exe"" ""%1"""
 
-; Register system default web browser
-HKLM,"SOFTWARE\Clients\StartMenuInternet","",0x00000000,"IEXPLORE.EXE"
-HKLM,"SOFTWARE\Clients\StartMenuInternet\IEXPLORE.EXE","",0x00000000,"Internet Explorer"
-HKLM,"SOFTWARE\Clients\StartMenuInternet\IEXPLORE.EXE\DefaultIcon","",0x00020000,"%programfiles%\Internet Explorer\iexplore.exe,-7"
-HKLM,"SOFTWARE\Clients\StartMenuInternet\IEXPLORE.EXE\shell\open\command","",0x00020000,"%programfiles%\Internet Explorer\iexplore.exe"
 
 ; CTF
 HKLM,"SOFTWARE\Microsoft\CTF\SystemShared",,0x00000012
@@ -202,23 +157,10 @@ HKLM,"SOFTWARE\Microsoft\wbem\Scripting",,0x00000012
 HKLM,"SOFTWARE\Microsoft\wbem","Installation Directory",0x00020000,"%SystemRoot%\system32\wbem"
 HKLM,"SOFTWARE\Microsoft\wbem","MOF Self-Install Directory",0x00020000,"%SystemRoot%\system32\wbem\mof"
 
-; HTML Help
-HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{de5aed00-a4bf-11d1-9948-00c04f98bbc9}",,2,"HTML Help"
-HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{de5aed00-a4bf-11d1-9948-00c04f98bbc9}","ComponentID",2,"HTMLHelp"
-HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{de5aed00-a4bf-11d1-9948-00c04f98bbc9}","IsInstalled",2,1
-HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{de5aed00-a4bf-11d1-9948-00c04f98bbc9}","Locale",2,"*"
-HKLM,"SOFTWARE\Microsoft\Active Setup\Installed Components\{de5aed00-a4bf-11d1-9948-00c04f98bbc9}","Version",2,"4,74,9273,0"
-
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion","DevicePath",0x00020002,"%SystemRoot%\inf"
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion","MediaPathUnexpanded",0x00020000,"%SystemRoot%\Media"
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion","WallPaperDir",0x00020002,"%SystemRoot%\Web\Wallpaper"
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths",,0x00000012
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\pbrush.exe",,0x00020000,"%SystemRoot%\system32\mspaint.exe"
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\pbrush.exe","Path",0x00020000,"%SystemRoot%\system32"
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\wordpad.exe",,0x00020000,"%SystemRoot%\system32\wordpad.exe"
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\wordpad.exe","Path",0x00020000,"%SystemRoot%\system32"
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\write.exe",,0x00020000,"%SystemRoot%\system32\wordpad.exe"
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\write.exe","Path",0x00020000,"%SystemRoot%\system32"
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Applets",,0x00000012
 
 ; default shell
@@ -571,8 +513,6 @@ HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDlls",,0x00000012
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions",,0x00000012
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\ShellServiceObjectDelayLoad",,0x00000012
 
-; FIXME - Setup doesn't handle extra paths
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnceEx\Finalize","1",,"||rundll32.exe setupapi.dll,InstallHinfSection Finalize 128 %systemroot%\inf\syssetup.inf"
 
 ; CMD Settings
 HKLM,"SOFTWARE\Microsoft\Command Processor","AutoRun",0x00020000,""
@@ -2033,7 +1973,7 @@ HKLM,"SOFTWARE\Microsoft\Ole","EnableRemoteConnect",0x00000000,"N"
 ; SvcHost services
 HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SvcHost",,0x00000012
 HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SvcHost","DcomLaunch",0x00010000,"DcomLaunch","PlugPlay"
-HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SvcHost","netsvcs",0x00010000,"BITS","Browser","DHCP","lanmanserver","lanmanworkstation","Schedule","seclogon","Themes","W32Time","winmgmt","wuauserv"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SvcHost","netsvcs",0x00010000,"BITS","DHCP","lanmanserver","lanmanworkstation","Schedule","seclogon","Themes","W32Time","winmgmt","wuauserv"
 HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost","NetworkService",0x00010000,"DnsCache"
 
 ; Win32 config

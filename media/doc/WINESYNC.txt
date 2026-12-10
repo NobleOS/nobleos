@@ -145,7 +145,6 @@ dll/win32/mciseq              # Synced to Wine-10.0
 dll/win32/mciwave             # Synced to Wine-10.0
 dll/win32/mgmtapi             # Synced to Wine-10.0
 dll/win32/mlang               # Synced to Wine-10.0
-dll/win32/mmdevapi            # Synced to WineStaging-4.18
 dll/win32/mpr                 # Synced to WineStaging-4.18
 dll/win32/mprapi              # Synced to Wine-10.0
 dll/win32/msacm32             # Synced to WineStaging-4.18
@@ -164,7 +163,6 @@ dll/win32/msimg32             # Synced to Wine-10.0
 dll/win32/msimtf              # Synced to Wine-10.0
 dll/win32/msisip              # Synced to Wine-10.0
 dll/win32/msisys.ocx          # Synced to Wine-10.0
-dll/win32/msnet32             # Synced to Wine-10.0
 dll/win32/mspatcha            # Forked at WineStaging-3.3
 dll/win32/msrle32             # Synced to Wine-10.0
 dll/win32/mssign32            # Synced to Wine-10.0
@@ -254,7 +252,6 @@ dll/win32/wbemdisp            # Synced to WineStaging-4.18
 dll/win32/wbemprox            # Synced to WineStaging-4.18
 dll/win32/windowscodecs       # Synced to Wine-10.0
 dll/win32/windowscodecsext    # Synced to Wine-10.0
-dll/win32/wing32              # Synced to Wine-10.0
 dll/win32/winhttp             # Synced to Wine-10.0
 dll/win32/wininet             # Synced to Wine-10.0
 dll/win32/winmm               # Forked at Wine-20050628
@@ -296,13 +293,7 @@ base/applications/cmdutils/taskkill # Synced to WineStaging-3.17
 base/applications/cmdutils/wmic     # Synced to WineStaging-4.0
 base/applications/cmdutils/wscript  # Synced to Wine-11.10
 base/applications/cmdutils/xcopy    # Synced to WineStaging-3.17
-base/applications/games/winmine     # Synced to WineStaging-2.16 with our own resources.
 base/applications/extrac32          # Synced to WineStaging-4.0
-base/applications/iexplore          # Synced to WineStaging-3.3
-base/applications/notepad           # Forked at Wine-20041201
-base/applications/winhlp32          # Synced to WineStaging-4.0
-base/applications/wordpad           # Synced to WineStaging-1.9.16
-base/applications/write             # Synced to WineStaging-3.3
 base/services/rpcss                 # Synced to Wine-10.0
 base/system/expand                  # Synced to WineStaging-3.3
 base/system/msiexec                 # Synced to Wine-10.0

@@ -316,7 +316,6 @@ InstallStartMenuItems(
     _In_ PITEMSDATA pItemsData)
 {
     HINF hShortcutsInf1 = INVALID_HANDLE_VALUE;
-    HINF hShortcutsInf2 = INVALID_HANDLE_VALUE;
     LONG Steps = 0;
     DWORD LastError = 0;
     REGISTRATIONNOTIFY Notify;
@@ -333,14 +332,7 @@ InstallStartMenuItems(
         return;
     }
 
-    hShortcutsInf2 = SetupOpenInfFileW(L"rosapps_shortcuts.inf",
-                                       NULL,
-                                       INF_STYLE_WIN4,
-                                       NULL);
-
     Steps = CountShortcuts(hShortcutsInf1, L"ShortcutFolders");
-    if (hShortcutsInf2 != INVALID_HANDLE_VALUE)
-        Steps += CountShortcuts(hShortcutsInf2, L"ShortcutFolders");
 
     SendMessage(pItemsData->hwndDlg, PM_ITEM_START, 1, (LPARAM)Steps);
 
@@ -350,19 +342,7 @@ InstallStartMenuItems(
         goto done;
     }
 
-    if (hShortcutsInf2 != INVALID_HANDLE_VALUE)
-    {
-        if (!CreateShortcuts(pItemsData, &Notify, hShortcutsInf2, L"ShortcutFolders"))
-        {
-            DPRINT1("CreateShortcuts(rosapps) failed");
-            goto done;
-        }
-    }
-
 done:
-    if (hShortcutsInf2 != INVALID_HANDLE_VALUE)
-        SetupCloseInfFile(hShortcutsInf2);
-
     if (hShortcutsInf1 != INVALID_HANDLE_VALUE)
         SetupCloseInfFile(hShortcutsInf1);
 

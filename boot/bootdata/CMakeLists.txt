@@ -147,67 +147,31 @@ add_livecd_shortcut("System Configuration"
 add_livecd_shortcut("Accessibility Utility Manager"
     "shell:system\\utilman.exe" ICON_INDEX 0
     DESTINATION "${dir_startmenu_accessibility}")
-add_livecd_shortcut("Magnify"
-    "shell:system\\magnify.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_accessibility}")
-add_livecd_shortcut("On-Screen Keyboard"
-    "shell:system\\osk.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_accessibility}")
+
+
 add_livecd_shortcut("Remote Desktop Connection"
     "shell:system\\mstsc.exe" ICON_INDEX 0
     WORKDIR "${envvar_homedrive}${envvar_homepath}"
     DESTINATION "${dir_startmenu_comms}")
-add_livecd_shortcut("Multimedia Player"
-    "shell:system\\mplay32.exe" ICON_INDEX 0
-    WORKDIR "${envvar_homedrive}${envvar_homepath}"
-    DESTINATION "${dir_startmenu_entertainment}")
-add_livecd_shortcut("Sound Recorder"
-    "shell:system\\sndrec32.exe" ICON_INDEX 0
-    WORKDIR "${envvar_homedrive}${envvar_homepath}"
-    DESTINATION "${dir_startmenu_entertainment}")
-add_livecd_shortcut("Volume Control"
-    "shell:system\\sndvol32.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_entertainment}")
-add_livecd_shortcut("Character Map"
-    "shell:system\\charmap.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_systemtools}")
-add_livecd_shortcut("Clipboard Viewer"
-    "shell:system\\clipbrd.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_systemtools}")
+
+
+
+
+
 add_livecd_shortcut("Keyboard Layout Switcher"
     "shell:system\\kbswitch.exe" ICON_INDEX 0
     DESTINATION "${dir_startmenu_systemtools}")
-add_livecd_shortcut("ReactX Diagnostic"
-    "shell:system\\dxdiag.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_systemtools}")
+
 add_livecd_shortcut("Registry Editor"
     "shell:windows\\regedit.exe" ICON_INDEX 0
     DESTINATION "${dir_startmenu_systemtools}")
 add_livecd_shortcut("Task Manager"
     "shell:system\\taskmgr.exe" ICON_INDEX 0
     DESTINATION "${dir_startmenu_systemtools}")
-add_livecd_shortcut("Calculator"
-    "shell:system\\calc.exe" ICON_INDEX 0
-    WORKDIR "${envvar_homedrive}${envvar_homepath}"
-    DESTINATION "${dir_startmenu_accessories}")
-add_livecd_shortcut("Paint"
-    "shell:system\\mspaint.exe" ICON_INDEX 0
-    WORKDIR "${envvar_homedrive}${envvar_homepath}"
-    DESTINATION "${dir_startmenu_accessories}")
-add_livecd_shortcut("Notepad"
-    "shell:system\\notepad.exe" ICON_INDEX 0
-    WORKDIR "${envvar_homedrive}${envvar_homepath}"
-    DESTINATION "${dir_startmenu_accessories}")
-add_livecd_shortcut("WordPad"
-    "shell:system\\wordpad.exe" ICON_INDEX 0
-    WORKDIR "${envvar_homedrive}${envvar_homepath}"
-    DESTINATION "${dir_startmenu_accessories}")
-add_livecd_shortcut("Solitaire"
-    "shell:system\\sol.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_games}")
-add_livecd_shortcut("Spider Solitaire"
-    "shell:system\\spider.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_games}")
-add_livecd_shortcut("WineMine"
-    "shell:system\\winmine.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_games}")
+
+
+
+
+
+
+
