@@ -17,15 +17,7 @@
 // Retrieves the ComponentId and Level for BREAKPOINT_PRINT
 // and OutputString and OutputStringLength for BREAKPOINT_PROMPT.
 //
-#if defined(_X86_)
-
-//
-// EBX/EDI on x86
-//
-#define KdpGetParameterThree(Context)  ((Context)->Ebx)
-#define KdpGetParameterFour(Context)   ((Context)->Edi)
-
-#elif defined(_AMD64_)
+#if defined(_AMD64_)
 
 //
 // R8/R9 on AMD64

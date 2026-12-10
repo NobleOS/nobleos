@@ -191,9 +191,7 @@ typedef _ATL_WIN_MODULE70 _ATL_WIN_MODULE;
 #pragma section("ATL$__m", read, write)
 #define _ATLALLOC(x) __declspec(allocate(x))
 
-#if defined(_M_IX86)
-#define OBJECT_ENTRY_PRAGMA(class) __pragma(comment(linker, "/include:___pobjMap_" #class));
-#elif defined(_M_IA64) || defined(_M_AMD64) || defined(_M_ARM64)
+#if defined(_M_IA64) || defined(_M_AMD64) || defined(_M_ARM64)
 #define OBJECT_ENTRY_PRAGMA(class) __pragma(comment(linker, "/include:__pobjMap_" #class));
 #else
 #error  Your platform is not supported.

@@ -55,7 +55,7 @@
 #include "rtlp.h"
 
 /* Use intrinsics for x86 and x64 */
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 #ifndef InterlockedCompareExchange
 #define InterlockedCompareExchange _InterlockedCompareExchange
 #define InterlockedIncrement _InterlockedIncrement

@@ -359,28 +359,7 @@ CmpInitializeMachineDependentConfiguration(IN PLOADER_PARAMETER_BLOCK LoaderBloc
             ConfigData.ComponentEntry.AffinityMask = AFFINITY_MASK(i);
             ConfigData.ComponentEntry.Identifier = Buffer;
 
-#if defined(_M_IX86)
-            /* Check if the CPU doesn't support CPUID */
-            if (!Prcb->CpuID)
-            {
-                /* Build 80x86-style string for older CPUs */
-                sprintf(Buffer,
-                        "80%u86-%c%x",
-                        Prcb->CpuType,
-                        (Prcb->CpuStep >> 8) + 'A',
-                        Prcb->CpuStep & 0xff);
-            }
-            else
-            {
-                /* Build full ID string for newer CPUs */
-                sprintf(Buffer,
-                        CmpFullCpuID,
-                        "x86",
-                        Prcb->CpuType,
-                        (Prcb->CpuStep >> 8),
-                        Prcb->CpuStep & 0xff);
-            }
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
             if (Prcb->CpuVendor == CPU_VIA)
             {
                 /* This is VIA64 family */

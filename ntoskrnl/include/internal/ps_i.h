@@ -145,15 +145,7 @@ static const INFORMATION_CLASS_INFO PsProcessInfoClass[] =
     ),
 
     /* ProcessUserModeIOPL is only implemented in x86 */
-#if defined (_X86_)
-    IQS_NO_TYPE_LENGTH
-    (
-        ULONG,
-        ICIF_SET
-    ),
-#else
     IQS_NONE,
-#endif
 
     /* ProcessEnableAlignmentFaultFixup */
     IQS
@@ -410,16 +402,7 @@ static const INFORMATION_CLASS_INFO PsThreadInfoClass[] =
     ),
 
     /* ThreadDescriptorTableEntry is only implemented in x86 as well as the descriptor entry */
-#if defined(_X86_)
-    IQS_SAME
-    (
-        DESCRIPTOR_TABLE_ENTRY,
-        ULONG,
-        ICIF_QUERY
-    ),
-#else
     IQS_NONE,
-#endif
 
     /* ThreadEnableAlignmentFaultFixup */
     IQS

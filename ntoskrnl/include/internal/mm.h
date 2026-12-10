@@ -81,11 +81,7 @@ typedef ULONG_PTR SWAPENTRY;
 //
 #define MMDBG_COPY_MAX_SIZE         0x8
 
-#if defined(_X86_) // intenal for marea.c
-#define MI_STATIC_MEMORY_AREAS              (14)
-#else
 #define MI_STATIC_MEMORY_AREAS              (13)
-#endif
 
 #define MEMORY_AREA_SECTION_VIEW            (1)
 #define MEMORY_AREA_OWNED_BY_ARM3           (15)
@@ -168,9 +164,7 @@ typedef ULONG_PTR SWAPENTRY;
 //
 // Wait entry for marking pages that are being serviced
 //
-#ifdef _M_IX86
-#define MM_WAIT_ENTRY            0x7ffffc00
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
 #define MM_WAIT_ENTRY            0x7FFFFFFFFFFFFC00ULL
 #else
 #error Unsupported architecture!

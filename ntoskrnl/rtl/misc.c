@@ -205,7 +205,6 @@ Exit:
     return Success;
 }
 
-#if !defined(_M_IX86)
 //
 // Stub for architectures which don't have this implemented
 //
@@ -220,7 +219,6 @@ RtlPrefetchMemoryNonTemporal(IN PVOID Source,
     UNREFERENCED_PARAMETER(Source);
     UNREFERENCED_PARAMETER(Length);
 }
-#endif
 
 VOID NTAPI
 AVrfInternalHeapFreeNotification(PVOID AllocationBase, SIZE_T AllocationSize)

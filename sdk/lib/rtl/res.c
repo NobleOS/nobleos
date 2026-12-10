@@ -208,13 +208,8 @@ IMAGE_RESOURCE_DIRECTORY *find_entry_by_name( IMAGE_RESOURCE_DIRECTORY *dir,
     return NULL;
 }
 
-#ifdef __i386__
-NTSTATUS NTAPI LdrpAccessResource( PVOID BaseAddress, IMAGE_RESOURCE_DATA_ENTRY *entry,
-                                   void **ptr, ULONG *size )
-#else
 static NTSTATUS LdrpAccessResource( PVOID BaseAddress, IMAGE_RESOURCE_DATA_ENTRY *entry,
                                     void **ptr, ULONG *size )
-#endif
 {
     NTSTATUS status = STATUS_SUCCESS;
 
@@ -281,7 +276,6 @@ LdrFindResource_U(PVOID BaseAddress,
     return status;
 }
 
-#ifndef __i386__
 /*
  * @implemented
  */
@@ -293,7 +287,6 @@ LdrAccessResource(IN  PVOID BaseAddress,
 {
     return LdrpAccessResource( BaseAddress, ResourceDataEntry, Resource, Size );
 }
-#endif
 
 /*
  * @implemented

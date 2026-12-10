@@ -309,9 +309,6 @@ IntVideoPortEnumerateChildren(
 
 /* int10.c */
 
-#ifdef _M_IX86
-extern BOOLEAN VideoPortDisableX86Emulator;
-#endif
 extern KMUTEX VideoPortInt10Mutex;
 
 NTSTATUS

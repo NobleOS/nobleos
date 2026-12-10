@@ -27,7 +27,7 @@ Dib_BitBlt_SRCCOPY_EqSurf(PBLTDATA pBltData)
 #define Dib_BitBlt_SRCCOPY_S24_D24_EqSurf Dib_BitBlt_SRCCOPY_EqSurf
 
 /* special movsd optimization on x86 */
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 VOID
 FASTCALL
 Dib_BitBlt_SRCCOPY_S32_D32_EqSurf(PBLTDATA pBltData)

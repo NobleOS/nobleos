@@ -178,12 +178,8 @@ NtRaiseException(
     NTSTATUS Status;
     PKTHREAD Thread;
     PKTRAP_FRAME TrapFrame;
-#ifdef _M_IX86
-    PKEXCEPTION_FRAME ExceptionFrame = NULL;
-#else
     KEXCEPTION_FRAME LocalExceptionFrame;
     PKEXCEPTION_FRAME ExceptionFrame = &LocalExceptionFrame;
-#endif
 
     /* Get trap frame and link previous one */
     Thread = KeGetCurrentThread();
@@ -191,9 +187,6 @@ NtRaiseException(
     Thread->TrapFrame = KiGetLinkedTrapFrame(TrapFrame);
 
     /* Set exception list */
-#ifdef _M_IX86
-    KeGetPcr()->NtTib.ExceptionList = TrapFrame->ExceptionList;
-#endif
 
     /* Raise the exception */
     Status = KiRaiseException(ExceptionRecord,
@@ -220,12 +213,8 @@ NtContinue(
     PKTHREAD Thread;
     NTSTATUS Status;
     PKTRAP_FRAME TrapFrame;
-#ifdef _M_IX86
-    PKEXCEPTION_FRAME ExceptionFrame = NULL;
-#else
     KEXCEPTION_FRAME LocalExceptionFrame;
     PKEXCEPTION_FRAME ExceptionFrame = &LocalExceptionFrame;
-#endif
 
     /* Get trap frame and link previous one*/
     Thread = KeGetCurrentThread();

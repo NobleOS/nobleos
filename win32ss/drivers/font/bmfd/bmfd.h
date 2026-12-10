@@ -13,7 +13,7 @@
 #include <wingdi.h>
 #include <winddi.h>
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 /* on x86 and x64, unaligned access is allowed, byteorder is LE */
 #define GETVAL(x) (x)
 #else

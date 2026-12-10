@@ -20,7 +20,7 @@ int
 __cdecl
 __isa_available_init(void)
 {
-#if defined(_M_IX86) || defined(_M_X64)
+#if defined(_M_X64)
     if (IsProcessorFeaturePresent(PF_AVX512F_INSTRUCTIONS_AVAILABLE))
     {
         __isa_available = __ISA_AVAILABLE_AVX512;

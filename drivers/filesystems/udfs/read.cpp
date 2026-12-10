@@ -19,15 +19,7 @@
 // define the file specific bug-check id
 #define         UDF_BUG_CHECK_ID                UDF_FILE_READ
 
-#ifdef _M_IX86
-#if DBG
-#define OVERFLOW_READ_THRESHHOLD         (0xE00)
-#else
-#define OVERFLOW_READ_THRESHHOLD         (0xA00)
-#endif // UDF_DBG
-#else  // defined(_M_IX86)
 #define OVERFLOW_READ_THRESHHOLD         (0x1000)
-#endif // defined(_M_IX86)
 
 //#define POST_LOCK_PAGES
 

@@ -4,62 +4,6 @@
 
 .code
 
-#ifdef _M_IX86
-
-EXTERN _TscCalibrationPhase:BYTE
-EXTERN _TscCalibrationArray:QWORD
-EXTERN _HalpSendEOI@0:PROC
-
-PUBLIC _TscCalibrationISR
-_TscCalibrationISR:
-    push eax
-    push ecx
-    push edx
-
-    /* The first thing we do is read the current TSC value */
-    rdtsc
-
-    /* Read the current phase */
-    movzx ecx, byte ptr ds:[_TscCalibrationPhase]
-
-    /* Check if we're already done */
-    cmp cl, NUM_SAMPLES
-    jnb _CalibrationISR_Exit
-
-    /* Store the current value */
-    shl ecx, 3
-    mov dword ptr _TscCalibrationArray[ecx], eax
-    mov dword ptr _TscCalibrationArray[ecx + 4], edx
-
-    /* Advance phase */
-    inc byte ptr ds:[_TscCalibrationPhase]
-
-_CalibrationISR_Exit:
-
-    /* Read CMOS register C */
-    mov al, HEX(0C)
-    out HEX(70), al
-#ifdef _USE_ML
-    jmp $+2
-    in al, HEX(71)
-    jmp $+2
-#else
-    jmp 1f
-1:
-    in al, HEX(71)
-    jmp 1f
-1:
-#endif
-
-    /* Send EOI */
-    call _HalpSendEOI@0
-
-    pop edx
-    pop ecx
-    pop eax
-    iretd
-
-#else
 
 EXTERN TscCalibrationPhase:BYTE
 EXTERN TscCalibrationArray:DWORD
@@ -117,6 +61,5 @@ CalibrationISR_Exit:
     pop rax
     iretq
 ENDFUNC
-#endif
 
 END

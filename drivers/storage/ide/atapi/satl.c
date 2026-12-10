@@ -2029,9 +2029,6 @@ AtaReqExecuteScsiAtapi(
             return AtaReqScsiAtaPassThrough(DevExt, Request, Srb);
 
         case SCSIOP_GET_CONFIGURATION:
-            // FIXME: HACK NP21/W emulation bug
-            if (IsNEC_98)
-                return AtaReqTerminateInvalidOpCode(Srb);
             break;
 
         case SCSIOP_INQUIRY:

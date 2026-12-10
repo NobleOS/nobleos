@@ -39,37 +39,6 @@ DIB_16BPP_HLine(SURFOBJ *SurfObj, LONG x1, LONG x2, LONG y, ULONG c)
 {
   PDWORD addr = (PDWORD)((PWORD)((PBYTE)SurfObj->pvScan0 + y * SurfObj->lDelta) + x1);
 
-#if defined(_M_IX86) && !defined(_MSC_VER)
-  /* This is about 10% faster than the generic C code below */
-  LONG Count = x2 - x1;
-
-  if (x1 >= x2)
-    return;
-
-  __asm__ __volatile__ (
-    "  cld\n"
-    "  mov  %0, %%eax\n"
-    "  shl  $16, %%eax\n"
-    "  andl $0xffff, %0\n"  /* If the pixel value is "abcd", put "abcdabcd" in %eax */
-    "  or   %0, %%eax\n"
-    "  mov  %2, %%edi\n"
-    "  test $0x03, %%edi\n" /* Align to fullword boundary */
-    "  jz   0f\n"
-    "  stosw\n"
-    "  dec  %1\n"
-    "  jz   1f\n"
-    "0:\n"
-    "  mov  %1,%%ecx\n"     /* Setup count of fullwords to fill */
-    "  shr  $1,%%ecx\n"
-    "  rep stosl\n"         /* The actual fill */
-    "  test $0x01, %1\n"    /* One left to do at the right side? */
-    "  jz   1f\n"
-    "  stosw\n"
-    "1:\n"
-    : /* no output */
-  : "r"(c), "r"(Count), "m"(addr)
-    : "%eax", "%ecx", "%edi");
-#else /* _M_IX86 */
   LONG cx = x1;
   DWORD cc;
 
@@ -92,45 +61,12 @@ DIB_16BPP_HLine(SURFOBJ *SurfObj, LONG x1, LONG x2, LONG y, ULONG c)
   {
     *((PWORD) addr) = (WORD)c;
   }
-#endif /* _M_IX86 */
 }
 
 
 VOID
 DIB_16BPP_VLine(SURFOBJ *SurfObj, LONG x, LONG y1, LONG y2, ULONG c)
 {
-#if defined(_M_IX86) && !defined(_MSC_VER)
-  asm volatile(
-    "   testl %2, %2"       "\n\t"
-    "   jle   2f"           "\n\t"
-    "   movl  %2, %%ecx"    "\n\t"
-    "   shrl  $2, %2"       "\n\t"
-    "   andl  $3, %%ecx"    "\n\t"
-    "   jz    1f"           "\n\t"
-    "0:"                    "\n\t"
-    "   movw  %%ax, (%0)"   "\n\t"
-    "   addl  %1, %0"       "\n\t"
-    "   decl  %%ecx"        "\n\t"
-    "   jnz   0b"           "\n\t"
-    "   testl %2, %2"       "\n\t"
-    "   jz    2f"           "\n\t"
-    "1:"                    "\n\t"
-    "   movw  %%ax, (%0)"   "\n\t"
-    "   addl  %1, %0"       "\n\t"
-    "   movw  %%ax, (%0)"   "\n\t"
-    "   addl  %1, %0"       "\n\t"
-    "   movw  %%ax, (%0)"   "\n\t"
-    "   addl  %1, %0"       "\n\t"
-    "   movw  %%ax, (%0)"   "\n\t"
-    "   addl  %1, %0"       "\n\t"
-    "   decl  %2"           "\n\t"
-    "   jnz   1b"           "\n\t"
-    "2:"                    "\n\t"
-    : /* no output */
-  : "r"((PBYTE)SurfObj->pvScan0 + (y1 * SurfObj->lDelta) + (x * sizeof (WORD))),
-    "r"(SurfObj->lDelta), "r"(y2 - y1), "a"(c)
-    : "cc", "memory", "%ecx");
-#else
   PBYTE byteaddr = (PBYTE)(ULONG_PTR)SurfObj->pvScan0 + y1 * SurfObj->lDelta;
   PWORD addr = (PWORD)byteaddr + x;
   LONG lDelta = SurfObj->lDelta;
@@ -143,7 +79,6 @@ DIB_16BPP_VLine(SURFOBJ *SurfObj, LONG x, LONG y1, LONG y2, ULONG c)
     byteaddr += lDelta;
     addr = (PWORD)byteaddr;
   }
-#endif
 }
 
 BOOLEAN
@@ -683,45 +618,11 @@ DIB_16BPP_ColorFill(SURFOBJ* DestSurface, RECTL* DestRect, ULONG color)
   /* Make WellOrdered with top < bottom and left < right */
   RECTL_vMakeWellOrdered(DestRect);
 
-#if defined(_M_IX86) && !defined(_MSC_VER)
-  /* This is about 10% faster than the generic C code below */
-  ULONG delta = DestSurface->lDelta;
-  ULONG width = (DestRect->right - DestRect->left) ;
-  PULONG pos =  (PULONG) ((PBYTE)DestSurface->pvScan0 + DestRect->top * delta + (DestRect->left<<1));
-  color = (color&0xffff);  /* If the color value is "abcd", put "abcdabcd" into color */
-  color += (color<<16);
-
-  for (DestY = DestRect->top; DestY< DestRect->bottom; DestY++)
-  {
-    __asm__ __volatile__ (
-      "cld\n\t"
-      "mov  %1,%%ebx\n\t"
-      "mov  %2,%%edi\n\t"
-      "test $0x03, %%edi\n\t"   /* Align to fullword boundary */
-      "jz   1f\n\t"
-      "stosw\n\t"
-      "dec  %%ebx\n\t"
-      "jz   2f\n"
-      "1:\n\t"
-      "mov  %%ebx,%%ecx\n\t"    /* Setup count of fullwords to fill */
-      "shr  $1,%%ecx\n\t"
-      "rep stosl\n\t"           /* The actual fill */
-      "test $0x01, %%ebx\n\t"   /* One left to do at the right side? */
-      "jz   2f\n\t"
-      "stosw\n"
-      "2:"
-      :
-      : "a" (color), "r" (width), "m" (pos)
-      : "%ecx", "%ebx", "%edi");
-    pos =(PULONG)((ULONG_PTR)pos + delta);
-  }
-#else /* _M_IX86 */
 
   for (DestY = DestRect->top; DestY< DestRect->bottom; DestY++)
   {
     DIB_16BPP_HLine (DestSurface, DestRect->left, DestRect->right, DestY, color);
   }
-#endif
   return TRUE;
 }
 

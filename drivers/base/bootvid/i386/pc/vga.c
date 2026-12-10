@@ -275,7 +275,7 @@ DoScroll(
 
     for (Top = VidpScrollRegion.Top; Top <= VidpScrollRegion.Bottom; ++Top)
     {
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
         __movsb(NewPosition, OldPosition, RowSize);
 #else
         ULONG i;
@@ -314,7 +314,7 @@ PreserveRow(
     }
 
     Count = Height * (SCREEN_WIDTH / 8);
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     __movsb(NewPosition, OldPosition, Count);
 #else
     while (Count--)

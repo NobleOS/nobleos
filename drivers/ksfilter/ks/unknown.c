@@ -12,13 +12,8 @@
 #define NDEBUG
 #include <debug.h>
 
-#ifdef _X86_
-#define KS_DECL_CXX(RET_) extern RET_ __fastcall
-#define KS_THIS(CLASS_)   CLASS_ * This, void * dummy_
-#else
 #define KS_DECL_CXX(RET_) extern RET_ __cdecl
 #define KS_THIS(CLASS_)   CLASS_ * This
-#endif
 
 typedef struct
 {

@@ -91,7 +91,6 @@ list(APPEND _keyboard_layouts
     kbdne
     kbdnec
     kbdnec95
-    kbdnecat
     kbdnecnt
     kbdnepr
     kbdno

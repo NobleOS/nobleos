@@ -2441,10 +2441,6 @@ MiUseLargeDriverPage(IN ULONG NumberOfPtes,
     ASSERT(KeGetCurrentIrql () <= APC_LEVEL);
     ASSERT(*ImageBaseAddress >= MmSystemRangeStart);
 
-#ifdef _X86_
-    if (!(KeFeatureBits & KF_LARGE_PAGE)) return FALSE;
-    if (!(__readcr4() & CR4_PSE)) return FALSE;
-#endif
 
     /* Make sure there's enough system PTEs for a large page driver */
     if (MmTotalFreeSystemPtes[SystemPteSpace] < (16 * (PDE_MAPPED_VA >> PAGE_SHIFT)))

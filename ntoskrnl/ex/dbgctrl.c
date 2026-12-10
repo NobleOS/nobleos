@@ -241,16 +241,6 @@ NtSystemDebugControl(
                 Status = STATUS_INVALID_INFO_CLASS;
                 break;
 
-#ifdef _M_IX86
-            case SysDbgQueryTraceInformation:
-            case SysDbgSetTracepoint:
-            case SysDbgSetSpecialCall:
-            case SysDbgClearSpecialCalls:
-            case SysDbgQuerySpecialCalls:
-                UNIMPLEMENTED;
-                Status = STATUS_NOT_IMPLEMENTED;
-                break;
-#endif
 
             case SysDbgQueryVersion:
             case SysDbgReadVirtual:

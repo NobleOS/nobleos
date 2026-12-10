@@ -396,25 +396,6 @@ PspSetQuotaLimits(
     _In_ ULONG QuotaLimitsLength,
     _In_ KPROCESSOR_MODE PreviousMode);
 
-#if defined(_X86_)
-//
-// LDT Support
-//
-VOID
-NTAPI
-PspDeleteLdt(
-    IN PEPROCESS Process
-);
-
-NTSTATUS
-NTAPI
-PspQueryDescriptorThread(
-    IN PETHREAD Thread,
-    IN PVOID ThreadInformation,
-    IN ULONG ThreadInformationLength,
-    OUT PULONG ReturnLength OPTIONAL
-);
-#endif
 
 //
 // Job Routines

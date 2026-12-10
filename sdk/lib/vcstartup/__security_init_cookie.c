@@ -21,7 +21,7 @@
 uintptr_t __security_cookie = DEFAULT_SECURITY_COOKIE;
 uintptr_t __security_cookie_complement = ~DEFAULT_SECURITY_COOKIE;
 
-#if defined(__clang__) && (defined(_M_IX86) || defined(_M_X64))
+#if defined(__clang__) && (defined(_M_X64))
 static __declspec(noinline) __attribute__((__target__("rdrnd")))
 void __security_get_rdrand(uintptr_t *Value)
 {
@@ -43,7 +43,7 @@ void __security_init_cookie(void)
     FILETIME fileTime;
     uintptr_t randomValue = (uintptr_t)0x27E30B2C16B07297ull;
 
-#if defined(_M_IX86) || defined(_M_X64)
+#if defined(_M_X64)
     if (IsProcessorFeaturePresent(PF_RDRAND_INSTRUCTION_AVAILABLE))
     {
 #if defined(__clang__)

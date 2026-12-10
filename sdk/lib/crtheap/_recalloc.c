@@ -32,8 +32,4 @@ void* __cdecl _recalloc(void* Block, size_t Count, size_t Size)
     return HeapReAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, Block, newSize);
 }
 
-#ifdef _M_IX86
-const void* const _imp___recalloc = _recalloc;
-#else
 const void* const __imp__recalloc = _recalloc;
-#endif
