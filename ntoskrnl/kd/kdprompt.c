@@ -1,5 +1,5 @@
 /*
- * PROJECT:     ReactOS KDBG Kernel Debugger Terminal Driver
+ * PROJECT:     ReactOS Kernel Debugger Terminal Driver
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
  * PURPOSE:     Terminal line-editing (Prompt) interface
  * COPYRIGHT:   Copyright 2001-2004 David Welch <welch@cwcom.net>
@@ -12,24 +12,6 @@
 #include <ntoskrnl.h>
 #include "kd.h"
 #include "kdterminal.h"
-
-/* In kdb.h only when KDBG defined */
-#ifdef KDBG
-extern PCSTR
-KdbGetHistoryEntry(
-    _Inout_ PLONG NextIndex,
-    _In_ BOOLEAN Next);
-#else
-PCSTR
-KdbGetHistoryEntry(
-    _Inout_ PLONG NextIndex,
-    _In_ BOOLEAN Next)
-{
-    /* Dummy function */
-    return NULL;
-}
-#endif
-
 
 /* FUNCTIONS *****************************************************************/
 
@@ -56,7 +38,6 @@ KdIoReadLine(
     ULONG ScanCode = 0;
     CHAR Key;
     BOOLEAN EchoOn = !(KdbDebugState & KD_DEBUG_KDNOECHO);
-    LONG CmdHistIndex = -1; // Start at end of history.
 
     /* Flush the input buffer */
     KdpFlushTerminalInput();
@@ -92,31 +73,7 @@ KdIoReadLine(
         }
         else if (ScanCode == KEY_SCAN_UP || ScanCode == KEY_SCAN_DOWN)
         {
-            PCSTR CmdHistory = KdbGetHistoryEntry(&CmdHistIndex,
-                                                  (ScanCode == KEY_SCAN_DOWN));
-            if (CmdHistory)
-            {
-                SIZE_T i;
-
-                /* Erase the whole line */
-                while (Buffer > Orig)
-                {
-                    Buffer--;
-                    *Buffer = ANSI_NULL;
-
-                    if (EchoOn)
-                        KdIoPrintf("%c %c", KEY_BS, KEY_BS);
-                    else
-                        KdIoPrintf(" %c", KEY_BS);
-                }
-
-                /* Copy and display the history entry */
-                i = min(strlen(CmdHistory), Size - 1);
-                memcpy(Orig, CmdHistory, i);
-                Orig[i] = ANSI_NULL;
-                Buffer = Orig + i;
-                KdIoPuts(Orig);
-            }
+            /* There is no command history; ignore the arrow keys */
         }
         else
         {

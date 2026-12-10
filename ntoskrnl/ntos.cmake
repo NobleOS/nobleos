@@ -209,7 +209,6 @@ list(APPEND SOURCE
     ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/ARM3/expool.c
     ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/ARM3/hypermap.c
     ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/ARM3/iosup.c
-    ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/ARM3/kdbg.c
     ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/ARM3/largepag.c
     ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/ARM3/mdlsup.c
     ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/ARM3/mmdbg.c
@@ -339,27 +338,8 @@ if(ARCH STREQUAL "amd64")
 endif()
 
 if(NOT _WINKD_)
-    if(KDBG)
-        add_definitions(-DKDBG)
-    endif()
-
     if(ARCH STREQUAL "amd64")
         list(APPEND SOURCE ${REACTOS_SOURCE_DIR}/ntoskrnl/kd/amd64/kdserial.c)
-        if(KDBG)
-            list(APPEND ASM_SOURCE ${REACTOS_SOURCE_DIR}/ntoskrnl/kdbg/amd64/kdb_help.S)
-            list(APPEND SOURCE ${REACTOS_SOURCE_DIR}/ntoskrnl/kdbg/amd64/i386-dis.c)
-        endif()
-    endif()
-
-    if(KDBG)
-        list(APPEND SOURCE
-            ${REACTOS_SOURCE_DIR}/ntoskrnl/kdbg/kdbg.c
-            ${REACTOS_SOURCE_DIR}/ntoskrnl/kdbg/kdb.c
-            ${REACTOS_SOURCE_DIR}/ntoskrnl/kdbg/kdb_cli.c
-            ${REACTOS_SOURCE_DIR}/ntoskrnl/kdbg/kdb_cmdhist.c
-            ${REACTOS_SOURCE_DIR}/ntoskrnl/kdbg/kdb_expr.c
-            ${REACTOS_SOURCE_DIR}/ntoskrnl/kdbg/kdb_print.c
-            ${REACTOS_SOURCE_DIR}/ntoskrnl/kdbg/kdb_symbols.c)
     endif()
 
     list(APPEND SOURCE
