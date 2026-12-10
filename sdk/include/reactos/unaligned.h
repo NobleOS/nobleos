@@ -11,11 +11,11 @@
 extern "C" {
 #endif
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 #define _UNALIGNED_ACCESS_ALLOWED 1
-#else // defined(_M_IX86) || defined(_M_AMD64)
+#else // defined(_M_AMD64)
 #define _UNALIGNED_ACCESS_ALLOWED 0
-#endif // defined(_M_IX86) || defined(_M_AMD64)
+#endif // defined(_M_AMD64)
 
 #if _UNALIGNED_ACCESS_ALLOWED
 

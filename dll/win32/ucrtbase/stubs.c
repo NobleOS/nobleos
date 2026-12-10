@@ -22,12 +22,6 @@ void _cdecl operator_delete(void *mem)
     free(mem);
 }
 
-#ifdef _M_IX86
-void _chkesp_failed(void)
-{
-    __debugbreak();
-}
-#endif
 
 int __cdecl __acrt_initialize_sse2(void)
 {

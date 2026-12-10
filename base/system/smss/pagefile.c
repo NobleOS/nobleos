@@ -48,11 +48,7 @@
 #define MAXIMUM_PAGEFILE_SIZE64         (16ULL * TERABYTE)
 #endif
 
-#if defined(_M_IX86)
-    #define MAXIMUM_PAGEFILE_SIZE       MAXIMUM_PAGEFILE_SIZE32
-    /* PAE uses the same size as x64 */
-    #define MAXIMUM_PAGEFILE_SIZE_PAE   MAXIMUM_PAGEFILE_SIZE64
-#elif defined (_M_AMD64) || defined(_M_ARM64)
+#if defined (_M_AMD64) || defined(_M_ARM64)
     #define MAXIMUM_PAGEFILE_SIZE       MAXIMUM_PAGEFILE_SIZE64
 #elif defined (_M_IA64)
 /* 32 TB */
@@ -741,13 +737,7 @@ SmpValidatePagingFileSizes(IN PSMP_PAGEFILE_DESCRIPTOR Descriptor)
     NTSTATUS Status = STATUS_SUCCESS;
     BOOLEAN WasTooBig = FALSE;
     ULONGLONG MinSize, MaxSize;
-#ifdef _M_IX86
-    ULONGLONG MaxPageFileSize =
-        (SharedUserData->ProcessorFeatures[PF_PAE_ENABLED])
-            ? MAXIMUM_PAGEFILE_SIZE_PAE : MAXIMUM_PAGEFILE_SIZE;
-#else
     static const ULONGLONG MaxPageFileSize = MAXIMUM_PAGEFILE_SIZE;
-#endif
 
     /* Capture the min and max */
     MinSize = Descriptor->MinSize.QuadPart;
@@ -892,8 +882,8 @@ SmpCreateVolumeDescriptors(VOID)
     wcscpy(Buffer, L"\\??\\A:\\");
     RtlInitUnicodeString(&VolumePath, Buffer);
 
-    /* Start with the C drive, except on NEC PC-98 */
-    StartChar = IsNEC_98 ? L'A' : L'C';
+    /* Start with the C drive */
+    StartChar = L'C';
     for (Drive = StartChar, DriveDiff = StartChar - L'A'; Drive <= L'Z'; Drive++, DriveDiff++)
     {
         /* Skip the disk if it's not in the drive map */

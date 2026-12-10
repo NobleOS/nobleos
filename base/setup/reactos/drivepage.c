@@ -248,8 +248,7 @@ MoreOptDlgProc(
 
 
             /* Initialize the list of available bootloader locations */
-            bIsBIOS = ((pSetupData->USetupData.ArchType == ARCH_PcAT) ||
-                       (pSetupData->USetupData.ArchType == ARCH_NEC98x86));
+            bIsBIOS = (pSetupData->USetupData.ArchType == ARCH_PcAT);
             for (uID = IDS_BOOTLOADER_NOINST; uID <= IDS_BOOTLOADER_VBRONLY; ++uID)
             {
                 if ( ( bIsBIOS && (uID == IDS_BOOTLOADER_SYSTEM)) ||

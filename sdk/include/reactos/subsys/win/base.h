@@ -140,9 +140,6 @@ typedef struct _BASE_STATIC_SERVER_DATA
     ULONG TermsrvClientTimeZoneChangeNum;
 } BASE_STATIC_SERVER_DATA, *PBASE_STATIC_SERVER_DATA;
 
-#if defined(_M_IX86)
-C_ASSERT(sizeof(BASE_STATIC_SERVER_DATA) == 0x1AC8);
-#endif
 
 #endif // _BASE_H
 
