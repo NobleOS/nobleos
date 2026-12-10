@@ -1,0 +1,76 @@
+# PROJECT:     NobleOS Build System
+# LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+# PURPOSE:     Run every test that runs on the build host through CTest
+# COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
+#
+# This is the same project developers run locally with tests/host; README.md
+# has the commands.  It builds in the pinned toolchain container because that
+# is where the build and test dependencies (bison, flex, Python, Clang, the
+# sanitizer and fuzzer runtimes) are installed.  Clang is selected explicitly:
+# NOBLEOS_HOST_FUZZ needs its libFuzzer runtime.  The fuzz entries run a short
+# fixed number of iterations, so this job is not continuous fuzzing.
+
+name: Host tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer commit supersedes a running pull request run.  Runs for other
+  # events (push to main, manual) are queued but never cancelled.
+  group: host-tests-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TOOLCHAIN_IMAGE: ghcr.io/nobleos/toolchain:latest
+
+jobs:
+  host-tests:
+    name: Host tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Pull the toolchain image
+        run: |
+          set -euo pipefail
+          docker pull "${TOOLCHAIN_IMAGE}"
+          docker image inspect --format '{{index .RepoDigests 0}}' "${TOOLCHAIN_IMAGE}"
+
+      - name: Configure and build
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            bash -c 'set -euo pipefail
+                     cmake -S tests/host -B out/host-tests -G Ninja \
+                       -DCMAKE_C_COMPILER=clang \
+                       -DCMAKE_CXX_COMPILER=clang++ \
+                       -DNOBLEOS_HOST_SANITIZE=ON \
+                       -DNOBLEOS_HOST_FUZZ=ON
+                     cmake --build out/host-tests -j "$(nproc)"'
+          seconds=$(( $(date +%s) - start ))
+          echo "Build time: ${seconds} s" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Run the tests
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            ctest --test-dir out/host-tests --output-on-failure
+          seconds=$(( $(date +%s) - start ))
+          echo "Test time: ${seconds} s" >> "${GITHUB_STEP_SUMMARY}"

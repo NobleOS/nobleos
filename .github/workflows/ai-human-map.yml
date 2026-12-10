@@ -19,10 +19,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }} # check PR head, not GitHub's merge commit
           fetch-depth: 0 # blame needs full history
-      - name: Install test dependencies
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-pil
-      - name: Unit tests
-        run: python3 -m unittest discover -s tools/tests
+      # The tools/tests unit tests run in the Host tests workflow, through ctest.
       # The map is refreshed in batches; it may lag up to 24 hours behind the latest commit.
       - name: Every commit is credited and the map is at most 24 hours behind
         run: python3 tools/authorship_map.py --check --allow-stale
