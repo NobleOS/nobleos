@@ -11,7 +11,8 @@
 # One install job boots the ISO once and keeps the installed disk, stopping
 # before rosautotest starts.  Four shard jobs boot copy-on-write overlays of
 # that disk in parallel, each running a deterministic slice of the modules;
-# a guest bugcheck restarts the VM and rosautotest resumes from its journal.
+# a guest bugcheck, a silent hang or a test that runs past its 1200 s limit
+# restarts the VM and rosautotest resumes from its journal.
 # The final job merges the shard reports and compares the result with
 # tools/testing/known-failures.txt, failing on any unlisted test that did not
 # pass.  Keeping the merge and the gate in the job named

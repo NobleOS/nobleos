@@ -13,9 +13,9 @@ The harness performs three phases, restarting the VM from its disk as needed:
    and reboot;
 2. first boot: boot the disk until the GUI setup stage has finished and
    rosautotest starts;
-3. tests: keep booting the disk while rosautotest runs. A guest bugcheck or a
-   hang restarts the VM; rosautotest resumes from its journal and skips the
-   test that crashed.
+3. tests: keep booting the disk while rosautotest runs. A guest bugcheck, a
+   hang or a test that runs longer than --test-timeout restarts the VM;
+   rosautotest resumes from its journal and skips the test that was cut off.
 
 The serial output is parsed by rosautotest-junit.py into junit.xml.
 """
@@ -71,6 +71,7 @@ DEFAULT_MAX_RESTARTS = 50
 DEFAULT_INSTALL_TIMEOUT = 30 * 60
 DEFAULT_BOOT_TIMEOUT = 20 * 60
 DEFAULT_HANG_TIMEOUT = 10 * 60
+DEFAULT_TEST_TIMEOUT = 20 * 60
 DEFAULT_POWERDOWN_TIMEOUT = 3 * 60
 DISK_SIZE = "8G"
 MAX_SETUP_BOOTS = 4
@@ -99,6 +100,12 @@ EXCHANGE_SIZE = EXCHANGE_PARTITION_LBA * 512 + EXCHANGE_PARTITION_SIZE
 MBR_FAT16_TYPE = 0x06
 
 SELECTOR_RE = re.compile(r"^[A-Za-z0-9_.:-]+$")
+# rosautotest prints this when it starts a test; the module and test name are
+# the same strings that end up in the JUnit classname and name.
+TEST_START_RE = re.compile(
+    r"Running Wine Test, Module: (?P<module>[^,\r\n]+), "
+    r"Test: (?P<test>[^\r\n]+?)\s*$"
+)
 
 
 def load_module_durations(path):
@@ -301,23 +308,66 @@ class SerialTail:
         self.path = path
         self.offset = os.path.getsize(path) if os.path.exists(path) else 0
         self.tail = ""
+        # Only the bytes appended since the previous read, without the
+        # overlap that lets a marker span two chunks.
+        self.new_text = ""
 
     def read_new(self):
         if not os.path.exists(self.path):
+            self.new_text = ""
             return ""
         size = os.path.getsize(self.path)
         if size < self.offset:
             self.offset = 0
             self.tail = ""
         if size == self.offset:
+            self.new_text = ""
             return ""
         with open(self.path, "rb") as f:
             f.seek(self.offset)
             data = f.read(size - self.offset)
         self.offset = size
-        text = self.tail + data.decode("utf-8", "replace")
+        self.new_text = data.decode("utf-8", "replace")
+        text = self.tail + self.new_text
         self.tail = text[-2048:]
         return text
+
+
+class TestStartTracker:
+    """Track the test rosautotest started last, from its serial lines.
+
+    `feed` is given only newly appended text.  The trailing partial line is
+    kept so a start line split across two reads is matched once; several
+    start lines in one read leave the last one current, and each one resets
+    the start time.
+    """
+
+    def __init__(self):
+        self._partial = ""
+        self.module = None
+        self.test = None
+        self.started = None
+
+    @property
+    def key(self):
+        if self.module is None:
+            return None
+        return "%s:%s" % (self.module, self.test)
+
+    def feed(self, text, now):
+        lines = (self._partial + text).split("\n")
+        self._partial = lines.pop()
+        for line in lines:
+            match = TEST_START_RE.match(line.rstrip("\r"))
+            if match:
+                self.module = match.group("module")
+                self.test = match.group("test")
+                self.started = now
+
+    def elapsed(self, now):
+        if self.started is None:
+            return None
+        return max(now - self.started, 0.0)
 
 
 def _terminal_reason(found, checkpoint):
@@ -331,10 +381,15 @@ def _terminal_reason(found, checkpoint):
 
 
 def watch_run(cmd, out_dir, run_index, serial_path, deadline,
-              hang_timeout=None, markers=(), monitor_path=None,
-              checkpoint=CHECKPOINT, powerdown_marker=None,
+              hang_timeout=None, test_timeout=None, markers=(),
+              monitor_path=None, checkpoint=CHECKPOINT, powerdown_marker=None,
               powerdown_timeout=DEFAULT_POWERDOWN_TIMEOUT):
     """Run QEMU until a terminal condition and return what happened.
+
+    `test_timeout` bounds how long the current rosautotest test may run,
+    counted from its "Running Wine Test" line; a test that keeps printing is
+    cut off with reason "test_timeout" instead of running to the overall
+    deadline.  Zero or None disables the limit.
 
     When `powerdown_marker` appears in the serial output, ask the guest to
     shut down through ACPI and wait for QEMU to exit, so the disk is left in
@@ -350,10 +405,12 @@ def watch_run(cmd, out_dir, run_index, serial_path, deadline,
     monitor = QemuMonitor(monitor_path)
     monitor.connect(timeout=10.0)
     serial = SerialTail(serial_path)
+    tracker = TestStartTracker()
     found = {marker: None for marker in markers}
     start = time.monotonic()
     last_data = start
     reason = None
+    test_seconds = None
 
     try:
         while True:
@@ -361,6 +418,7 @@ def watch_run(cmd, out_dir, run_index, serial_path, deadline,
             chunk = serial.read_new()
             if chunk:
                 last_data = now
+                tracker.feed(serial.new_text, now)
                 for marker in markers:
                     if found[marker] is None and marker in chunk:
                         found[marker] = now
@@ -373,6 +431,8 @@ def watch_run(cmd, out_dir, run_index, serial_path, deadline,
             if exit_code is not None:
                 # Pick up anything written just before QEMU exited.
                 final_chunk = serial.read_new()
+                if final_chunk:
+                    tracker.feed(serial.new_text, now)
                 for marker in markers:
                     if found[marker] is None and marker in final_chunk:
                         found[marker] = now
@@ -387,6 +447,11 @@ def watch_run(cmd, out_dir, run_index, serial_path, deadline,
                 break
             if hang_timeout and (now - last_data) >= hang_timeout:
                 reason = "hang"
+                break
+            elapsed = tracker.elapsed(now)
+            if test_timeout and elapsed is not None and elapsed >= test_timeout:
+                reason = "test_timeout"
+                test_seconds = elapsed
                 break
 
             time.sleep(0.25)
@@ -407,7 +472,21 @@ def watch_run(cmd, out_dir, run_index, serial_path, deadline,
         "started_at": start,
         "found": found,
         "stderr": stderr_path,
+        "test": tracker.key,
+        "test_seconds": (round(test_seconds, 2)
+                         if test_seconds is not None else None),
     }
+
+
+def restart_reason_entry(run):
+    """Return the restart_reasons entry for a run that restarts the VM.
+
+    A test timeout names the test, so the report shows which one was cut off;
+    the other reasons stay plain strings.
+    """
+    if run["reason"] == "test_timeout":
+        return {"reason": run["reason"], "test": run.get("test")}
+    return run["reason"]
 
 
 def parse_selector(selector):
@@ -804,6 +883,7 @@ def run_shard(args):
     setup_boots = 0
     boots = 0
     failure_reason = None
+    timed_out_test = None
     if args.firmware == "uefi":
         # Keep the NVRAM contents across the shard's reboots.
         ovmf_vars = os.path.join(out_dir, "OVMF_VARS_4M.fd")
@@ -844,6 +924,10 @@ def run_shard(args):
             deadline = min(time.monotonic() + args.boot_timeout,
                            overall_deadline)
             hang_timeout = None
+        # The test limit is keyed on rosautotest's start line, so it is safe
+        # (and necessary) on the boot that starts the tests as well: a test
+        # that loops while printing must not run out the boot or run timeout.
+        test_timeout = args.test_timeout
 
         monitor_path, _ = choose_monitor_sock_path(out_dir)
         cmd = make_command("c", True, ovmf_vars, monitor_path)
@@ -852,6 +936,7 @@ def run_shard(args):
         run = watch_run(
             cmd, out_dir, boots, serial_path,
             deadline=deadline, hang_timeout=hang_timeout,
+            test_timeout=test_timeout,
             markers=(CHECKPOINT, ROSAUTOTEST_FAILURE, ROSAUTOTEST_STARTED)
             + CRASH_MARKERS,
             monitor_path=monitor_path, checkpoint=CHECKPOINT,
@@ -866,7 +951,7 @@ def run_shard(args):
             if started_marker is not None:
                 tests_started_at = started_marker
                 print("rosautotest started", file=sys.stderr, flush=True)
-            elif run["reason"] in ("crash", "hang"):
+            elif run["reason"] in ("crash", "hang", "test_timeout"):
                 restart_reasons.append("setup_" + run["reason"])
                 if len(restart_reasons) > args.max_restarts:
                     failure_reason = "too_many_restarts"
@@ -897,8 +982,13 @@ def run_shard(args):
             break
         if run["reason"] == "exited":
             restart_reasons.append("reboot")
-        elif run["reason"] in ("crash", "hang"):
-            restart_reasons.append(run["reason"])
+        elif run["reason"] in ("crash", "hang", "test_timeout"):
+            if run["reason"] == "test_timeout":
+                timed_out_test = run["test"]
+                print("test timeout: %s after %.0f s"
+                      % (timed_out_test, run["test_seconds"]),
+                      file=sys.stderr, flush=True)
+            restart_reasons.append(restart_reason_entry(run))
         else:
             failure_reason = "tests_" + run["reason"]
             break
@@ -949,6 +1039,8 @@ def run_shard(args):
         },
         "serial_log": serial_path,
     }
+    if timed_out_test is not None:
+        result["test"] = timed_out_test
     if not passed:
         result["last_lines"] = extract_last_lines(read_log_text(serial_path))
     _write_outputs(out_dir, result, results)
@@ -1011,6 +1103,7 @@ def run_regtest(args):
     setup_boots = 0
     boots = 0
     failure_reason = None
+    timed_out_test = None
 
     def make_command(boot, with_iso, serial_append, ovmf_vars, monitor_path):
         return build_qemu_command(
@@ -1066,6 +1159,8 @@ def run_regtest(args):
         else:
             deadline = min(time.monotonic() + args.boot_timeout, overall_deadline)
             hang_timeout = None
+        # See run_shard: the start-line clock also covers the first test boot.
+        test_timeout = args.test_timeout
 
         monitor_path, _ = choose_monitor_sock_path(out_dir)
         cmd = make_command("c", False, True, ovmf_vars, monitor_path)
@@ -1074,6 +1169,7 @@ def run_regtest(args):
         run = watch_run(
             cmd, out_dir, boots, serial_path,
             deadline=deadline, hang_timeout=hang_timeout,
+            test_timeout=test_timeout,
             markers=(checkpoint, ROSAUTOTEST_FAILURE, ROSAUTOTEST_STARTED)
             + CRASH_MARKERS,
             monitor_path=monitor_path,
@@ -1088,7 +1184,7 @@ def run_regtest(args):
             if started_marker is not None:
                 tests_started_at = started_marker
                 print("rosautotest started", file=sys.stderr, flush=True)
-            elif run["reason"] in ("crash", "hang"):
+            elif run["reason"] in ("crash", "hang", "test_timeout"):
                 restart_reasons.append("setup_" + run["reason"])
                 if len(restart_reasons) > args.max_restarts:
                     failure_reason = "too_many_restarts"
@@ -1120,8 +1216,13 @@ def run_regtest(args):
             break
         if run["reason"] == "exited":
             restart_reasons.append("reboot")
-        elif run["reason"] in ("crash", "hang"):
-            restart_reasons.append(run["reason"])
+        elif run["reason"] in ("crash", "hang", "test_timeout"):
+            if run["reason"] == "test_timeout":
+                timed_out_test = run["test"]
+                print("test timeout: %s after %.0f s"
+                      % (timed_out_test, run["test_seconds"]),
+                      file=sys.stderr, flush=True)
+            restart_reasons.append(restart_reason_entry(run))
         else:
             failure_reason = "tests_" + run["reason"]
             break
@@ -1167,6 +1268,8 @@ def run_regtest(args):
         "serial_log": serial_path,
         "junit": junit_path if results else None,
     }
+    if timed_out_test is not None:
+        result["test"] = timed_out_test
     if not passed:
         result["last_lines"] = extract_last_lines(read_log_text(serial_path))
 
@@ -1272,6 +1375,10 @@ def parse_args(argv=None):
             "--hang-timeout", type=float, default=DEFAULT_HANG_TIMEOUT,
             help="Silence before a running test VM is considered hung "
                  "(default: %d)" % DEFAULT_HANG_TIMEOUT)
+        parser.add_argument(
+            "--test-timeout", type=float, default=DEFAULT_TEST_TIMEOUT,
+            help="Longest a single test may run, counted from its start line "
+                 "(default: %d; 0 disables the limit)" % DEFAULT_TEST_TIMEOUT)
     else:
         parser = argparse.ArgumentParser(
             description="Run the rosautotest regression suite in QEMU.  The "
@@ -1308,6 +1415,10 @@ def parse_args(argv=None):
             "--hang-timeout", type=float, default=DEFAULT_HANG_TIMEOUT,
             help="Silence before a running test VM is considered hung "
                  "(default: %d)" % DEFAULT_HANG_TIMEOUT)
+        parser.add_argument(
+            "--test-timeout", type=float, default=DEFAULT_TEST_TIMEOUT,
+            help="Longest a single test may run, counted from its start line "
+                 "(default: %d; 0 disables the limit)" % DEFAULT_TEST_TIMEOUT)
 
     _add_common_args(parser)
     args = parser.parse_args(argv)
