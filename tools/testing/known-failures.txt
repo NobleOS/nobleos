@@ -1,6 +1,53 @@
 # Tests that fail, crash or produce no result in the regression suite.
 # Format: one module:test per line. A '# reason:' line applies to every
 # entry below it until the next '# reason:' line.
+#
+# Suites whose component is desktop-only are not on the core testcd. Their
+# entries below must not be reported as missing in a core run; a module not
+# listed here that produces no results is still an error.
+# absent-on-core: advpack
+# absent-on-core: browseui
+# absent-on-core: d2d1
+# absent-on-core: d3dcompiler_43
+# absent-on-core: devenum
+# absent-on-core: dinput
+# absent-on-core: dinput8
+# absent-on-core: dplayx
+# absent-on-core: dsound
+# absent-on-core: dwrite
+# absent-on-core: dxdiagn
+# absent-on-core: fontext
+# absent-on-core: hlink
+# absent-on-core: inetcomm
+# absent-on-core: itss
+# absent-on-core: localspl
+# absent-on-core: localui
+# absent-on-core: mapi32
+# absent-on-core: msacm32
+# absent-on-core: mscoree
+# absent-on-core: mshtml
+# absent-on-core: msrle32
+# absent-on-core: msvfw32
+# absent-on-core: netcfgx
+# absent-on-core: netshell
+# absent-on-core: oledlg
+# absent-on-core: opengl32
+# absent-on-core: qedit
+# absent-on-core: riched20
+# absent-on-core: riched32
+# absent-on-core: rtworkq
+# absent-on-core: serialui
+# absent-on-core: shdocvw
+# absent-on-core: spoolss
+# absent-on-core: sti
+# absent-on-core: twain_32
+# absent-on-core: uiautomationcore
+# absent-on-core: uxtheme
+# absent-on-core: windowscodecsext
+# absent-on-core: winprint
+# absent-on-core: wmvcore
+# absent-on-core: xinput1_3
+# absent-on-core: zipfldr
 
 # reason: bugchecks the kernel
 advapi32:security
