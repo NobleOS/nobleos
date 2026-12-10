@@ -81,6 +81,16 @@ add_test(NAME tools.check-rc-utf8
 set_tests_properties(tools.check-rc-utf8 PROPERTIES
     WORKING_DIRECTORY "${NOBLEOS_SOURCE_DIR}")
 
+# Source-tree lint checks that need no compiler.  Each entry is a separate
+# test so a failure names the rule it broke.
+foreach(_lint x86 reactos headers)
+    add_test(NAME "lint.${_lint}"
+             COMMAND "${Python3_EXECUTABLE}"
+                     "${CMAKE_CURRENT_SOURCE_DIR}/lint/check_lint.py" "${_lint}")
+    set_tests_properties("lint.${_lint}" PROPERTIES
+        WORKING_DIRECTORY "${NOBLEOS_SOURCE_DIR}")
+endforeach()
+
 # ---------------------------------------------------------------------------
 # C unit tests for the host libraries the OS also uses.
 # ---------------------------------------------------------------------------
