@@ -398,17 +398,11 @@ PspSetQuotaLimits(
 
 #if defined(_X86_)
 //
-// VDM and LDT Support
+// LDT Support
 //
 VOID
 NTAPI
 PspDeleteLdt(
-    IN PEPROCESS Process
-);
-
-VOID
-NTAPI
-PspDeleteVdmObjects(
     IN PEPROCESS Process
 );
 

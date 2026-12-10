@@ -1988,11 +1988,6 @@ Phase1InitializationDiscard(IN PVOID Context)
     /* Update progress bar */
     InbvUpdateProgressBar(80);
 
-    /* Initialize VDM support */
-#if defined(_M_IX86)
-    KeI386VdmInitialize();
-#endif
-
     /* Initialize Power Subsystem in Phase 1*/
     if (!PoInitSystem(1)) KeBugCheck(INTERNAL_POWER_ERROR);
 

@@ -436,11 +436,7 @@ SIZE(EXCEPTION_RECORD_LENGTH, EXCEPTION_RECORD), // not 1386
 
 HEADER("EPROCESS"),
 OFFSET(EpDebugPort, EPROCESS, DebugPort),
-#if defined(_M_IX86)
-OFFSET(EpVdmObjects, EPROCESS, VdmObjects),
-#elif defined(_M_AMD64)
 OFFSET(EpWow64Process, EPROCESS, Wow64Process),
-#endif
 SIZE(ExecutiveProcessObjectLength, EPROCESS),
 
 HEADER("ETHREAD offsets"),
