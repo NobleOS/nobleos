@@ -85,37 +85,17 @@ if (NOBLEOS_BUILDING_HOST_TOOLS)
 
     if(MSVC)
         add_definitions(-D_AMD64_ -D__x86_64__ /DWIN32 -D_WINDOWS)
-    endif()
-    if(MSVC_VERSION GREATER 1699)
-        add_definitions(/D_ALLOW_KEYWORD_MACROS)
+        if(MSVC_VERSION GREATER 1699)
+            add_definitions(/D_ALLOW_KEYWORD_MACROS)
+        endif()
     endif()
     if(CMAKE_LINKER MATCHES "lld-link")
         add_link_options(/Brepro)
     endif()
 
     add_subdirectory(sdk/include/host)
-    add_subdirectory(dll/win32/dbghelp)
     add_subdirectory(sdk/tools)
     add_subdirectory(sdk/lib)
-
-    install(TARGETS
-        asmpp
-        bin2c
-        widl
-        gendib
-        cabman
-        fatten
-        hpp
-        isohybrid
-        mkhive
-        mkisofs
-        obj2bin
-        spec2def
-        geninc
-        mkshelllink
-        utf16le
-        xml2sdb
-    )
 else()
     # Add host tools target
     include(sdk/cmake/host-tools.cmake)
