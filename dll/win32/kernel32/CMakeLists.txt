@@ -118,11 +118,7 @@ else()
     set_source_files_properties(winnls/string/locale.c PROPERTIES COMPILE_OPTIONS "-Wno-unused-variable")
 endif()
 
-if(ARCH STREQUAL "i386")
-    list(APPEND ASM_SOURCE
-        client/i386/fiber.S
-        client/i386/thread.S)
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND ASM_SOURCE
         client/amd64/fiber.S)
 endif()

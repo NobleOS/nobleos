@@ -37,9 +37,7 @@ list(APPEND SOURCE
     ldr/ldrutils.c
     ldr/verifier.c)
 
-if(ARCH STREQUAL "i386")
-    list(APPEND ASM_SOURCE dispatch/i386/dispatch.S)
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND ASM_SOURCE
         dispatch/amd64/dispatch.S
         compat/amd64/msys2.S)
@@ -79,6 +77,3 @@ add_dependencies(ntdll ntstatus asm)
 add_cd_file(TARGET ntdll DESTINATION reactos/system32 NO_CAB FOR all)
 
 # Newer VS versions link to _ftol2 / _ftoul2_legacy
-if(MSVC AND ARCH STREQUAL "i386")
-    target_link_libraries(libntdll ftol2)
-endif()

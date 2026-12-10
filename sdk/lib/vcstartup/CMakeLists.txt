@@ -24,11 +24,7 @@ add_compile_definitions(
     _NTSYSTEM_
 )
 
-if(${ARCH} STREQUAL "i386")
-    list(APPEND VCSTARTUP_ASM_SOURCES
-        i386/__security_check_cookie.s
-    )
-elseif(${ARCH} STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND VCSTARTUP_ASM_SOURCES
         amd64/__security_check_cookie.s
     )

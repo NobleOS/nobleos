@@ -60,14 +60,7 @@ list(APPEND SOURCE_CRT_TESTS
     ../crt/wctomb.c
 )
 
-if(ARCH STREQUAL "i386")
-    list(APPEND SOURCE_CRT_TESTS
-        ../crt/__getmainargs.c # FIXME: Moved here because it doesn't work on x64
-    )
-    list(APPEND ASM_SOURCE_CRT_TESTS
-        ../crt/i386/setjmp_helper.s
-    )
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND ASM_SOURCE_CRT_TESTS
         ../crt/amd64/setjmp_helper.s
     )

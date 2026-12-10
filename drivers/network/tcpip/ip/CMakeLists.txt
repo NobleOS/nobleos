@@ -1,7 +1,4 @@
 
-if(ARCH STREQUAL "i386")
-    add_asm_files(ip_asm network/i386/checksum.S)
-endif()
 
 list(APPEND SOURCE
     lwip_glue/ip.c
