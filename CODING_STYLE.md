@@ -6,7 +6,7 @@ NobleOS has three kinds of code, and each keeps its own style:
 |---|---|---|
 | C and NT code: the kernel, HAL, drivers, ntdll, native and Win32 components written by ReactOS or NobleOS | **NT style** (this document) | everywhere, unless one of the rows below applies |
 | New C++ components in upper user mode (services, conhost, shell, apps) | **Auxid style** ([Auxid](https://github.com/auxid-org/Auxid)'s `.clang-format` and `.clang-tidy`) | directories that carry Auxid's config files |
-| Wine and other third-party code | **its upstream style**, never reformatted | `nobleos-wine`, and directories listed as third-party |
+| Wine and other third-party code | **its upstream style**, never reformatted | Wine-synced modules (`media/doc/WINESYNC.txt`), and directories listed as third-party |
 
 The NT style below builds on the [ReactOS coding style](https://github.com/reactos/reactos/blob/master/CODING_STYLE.md), which most existing code follows.
 
