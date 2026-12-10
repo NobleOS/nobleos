@@ -104,7 +104,7 @@ NtCreateProfile(OUT PHANDLE ProfileHandle,
     NTSTATUS Status;
     ULONG Log2 = 0;
     ULONG_PTR Segment = 0;
-    ULONG BucketsRequired;
+    SIZE_T BucketsRequired;
     PAGED_CODE();
 
     /* Easy way out */
