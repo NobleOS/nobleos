@@ -37,20 +37,6 @@ CWineTest::CWineTest()
         m_TestPath = wszDirectory;
         m_TestPath += L"\\bin\\";
     }
-
-    /* The baseline outlives a reboot, so the suite is unaffected by files
-     * that a module left behind before a guest bugcheck restarted the run. */
-    m_TestPathBaselineFile.clear();
-    if (GetWindowsDirectoryW(wszDirectory, MAX_PATH))
-    {
-        m_TestPathBaselineFile = wszDirectory;
-        m_TestPathBaselineFile += L"\\rosautotest.baseline";
-    }
-    LoadTestPathBaseline();
-
-    /* Remove anything left over from an earlier boot before the first test */
-    m_TestPathOwner.clear();
-    CleanupTestPath();
 }
 
 /**
@@ -69,121 +55,32 @@ IsDotEntry(const wstring& Name)
     return Name == L"." || Name == L"..";
 }
 
-#define TEST_PATH_BASELINE_MAGIC 0x31414252 /* "RBA1" */
-
 /**
- * Reads the list of files that were in the test directory before the first
- * module of this test run started. That list is kept outside the directory
- * and survives the reboots that rosautotest does after a guest bugcheck.
- * When there is no list, this is the first run: snapshot the directory and
- * save the list.
- */
-void
-CWineTest::LoadTestPathBaseline()
-{
-    WIN32_FIND_DATAW fd;
-    HANDLE hFind, hFile;
-    DWORD Magic, Count, Length, Read, i;
-    WCHAR Name[MAX_PATH];
-
-    m_TestPathBaseline.clear();
-    m_HaveTestPathBaseline = false;
-
-    if (!m_TestPathBaselineFile.empty())
-    {
-        hFile = CreateFileW(m_TestPathBaselineFile.c_str(), GENERIC_READ,
-                            FILE_SHARE_READ, NULL, OPEN_EXISTING,
-                            FILE_ATTRIBUTE_NORMAL, NULL);
-        if (hFile != INVALID_HANDLE_VALUE)
-        {
-            bool ok;
-
-            ok = ReadFile(hFile, &Magic, sizeof(Magic), &Read, NULL) &&
-                 Read == sizeof(Magic) && Magic == TEST_PATH_BASELINE_MAGIC;
-            if (ok)
-            {
-                ok = ReadFile(hFile, &Count, sizeof(Count), &Read, NULL) &&
-                     Read == sizeof(Count) && Count < 100000;
-            }
-
-            for (i = 0; ok && i < Count; i++)
-            {
-                ok = ReadFile(hFile, &Length, sizeof(Length), &Read, NULL) &&
-                     Read == sizeof(Length) && Length < MAX_PATH;
-                if (ok)
-                {
-                    ok = ReadFile(hFile, Name, Length * sizeof(WCHAR), &Read, NULL) &&
-                         Read == Length * sizeof(WCHAR);
-                }
-                if (ok)
-                    m_TestPathBaseline.push_back(wstring(Name, Length));
-            }
-
-            CloseHandle(hFile);
-
-            if (ok)
-                m_HaveTestPathBaseline = true;
-            else
-                m_TestPathBaseline.clear();
-        }
-    }
-
-    if (m_HaveTestPathBaseline)
-        return;
-
-    /* First run: remember what is there now */
-    hFind = FindFirstFileW((m_TestPath + L"*").c_str(), &fd);
-    if (hFind != INVALID_HANDLE_VALUE)
-    {
-        do
-        {
-            if (!IsDotEntry(fd.cFileName))
-                m_TestPathBaseline.push_back(fd.cFileName);
-        } while (FindNextFileW(hFind, &fd));
-
-        FindClose(hFind);
-    }
-
-    m_HaveTestPathBaseline = true;
-    SaveTestPathBaseline();
-}
-
-void
-CWineTest::SaveTestPathBaseline()
-{
-    HANDLE hFile;
-    DWORD Magic = TEST_PATH_BASELINE_MAGIC;
-    DWORD Count = (DWORD)m_TestPathBaseline.size();
-    DWORD Length, Written, i;
-
-    if (m_TestPathBaselineFile.empty())
-        return;
-
-    hFile = CreateFileW(m_TestPathBaselineFile.c_str(), GENERIC_WRITE, 0, NULL,
-                        CREATE_ALWAYS, FILE_ATTRIBUTE_HIDDEN, NULL);
-    if (hFile == INVALID_HANDLE_VALUE)
-        return;
-
-    WriteFile(hFile, &Magic, sizeof(Magic), &Written, NULL);
-    WriteFile(hFile, &Count, sizeof(Count), &Written, NULL);
-    for (i = 0; i < Count; i++)
-    {
-        Length = (DWORD)m_TestPathBaseline[i].size();
-        WriteFile(hFile, &Length, sizeof(Length), &Written, NULL);
-        WriteFile(hFile, m_TestPathBaseline[i].c_str(),
-                  Length * sizeof(WCHAR), &Written, NULL);
-    }
-
-    CloseHandle(hFile);
-}
-
-/**
- * Remembers which module is running, so a removal can name it.
+ * Remembers the contents of the test directory. Called when a module starts:
+ * some tests create files in their working directory, and the next module
+ * enumerates that same directory.
  */
 void
 CWineTest::SnapshotTestPath()
 {
+    WIN32_FIND_DATAW fd;
+    HANDLE hFind;
+
+    m_TestPathBaseline.clear();
     m_TestPathOwner = m_CurrentFile;
+    m_HaveTestPathBaseline = true;
+
+    hFind = FindFirstFileW((m_TestPath + L"*").c_str(), &fd);
+    if (hFind == INVALID_HANDLE_VALUE)
+        return;
+
+    do
+    {
+        if (!IsDotEntry(fd.cFileName))
+            m_TestPathBaseline.push_back(fd.cFileName);
+    } while (FindNextFileW(hFind, &fd));
+
+    FindClose(hFind);
 }
 
 static void
@@ -266,16 +163,8 @@ CWineTest::CleanupTestPath()
     {
         wstring Path = m_TestPath + *it;
 
-        if (m_TestPathOwner.empty())
-        {
-            StringOut("Removing " + UnicodeToAscii(*it) +
-                      " left in the test directory by an earlier boot\n");
-        }
-        else
-        {
-            StringOut("Removing " + UnicodeToAscii(*it) + " left behind by " +
-                      UnicodeToAscii(m_TestPathOwner) + "\n");
-        }
+        StringOut("Removing " + UnicodeToAscii(*it) + " left behind by " +
+                  UnicodeToAscii(m_TestPathOwner) + "\n");
 
         {
             DWORD Attributes = GetFileAttributesW(Path.c_str());
@@ -290,8 +179,9 @@ CWineTest::CleanupTestPath()
         }
     }
 
-    /* Keep the baseline: it describes the directory before the test run. */
+    m_TestPathBaseline.clear();
     m_TestPathOwner.clear();
+    m_HaveTestPathBaseline = false;
 }
 
 /**

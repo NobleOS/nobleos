@@ -16,14 +16,11 @@ private:
     wstring m_CurrentListCommand;
     wstring m_TestPath;
 
-    /* Contents of the test directory before the test run started */
+    /* Contents of the test directory when the current module started */
     std::vector<wstring> m_TestPathBaseline;
-    wstring m_TestPathBaselineFile;
     wstring m_TestPathOwner;
     bool m_HaveTestPathBaseline;
 
-    void LoadTestPathBaseline();
-    void SaveTestPathBaseline();
     void SnapshotTestPath();
     void CleanupTestPath();
 
