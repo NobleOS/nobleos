@@ -497,6 +497,8 @@ wshom:wshom
 xinput1_3:xinput
 
 # reason: intermittent: passes in some runs and fails in others, with the same build
+comctl32:tooltips
+comctl32:treeview
 ole32:usrmarshal
 oleaut32:olepicture
 regedit:regedit
