@@ -54,6 +54,9 @@ include(sdk/include/reactos/version.cmake)
 # Compile options
 include(sdk/cmake/config.cmake)
 
+# Build profile (core or desktop) and the helpers that implement the split
+include(sdk/cmake/profile.cmake)
+
 # Compiler flags handling
 include(sdk/cmake/compilerflags.cmake)
 
@@ -310,7 +313,7 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
     # Create the registry hives
     create_registry_hives()
 
-    # Create {bootcd, bootcdregtest, livecd}.lst
+    # Create {bootcd, testcd, livecd}.lst
     create_iso_lists()
 
     file(MAKE_DIRECTORY ${REACTOS_BINARY_DIR}/sdk/include/reactos)
