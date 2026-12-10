@@ -88,11 +88,15 @@ CRASH_MARKERS = ("*** Fatal System Error",)
 INSTALL_CHECKPOINT = "NOBLEOS_INSTALL_READY"
 SHARD_SCRIPT = os.path.join(_HERE, "guest", "nobleos-shard.cmd")
 DEFAULT_MODULE_DURATIONS = os.path.join(_HERE, "module-durations.json")
-# Directory and size of the small FAT image the harness attaches as a second
-# disk.  It carries the guest launcher during install and the shard's skip
-# list during a shard run.
+# Directory and layout of the small FAT image the harness attaches as a
+# second disk.  It carries the guest launcher during install and the shard's
+# skip list during a shard run.  It needs an MBR partition table: ReactOS
+# does not assign a drive letter to a bare FAT filesystem on a fixed disk.
 EXCHANGE_DIR = "nobleos-shard"
-EXCHANGE_SIZE = 16 * 1024 * 1024
+EXCHANGE_PARTITION_LBA = 2048
+EXCHANGE_PARTITION_SIZE = 16 * 1024 * 1024
+EXCHANGE_SIZE = EXCHANGE_PARTITION_LBA * 512 + EXCHANGE_PARTITION_SIZE
+MBR_FAT16_TYPE = 0x06
 
 SELECTOR_RE = re.compile(r"^[A-Za-z0-9_.:-]+$")
 
@@ -180,40 +184,77 @@ def _run_tool(args):
             "%s failed: %s" % (args[0], e.stderr.decode("utf-8", "replace")))
 
 
+def exchange_mbr():
+    """Return a one-partition MBR for the FAT16 exchange filesystem."""
+    import struct
+
+    sectors = EXCHANGE_PARTITION_SIZE // 512
+    entry = struct.pack(
+        "<B3sB3sII",
+        0x80,          # bootable
+        b"\xfe\xff\xff",  # CHS start: LBA-only marker
+        MBR_FAT16_TYPE,
+        b"\xfe\xff\xff",  # CHS end: LBA-only marker
+        EXCHANGE_PARTITION_LBA,
+        sectors,
+    )
+    mbr = bytearray(512)
+    mbr[446:446 + len(entry)] = entry
+    mbr[510:512] = b"\x55\xaa"
+    return bytes(mbr)
+
+
 def make_exchange_image(path, skip_list=None):
     """Create the FAT image attached as the guest's second disk.
 
+    The filesystem lives in partition 1 so ReactOS assigns it a drive letter.
     It always carries the launcher; a shard run also carries skip.txt listing
     the test binaries that belong to the other shards.
     """
     for tool in ("mkfs.vfat", "mmd", "mcopy"):
         if shutil.which(tool) is None:
             raise RuntimeError("required host tool not found: %s" % tool)
-    with open(path, "wb") as f:
-        f.truncate(EXCHANGE_SIZE)
-    _run_tool(["mkfs.vfat", "-n", "NOBLEOS", path])
-    _run_tool(["mmd", "-i", path, "::/" + EXCHANGE_DIR])
 
-    def copy_text(guest_name, text):
-        fd, tmp = tempfile.mkstemp(prefix="nobleos-shard-", suffix=".txt")
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8", newline="\r\n") as f:
-                f.write(text)
-            _run_tool(["mcopy", "-o", "-i", path, tmp,
-                       "::/%s/%s" % (EXCHANGE_DIR, guest_name)])
-        finally:
-            os.unlink(tmp)
+    fd, partition = tempfile.mkstemp(prefix="nobleos-shard-", suffix=".fat")
+    os.close(fd)
+    try:
+        with open(partition, "wb") as f:
+            f.truncate(EXCHANGE_PARTITION_SIZE)
+        _run_tool(["mkfs.vfat", "-n", "NOBLEOS", partition])
+        _run_tool(["mmd", "-i", partition, "::/" + EXCHANGE_DIR])
 
-    with open(SHARD_SCRIPT, "r", encoding="utf-8") as f:
-        copy_text("shard.cmd", f.read())
-    if skip_list is not None:
-        copy_text("skip.txt", "".join(name + "\n" for name in skip_list))
+        def copy_text(guest_name, text):
+            fd, tmp = tempfile.mkstemp(prefix="nobleos-shard-", suffix=".txt")
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8",
+                               newline="\r\n") as f:
+                    f.write(text)
+                _run_tool(["mcopy", "-o", "-i", partition, tmp,
+                           "::/%s/%s" % (EXCHANGE_DIR, guest_name)])
+            finally:
+                os.unlink(tmp)
+
+        with open(SHARD_SCRIPT, "r", encoding="utf-8") as f:
+            copy_text("shard.cmd", f.read())
+        if skip_list is not None:
+            copy_text("skip.txt", "".join(name + "\n" for name in skip_list))
+
+        with open(path, "wb") as f:
+            f.truncate(EXCHANGE_SIZE)
+            f.seek(0)
+            f.write(exchange_mbr())
+            f.seek(EXCHANGE_PARTITION_LBA * 512)
+            with open(partition, "rb") as src:
+                shutil.copyfileobj(src, f, 1024 * 1024)
+    finally:
+        os.unlink(partition)
 
 
 def read_exchange_file(path, guest_name):
-    """Read a text file from the FAT exchange image."""
+    """Read a text file from the FAT partition of the exchange image."""
     result = subprocess.run(
-        ["mtype", "-i", path, "::/%s/%s" % (EXCHANGE_DIR, guest_name)],
+        ["mtype", "-i", "%s@@%d" % (path, EXCHANGE_PARTITION_LBA * 512),
+         "::/%s/%s" % (EXCHANGE_DIR, guest_name)],
         check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     return result.stdout.decode("utf-8", "replace")
 

@@ -135,6 +135,28 @@ class ModuleDurationsTest(unittest.TestCase):
                          ["kernel32_winetest.exe"])
 
 
+class ExchangeMbrTest(unittest.TestCase):
+    def test_one_bootable_fat16_partition(self):
+        mbr = regtest.exchange_mbr()
+        self.assertEqual(len(mbr), 512)
+        self.assertEqual(mbr[510:512], b"\x55\xaa")
+        entry = mbr[446:462]
+        self.assertEqual(entry[0], 0x80)
+        self.assertEqual(entry[4], regtest.MBR_FAT16_TYPE)
+        lba = int.from_bytes(entry[8:12], "little")
+        sectors = int.from_bytes(entry[12:16], "little")
+        self.assertEqual(lba, 2048)
+        self.assertEqual(sectors * 512, regtest.EXCHANGE_PARTITION_SIZE)
+        # The filesystem sits at the partition's LBA.
+        self.assertEqual(lba * 512, 1024 * 1024)
+
+    def test_exchange_image_has_room_for_the_partition(self):
+        self.assertGreaterEqual(
+            regtest.EXCHANGE_SIZE,
+            regtest.EXCHANGE_PARTITION_LBA * 512 +
+            regtest.EXCHANGE_PARTITION_SIZE)
+
+
 class InstallUnattendTest(unittest.TestCase):
     UNATTEND = """[Unattend]
 Signature = "$ReactOS$"
