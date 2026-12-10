@@ -42,13 +42,13 @@ Every new file starts with this header:
 ```c
 /*
  * PROJECT:     NobleOS Kernel
- * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
  * PURPOSE:     Advanced Local Procedure Call ports
  * COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
  */
 ```
 
-- `LICENSE` is an SPDX identifier. New NobleOS code is `GPL-2.0-or-later` unless it must match the file or module it goes into (for example LGPL in Wine-derived modules, or MIT for the ConDrv ABI headers taken from `microsoft/terminal`).
+- `LICENSE` is an SPDX identifier. New kernel, driver and program files use `GPL-3.0-or-later`. New user-mode DLL and SDK library files use `LGPL-2.1-or-later`, so programs built for NobleOS are not bound by the GPL. Code that must match the file or module it goes into keeps that module's licence (for example LGPL in Wine-derived modules, or MIT for the ConDrv ABI headers taken from `microsoft/terminal`).
 - **Never change or remove an existing copyright line.** Add `Copyright <year> IASoft (PVT) LTD` below the existing lines when NobleOS changes a file substantially.
 - Headers use `#pragma once`.
 - Never edit a generated file. Edit its source (for example `sdk/include/xdk` for `wdm.h` and `ntddk.h`) and regenerate.
