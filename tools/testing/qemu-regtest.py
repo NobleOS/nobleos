@@ -487,7 +487,7 @@ def make_patched_iso(iso, out_dir, transform, basename):
     with open(patched, "w", encoding="utf-8") as f:
         f.write(transform(text))
 
-    patched_iso = os.path.join(out_dir, "bootcdregtest-%s.iso" % basename)
+    patched_iso = os.path.join(out_dir, "testcd-%s.iso" % basename)
     subprocess.run(
         ["xorriso", "-indev", iso, "-outdev", patched_iso,
          "-overwrite", "on", "-boot_image", "any", "keep",
@@ -1219,7 +1219,7 @@ def parse_args(argv=None):
             description="Install the regression-test CD and stop before the "
                         "tests run, leaving a reusable base disk.",
         )
-        parser.add_argument("iso", help="Path to bootcdregtest.iso")
+        parser.add_argument("iso", help="Path to testcd.iso")
         parser.add_argument("--disk", required=True,
                             help="Base disk to create (qcow2)")
         parser.add_argument("--out", default=None,
@@ -1279,7 +1279,7 @@ def parse_args(argv=None):
                         "tests in one run; 'install' and 'run' split those "
                         "into a reusable base disk and shards.",
         )
-        parser.add_argument("iso", help="Path to bootcdregtest.iso")
+        parser.add_argument("iso", help="Path to testcd.iso")
         parser.add_argument(
             "--out", required=True,
             help="Output directory for the disk, serial.log, result.json and "
