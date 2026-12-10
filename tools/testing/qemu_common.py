@@ -63,6 +63,7 @@ def build_qemu_command(
     ovmf_vars=DEFAULT_OVMF_VARS,
     use_kvm=None,
     disk_path=None,
+    extra_drives=None,
     boot=None,
     serial_append=False,
 ):
@@ -72,7 +73,8 @@ def build_qemu_command(
     the BIOS boot order (for example "c" or "d"); the default preserves the
     original CD-first behaviour. `serial_append` keeps the existing serial log
     instead of truncating it, which lets a harness restart the VM while
-    collecting one continuous log.
+    collecting one continuous log. `extra_drives` is a list of
+    ``(path, format)`` pairs attached after the primary disk.
     """
     if use_kvm is None:
         use_kvm = kvm_available()
@@ -103,6 +105,8 @@ def build_qemu_command(
 
     if disk_path is not None:
         cmd.extend(["-drive", f"file={disk_path},format=qcow2,if=ide,index=0"])
+    for index, (path, fmt) in enumerate(extra_drives or (), start=1):
+        cmd.extend(["-drive", f"file={path},format={fmt},if=ide,index={index}"])
     if iso_path is not None:
         cmd.extend(["-cdrom", iso_path])
 
