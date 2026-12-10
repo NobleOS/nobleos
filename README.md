@@ -69,4 +69,4 @@ line, only for a failure that is understood.
 
 ## Licence
 
-NobleOS is free software. Most of it is licensed under the GNU General Public License, version 2 or later ([COPYING](COPYING)). Wine-derived code is under the GNU Lesser General Public License, version 2.1 or later ([COPYING.LIB](COPYING.LIB)). Some parts use other licences, recorded in their files and in [media/doc/3rd Party Files.txt](media/doc/3rd%20Party%20Files.txt). See [CREDITS](CREDITS) for the people who wrote ReactOS.
+NobleOS is free software. Most of it is licensed under the GNU General Public License, version 2 or later ([COPYING](COPYING)). Wine-derived code is under the GNU Lesser General Public License, version 2.1 or later ([COPYING.LIB](COPYING.LIB)). Some parts use other licences, recorded in their files and in [media/doc/3rd Party Files.txt](media/doc/3rd%20Party%20Files.txt). See the ReactOS [CREDITS](https://github.com/reactos/reactos/blob/master/CREDITS) for the people who wrote ReactOS.
