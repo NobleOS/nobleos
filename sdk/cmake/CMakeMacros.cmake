@@ -360,7 +360,7 @@ function(add_cd_file)
         endforeach()
     endif() #end livecd
 
-    # do we add it to regtest?
+    # do we add it to testcd?
     list(FIND _CD_FOR testcd __cd)
     if(NOT __cd EQUAL -1)
         # whether or not we should put it in reactos.cab or directly on cd
@@ -775,13 +775,22 @@ function(create_registry_hives)
     # Get the list of inf files
     get_property(_inf_files GLOBAL PROPERTY REGISTRY_INF_LIST)
 
-    # Convert files to utf16le
+    # Convert files to utf16le. The core profile first drops static entries
+    # that name a desktop-only binary from every hive INF.
     foreach(_file ${_inf_files})
         get_filename_component(_file_name ${_file} NAME_WE)
         file(RELATIVE_PATH _subdir ${CMAKE_SOURCE_DIR} ${_file})
         get_filename_component(_subdir ${_subdir}  DIRECTORY)
         set(_converted_file ${CMAKE_BINARY_DIR}/${_subdir}/${_file_name}_utf16.inf)
-        utf16le_convert(${_file} ${_converted_file})
+        if(NOBLEOS_PROFILE STREQUAL "core")
+            string(SHA1 _file_hash "${_file}")
+            set(_filtered_file ${CMAKE_BINARY_DIR}/${_subdir}/${_file_name}_profile.inf)
+            nobleos_profile_inf(${_file} ${_filtered_file}
+                registry_inf_filter_${_file_hash} _profile_source)
+            utf16le_convert(${_profile_source} ${_converted_file})
+        else()
+            utf16le_convert(${_file} ${_converted_file})
+        endif()
         list(APPEND _converted_files ${_converted_file})
     endforeach()
 
@@ -872,11 +881,16 @@ function(create_registry_hives)
 endfunction()
 
 function(add_driver_inf _module)
-    # Add to the inf files list
+    # Add to the inf files list. In the core profile, drop static entries that
+    # name a desktop-only binary from the driver INF.
     foreach(_file ${ARGN})
         set(_converted_item ${CMAKE_CURRENT_BINARY_DIR}/${_file})
         set(_source_item ${CMAKE_CURRENT_SOURCE_DIR}/${_file})
-        utf16le_convert(${_source_item} ${_converted_item})
+        string(SHA1 _file_hash "${_module}${_file}")
+        nobleos_profile_inf(${_source_item}
+            ${CMAKE_CURRENT_BINARY_DIR}/${_file}_profile.inf
+            ${_module}_inf_filter_${_file_hash} _profile_source)
+        utf16le_convert(${_profile_source} ${_converted_item})
         list(APPEND _converted_inf_files ${_converted_item})
     endforeach()
 
