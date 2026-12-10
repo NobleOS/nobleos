@@ -122,13 +122,24 @@ jobs:
             -e CCACHE_SLOPPINESS=pch_defines,time_macros,file_stat_matches,include_file_ctime,include_file_mtime \
             -e CCACHE_COMPRESS=true \
             -e CCACHE_MAXSIZE=4G \
-            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            -v "${GITHUB_WORKSPACE}:/src:ro" \
+            -v "${GITHUB_WORKSPACE}/out:/src/out" \
+            -v "${GITHUB_WORKSPACE}/.ccache:/src/.ccache" \
+            -w /src \
             "${TOOLCHAIN_IMAGE}" \
             cmake --build --preset "${{ matrix.preset }}" --target bootcd -j "$(nproc)"
           seconds=$(( $(date +%s) - start ))
           test -f out/build/amd64-clang-cl/bootcd.iso
           ls -lh out/build/amd64-clang-cl/bootcd.iso
           echo "Build time: ${seconds} s" >> "${GITHUB_STEP_SUMMARY}"
+          # The source tree is mounted read-only above, so a build step that
+          # writes into it fails there. Also check nothing was left behind.
+          leftovers=$(git status --porcelain --ignored --untracked-files=all | grep -v -E '^!! (out|\.ccache)/' || true)
+          if [ -n "${leftovers}" ]; then
+            echo "::error::The build wrote files outside out/:"
+            echo "${leftovers}"
+            exit 1
+          fi
           docker run --rm --user "$(id -u):$(id -g)" \
             -e HOME=/tmp -e CCACHE_DIR=/src/.ccache \
             -v "${GITHUB_WORKSPACE}:/src" -w /src \
