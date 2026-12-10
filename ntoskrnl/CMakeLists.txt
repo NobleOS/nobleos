@@ -29,7 +29,7 @@ if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
 endif()
 
 if(((CMAKE_C_COMPILER_ID STREQUAL "Clang") OR (CMAKE_C_COMPILER_ID STREQUAL "GNU")) AND
-   (ARCH STREQUAL "i386" OR ARCH STREQUAL "amd64"))
+   (ARCH STREQUAL "amd64"))
     # Enable xsave feature
     add_compile_options(-mxsave)
 endif()

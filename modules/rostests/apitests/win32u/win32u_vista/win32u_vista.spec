@@ -549,7 +549,6 @@
 @ stdcall NtUserGetAtomName(long ptr)
 @ stdcall NtUserGetCaretBlinkTime()
 @ stdcall NtUserGetCaretPos(ptr)
-@ stdcall -arch=i386 NtUserGetClassInfoEx(ptr ptr ptr ptr long)
 @ stdcall -arch=x86_64 NtUserGetClassInfo(ptr ptr ptr ptr long)
 @ stdcall NtUserGetClassName(ptr long ptr)
 @ stdcall NtUserGetClipboardData(long ptr)

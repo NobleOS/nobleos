@@ -141,33 +141,6 @@
 @ stdcall EngWaitForSingleObject(ptr ptr)
 @ stdcall EngWideCharToMultiByte(long ptr long ptr long)
 @ stdcall EngWritePrinter(ptr ptr long ptr)
-@ stdcall -arch=i386 FLOATOBJ_Add(ptr ptr)
-@ stdcall -arch=i386 FLOATOBJ_AddFloat(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_AddFloatObj(ptr ptr) FLOATOBJ_Add
-@ stdcall -arch=i386 FLOATOBJ_AddLong(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_Div(ptr ptr)
-@ stdcall -arch=i386 FLOATOBJ_DivFloat(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_DivFloatObj(ptr ptr) FLOATOBJ_Div
-@ stdcall -arch=i386 FLOATOBJ_DivLong(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_Equal(ptr ptr)
-@ stdcall -arch=i386 FLOATOBJ_EqualLong(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_GetFloat(ptr)
-@ stdcall -arch=i386 FLOATOBJ_GetLong(ptr)
-@ stdcall -arch=i386 FLOATOBJ_GreaterThan(ptr ptr)
-@ stdcall -arch=i386 FLOATOBJ_GreaterThanLong(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_LessThan(ptr ptr)
-@ stdcall -arch=i386 FLOATOBJ_LessThanLong(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_Mul(ptr ptr)
-@ stdcall -arch=i386 FLOATOBJ_MulFloat(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_MulFloatObj(ptr ptr) FLOATOBJ_Mul
-@ stdcall -arch=i386 FLOATOBJ_MulLong(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_Neg(ptr)
-@ stdcall -arch=i386 FLOATOBJ_SetFloat(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_SetLong(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_Sub(ptr ptr)
-@ stdcall -arch=i386 FLOATOBJ_SubFloat(ptr long)
-@ stdcall -arch=i386 FLOATOBJ_SubFloatObj(ptr ptr) FLOATOBJ_Sub
-@ stdcall -arch=i386 FLOATOBJ_SubLong(ptr long)
 @ stdcall FONTOBJ_cGetAllGlyphHandles(ptr ptr)
 @ stdcall FONTOBJ_cGetGlyphs(ptr long long ptr ptr)
 @ stdcall FONTOBJ_pQueryGlyphAttrs(ptr long)
@@ -231,12 +204,8 @@
 @ stdcall XLATEOBJ_piVector(ptr)
 @ cdecl -arch=x86_64 __C_specific_handler(ptr long ptr ptr) NTOSKRNL.__C_specific_handler
 @ cdecl -arch=x86_64 __chkstk(ptr long ptr ptr) NTOSKRNL.__chkstk
-@ cdecl -arch=i386 _abnormal_termination() NTOSKRNL._abnormal_termination
-@ cdecl -arch=i386 _except_handler2() NTOSKRNL._except_handler2
-@ cdecl -arch=i386 _global_unwind2() NTOSKRNL._global_unwind2
 @ cdecl _itoa() NTOSKRNL._itoa
 @ cdecl _itow() NTOSKRNL._itow
-@ cdecl -arch=i386 _local_unwind2() NTOSKRNL._local_unwind2
 @ cdecl -arch=x86_64 _local_unwind() NTOSKRNL._local_unwind
 @ cdecl -arch=x86_64 _setjmp(ptr ptr) NTOSKRNL._setjmp
 @ cdecl -arch=x86_64 _setjmpex(ptr ptr) NTOSKRNL._setjmpex

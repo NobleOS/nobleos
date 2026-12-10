@@ -12,7 +12,6 @@
 @ stdcall USBD_CalculateUsbBandwidth(long long long)
 ;; stdcall USBD_CompleteRequest
 @ stdcall USBD_CreateConfigurationRequest(ptr ptr)
-@ stdcall -arch=i386 _USBD_CreateConfigurationRequestEx@8(ptr ptr) USBD_CreateConfigurationRequestEx
 @ stdcall USBD_CreateConfigurationRequestEx(ptr ptr)
 ;; stdcall USBD_CreateDevice
 ;; stdcall USBD_Dispatch
@@ -26,9 +25,7 @@
 ;; stdcall USBD_InitializeDevice
 ;; stdcall USBD_MakePdoName
 @ stdcall USBD_ParseConfigurationDescriptor(ptr long long)
-@ stdcall -arch=i386 _USBD_ParseConfigurationDescriptorEx@28(ptr ptr long long long long long) USBD_ParseConfigurationDescriptorEx
 @ stdcall USBD_ParseConfigurationDescriptorEx(ptr ptr long long long long long)
-@ stdcall -arch=i386 _USBD_ParseDescriptors@16(ptr long ptr long) USBD_ParseDescriptors
 @ stdcall USBD_ParseDescriptors(ptr long ptr long)
 @ stdcall USBD_QueryBusTime(ptr ptr)
 ;; stdcall USBD_RegisterHcDeviceCapabilities
