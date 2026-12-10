@@ -42,6 +42,7 @@
 # absent-on-core: sti
 # absent-on-core: twain_32
 # absent-on-core: uiautomationcore
+# absent-on-core: urlmon
 # absent-on-core: uxtheme
 # absent-on-core: windowscodecsext
 # absent-on-core: winprint
