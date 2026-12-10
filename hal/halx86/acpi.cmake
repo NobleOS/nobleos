@@ -9,9 +9,7 @@ list(APPEND HAL_ACPI_SOURCE
     legacy/bus/pcibus.c)
 
 # Needed to compile while using ACPICA
-if(ARCH STREQUAL "amd64")
-    add_definitions(-DWIN64)
-endif()
+add_definitions(-DWIN64)
 
 add_library(lib_hal_acpi OBJECT ${HAL_ACPI_SOURCE})
 add_pch(lib_hal_acpi include/hal.h ${HAL_ACPI_SOURCE})

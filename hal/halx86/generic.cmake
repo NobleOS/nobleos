@@ -16,16 +16,6 @@ list(APPEND HAL_GENERIC_SOURCE
     generic/usage.c
     generic/x86bios.c)
 
-if(ARCH STREQUAL "i386")
-    list(APPEND HAL_GENERIC_SOURCE
-        generic/bios.c
-        generic/portio.c)
-
-    list(APPEND HAL_GENERIC_ASM_SOURCE
-        generic/v86.S)
-endif()
-
-add_asm_files(lib_hal_generic_asm ${HAL_GENERIC_ASM_SOURCE})
-add_library(lib_hal_generic OBJECT ${HAL_GENERIC_SOURCE} ${lib_hal_generic_asm})
+add_library(lib_hal_generic OBJECT ${HAL_GENERIC_SOURCE})
 add_dependencies(lib_hal_generic asm)
 target_link_libraries(lib_hal_generic PRIVATE fast486)

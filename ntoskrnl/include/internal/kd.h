@@ -49,11 +49,3 @@ typedef enum _KDP_DEBUG_SERVICE
 
 #endif // _NTOSKRNL_
 
-#if DBG && defined(_M_IX86) && !defined(_WINKD_) // See ke/i386/traphdlr.c
-#define ID_Win32PreServiceHook 'WSH0'
-#define ID_Win32PostServiceHook 'WSH1'
-typedef void (NTAPI *PKDBG_PRESERVICEHOOK)(ULONG, PULONG_PTR);
-typedef ULONG_PTR (NTAPI *PKDBG_POSTSERVICEHOOK)(ULONG, ULONG_PTR);
-extern PKDBG_PRESERVICEHOOK KeWin32PreServiceHook;
-extern PKDBG_POSTSERVICEHOOK KeWin32PostServiceHook;
-#endif

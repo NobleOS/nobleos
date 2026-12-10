@@ -328,8 +328,6 @@ excluded = [
     "drivers/storage/ide/uniata/**",
     "drivers/wdm/audio/drivers/ac97/**",
     "drivers/wdm/audio/hdaudbus/**",
-    "hal/halx86/legacy/bus/pci_classes.ids",
-    "hal/halx86/legacy/bus/pci_vendors.ids",
     "media/fonts/**",
     "media/fonts/trebuc*.ttf",
     "sdk/include/ddk/d3dkmthk.h",
