@@ -1,5 +1,10 @@
 
 #idl files support
+#
+# widl creates its temporary files in a tmpXXXXXXXX directory under the
+# current directory, so every widl command runs in the binary directory and
+# gets absolute input paths. The source directory is added to the include
+# path so imports that relied on it being the current directory still work.
 if(ARCH STREQUAL "i386")
     set(IDL_FLAGS -m32 --win32 -b i386-x-y -nostdinc)
 elseif(ARCH STREQUAL "amd64")
@@ -8,8 +13,14 @@ else()
     set(IDL_FLAGS -b ${ARCH}-x-y -nostdinc)
 endif()
 
+function(_widl_abs_path _var _file)
+    get_filename_component(_abs "${_file}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+    set(${_var} "${_abs}" PARENT_SCOPE)
+endfunction()
+
 function(add_typelib)
     get_includes(INCLUDES)
+    list(APPEND INCLUDES -I${CMAKE_CURRENT_SOURCE_DIR})
     get_defines(DEFINES)
     get_includes(LIBS)
     string(REPLACE "-I" "-L" LIBS "${LIBS}")
@@ -29,15 +40,17 @@ endfunction()
 
 function(add_idl_headers TARGET)
     get_includes(INCLUDES)
+    list(APPEND INCLUDES -I${CMAKE_CURRENT_SOURCE_DIR})
     get_defines(DEFINES)
     foreach(FILE ${ARGN})
         get_filename_component(NAME ${FILE} NAME_WLE)
         set(HEADER ${CMAKE_CURRENT_BINARY_DIR}/${NAME}.h)
+        _widl_abs_path(_file_abs ${FILE})
         add_custom_command(
             OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${NAME}.h
-            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf -h -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}.h ${FILE}
-            DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${FILE} native-widl
-            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf -h -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}.h ${_file_abs}
+            DEPENDS ${_file_abs} native-widl
+            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
         list(APPEND HEADERS ${HEADER})
     endforeach()
     add_custom_target(${TARGET} DEPENDS ${HEADERS})
@@ -45,6 +58,7 @@ endfunction()
 
 function(add_rpcproxy_files)
     get_includes(INCLUDES)
+    list(APPEND INCLUDES -I${CMAKE_CURRENT_SOURCE_DIR})
     get_defines(DEFINES)
 
     foreach(FILE ${ARGN})
@@ -60,15 +74,16 @@ function(add_rpcproxy_files)
                 set(EXTRA_DEP ${REACTOS_SOURCE_DIR}/sdk/include/psdk/${SPLIT_FILE})
             endif()
         endif()
-        list(APPEND IDLS ${FILE})
-        list(APPEND IDL_DEPS ${CMAKE_CURRENT_SOURCE_DIR}/${FILE} ${EXTRA_DEP})
+        _widl_abs_path(_file_abs ${FILE})
+        list(APPEND IDLS ${_file_abs})
+        list(APPEND IDL_DEPS ${_file_abs} ${EXTRA_DEP})
         add_custom_command(
             OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${NAME}_p.c ${CMAKE_CURRENT_BINARY_DIR}/${NAME}_p.h
             # We generate the two files in two passes because WIDL accepts only one custom file name as output
-            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf -p -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}_p.c -H ${NAME}_p.h ${FILE}
-            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf -h -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}_p.h ${FILE}
-            DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${FILE} ${EXTRA_DEP} native-widl
-            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf -p -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}_p.c -H ${NAME}_p.h ${_file_abs}
+            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf -h -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}_p.h ${_file_abs}
+            DEPENDS ${_file_abs} ${EXTRA_DEP} native-widl
+            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
     endforeach()
 
     # Extra pass to generate dlldata
@@ -76,11 +91,12 @@ function(add_rpcproxy_files)
         OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/proxy.dlldata.c
         COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf --dlldata-only -o ${CMAKE_CURRENT_BINARY_DIR}/proxy.dlldata.c ${IDLS}
         DEPENDS ${IDL_DEPS} native-widl
-        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 endfunction()
 
 function(add_rpc_files __type)
     get_includes(INCLUDES)
+    list(APPEND INCLUDES -I${CMAKE_CURRENT_SOURCE_DIR})
     get_defines(DEFINES)
     set(__additional_flags -Oif)
     # Is it a client or server module?
@@ -96,19 +112,21 @@ function(add_rpc_files __type)
     foreach(FILE ${ARGN})
         get_filename_component(__name ${FILE} NAME_WLE)
         set(__name ${__name}${__suffix})
+        _widl_abs_path(_file_abs ${FILE})
         add_custom_command(
             OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${__name}.c ${CMAKE_CURRENT_BINARY_DIR}/${__name}.h
             # We generate the two files in two passes because WIDL accepts only one custom file name as output
-            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf ${__additional_flags} ${__server_client} -o ${CMAKE_CURRENT_BINARY_DIR}/${__name}.c -H ${__name}.h ${FILE}
-            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf ${__additional_flags} -h -o ${CMAKE_CURRENT_BINARY_DIR}/${__name}.h ${FILE}
-            DEPENDS ${FILE} native-widl
-            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf ${__additional_flags} ${__server_client} -o ${CMAKE_CURRENT_BINARY_DIR}/${__name}.c -H ${__name}.h ${_file_abs}
+            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Oicf ${__additional_flags} -h -o ${CMAKE_CURRENT_BINARY_DIR}/${__name}.h ${_file_abs}
+            DEPENDS ${_file_abs} native-widl
+            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
     endforeach()
 endfunction()
 
 function(add_rpc_file __type __idl_file)
     cmake_parse_arguments(__args "" "ACF;PREFIX_ALL;PREFIX_CLIENT;PREFIX_SERVER" "" ${ARGN})
     get_includes(INCLUDES)
+    list(APPEND INCLUDES -I${CMAKE_CURRENT_SOURCE_DIR})
     get_defines(DEFINES)
     set(__additional_flags -Oif)
     # Is it a client or server module?
@@ -122,7 +140,8 @@ function(add_rpc_file __type __idl_file)
         message(FATAL_ERROR "Please pass either server or client as argument to add_rpc_files")
     endif()
     if(__args_ACF)
-        set(__additional_flags ${__additional_flags} --acf=${__args_ACF})
+        _widl_abs_path(_acf_abs ${__args_ACF})
+        set(__additional_flags ${__additional_flags} --acf=${_acf_abs})
     endif()
     if (__args_PREFIX_ALL)
         set(__additional_flags ${__additional_flags} --prefix-all=${__args_PREFIX_ALL})
@@ -136,25 +155,28 @@ function(add_rpc_file __type __idl_file)
     endif()
     get_filename_component(__name ${__idl_file} NAME_WE)
     set(__name ${__name}${__suffix})
+    _widl_abs_path(_file_abs ${__idl_file})
     add_custom_command(
         OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${__name}.c ${CMAKE_CURRENT_BINARY_DIR}/${__name}.h
         # We generate the two files in two passes because WIDL accepts only one custom file name as output
-        COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} ${__additional_flags} ${__server_client} -o ${CMAKE_CURRENT_BINARY_DIR}/${__name}.c -H ${__name}.h ${__idl_file}
-        COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} ${__additional_flags} -h -o ${CMAKE_CURRENT_BINARY_DIR}/${__name}.h ${__idl_file}
-        DEPENDS ${__idl_file} native-widl
-        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+        COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} ${__additional_flags} ${__server_client} -o ${CMAKE_CURRENT_BINARY_DIR}/${__name}.c -H ${__name}.h ${_file_abs}
+        COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} ${__additional_flags} -h -o ${CMAKE_CURRENT_BINARY_DIR}/${__name}.h ${_file_abs}
+        DEPENDS ${_file_abs} native-widl
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 endfunction()
 
 function(generate_idl_iids)
     foreach(IDL_FILE ${ARGN})
         get_includes(INCLUDES)
+        list(APPEND INCLUDES -I${CMAKE_CURRENT_SOURCE_DIR})
         get_defines(DEFINES)
         get_filename_component(NAME ${IDL_FILE} NAME_WE)
+        _widl_abs_path(_file_abs ${IDL_FILE})
         add_custom_command(
             OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${NAME}_i.c
-            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Os -u -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}_i.c ${IDL_FILE}
-            DEPENDS ${IDL_FILE} native-widl
-            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+            COMMAND native-widl ${INCLUDES} ${DEFINES} ${IDL_FLAGS} -Os -u -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}_i.c ${_file_abs}
+            DEPENDS ${_file_abs} native-widl
+            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
     endforeach()
 endfunction()
 
@@ -172,6 +194,7 @@ endfunction()
 # Generates Wine .rgs registry files for DllRegisterServer. Automatically adds dependency and generated res files to target.
 function(add_idl_reg_scripts TARGET TYPE)
     get_includes(INCLUDES)
+    list(APPEND INCLUDES -I${CMAKE_CURRENT_SOURCE_DIR})
     get_defines(DEFINES)
     get_includes(LIBS)
     string(REPLACE "-I" "-L" LIBS "${LIBS}")
@@ -210,7 +233,7 @@ function(add_idl_reg_scripts TARGET TYPE)
                 OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${NAME}${__suffix}.o
                 COMMAND ${CMAKE_RC_COMPILER} -O coff -i ${CMAKE_CURRENT_BINARY_DIR}/${NAME}${__suffix}.res -o ${CMAKE_CURRENT_BINARY_DIR}/${NAME}${__suffix}.o
                 DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/${NAME}${__suffix}.res
-                WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+                WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
             set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/${NAME}${__suffix}.o PROPERTIES
                 GENERATED TRUE EXTERNAL_OBJECT TRUE)
             list(APPEND RCFILES ${CMAKE_CURRENT_BINARY_DIR}/${NAME}${__suffix}.o)
