@@ -10,9 +10,7 @@
 /* INCLUDES ******************************************************************/
 
 #include <k32.h>
-#ifdef _M_IX86
-#include "i386/ketypes.h"
-#elif defined _M_AMD64
+#if defined _M_AMD64
 #include "amd64/ketypes.h"
 #endif
 
@@ -543,69 +541,7 @@ BaseInitializeContext(IN PCONTEXT Context,
                       IN PVOID StackAddress,
                       IN ULONG ContextType)
 {
-#ifdef _M_IX86
-    ULONG ContextFlags;
-    DPRINT("BaseInitializeContext: %p\n", Context);
-
-    /* Setup the Initial Win32 Thread Context */
-    Context->Eax = (ULONG)StartAddress;
-    Context->Ebx = (ULONG)Parameter;
-    Context->Esp = (ULONG)StackAddress;
-    /* The other registers are undefined */
-
-    /* Setup the Segments */
-    Context->SegFs = KGDT_R3_TEB;
-    Context->SegEs = KGDT_R3_DATA;
-    Context->SegDs = KGDT_R3_DATA;
-    Context->SegCs = KGDT_R3_CODE;
-    Context->SegSs = KGDT_R3_DATA;
-    Context->SegGs = 0;
-
-    /* Set the Context Flags */
-    ContextFlags = Context->ContextFlags;
-    Context->ContextFlags = CONTEXT_FULL;
-
-    /* Give it some room for the Parameter */
-    Context->Esp -= sizeof(PVOID);
-
-    /* Set the EFLAGS */
-    Context->EFlags = 0x3000; /* IOPL 3 */
-
-    /* What kind of context is being created? */
-    if (ContextType == 1)
-    {
-        /* For Threads */
-        Context->Eip = (ULONG)BaseThreadStartupThunk;
-    }
-    else if (ContextType == 2)
-    {
-        /* This is a fiber: make space for the return address */
-        Context->Esp -= sizeof(PVOID);
-        *((PVOID*)Context->Esp) = BaseFiberStartup;
-
-        /* Is FPU state required? */
-        Context->ContextFlags |= ContextFlags;
-        if ((ContextFlags & CONTEXT_FLOATING_POINT) == CONTEXT_FLOATING_POINT)
-        {
-            /* Set an initial state */
-            Context->FloatSave.ControlWord = 0x27F;
-            Context->FloatSave.StatusWord = 0;
-            Context->FloatSave.TagWord = 0xFFFF;
-            Context->FloatSave.ErrorOffset = 0;
-            Context->FloatSave.ErrorSelector = 0;
-            Context->FloatSave.DataOffset = 0;
-            Context->FloatSave.DataSelector = 0;
-            if (SharedUserData->ProcessorFeatures[PF_XMMI_INSTRUCTIONS_AVAILABLE])
-                Context->Dr6 = 0x1F80;
-        }
-    }
-    else
-    {
-        /* For first thread in a Process */
-        Context->Eip = (ULONG)BaseProcessStartThunk;
-    }
-
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     DPRINT("BaseInitializeContext: %p\n", Context);
     ASSERT(((ULONG_PTR)StackAddress & 15) == 0);
 

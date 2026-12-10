@@ -1363,7 +1363,7 @@ void BtrfsRecv::do_recv(const win_handle& f, uint64_t* pos, uint64_t size, const
     }
 }
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 static void check_cpu() {
     bool have_sse42 = false;
 
@@ -1533,7 +1533,7 @@ void BtrfsRecv::Open(HWND hwnd, const wstring& file, const wstring& path, bool q
     dirpath = path;
     subvolpath = L"";
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
     check_cpu();
 #endif
 

@@ -58,18 +58,7 @@ _module_name_from_addr(const void* addr, void **module_start_addr,
 static VOID
 _dump_context(PCONTEXT pc)
 {
-#ifdef _M_IX86
-    /*
-     * Print out the CPU registers
-     */
-    DbgPrint("CS:EIP %x:%x\n", pc->SegCs&0xffff, pc->Eip );
-    DbgPrint("DS %x ES %x FS %x GS %x\n", pc->SegDs&0xffff, pc->SegEs&0xffff,
-             pc->SegFs&0xffff, pc->SegGs&0xfff);
-    DbgPrint("EAX: %.8x   EBX: %.8x   ECX: %.8x\n", pc->Eax, pc->Ebx, pc->Ecx);
-    DbgPrint("EDX: %.8x   EBP: %.8x   ESI: %.8x   ESP: %.8x\n", pc->Edx,
-             pc->Ebp, pc->Esi, pc->Esp);
-    DbgPrint("EDI: %.8x   EFLAGS: %.8x\n", pc->Edi, pc->EFlags);
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     DbgPrint("CS:RIP %x:%I64x\n", pc->SegCs&0xffff, pc->Rip );
     DbgPrint("DS %x ES %x FS %x GS %x\n", pc->SegDs&0xffff, pc->SegEs&0xffff,
              pc->SegFs&0xffff, pc->SegGs&0xfff);
@@ -115,43 +104,6 @@ PrintStackTrace(IN PEXCEPTION_POINTERS ExceptionInfo)
              (ULONG_PTR)ExceptionRecord->ExceptionAddress - (ULONG_PTR)StartAddr,
              szMod,
              StartAddr);
-#ifdef _M_IX86
-    DbgPrint("Frames:\n");
-
-    _SEH2_TRY
-    {
-        UINT i;
-        PULONG Frame = (PULONG)ContextRecord->Ebp;
-
-        for (i = 0; Frame[1] != 0 && Frame[1] != 0xdeadbeef && i < 128; i++)
-        {
-            if (IsBadReadPtr((PVOID)Frame[1], 4))
-            {
-                DbgPrint("<%s:%x>\n", "[invalid address]", Frame[1]);
-            }
-            else
-            {
-                _module_name_from_addr((const void*)Frame[1], &StartAddr,
-                                       szMod, sizeof(szMod), &szModFile);
-                DbgPrint("<%s:%x> (%s@%x)\n",
-                         szModFile,
-                         (ULONG_PTR)Frame[1] - (ULONG_PTR)StartAddr,
-                         szMod,
-                         StartAddr);
-            }
-
-            if (IsBadReadPtr((PVOID)Frame[0], sizeof(*Frame) * 2))
-                break;
-
-            Frame = (PULONG)Frame[0];
-        }
-    }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
-    {
-        DbgPrint("<error dumping stack trace: 0x%x>\n", _SEH2_GetExceptionCode());
-    }
-    _SEH2_END;
-#endif
 }
 
 /* GLOBALS ********************************************************************/

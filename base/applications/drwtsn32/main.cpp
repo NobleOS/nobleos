@@ -58,10 +58,7 @@ static void PrintThread(FILE* output, DumpData& data, DWORD tid, ThreadData& thr
     const CONTEXT& ctx = thread.Context;
     if ((ctx.ContextFlags & CONTEXT_INTEGER) == CONTEXT_INTEGER)
     {
-#if defined(_M_IX86)
-        xfprintf(output, "eax:%p ebx:%p ecx:%p edx:%p esi:%p edi:%p" NEWLINE,
-                 ctx.Eax, ctx.Ebx, ctx.Ecx, ctx.Edx, ctx.Esi, ctx.Edi);
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
         xfprintf(output, "rax:%p rbx:%p rcx:%p rdx:%p rsi:%p rdi:%p rbp:%p rsp:%p" NEWLINE,
                  ctx.Rax, ctx.Rbx, ctx.Rcx, ctx.Rdx, ctx.Rsi, ctx.Rdi, ctx.Rbp, ctx.Rsp);
         xfprintf(output, "r8:%p r9:%p r10:%p r11:%p r12:%p r13:%p r14:%p r15:%p" NEWLINE,
@@ -73,10 +70,7 @@ static void PrintThread(FILE* output, DumpData& data, DWORD tid, ThreadData& thr
 
     if ((ctx.ContextFlags & CONTEXT_CONTROL) == CONTEXT_CONTROL)
     {
-#if defined(_M_IX86)
-        xfprintf(output, "eip:%p esp:%p ebp:%p" NEWLINE,
-                 ctx.Eip, ctx.Esp, ctx.Ebp);
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
         xfprintf(output, "rip:%p rsp:%p rbp:%p" NEWLINE,
                  ctx.Rip, ctx.Rsp, ctx.Rbp);
 #else
@@ -86,7 +80,7 @@ static void PrintThread(FILE* output, DumpData& data, DWORD tid, ThreadData& thr
 
     if ((ctx.ContextFlags & CONTEXT_DEBUG_REGISTERS) == CONTEXT_DEBUG_REGISTERS)
     {
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
         xfprintf(output, "dr0:%p dr1:%p dr2:%p dr3:%p dr6:%p dr7:%p" NEWLINE,
                  ctx.Dr0, ctx.Dr1, ctx.Dr2, ctx.Dr3, ctx.Dr6, ctx.Dr7);
 #else

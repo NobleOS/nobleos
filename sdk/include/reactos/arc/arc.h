@@ -588,10 +588,6 @@ typedef struct _LOADER_PARAMETER_EXTENSION
     PNETWORK_LOADER_BLOCK NetworkLoaderBlock;
 #endif
 #if (NTDDI_VERSION >= NTDDI_WS03)
-#ifdef _X86_
-    PUCHAR HalpIRQLToTPR;
-    PUCHAR HalpVectorToIRQL;
-#endif
     LIST_ENTRY FirmwareDescriptorListHead;
 #endif
 #if (NTDDI_VERSION >= NTDDI_WS03SP1)

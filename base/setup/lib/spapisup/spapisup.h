@@ -14,9 +14,7 @@
 #endif
 
 /* Architecture name suffixes for architecture-specific INF sections */
-#if defined(_M_IX86)
-#define INF_ARCH L"x86"
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
 #define INF_ARCH L"amd64"
 #elif defined(_M_ARM64)
 #define INF_ARCH L"arm64"

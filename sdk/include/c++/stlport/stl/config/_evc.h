@@ -160,13 +160,7 @@
  *
  */
 #  if !defined (_STLP_NATIVE_INCLUDE_PATH)
-#    if defined (_X86_)
-#      if defined (_STLP_WCE_TARGET_PROC_SUBTYPE_EMULATOR)
-#        define _STLP_NATIVE_INCLUDE_PATH ../Emulator
-#      else
-#        define _STLP_NATIVE_INCLUDE_PATH ../X86
-#      endif
-#    elif defined (_MIPS_)
+#    if   defined (_MIPS_)
 #      if defined (MIPS16)
 #        define _STLP_NATIVE_INCLUDE_PATH ../mips16
 #      elif defined (MIPSII)

@@ -1216,7 +1216,7 @@ InitializeSetup(
     // FIXME: This should be determined at runtime!!
     // FIXME: Allow for (pre-)installing on an architecture
     //        different from the current one?
-    pSetupData->ArchType = (IsNEC_98 ? ARCH_NEC98x86 : ARCH_PcAT);
+    pSetupData->ArchType = ARCH_PcAT;
 
     return ERROR_SUCCESS;
 }

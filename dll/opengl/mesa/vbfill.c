@@ -179,33 +179,11 @@ void gl_Indexi( GLcontext *ctx, GLint c )
 /**********************************************************************/
 
 
-#if defined(__i386__)
-#define USE_IEEE
-#endif
 
-#if defined(USE_IEEE) && !defined(DEBUG) && 0
-
-#define IEEE_ONE 0x3f7f0000
-
-/*
- * Optimization for:
- * GLfloat f;
- * GLubyte b = FloatToInt(CLAMP(f, 0, 1) * 255)
- */
-#define FLOAT_COLOR_TO_UBYTE_COLOR(b, f)			\
-	{							\
-	   GLfloat tmp = f + 32768.0F;				\
-	   b = ((*(GLuint *)&f >= IEEE_ONE)			\
-	       ? (*(GLint *)&f < 0) ? (GLubyte)0 : (GLubyte)255	\
-	       : (GLubyte)*(GLuint *)&tmp);			\
-	}
-
-#else
 
 #define FLOAT_COLOR_TO_UBYTE_COLOR(b, f)			\
 	b = FloatToInt(CLAMP(f, 0.0F, 1.0F) * 255.0F)
 
-#endif
 
 
 

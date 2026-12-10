@@ -45,12 +45,7 @@ void PrintStackBacktrace(FILE* output, DumpData& data, ThreadData& thread)
     StackFrame.AddrBStore.Mode = AddrModeFlat;
 
 
-#if defined(_M_IX86)
-    MachineType = IMAGE_FILE_MACHINE_I386;
-    StackFrame.AddrPC.Offset = thread.Context.Eip;
-    StackFrame.AddrStack.Offset = thread.Context.Esp;
-    StackFrame.AddrFrame.Offset = thread.Context.Ebp;
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     MachineType = IMAGE_FILE_MACHINE_AMD64;
     StackFrame.AddrPC.Offset = thread.Context.Rip;
     StackFrame.AddrStack.Offset = thread.Context.Rsp;
@@ -119,9 +114,7 @@ void PrintStackBacktrace(FILE* output, DumpData& data, ThreadData& thread)
 
     UCHAR stackData[0x10 * 10];
     SIZE_T sizeRead;
-#if defined(_M_IX86)
-    ULONG_PTR stackPointer = thread.Context.Esp;
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     ULONG_PTR stackPointer = thread.Context.Rsp;
 #elif defined(_M_ARM64)
     ULONG_PTR stackPointer = thread.Context.Sp;

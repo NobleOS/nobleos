@@ -2,14 +2,7 @@
 #pragma once
 
 /* translate GCC target defines to MS equivalents. */
-#if defined(__i386__)
- #if !defined(_X86_)
-  #define _X86_ 1
- #endif
- #if !defined(_M_IX86)
-  #define _M_IX86 1
- #endif
-#elif defined(__x86_64__) || defined(__x86_64)
+#if defined(__x86_64__) || defined(__x86_64)
  #if !defined(_AMD64_)
   #define _AMD64_ 1
  #endif

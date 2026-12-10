@@ -14,15 +14,9 @@
  * how (or whether) the surrounding TU declares it.
  */
 
-#if defined(__i386__)
-#define IMP_TARGET_CDECL(name)         "_" #name
-#define IMP_SYMBOL_CDECL(name)         "__imp__" #name
-#define IMP_SYMBOL_STDCALL(name, size) "__imp__" #name "@" #size
-#else
 #define IMP_TARGET_CDECL(name)         #name
 #define IMP_SYMBOL_CDECL(name)         "__imp_" #name
 #define IMP_SYMBOL_STDCALL(name, size) "__imp_" #name
-#endif
 
 /* Slot for a cdecl function, bound to the function of the same name */
 #define IMP_ALIAS_CDECL(name) \
