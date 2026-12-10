@@ -16,16 +16,6 @@
 
 /* PUBLIC SERVER APIS *********************************************************/
 
-/*
- * FIXME: This function MUST be moved from condrv/conoutput.c because only
- * consrv knows how to manipulate VDM screenbuffers.
- */
-NTSTATUS NTAPI
-ConDrvWriteConsoleOutputVDM(IN PCONSOLE Console,
-                            IN PTEXTMODE_SCREEN_BUFFER Buffer,
-                            IN PCHAR_CELL CharInfo/*Buffer*/,
-                            IN COORD CharInfoSize,
-                            IN PSMALL_RECT WriteRegion);
 NTSTATUS NTAPI
 ConDrvInvalidateBitMapRect(IN PCONSOLE Console,
                            IN PCONSOLE_SCREEN_BUFFER Buffer,
@@ -44,18 +34,6 @@ CON_API(SrvInvalidateBitMapRect,
         return Status;
 
     ASSERT((PCONSOLE)Console == Buffer->Header.Console);
-
-    /* In text-mode only, draw the VDM buffer if present */
-    if (GetType(Buffer) == TEXTMODE_BUFFER && Console->VDMBuffer)
-    {
-        PTEXTMODE_SCREEN_BUFFER TextBuffer = (PTEXTMODE_SCREEN_BUFFER)Buffer;
-
-        /*Status =*/ ConDrvWriteConsoleOutputVDM((PCONSOLE)Console,
-                                                 TextBuffer,
-                                                 Console->VDMBuffer,
-                                                 Console->VDMBufferSize,
-                                                 &InvalidateDIBitsRequest->Region);
-    }
 
     Status = ConDrvInvalidateBitMapRect((PCONSOLE)Console,
                                         Buffer,
