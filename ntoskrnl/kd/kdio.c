@@ -13,9 +13,6 @@
 #include <reactos/buildno.h>
 #include "kd.h"
 #include "kdterminal.h"
-#ifdef KDBG
-#include "../kdbg/kdb.h"
-#endif
 #include <cportlib/uartinfo.h>
 
 #define NDEBUG
@@ -53,9 +50,6 @@ PKDP_INIT_ROUTINE InitRoutines[KdMax] =
     KdpScreenInit,
     KdpSerialInit,
     KdpDebugLogInit,
-#ifdef KDBG // See kdb_cli.c
-    KdpKdbgInit
-#endif
 };
 
 /* LOCKING FUNCTIONS *********************************************************/
@@ -594,9 +588,6 @@ KdIoPrintf(
     KdIoPrintString(Buffer, Length);
 }
 
-#ifdef KDBG
-extern const CSTRING KdbPromptStr;
-#endif
 
 VOID
 NTAPI
@@ -712,11 +703,6 @@ KdReceivePacket(
     _Out_ PULONG DataLength,
     _Inout_ PKD_CONTEXT Context)
 {
-#ifdef KDBG
-    PDBGKD_DEBUG_IO DebugIo;
-    STRING ResponseString;
-    CHAR MessageBuffer[512];
-#endif
 
     if (PacketType == PACKET_TYPE_KD_POLL_BREAKIN)
     {
@@ -742,56 +728,6 @@ KdReceivePacket(
         return KdPacketTimedOut;
     }
 
-#ifdef KDBG
-    DebugIo = (PDBGKD_DEBUG_IO)MessageHeader->Buffer;
-
-    /* Validate API call */
-    if (MessageHeader->MaximumLength != sizeof(DBGKD_DEBUG_IO))
-        return KdPacketNeedsResend;
-    if (DebugIo->ApiNumber != DbgKdGetStringApi)
-        return KdPacketNeedsResend;
-
-    /* NOTE: We cannot use directly MessageData->Buffer here as it points
-     * to the temporary KdpMessageBuffer scratch buffer that is being
-     * shared with all the possible I/O KD operations that may happen. */
-    ResponseString.Buffer = MessageBuffer;
-    ResponseString.Length = 0;
-    ResponseString.MaximumLength = min(sizeof(MessageBuffer),
-                                       MessageData->MaximumLength);
-    ResponseString.MaximumLength = min(ResponseString.MaximumLength,
-                                       DebugIo->u.GetString.LengthOfStringRead);
-
-    /* The prompt string has been printed by KdSendPacket; go to
-     * new line and print the kdb prompt -- for SYSREG2 support. */
-    KdIoPrintString("\n", 1);
-    KdIoPuts(KdbPromptStr.Buffer); // Alternatively, use "Input> "
-
-    if (!(KdbDebugState & KD_DEBUG_KDSERIAL))
-        KbdDisableMouse();
-
-    /*
-     * Read a NULL-terminated line of user input and retrieve its length.
-     * Official documentation states that DbgPrompt() includes a terminating
-     * newline character but does not NULL-terminate. However, experiments
-     * show that this behaviour is left at the discretion of WinDbg itself.
-     * WinDbg NULL-terminates the string unless its buffer is too short,
-     * in which case the string is simply truncated without NULL-termination.
-     */
-    ResponseString.Length =
-        (USHORT)KdIoReadLine(ResponseString.Buffer,
-                             ResponseString.MaximumLength);
-
-    if (!(KdbDebugState & KD_DEBUG_KDSERIAL))
-        KbdEnableMouse();
-
-    /* Adjust and return the string length */
-    *DataLength = min(ResponseString.Length + sizeof(ANSI_NULL),
-                      DebugIo->u.GetString.LengthOfStringRead);
-    MessageData->Length = DebugIo->u.GetString.LengthOfStringRead = *DataLength;
-
-    /* Only now we can copy back the data into MessageData->Buffer */
-    RtlCopyMemory(MessageData->Buffer, ResponseString.Buffer, *DataLength);
-#endif
 
     return KdPacketReceived;
 }

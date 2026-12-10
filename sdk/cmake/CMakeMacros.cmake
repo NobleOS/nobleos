@@ -884,12 +884,6 @@ function(add_driver_inf _module)
     add_cd_file(FILE ${_converted_inf_files} TARGET ${_module}_inf_files DESTINATION reactos/inf FOR all)
 endfunction()
 
-if(KDBG)
-    set(ROSSYM_LIB "rossym")
-else()
-    set(ROSSYM_LIB "")
-endif()
-
 function(add_rc_deps _target_rc)
     set_source_files_properties(${_target_rc} PROPERTIES OBJECT_DEPENDS "${ARGN}")
 endfunction()

@@ -1,5 +1,5 @@
 /*
- * PROJECT:     ReactOS KDBG Kernel Debugger Terminal Driver
+ * PROJECT:     ReactOS Kernel Debugger Terminal Driver
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
  * PURPOSE:     KD Terminal Management
  * COPYRIGHT:   Copyright 2005 Gregor Anich <blight@blight.eu.org>
@@ -29,7 +29,7 @@ KdbpSendCommandSerial(
 /* GLOBALS *******************************************************************/
 
 /* KD Controlling Terminal */
-ULONG KdbDebugState = 0; /* KDBG Settings (NOECHO, KDSERIAL) */
+ULONG KdbDebugState = 0; /* Terminal settings (NOECHO, KDSERIAL) */
 SIZE KdTermSize = {0,0};
 BOOLEAN KdTermConnected = FALSE;
 BOOLEAN KdTermSerial = FALSE;

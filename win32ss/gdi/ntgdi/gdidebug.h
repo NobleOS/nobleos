@@ -2,14 +2,8 @@
 
 #define GDI_DBG_MAX_BTS 10
 
-#if DBG && defined(KDBG)
-#define ASSERT_NOGDILOCKS() GdiDbgAssertNoLocks(__FILE__,__LINE__)
-#define KeRosDumpStackFrames(Frames, Count) \
-    KdSystemDebugControl('DsoR', (PVOID)Frames, Count, NULL, 0, NULL, KernelMode)
-#else
 #define ASSERT_NOGDILOCKS()
 #define KeRosDumpStackFrames(Frames, Count)
-#endif
 
 ULONG
 NTAPI
@@ -36,16 +30,6 @@ DbgDumpGdiHandleTableWithBT(VOID);
 
 #endif
 
-#if defined(KDBG)
-
-BOOLEAN
-NTAPI
-DbgGdiKdbgCliCallback(
-    _In_ PCHAR Command,
-    _In_ ULONG Argc,
-    _In_ PCH Argv[]);
-
-#endif
 
 #if DBG_ENABLE_EVENT_LOGGING
 

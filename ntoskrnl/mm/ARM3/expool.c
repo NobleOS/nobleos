@@ -479,18 +479,8 @@ ExpComputePartialHashForAddress(IN PVOID BaseAddress)
 #define ExpTagAllowPrint(Tag)   \
     ((Tag) >= 0x20 /* Space */ && (Tag) <= 0x7E /* Tilde */)
 
-#ifdef KDBG
-#include <kdbg/kdb.h>
-#endif
-
-#ifdef KDBG
-#define MiDumperPrint(dbg, fmt, ...)        \
-    if (dbg) KdbpPrint(fmt, ##__VA_ARGS__); \
-    else DPRINT1(fmt, ##__VA_ARGS__)
-#else
 #define MiDumperPrint(dbg, fmt, ...)        \
     DPRINT1(fmt, ##__VA_ARGS__)
-#endif
 
 VOID
 MiDumpPoolConsumers(BOOLEAN CalledFromDbg, ULONG Tag, ULONG Mask, ULONG Flags)
@@ -506,12 +496,6 @@ MiDumpPoolConsumers(BOOLEAN CalledFromDbg, ULONG Tag, ULONG Mask, ULONG Flags)
         DPRINT1("---------------------\n");
         DPRINT1("Out of memory dumper!\n");
     }
-#ifdef KDBG
-    else
-    {
-        KdbpPrint("Pool Used:\n");
-    }
-#endif
 
     //
     // Remember whether we'll have to be verbose

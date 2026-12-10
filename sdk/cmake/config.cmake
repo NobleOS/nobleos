@@ -83,8 +83,6 @@ else()
 endif()
 
 if(MSVC)
-    set(KDBG FALSE CACHE BOOL
-"Whether to compile in the integrated kernel debugger.")
     # Default clang-cl builds to plain-text serial logging instead of WinDbg
     # KD protocol because CI and agents need a readable serial log without an
     # attached debugger; the WinDbg flow remains opt-in via -D_WINKD_=TRUE.
@@ -94,15 +92,9 @@ if(MSVC)
         set(_WINKD_ TRUE CACHE BOOL "Whether to compile with the KD protocol.")
     endif()
 else()
-    set(KDBG FALSE CACHE BOOL "Whether to compile in the integrated kernel debugger.")
     set(_WINKD_ FALSE CACHE BOOL "Whether to compile with the KD protocol.")
 endif()
 
-# KDBG reads symbols through rossym, which is no longer in the tree. Debug
-# the kernel with LLDB or the KD protocol instead.
-if(KDBG)
-    message(FATAL_ERROR "KDBG is not supported: rossym was removed. Use LLDB or set _WINKD_.")
-endif()
 
 set(GENERATE_DEPENDENCY_GRAPH FALSE CACHE BOOL
 "Whether to create a GraphML dependency graph of DLLs.")
