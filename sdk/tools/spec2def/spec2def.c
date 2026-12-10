@@ -1086,7 +1086,7 @@ ParseFile(char* pcStart, FILE *fileDest, unsigned *cExports)
 
         /* Handle options */
         included = 1;
-        while (*pc == '-')
+        while ((pc != NULL) && (*pc == '-'))
         {
             if (CompareToken(pc, "-arch="))
             {
@@ -1246,6 +1246,14 @@ ParseFile(char* pcStart, FILE *fileDest, unsigned *cExports)
 
             /* Go to next token */
             pc = NextToken(pc);
+            if (pc == NULL)
+                break;
+        }
+
+        if (pc == NULL)
+        {
+            Fatal(pszSourceFileName, nLine, pcLine, pc, 1, "Unexpected end of line");
+            continue;
         }
 
         //fprintf(stderr, "info: Name:'%.10s'\n", pc);
