@@ -35,6 +35,80 @@ What the profile does:
 - A short `if` without `else` may stay on one line: `if (!Object) return FALSE;`
 - `#include` order is never changed by the tool, because NT headers depend on it.
 
+## Static analysis and lint checks
+
+CI runs two kinds of check on every pull request. Both fail on any finding, and
+both leave Wine and third-party code alone.
+
+**clang-tidy on changed lines.** `.clang-tidy` holds the check list and sets
+`WarningsAsErrors: '*'`. The job lints only the C and C++ lines a pull request
+changes, so untouched code does not have to be cleaned up first. A check that
+only fires on a deliberate NT idiom is disabled in `.clang-tidy` with a comment
+and an example.
+
+To reproduce the job locally you need a configured and built Debug tree with a
+compile database:
+
+```sh
+cmake --preset amd64-clang-cl -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build --preset amd64-clang-cl-debug --target testcd -j "$(nproc)"
+```
+
+Then run the same helper CI uses, from inside the pinned toolchain container
+(the compile database names the tree as `/src`):
+
+```sh
+# The uncommitted change:
+docker run --rm -v "$PWD:/src" -w /src ghcr.io/nobleos/toolchain:latest \
+    tools/testing/run-clang-tidy.py
+
+# The commits on a branch since it left main:
+docker run --rm -v "$PWD:/src" -w /src ghcr.io/nobleos/toolchain:latest \
+    tools/testing/run-clang-tidy.py --base origin/main
+```
+
+The helper writes a Debug-only compile database under `out/clang-tidy/` and
+feeds the changed lines to `clang-tidy-diff`, or to an equivalent `-line-filter`
+run when the toolchain image does not ship the script. A finding is printed as
+`file:line: error: message [check]` (the error level comes from
+`WarningsAsErrors`) and the command exits non-zero.
+
+A false positive is silenced on the same line with the check name and a reason,
+never with a bare `NOLINT`:
+
+```c
+Flags &= ~FLAG; // NOLINT(bugprone-signed-bitwise): FLAG is an unsigned mask
+```
+
+If a whole check is noisy on NT code, disable it in `.clang-tidy` with a
+comment that names an example, instead of adding `NOLINT` at every use.
+
+**Lint tests.** `tests/host` registers three CTest entries that read the tree:
+
+- `lint.x86`: no `_M_IX86`, `_X86_`, `__i386__` or `ARCH STREQUAL "i386"`
+  outside the public SDK/DDK headers, `boot/freeldr`, Wine-synced and
+  third-party code. Files that still had a reference on `origin/main` when the
+  check was written are listed in `tests/host/lint/x86_allowlist.txt`; do not
+  add to it, the x86 removal shrinks it.
+- `lint.reactos`: no new `__REACTOS__` checks. `tests/host/lint/reactos_baseline.txt`
+  records the existing count per file; a new file or a higher count fails.
+- `lint.headers`: every `.c`, `.cpp` and `.h` file added after the
+  `upstream-fork-point` tag starts with the NobleOS file header described under
+  [Files](#files). This needs the tag, so a clone must have the full history
+  (`git fetch --tags`).
+
+Run them with the rest of the host tests (`ctest --test-dir out/host-tests`),
+or alone:
+
+```sh
+ctest --test-dir out/host-tests -R '^lint\.' --output-on-failure
+```
+
+Each failure names the file and line. `check_lint.py x86 --update` and
+`check_lint.py reactos --update` rewrite the allowlist or baseline from the
+current tree; use them only to record a reviewed change (for x86, the removal
+landing; for `__REACTOS__`, a deliberate new use).
+
 ## Files
 
 Every new file starts with this header:
