@@ -844,7 +844,7 @@ __int64 _InterlockedIncrement64(_Interlocked_operand_ __int64 volatile * _Addend
 __int64 _InterlockedOr64(_Interlocked_operand_ __int64 volatile * _Value, __int64 _Mask);
 __int64 _InterlockedXor64(_Interlocked_operand_ __int64 volatile * _Value, __int64 _Mask);
 
-#endif /* _M_ARM || _M_X64 */
+#endif /* _M_X64 */
 
 
 #if defined(_M_ARM64)
