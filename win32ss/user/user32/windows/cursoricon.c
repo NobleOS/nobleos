@@ -3032,18 +3032,66 @@ HCURSOR WINAPI CreateCursor(
 {
     ICONINFO info;
     HCURSOR hCursor;
+    PBYTE pBuffer;
+    ULONG Stride;
+    ULONGLONG Size;
+    INT i;
 
     TRACE_(cursor)("%dx%d spot=%d,%d xor=%p and=%p\n",
                     nWidth, nHeight, xHotSpot, yHotSpot, pvXORPlane, pvANDPlane);
 
+    if (nWidth <= 0 || nHeight <= 0 || nWidth >= 0x8000000 || nHeight >= 0x8000000)
+        return NULL;
+
+    /* A monochrome cursor is a single 1-bpp bitmap with the AND mask in the
+       top half and the XOR mask in the bottom half. Scan lines are aligned
+       on 16 bits. */
+    Stride = ((nWidth + 15) & ~15) / 8;
+    Size = (ULONGLONG)Stride * nHeight * 2;
+    if (Size >= 0x100000000ULL)
+        return NULL;
+
+    pBuffer = HeapAlloc(GetProcessHeap(), 0, (SIZE_T)Size);
+    if (!pBuffer)
+        return NULL;
+
+    _SEH2_TRY
+    {
+        RtlZeroMemory(pBuffer, (SIZE_T)Size);
+
+        if (pvANDPlane)
+        {
+            for (i = 0; i < nHeight; i++)
+                RtlCopyMemory(pBuffer + i * Stride,
+                              (PBYTE)pvANDPlane + i * Stride,
+                              Stride);
+        }
+
+        if (pvXORPlane)
+        {
+            for (i = 0; i < nHeight; i++)
+                RtlCopyMemory(pBuffer + (nHeight + i) * Stride,
+                              (PBYTE)pvXORPlane + i * Stride,
+                              Stride);
+        }
+    }
+    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    {
+        HeapFree(GetProcessHeap(), 0, pBuffer);
+        _SEH2_YIELD(return NULL;)
+    }
+    _SEH2_END;
+
     info.fIcon = FALSE;
     info.xHotspot = xHotSpot;
     info.yHotspot = yHotSpot;
-    info.hbmMask = CreateBitmap( nWidth, nHeight, 1, 1, pvANDPlane );
-    info.hbmColor = CreateBitmap( nWidth, nHeight, 1, 1, pvXORPlane );
-    hCursor = CreateIconIndirect( &info );
-    DeleteObject( info.hbmMask );
-    DeleteObject( info.hbmColor );
+    info.hbmMask = CreateBitmap(nWidth, nHeight * 2, 1, 1, pBuffer);
+    info.hbmColor = NULL;
+
+    HeapFree(GetProcessHeap(), 0, pBuffer);
+
+    hCursor = CreateIconIndirect(&info);
+    DeleteObject(info.hbmMask);
     return hCursor;
 }
 
