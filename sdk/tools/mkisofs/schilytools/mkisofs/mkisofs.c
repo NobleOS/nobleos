@@ -64,6 +64,7 @@ static	UConst char sccsid[] =
 #endif	/* no_more_needed */
 
 #include "../cdrecord/version.h"
+#include <repro_epoch.h>
 
 struct directory *root = NULL;
 int		path_ind;
@@ -1871,6 +1872,11 @@ iso9660_date(result, crtime)
 {
 	struct tm	local;
 	struct tm	gmt;
+	time_t		source_date_epoch;
+
+	/* Reproducible builds: all entry dates come from the epoch. */
+	if (NobleOsParseSourceDateEpoch(&source_date_epoch))
+		crtime = source_date_epoch;
 
 	local = *localtime(&crtime);
 	gmt   = *gmtime(&crtime);
@@ -1912,6 +1918,13 @@ iso9660_ldate(result, crtime, nsec, gmtoff)
 {
 	struct tm	local;
 	struct tm	gmt;
+	time_t		source_date_epoch;
+
+	/* Reproducible builds: all entry dates come from the epoch. */
+	if (NobleOsParseSourceDateEpoch(&source_date_epoch)) {
+		crtime = source_date_epoch;
+		nsec = 0;
+	}
 
 	local = *localtime(&crtime);
 	gmt   = *gmtime(&crtime);
@@ -2081,8 +2094,19 @@ main(argc, argv)
 		flags[i].ga_format = NULL;
 		gl_flags = flags;
 	}
-	time(&begun);
-	gettimeofday(&tv_begun, NULL);
+	{
+		time_t source_date_epoch;
+
+		/* Reproducible builds: the volume and version dates come from the epoch. */
+		if (NobleOsParseSourceDateEpoch(&source_date_epoch)) {
+			begun = source_date_epoch;
+			tv_begun.tv_sec = source_date_epoch;
+			tv_begun.tv_usec = 0;
+		} else {
+			time(&begun);
+			gettimeofday(&tv_begun, NULL);
+		}
+	}
 	modification_date.l_sec  = tv_begun.tv_sec;
 	modification_date.l_usec = tv_begun.tv_usec;
 	modification_date.l_gmtoff = -100;
