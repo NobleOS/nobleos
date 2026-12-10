@@ -2,7 +2,7 @@
   <img src="https://github.com/NobleOS/.github/blob/main/logo.png" alt="NobleOS Logo" width="190" style="border-radius: 1.15rem;"/>
   <br/>
 
-  <img src="https://img.shields.io/badge/license-GPL_v2-darkblue.svg" alt="License"/>
+  <img src="https://img.shields.io/badge/license-GPL_v3-darkblue.svg" alt="License"/>
   <img src="https://img.shields.io/badge/platform-amd64-darkslateblue.svg" alt="Platform"/>
 </div>
 
@@ -71,4 +71,6 @@ line, only for a failure that is understood.
 
 ## Licence
 
-NobleOS is free software. Most of it is licensed under the GNU General Public License, version 2 or later ([COPYING](COPYING)). Wine-derived code is under the GNU Lesser General Public License, version 2.1 or later ([COPYING.LIB](COPYING.LIB)). Some parts use other licences, recorded in their files and in [media/doc/3rd Party Files.txt](media/doc/3rd%20Party%20Files.txt). See the ReactOS [CREDITS](https://github.com/reactos/reactos/blob/master/CREDITS) for the people who wrote ReactOS.
+NobleOS as a whole is free software, distributed under the GNU General Public License, version 3 or later ([COPYING](COPYING)). User-mode DLLs and SDK libraries are under the GNU Lesser General Public License, version 2.1 or later, so programs built for NobleOS are not bound by the GPL. The full licence texts are in [LICENSES/](LICENSES/).
+
+The licence of each file is stated in its header, and existing notices are kept. Third-party components and their notices are recorded in their files and in [media/doc/3rd Party Files.txt](media/doc/3rd%20Party%20Files.txt). See the ReactOS [CREDITS](https://github.com/reactos/reactos/blob/master/CREDITS) for the people who wrote ReactOS.
