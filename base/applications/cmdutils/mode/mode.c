@@ -217,10 +217,6 @@ ClearScreen(
     SetConsoleCursorPosition(hConOut, coPos);
 }
 
-/*
- * See, or adjust if needed, subsystems/mvdm/ntvdm/console/video.c!ResizeTextConsole()
- * for more information.
- */
 static BOOL
 ResizeTextConsole(
     IN HANDLE hConOut,
