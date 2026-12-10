@@ -8,7 +8,8 @@
 """Measure who wrote the code at HEAD and write the measured part of AI-Human-Map.md.
 
   python3 tools/authorship_map.py          rewrite the measured part
-  python3 tools/authorship_map.py --check  fail if it is out of date or a commit can't be credited (CI)
+  python3 tools/authorship_map.py --check  fail if it is out of date or a commit can't be credited
+  python3 tools/authorship_map.py --check --allow-stale  fail only if a commit can't be credited (CI)
   python3 tools/authorship_map.py --json   print the measurements and change nothing
 
 Every non-blank line of code at HEAD is credited to exactly one author: an AI (Claude, or another AI that
@@ -424,6 +425,8 @@ def render(data, config):
 def main():
     parser = argparse.ArgumentParser(description="Regenerate the measured part of the AI-Human-Map.")
     parser.add_argument("--check", action="store_true", help="fail if the map is out of date instead of rewriting it")
+    parser.add_argument("--allow-stale", action="store_true",
+                        help="with --check, report an out-of-date map without failing")
     parser.add_argument("--json", action="store_true", help="print the measurements as JSON and change nothing")
     args = parser.parse_args()
     os.chdir(git("rev-parse", "--show-toplevel").decode().strip())
@@ -449,7 +452,7 @@ def main():
     failed = bool(problems)
     if args.check:
         if new != old:
-            failed = True
+            failed = failed or not args.allow_stale
             print(f"{config.map} is out of date. Run: python3 tools/authorship_map.py\n")
             sys.stdout.writelines(list(difflib.unified_diff(
                 old.splitlines(True), new.splitlines(True), "committed", "measured", n=0))[:80])
@@ -459,7 +462,7 @@ def main():
         print(f"{config.map} updated.")
     for p in problems:
         print(f"problem: {p}")
-    if args.check and not failed:
+    if args.check and new == old and not failed:
         print(f"{config.map} is up to date.")
     return 1 if failed else 0
 
