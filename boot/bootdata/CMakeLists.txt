@@ -2,7 +2,11 @@
 add_subdirectory(packages)
 
 # Setup settings file
-add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/txtsetup.sif DESTINATION reactos NO_CAB FOR bootcd testcd)
+nobleos_profile_inf("${CMAKE_CURRENT_SOURCE_DIR}/txtsetup.sif"
+    "${CMAKE_CURRENT_BINARY_DIR}/txtsetup.sif_profile.inf"
+    txtsetup_filter _txtsetup_sif)
+add_cd_file(FILE "${_txtsetup_sif}" TARGET txtsetup_filter
+            DESTINATION reactos NAME_ON_CD txtsetup.sif NO_CAB FOR bootcd testcd)
 
 add_custom_target(converted_caroots_inf DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/caroots.inf)
 utf16le_convert(${CMAKE_CURRENT_SOURCE_DIR}/caroots.inf ${CMAKE_CURRENT_BINARY_DIR}/caroots.inf)
@@ -15,6 +19,14 @@ add_registry_inf(
     hivesft.inf
     hivesys.inf
     hivebcd.inf)
+
+# Profile-specific shell and core shell startup hook
+nobleos_add_profile_registry_inf()
+
+if(NOBLEOS_PROFILE STREQUAL "core")
+    add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/nobleos-core-startup.cmd
+                DESTINATION reactos/system32 FOR all)
+endif()
 
 # Regtest
 add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/testcd/regtest.cmd DESTINATION reactos/bin FOR all)
@@ -124,43 +136,59 @@ add_livecd_shortcut("Read Me"
     "shell:windows\\readme.txt"
     ICON "${envvar_systemroot}\\system32\\shell32.dll" ICON_INDEX -152
     DESTINATION "${dir_allusers_desktop}")
-add_livecd_shortcut("ReactOS Explorer"
-    "shell:windows\\explorer.exe" ICON_INDEX 1
-    WORKDIR "${envvar_homedrive}${envvar_homepath}"
-    DESTINATION "${dir_startmenu_programs}" "${dir_quicklaunch}")
+if(NOBLEOS_PROFILE STREQUAL "desktop")
+    add_livecd_shortcut("ReactOS Explorer"
+        "shell:windows\\explorer.exe" ICON_INDEX 1
+        WORKDIR "${envvar_homedrive}${envvar_homepath}"
+        DESTINATION "${dir_startmenu_programs}" "${dir_quicklaunch}")
+endif()
 add_livecd_shortcut("Command Prompt"
     "shell:system\\cmd.exe" ICON_INDEX 0
     WORKDIR "${envvar_homedrive}${envvar_homepath}"
     DESTINATION "${dir_allusers_desktop}" "${dir_startmenu_accessories}" "${dir_quicklaunch}")
-add_livecd_shortcut("Device Manager"
-    "shell:system\\devmgmt.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_admintools}")
-add_livecd_shortcut("Event Viewer"
-    "shell:system\\eventvwr.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_admintools}")
-add_livecd_shortcut("Service Manager"
-    "shell:system\\servman.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_admintools}")
-add_livecd_shortcut("System Configuration"
-    "shell:system\\msconfig.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_admintools}")
-add_livecd_shortcut("Accessibility Utility Manager"
-    "shell:system\\utilman.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_accessibility}")
+if(NOBLEOS_PROFILE STREQUAL "desktop")
+    add_livecd_shortcut("Device Manager"
+        "shell:system\\devmgmt.exe" ICON_INDEX 0
+        DESTINATION "${dir_startmenu_admintools}")
+endif()
+if(NOBLEOS_PROFILE STREQUAL "desktop")
+    add_livecd_shortcut("Event Viewer"
+        "shell:system\\eventvwr.exe" ICON_INDEX 0
+        DESTINATION "${dir_startmenu_admintools}")
+endif()
+if(NOBLEOS_PROFILE STREQUAL "desktop")
+    add_livecd_shortcut("Service Manager"
+        "shell:system\\servman.exe" ICON_INDEX 0
+        DESTINATION "${dir_startmenu_admintools}")
+endif()
+if(NOBLEOS_PROFILE STREQUAL "desktop")
+    add_livecd_shortcut("System Configuration"
+        "shell:system\\msconfig.exe" ICON_INDEX 0
+        DESTINATION "${dir_startmenu_admintools}")
+endif()
+if(NOBLEOS_PROFILE STREQUAL "desktop")
+    add_livecd_shortcut("Accessibility Utility Manager"
+        "shell:system\\utilman.exe" ICON_INDEX 0
+        DESTINATION "${dir_startmenu_accessibility}")
+endif()
 
 
-add_livecd_shortcut("Remote Desktop Connection"
-    "shell:system\\mstsc.exe" ICON_INDEX 0
-    WORKDIR "${envvar_homedrive}${envvar_homepath}"
-    DESTINATION "${dir_startmenu_comms}")
+if(NOBLEOS_PROFILE STREQUAL "desktop")
+    add_livecd_shortcut("Remote Desktop Connection"
+        "shell:system\\mstsc.exe" ICON_INDEX 0
+        WORKDIR "${envvar_homedrive}${envvar_homepath}"
+        DESTINATION "${dir_startmenu_comms}")
+endif()
 
 
 
 
 
-add_livecd_shortcut("Keyboard Layout Switcher"
-    "shell:system\\kbswitch.exe" ICON_INDEX 0
-    DESTINATION "${dir_startmenu_systemtools}")
+if(NOBLEOS_PROFILE STREQUAL "desktop")
+    add_livecd_shortcut("Keyboard Layout Switcher"
+        "shell:system\\kbswitch.exe" ICON_INDEX 0
+        DESTINATION "${dir_startmenu_systemtools}")
+endif()
 
 add_livecd_shortcut("Registry Editor"
     "shell:windows\\regedit.exe" ICON_INDEX 0
