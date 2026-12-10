@@ -1601,7 +1601,7 @@ ClassReadCapacity16 (
         return STATUS_NOT_IMPLEMENTED;
     }
 
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
     //
     // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
     // based platforms. We are taking the conservative approach here.
@@ -2100,7 +2100,7 @@ Return Value:
     PVPD_BLOCK_DEVICE_CHARACTERISTICS_PAGE dataBuffer = NULL;
 
 
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
     //
     // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
     // based platforms. We are taking the conservative approach here.
@@ -2386,7 +2386,7 @@ NTSTATUS ClasspDeviceGetLBProvisioningVPDPage(
     if (fdoExtension->FunctionSupportInfo->ValidInquiryPages.LBProvisioning == TRUE &&
         Srb != NULL)
     {
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
         //
         // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
         // based platforms. We are taking the conservative approach here.
@@ -2561,7 +2561,7 @@ NTSTATUS ClasspDeviceGetBlockLimitsVPDPage(
     //
     if (FdoExtension->FunctionSupportInfo->ValidInquiryPages.BlockLimits == TRUE)
     {
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
         //
         // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
         // based platforms. We are taking the conservative approach here.
@@ -3309,7 +3309,7 @@ Return Value:
     // Finally, allocate the buffer we'll use to send the UNMAP command.
     //
 
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
     //
     // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
     // based platforms. We are taking the conservative approach here.
@@ -4377,7 +4377,7 @@ Return Value:
     // status.  That means that there may be a descriptor for every slab requested.
     //
     lbaStatusSize = (ULONG)(sizeof(LBA_STATUS_LIST_HEADER) + (slabsPerCommand * sizeof(LBA_STATUS_DESCRIPTOR)));
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
     //
     // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
     // based platforms. We are taking the conservative approach here.
@@ -5036,7 +5036,7 @@ Return Value:
     //
     logPageSize = sizeof(LOG_PAGE_LOGICAL_BLOCK_PROVISIONING) + (2 * sizeof(LOG_PARAMETER_THRESHOLD_RESOURCE_COUNT));
 
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
     //
     // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
     // based platforms. We are taking the conservative approach here.

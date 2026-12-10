@@ -27,8 +27,7 @@
                  (x)->NumberParameters, (x)->ExceptionInformation)
 #define IN
 #define OUT
-#if !(defined(_M_IA64) || defined(_M_ALPHA) || defined(_M_PPC) ||              \
-      defined(_M_AMD64) || defined(_M_ARM) || defined(_M_ARM64))
+#if !(defined(_M_IA64) || defined(_M_ALPHA) || defined(_M_PPC) || defined(_M_AMD64) || defined(_M_ARM64))
 #define i386 1
 #endif
 #define try __try
@@ -41,8 +40,7 @@
 #define WIN32_LEAN_AND_MEAN
 
 #include "stdio.h"
-#if defined(_M_IA64) || defined(_M_ALPHA) || defined(_M_PPC) ||                \
-    defined(_M_AMD64) || defined(_M_ARM) || defined(_M_ARM64)
+#if defined(_M_IA64) || defined(_M_ALPHA) || defined(_M_PPC) || defined(_M_AMD64) || defined(_M_ARM64)
 #include "setjmpex.h"
 #else
 #include "setjmp.h"
@@ -1711,8 +1709,7 @@ t10:
 //
 // Simple try that raises an misaligned data exception.
 //
-#if !defined(i386) && !defined(_M_IA64) && !defined(_M_AMD64) &&               \
-    !defined(_M_ARM) && !defined(_M_ARM64)
+#if !defined(i386) && !defined(_M_IA64) && !defined(_M_AMD64) && !defined(_M_ARM64)
   printf("    test29...");
   Counter = 0;
   try {

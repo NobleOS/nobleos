@@ -75,9 +75,6 @@ KsecReadMachineSpecificCounters(
         MachineSpecificCounters->Pmc1 = __readpmc(1);
     }
 #endif
-#elif defined(_M_ARM)
-    /* Read the Cycle Counter Register */
-    MachineSpecificCounters->Ccr = _MoveFromCoprocessor(CP15_PMCCNTR);
 #elif defined(_M_ARM64)
     /* Read the virtual count of the generic timer */
 #ifdef _MSC_VER

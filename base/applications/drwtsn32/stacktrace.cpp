@@ -55,11 +55,6 @@ void PrintStackBacktrace(FILE* output, DumpData& data, ThreadData& thread)
     StackFrame.AddrPC.Offset = thread.Context.Rip;
     StackFrame.AddrStack.Offset = thread.Context.Rsp;
     StackFrame.AddrFrame.Offset = thread.Context.Rbp;
-#elif defined(_M_ARM)
-    MachineType = IMAGE_FILE_MACHINE_ARMNT;
-    StackFrame.AddrPC.Offset = thread.Context.Pc;
-    StackFrame.AddrStack.Offset = thread.Context.Sp;
-    StackFrame.AddrFrame.Offset = thread.Context.R11;
 #elif defined(_M_ARM64)
     MachineType = IMAGE_FILE_MACHINE_ARM64;
     StackFrame.AddrPC.Offset = thread.Context.Pc;
@@ -128,7 +123,7 @@ void PrintStackBacktrace(FILE* output, DumpData& data, ThreadData& thread)
     ULONG_PTR stackPointer = thread.Context.Esp;
 #elif defined(_M_AMD64)
     ULONG_PTR stackPointer = thread.Context.Rsp;
-#elif defined(_M_ARM) || defined(_M_ARM64)
+#elif defined(_M_ARM64)
     ULONG_PTR stackPointer = thread.Context.Sp;
 #else
 #error Unknown architecture

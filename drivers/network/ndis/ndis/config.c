@@ -519,8 +519,6 @@ NdisReadConfiguration(
         LocalUlong = NdisProcessorAmd64;
 #elif defined(_M_IA64)
         LocalUlong = NdisProcessorIA64;
-#elif defined(_M_ARM)
-        LocalUlong = NdisProcessorArm;
 #elif defined(_M_ARM64)
         LocalUlong = NdisProcessorArm64;
 #else

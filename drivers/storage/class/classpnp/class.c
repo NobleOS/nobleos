@@ -4100,7 +4100,7 @@ ClassSendSrbSynchronous(
     // Sense buffer is in aligned nonpaged pool.
     //
 
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
 
     //
     // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
@@ -12925,7 +12925,7 @@ ClasspGetInquiryVpdSupportInfo(
     UCHAR srbExBuffer[CLASS_SRBEX_SCSI_CDB16_BUFFER_SIZE] = {0};
     PSTORAGE_REQUEST_BLOCK_HEADER srbHeader;
 
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
     //
     // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
     // based platforms. We are taking the conservative approach here.
@@ -13283,7 +13283,7 @@ Return Value:
         goto __ClasspGetBlockDeviceTokenLimitsInfo_Exit;
     }
 
-#if defined(_ARM_) || defined(_ARM64_)
+#if defined(_ARM64_)
     //
     // ARM has specific alignment requirements, although this will not have a functional impact on x86 or amd64
     // based platforms. We are taking the conservative approach here.

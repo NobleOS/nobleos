@@ -70,11 +70,7 @@ void set_native_fpcw(unsigned int value)
 #define ON_AMD64(x)
 #endif
 
-#ifdef _M_ARM
-#define ON_ARM(x) x
-#else
 #define ON_ARM(x)
-#endif
 
 struct
 {
