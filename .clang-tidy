@@ -1,12 +1,13 @@
 # NobleOS checks for C and NT code. CI runs them on changed lines only
 # (clang-tidy-diff), so existing code is not flagged until it is touched.
-# Wine and third-party code are excluded by path in CI.
+# Wine code and the sdk/lib/3rdparty and dll/3rdparty directories are
+# excluded by path in CI.
 #
-# The list was tuned against a sample of 31 build files across ntoskrnl, hal,
-# drivers, dll/win32, win32ss and base.  Checks that only fired on deliberate
-# NT idioms are disabled below with an example; the rest keep findings that
-# point at real defects.  Run `tools/testing/run-clang-tidy.py` (see
-# CODING_STYLE.md) on a change to reproduce the CI result locally.
+# The list was tuned against a sample of 30 build files across ntoskrnl, hal,
+# drivers, dll/win32 (non-Wine), win32ss and base.  Checks that only fired on
+# deliberate NT idioms are disabled below with an example; the rest keep
+# findings that point at real defects.  Run `tools/testing/run-clang-tidy.py`
+# (see CODING_STYLE.md) on a change to reproduce the CI result locally.
 Checks: >
   -*,
   bugprone-*,
@@ -39,17 +40,17 @@ HeaderFilterRegex: '^(boot|ntoskrnl|hal|dll|drivers|base|win32ss|subsystems|sdk)
 # to be annotated instead of fixed.
 #
 # bugprone-signed-bitwise: flags `Flags |= ENUM_CONSTANT` and `Flags & ~1` on
-#   unsigned NT flags (288 findings; e.g. ntoskrnl/ps/query.c:371, :1825).
+#   unsigned NT flags (208 findings; e.g. ntoskrnl/ps/query.c:371, :1825).
 # bugprone-narrowing-conversions: flags the intentional unsigned-to-signed
-#   assignments in NT types (40 findings; e.g. ULONG to KPRIORITY in
+#   assignments in NT types (34 findings; e.g. ULONG to KPRIORITY in
 #   ntoskrnl/ps/query.c:1902, UCHAR to CHAR in ntoskrnl/mm/ARM3/procsup.c:1141).
 # bugprone-multi-level-implicit-pointer-conversion: flags passing `&Object` to
-#   an out parameter declared `PVOID`, the normal NT idiom (23 findings; e.g.
+#   an out parameter declared `PVOID`, the normal NT idiom (22 findings; e.g.
 #   ntoskrnl/ps/query.c:1573, dll/win32/kernel32/client/proc.c:459).
 # bugprone-switch-missing-default-case and bugprone-unhandled-code-paths: flag
-#   exhaustive switches over NT enums and integer status codes (20 findings;
-#   e.g. dll/win32/netapi32/user.c:491, :729).
-# bugprone-branch-clone: flags intentional shared case bodies (5 findings; e.g.
+#   exhaustive switches over NT enums and integer status codes (21 findings;
+#   e.g. dll/win32/msgina/shutdown.c:374).
+# bugprone-branch-clone: flags intentional shared case bodies (3 findings; e.g.
 #   hal/halx86/generic/kdpci.c:300, drivers/acpi/cmbatt/cmbatt.c:1052).
 # bugprone-signed-char-misuse, cert-str34-c: flag advancing CHAR pointers and
 #   storing a signed NT priority in a wider type (4 findings; e.g.
@@ -60,6 +61,6 @@ HeaderFilterRegex: '^(boot|ntoskrnl|hal|dll|drivers|base|win32ss|subsystems|sdk)
 #   SharedUserData (0x7ffe0000) as a dereference error (5 findings; e.g.
 #   dll/win32/kernel32/client/proc.c:131).
 # readability-suspicious-call-argument: its name heuristic fires on NT
-#   parameter names that describe the same object (5 findings; e.g.
+#   parameter names that describe the same object (2 findings; e.g.
 #   dll/win32/kernel32/client/proc.c:69 passes StandardHandle to SourceHandle
 #   and ProcessHandle to TargetProcessHandle, which is correct).
