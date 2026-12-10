@@ -170,11 +170,7 @@ FxInterrupt::FxInterrupt(
     // compat issues on existing platforms. In later versions (after 1.11) the
     // platform differenciation could be removed.
     //
-#if defined(_ARM_)
-    m_UseSoftDisconnect = TRUE;
-#else
     m_UseSoftDisconnect = FALSE;
-#endif
 
 #if FX_IS_KERNEL_MODE
     KeInitializeDpc(&m_Dpc, _InterruptDpcThunk, this);

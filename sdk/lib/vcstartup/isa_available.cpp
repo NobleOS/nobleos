@@ -45,7 +45,7 @@ __isa_available_init(void)
     {
         __isa_available = __ISA_AVAILABLE_X86;
     }
-#elif defined(_M_ARM) || defined(_M_ARM64)
+#elif defined(_M_ARM64)
     // CHECKME: Is this correct?
     if (IsProcessorFeaturePresent(PF_ARM_V8_INSTRUCTIONS_AVAILABLE))
     {

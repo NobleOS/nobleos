@@ -16,7 +16,7 @@
 #include <roapi.h>
 
 // This is simlar to msvcrt.
-#if _M_AMD64 || _M_ARM || _M_ARM64 || _M_HYBRID
+#if _M_AMD64 || _M_ARM64 || _M_HYBRID
 #define FLS_ALWAYS_AVAILABLE 1
 #endif
 

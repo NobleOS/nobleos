@@ -307,7 +307,7 @@ static __forceinline void __cdecl multiply_ld12(_LDBL12* const px, _LDBL12 const
             uint32_t* const r = ULONG_12(&tempman, roffs);
             uint32_t  const prod = static_cast<uint32_t>(*p) * static_cast<uint32_t>(*q);
 
-            #if defined _M_X64 || defined _M_ARM
+            #if defined(_M_X64)
             // handle misalignment problems
             if (i & 0x1) // i is odd
             {

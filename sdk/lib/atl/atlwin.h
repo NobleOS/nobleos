@@ -203,28 +203,6 @@ struct thunkCode
 };
 #pragma pack(pop)
 
-#elif defined(_M_ARM)
-
-#pragma pack(push,4)
-struct thunkCode
-{
-    DWORD m_mov_r0; /* mov r0, m_this */
-    DWORD m_mov_pc; /* mov pc, m_proc */
-    DWORD m_this;
-    DWORD m_proc;
-
-    void
-    Init(WNDPROC proc, void *pThis)
-    {
-        m_mov_r0 = 0xE59F0000;
-        m_mov_pc = 0xE59FF000;
-        m_this = (DWORD)pThis;
-        m_proc = (DWORD)proc;
-        FlushInstructionCache(GetCurrentProcess(), this, sizeof(thunkCode));
-    }
-};
-#pragma pack(pop)
-
 #elif defined(_M_ARM64)
 
 #pragma pack(push,8)

@@ -20,7 +20,7 @@
 #endif
 
 /* Special handling for ARM & ARM64, __winitenv & __initenv aren't present there. */
-#if !defined(__arm__) && !defined(__aarch64__)
+#if !defined(__aarch64__)
 _CRTIMP extern wchar_t** __winitenv;
 _CRTIMP extern char** __initenv;
 #endif
@@ -298,14 +298,14 @@ __tmainCRTStartup (void)
     duplicate_ppstrings (argc, &argv);
     __main ();
 #ifdef WPRFLAG
-#if !defined(__arm__) && !defined(__aarch64__)
+#if !defined(__aarch64__)
     __winitenv = envp;
 #endif
     /* C++ initialization.
        gcc inserts this call automatically for a function called main, but not for wmain.  */
     mainret = wmain (argc, argv, envp);
 #else
-#if !defined(__arm__) && !defined(__aarch64__)
+#if !defined(__aarch64__)
     __initenv = envp;
 #endif
     mainret = main (argc, argv, envp);

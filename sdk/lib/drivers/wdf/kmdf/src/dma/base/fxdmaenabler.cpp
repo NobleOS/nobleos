@@ -135,11 +135,7 @@ FxDmaEnabler::Initialize(
     // Default to version 2 description (except on ARM platforms)
     //
 
-#ifdef _ARM_
-    deviceDescription.Version = DEVICE_DESCRIPTION_VERSION3;
-#else
     deviceDescription.Version = DEVICE_DESCRIPTION_VERSION2;
-#endif
 
     //
     // Make sure the device's list of enablers has been created.
