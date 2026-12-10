@@ -104,7 +104,6 @@ set(NOBLEOS_DESKTOP_DIRS
     dll/win32/msvfw32
     dll/win32/msvidc32
     dll/win32/mycomput
-    dll/win32/netcfgx
     dll/win32/netid
     dll/win32/objsel
     dll/win32/oledlg
