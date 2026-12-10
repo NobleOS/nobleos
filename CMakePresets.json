@@ -17,7 +17,18 @@
           "type": "FILEPATH",
           "value": "${sourceDir}/cmake/toolchains/amd64-clang-cl.cmake"
         },
-        "ARCH": "amd64"
+        "ARCH": "amd64",
+        "NOBLEOS_PROFILE": "core"
+      }
+    },
+    {
+      "name": "amd64-clang-cl-desktop",
+      "displayName": "amd64 clang-cl desktop (Ninja Multi-Config)",
+      "description": "Cross-compile the desktop profile for amd64 using clang-cl and LLVM on Linux",
+      "inherits": "amd64-clang-cl",
+      "binaryDir": "${sourceDir}/out/build/amd64-clang-cl-desktop",
+      "cacheVariables": {
+        "NOBLEOS_PROFILE": "desktop"
       }
     }
   ],
@@ -45,6 +56,18 @@
       "displayName": "amd64 clang-cl (RelWithDebInfo)",
       "configurePreset": "amd64-clang-cl",
       "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "amd64-clang-cl-desktop-debug",
+      "displayName": "amd64 clang-cl desktop (Debug)",
+      "configurePreset": "amd64-clang-cl-desktop",
+      "configuration": "Debug"
+    },
+    {
+      "name": "amd64-clang-cl-desktop-release",
+      "displayName": "amd64 clang-cl desktop (Release)",
+      "configurePreset": "amd64-clang-cl-desktop",
+      "configuration": "Release"
     }
   ]
 }
