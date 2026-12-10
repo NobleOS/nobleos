@@ -198,12 +198,6 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
             add_compile_definitions(_M_AMD64 _M_X64)
         endif()
         add_definitions(-D_AMD64_ -D__x86_64__ -D_WIN64)
-    elseif(ARCH STREQUAL "arm")
-        # _M_ARM is already defined by toolchain
-        add_definitions(-D_ARM_ -D__arm__ -DWIN32)
-        if(SARCH STREQUAL "omap3-zoom2")
-            add_definitions(-D_ZOOM2_)
-        endif()
     elseif(ARCH STREQUAL "arm64")
         # GNU tools refer to arm64 as aarch64
         add_definitions(-D_ARM64_ -D__arm64__ -D__aarch64__ -D_WIN64)
@@ -214,8 +208,6 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
     if(ARCH STREQUAL "i386")
         add_definitions(-DUSE_COMPILER_EXCEPTIONS -D_USE_32BIT_TIME_T)
     elseif(ARCH STREQUAL "amd64")
-        add_compile_definitions(USE_COMPILER_EXCEPTIONS)
-    elseif(ARCH STREQUAL "arm")
         add_compile_definitions(USE_COMPILER_EXCEPTIONS)
     elseif(ARCH STREQUAL "arm64")
         add_compile_definitions(USE_COMPILER_EXCEPTIONS)
@@ -270,10 +262,6 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
         sdk/include/dxsdk
         sdk/lib/pseh/include
     )
-
-    if(ARCH STREQUAL "arm")
-        include_directories(${REACTOS_SOURCE_DIR}/sdk/include/reactos/arm)
-    endif()
 
     add_dependency_header()
 

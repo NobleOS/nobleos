@@ -80,8 +80,6 @@ elseif(ARCH STREQUAL "amd64")
     list(APPEND FREELDR_ARC_SOURCE
         arch/i386/i386bug.c)
 
-elseif(ARCH STREQUAL "arm")
-    #TBD
 else()
     #TBD
 endif()

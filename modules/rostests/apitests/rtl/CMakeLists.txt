@@ -21,10 +21,6 @@ elseif(ARCH STREQUAL "amd64")
         amd64/RtlCaptureContext.c
         amd64/RtlVirtualUnwind.c
     )
-elseif(ARCH STREQUAL "arm")
-    list(APPEND SOURCE
-        # To be filled
-    )
 endif()
 
 add_asm_files(rtl_test_asm ${ASM_SOURCE})

@@ -12,8 +12,6 @@ $include(ia64/ke.h)
 $include(ppc/ke.h)
 #elif defined(_M_MIPS)
 $include(mips/ke.h)
-#elif defined(_M_ARM)
-$include(arm/ke.h)
 #elif defined(_M_ARM64)
 $include(arm64/ke.h)
 #else

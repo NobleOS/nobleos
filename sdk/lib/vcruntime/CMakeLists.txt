@@ -33,14 +33,6 @@ elseif(${ARCH} STREQUAL "amd64")
         amd64/__longjmp_noframe.s
         amd64/_setjmp.s
     )
-elseif(${ARCH} STREQUAL "arm")
-    list(APPEND VCRT_SETJMP_SOURCES
-        arm/longjmp.c
-    )
-    list(APPEND VCRT_SETJMP_ASM_SOURCES
-        arm/__longjmp_noframe.s
-        arm/_setjmp.s
-    )
 elseif(${ARCH} STREQUAL "arm64")
     list(APPEND VCRT_SETJMP_SOURCES
         arm64/longjmp.c

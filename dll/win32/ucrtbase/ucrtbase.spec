@@ -133,7 +133,6 @@
 @ cdecl __iscsymf(long)
 @ cdecl __iswcsym(long)
 @ cdecl __iswcsymf(long)
-@ stdcall -arch=arm __jump_unwind(ptr ptr) ntdll.__jump_unwind
 @ cdecl -arch=i386 -norelay __libm_sse2_acos()
 @ cdecl -arch=i386 -norelay __libm_sse2_acosf()
 @ cdecl -arch=i386 -norelay __libm_sse2_asin()
@@ -2358,7 +2357,7 @@
 @ cdecl -stub expm1f(float)
 @ cdecl expm1l(double) expm1
 @ cdecl fabs(double)
-@ cdecl -stub -arch=arm,arm64 fabsf(float)
+@ cdecl -stub -arch=arm64 fabsf(float)
 @ cdecl fclose(ptr)
 @ cdecl -stub fdim(double double)
 @ cdecl -stub fdimf(float float)
@@ -2560,7 +2559,7 @@
 @ cdecl set_terminate(ptr)
 @ cdecl set_unexpected(ptr)
 @ cdecl setbuf(ptr ptr)
-@ cdecl -arch=arm,x86_64 -norelay -private setjmp(ptr ptr) __intrinsic_setjmp
+@ cdecl -arch=x86_64 -norelay -private setjmp(ptr ptr) __intrinsic_setjmp
 @ cdecl setlocale(long str)
 @ cdecl setvbuf(ptr str long long)
 @ cdecl signal(long long)
