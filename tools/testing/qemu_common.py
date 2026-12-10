@@ -66,6 +66,8 @@ def build_qemu_command(
     extra_drives=None,
     boot=None,
     serial_append=False,
+    marker_log_path=None,
+    extra_iso_path=None,
 ):
     """Build a qemu-system-x86_64 command line for BIOS or UEFI boot.
 
@@ -109,6 +111,10 @@ def build_qemu_command(
         cmd.extend(["-drive", f"file={path},format={fmt},if=ide,index={index}"])
     if iso_path is not None:
         cmd.extend(["-cdrom", iso_path])
+    if extra_iso_path is not None:
+        # A second CD-ROM, used by the core live check for test-only data.
+        cmd.extend(["-drive",
+                    f"file={extra_iso_path},format=raw,media=cdrom,if=ide,index=3"])
 
     if boot is None:
         boot = "d" if iso_path is not None and disk_path is None else "c"
@@ -124,6 +130,15 @@ def build_qemu_command(
         ])
     else:
         cmd.extend(["-serial", f"file:{serial_log_path}"])
+
+    if marker_log_path is not None:
+        # The second serial port (COM2) carries only the core boot marker,
+        # away from the kernel debug output on COM1.
+        cmd.extend([
+            "-chardev",
+            f"file,id=nobleos-marker,path={marker_log_path},append=on",
+            "-serial", "chardev:nobleos-marker",
+        ])
 
     cmd.extend(["-monitor", f"unix:{monitor_sock_path},server,nowait"])
     return cmd

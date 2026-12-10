@@ -10,7 +10,11 @@
 import argparse
 import json
 import os
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 
 try:
@@ -55,6 +59,27 @@ SCREENSHOT_INTERVAL = 30.0
 WIZARD_KEY_DELAY = 1.5
 POST_DESKTOP_DELAY = 2.0
 DEFAULT_DESKTOP_MARKER = "Explorer desktop ready"
+CORE_SHELL_MARKER = "NobleOS_core_shell_ready"
+CORE_MARKER_ENV = "NOBLEOS_TEST_MARKER"
+CORE_LIVE_MARKER_FILE = "NOBLTEST"
+CORE_MAX_SETUP_BOOTS = 4
+CORE_POST_MARKER_DELAY = 1.0
+# freeldr.ini for the core test boot: boot the Setup entry (the normal bootcd
+# defaults to the live image, which has no logon and no RunOnce).
+CORE_FREELOADER_INI = """[FREELOADER]
+DefaultOS=Setup
+TimeOut=0
+
+[Display]
+TitleText=NobleOS core profile test
+MinimalUI=Yes
+
+[Operating Systems]
+Setup="Setup"
+
+[Setup]
+BootType=ReactOSSetup
+"""
 DEFAULT_DESKTOP_REFERENCE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "reference", "start_button.png"
 )
@@ -99,6 +124,270 @@ def classify_log(text, desktop_marker=DEFAULT_DESKTOP_MARKER, timed_out=False):
     if timed_out:
         return False, "timeout"
     return None, "pending"
+
+
+def classify_core_log(text, marker=CORE_SHELL_MARKER, timed_out=False):
+    """Classify the core COM2 marker log into (passed, reason).
+
+    The marker is written by the first-logon command that the test unattend
+    places in the machine RunOnce key, so it only appears after the core
+    system has logged on and started cmd.exe. Kernel failures are read from
+    the separate COM1 log by the caller.
+    """
+    for raw_line in text.splitlines():
+        line = raw_line.rstrip("\r")
+        if marker and marker in line:
+            return True, "core_shell_reached"
+    if timed_out:
+        return False, "timeout"
+    return None, "pending"
+
+
+def core_test_unattend_text(text):
+    """Return the bootcd unattend with the core test marker installed.
+
+    Unattended setup must be enabled for the [Env] section to be processed.
+    The environment value gates the marker in cmd.exe's AutoRun script, so it
+    appears only after the first logon starts the shell. It is injected into
+    the ISO by the harness, so it is not part of a normal install.
+    """
+    lines = text.splitlines()
+    enabled = False
+    for index, line in enumerate(lines):
+        if re.match(r"^\s*UnattendSetupEnabled\s*=", line, re.IGNORECASE):
+            lines[index] = "UnattendSetupEnabled = yes"
+            enabled = True
+            break
+    if not enabled:
+        for index, line in enumerate(lines):
+            if line.strip().lower() == "[unattend]":
+                lines.insert(index + 1, "UnattendSetupEnabled = yes")
+                break
+
+    # Drop an existing [Env] section, then add the marker switch as the only
+    # entry so a file from another test configuration cannot interfere.
+    kept = []
+    skipping = False
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            skipping = stripped.lower() == "[env]"
+        if not skipping:
+            kept.append(line)
+
+    kept.extend(["", "[Env]", CORE_MARKER_ENV + "=1"])
+    return "\n".join(kept) + "\n"
+
+
+def _find_iso_unattend_path(iso):
+    """Return the ISO path of the unattend.inf that setup reads."""
+    found = subprocess.run(
+        ["xorriso", "-indev", iso, "-find", "/", "-name", "unattend.inf",
+         "-exec", "echo"],
+        check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        text=True,
+    ).stdout
+    for line in found.splitlines():
+        path = line.strip().strip("'")
+        if path.endswith("/unattend.inf"):
+            return path
+    raise RuntimeError("no unattend.inf found on %s" % iso)
+
+
+def make_core_test_iso(iso, out_dir):
+    """Copy the bootcd with a core test unattend and a Setup-only freeldr.ini."""
+    if shutil.which("xorriso") is None:
+        raise RuntimeError("xorriso is required to build the core test ISO")
+
+    unattend_path = _find_iso_unattend_path(iso)
+    extracted = os.path.join(out_dir, "unattend.inf")
+    if os.path.exists(extracted):
+        os.unlink(extracted)
+    subprocess.run(
+        ["xorriso", "-osirrox", "on", "-indev", iso,
+         "-extract", unattend_path, extracted],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+    )
+    with open(extracted, "r", encoding="utf-8", errors="replace") as f:
+        text = f.read()
+    patched = os.path.join(out_dir, "unattend-core.inf")
+    with open(patched, "w", encoding="utf-8") as f:
+        f.write(core_test_unattend_text(text))
+
+    freeldr = os.path.join(out_dir, "freeldr.ini")
+    with open(freeldr, "w", encoding="utf-8") as f:
+        f.write(CORE_FREELOADER_INI)
+
+    test_iso = os.path.join(out_dir, "bootcd-core-test.iso")
+    subprocess.run(
+        ["xorriso", "-indev", iso, "-outdev", test_iso,
+         "-overwrite", "on", "-boot_image", "any", "keep",
+         "-map", patched, unattend_path,
+         "-map", freeldr, "/freeldr.ini",
+         "-return_with", "SORRY", "0", "-commit", "-end"],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+    )
+    return test_iso
+
+
+def make_core_marker_iso(out_dir):
+    """Build a tiny CD holding the live-shell marker file.
+
+    It is attached as a second CD-ROM. This is test-only data: a normal
+    install never sees it, and the bootcd itself is used unmodified.
+    """
+    if shutil.which("xorriso") is None:
+        raise RuntimeError("xorriso is required to build the core test CD")
+    source_dir = os.path.join(out_dir, "marker-cd")
+    os.makedirs(source_dir, exist_ok=True)
+    with open(os.path.join(source_dir, CORE_LIVE_MARKER_FILE), "w",
+              encoding="utf-8") as f:
+        f.write("1\n")
+    marker_iso = os.path.join(out_dir, "nobleos-marker.iso")
+    subprocess.run(
+        ["xorriso", "-as", "mkisofs", "-quiet", "-o", marker_iso, source_dir],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+    )
+    return marker_iso
+
+
+def run_core_live_boot_test(args):
+    """Boot the core live image and wait for the shell marker.
+
+    Used for UEFI, where setup cannot install a system, and as the common
+    Debug/Release check of the shell session that the profile configures.
+    """
+    iso_path = os.path.abspath(args.iso)
+    if not os.path.isfile(iso_path):
+        print(f"ISO not found: {iso_path}", file=sys.stderr)
+        return 1
+    if args.firmware == "uefi":
+        for path in (args.ovmf_code, args.ovmf_vars):
+            if not os.path.isfile(path):
+                print(f"OVMF file not found: {path}", file=sys.stderr)
+                return 1
+
+    if args.out:
+        out_dir = os.path.abspath(args.out)
+        os.makedirs(out_dir, exist_ok=True)
+    else:
+        out_dir = tempfile.mkdtemp(prefix=f"qemu-boot-core-live-{args.firmware}-")
+
+    try:
+        marker_iso = make_core_marker_iso(out_dir)
+    except (OSError, RuntimeError, subprocess.CalledProcessError) as e:
+        print(f"error: cannot prepare the core test CD: {e}", file=sys.stderr)
+        return 2
+
+    serial_path = os.path.join(out_dir, "serial.log")
+    marker_path = os.path.join(out_dir, "marker.log")
+    for path in (serial_path, marker_path):
+        if os.path.exists(path):
+            os.unlink(path)
+
+    monitor_path, cleanup_sock = choose_monitor_sock_path(out_dir)
+    if os.path.exists(monitor_path):
+        os.unlink(monitor_path)
+    command = build_qemu_command(
+        iso_path=iso_path,
+        firmware=args.firmware,
+        out_dir=out_dir,
+        serial_log_path=serial_path,
+        monitor_sock_path=monitor_path,
+        smp=args.smp,
+        memory=args.memory,
+        ovmf_code=args.ovmf_code,
+        ovmf_vars=args.ovmf_vars,
+        boot="d",
+        marker_log_path=marker_path,
+        extra_iso_path=marker_iso,
+    )
+
+    stderr_path = os.path.join(out_dir, "qemu.stderr.log")
+    proc, stderr_file = start_qemu(command, stderr_path)
+    monitor = QemuMonitor(monitor_path)
+    monitor.connect(timeout=10.0)
+    start_time = time.monotonic()
+    tracker = SilentFallbackTracker(initial_delay=args.silent_delay)
+    prompt_seen_at = {}
+    prompt_sent = set()
+    passed = False
+    reason = "timeout"
+    last_text = ""
+
+    try:
+        while True:
+            elapsed = time.monotonic() - start_time
+            text = read_log_text(serial_path)
+            complete_end = text.rfind("\n")
+            complete_text = text[:complete_end + 1] if complete_end != -1 else ""
+            last_text = complete_text
+
+            status, match_reason = classify_log(
+                complete_text, desktop_marker=None, timed_out=False)
+            if status is False:
+                reason = match_reason
+                break
+            status, _ = classify_core_log(
+                complete_text + "\n" + read_log_text(marker_path),
+                timed_out=False)
+            if status is True:
+                passed = True
+                reason = "core_shell_reached"
+                break
+
+            for prompt_marker, monitor_cmd in WIZARD_PROMPT_KEYS:
+                if prompt_marker not in prompt_sent and prompt_marker in complete_text:
+                    if prompt_marker not in prompt_seen_at:
+                        prompt_seen_at[prompt_marker] = elapsed
+                    if elapsed - prompt_seen_at[prompt_marker] >= WIZARD_KEY_DELAY:
+                        if monitor.command(monitor_cmd):
+                            prompt_sent.add(prompt_marker)
+
+            tracker.note_serial(
+                complete_text, elapsed,
+                has_serial_markers=bool(prompt_seen_at))
+            if not prompt_seen_at and tracker.due_keystroke(elapsed):
+                if monitor.command("sendkey ret"):
+                    tracker.record_keystroke(elapsed)
+
+            exit_code = proc.poll()
+            if exit_code is not None:
+                reason = f"qemu_exited_{exit_code}"
+                break
+            if elapsed >= args.timeout:
+                reason = "timeout"
+                break
+            time.sleep(0.25)
+    finally:
+        stop_qemu(proc, monitor)
+        stderr_file.close()
+        if cleanup_sock and os.path.exists(monitor_path):
+            os.unlink(monitor_path)
+
+    total_seconds = time.monotonic() - start_time
+    result = {
+        "pass": passed,
+        "reason": reason,
+        "seconds": round(total_seconds, 2),
+        "profile": "core",
+        "firmware": args.firmware,
+        "mode": "live",
+        "iso": iso_path,
+        "marker_iso": marker_iso,
+        "marker": CORE_SHELL_MARKER,
+        "command": command,
+        "serial_log": serial_path,
+        "marker_log": marker_path,
+    }
+    if not passed:
+        result["last_lines"] = extract_last_lines(last_text)
+    result_path = os.path.join(out_dir, "result.json")
+    with open(result_path, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=2)
+        f.write("\n")
+    print(json.dumps(result))
+    return 0 if passed else 1
 
 
 def is_desktop_screenshot(
@@ -410,8 +699,246 @@ def run_boot_test(args):
     return 0 if passed else 1
 
 
+def _core_make_command(args, out_dir, serial_path, marker_path, monitor_path,
+                       iso_path, disk_path, boot, serial_append, ovmf_vars):
+    return build_qemu_command(
+        iso_path=iso_path,
+        firmware=args.firmware,
+        out_dir=out_dir,
+        serial_log_path=serial_path,
+        monitor_sock_path=monitor_path,
+        smp=args.smp,
+        memory=args.memory,
+        ovmf_code=args.ovmf_code,
+        ovmf_vars=ovmf_vars,
+        disk_path=disk_path,
+        boot=boot,
+        serial_append=serial_append,
+        marker_log_path=marker_path,
+    )
+
+
+def run_core_boot_test(args):
+    """Install the core bootcd unattended and wait for the shell marker.
+
+    Two phases, like the regression harness: install from the (patched) bootcd
+    to a fresh disk, then boot the disk until the first-logon command writes
+    the core shell marker to COM2. The marker comes from the shell session
+    after logon and proves that setup, autologon, winlogon, userinit and
+    cmd.exe all work.
+    """
+    iso_path = os.path.abspath(args.iso)
+    if not os.path.isfile(iso_path):
+        print(f"ISO not found: {iso_path}", file=sys.stderr)
+        return 1
+    if shutil.which("xorriso") is None or shutil.which("qemu-img") is None:
+        print("error: the core profile boot needs xorriso and qemu-img",
+              file=sys.stderr)
+        return 2
+    if args.firmware == "uefi":
+        for path in (args.ovmf_code, args.ovmf_vars):
+            if not os.path.isfile(path):
+                print(f"OVMF file not found: {path}", file=sys.stderr)
+                return 1
+
+    if args.out:
+        out_dir = os.path.abspath(args.out)
+        os.makedirs(out_dir, exist_ok=True)
+    else:
+        out_dir = tempfile.mkdtemp(prefix=f"qemu-boot-core-{args.firmware}-")
+
+    try:
+        test_iso = make_core_test_iso(iso_path, out_dir)
+    except (OSError, RuntimeError, subprocess.CalledProcessError) as e:
+        print(f"error: cannot prepare the core test ISO: {e}", file=sys.stderr)
+        return 2
+
+    disk_path = os.path.join(out_dir, "disk.qcow2")
+    if os.path.exists(disk_path):
+        os.unlink(disk_path)
+    subprocess.run(
+        ["qemu-img", "create", "-f", "qcow2", disk_path, "8G"],
+        check=True, stdout=subprocess.DEVNULL,
+    )
+
+    serial_path = os.path.join(out_dir, "serial.log")
+    marker_path = os.path.join(out_dir, "marker.log")
+    for path in (serial_path, marker_path):
+        if os.path.exists(path):
+            os.unlink(path)
+
+    start_time = time.monotonic()
+    deadline = start_time + args.timeout
+    phases = {}
+    boots = 0
+    ovmf_vars = args.ovmf_vars
+    last_command = []
+    failure_reason = None
+
+    # Phase 1: unattended install from the CD. The guest reboots when the
+    # first stage is done and -no-reboot makes QEMU exit.
+    monitor_path, cleanup_sock = choose_monitor_sock_path(out_dir)
+    if os.path.exists(monitor_path):
+        os.unlink(monitor_path)
+    command = _core_make_command(
+        args, out_dir, serial_path, marker_path, monitor_path,
+        test_iso, disk_path, "d", False, ovmf_vars)
+    last_command = command
+    stderr_path = os.path.join(out_dir, "qemu-install.stderr.log")
+    proc, stderr_file = start_qemu(command, stderr_path)
+    monitor = QemuMonitor(monitor_path)
+    monitor.connect(timeout=10.0)
+    phase_start = time.monotonic()
+    try:
+        while True:
+            elapsed = time.monotonic() - start_time
+            status, reason = classify_log(
+                read_log_text(serial_path), desktop_marker=None,
+                timed_out=False)
+            if status is False:
+                failure_reason = "install_" + reason
+                break
+            exit_code = proc.poll()
+            if exit_code is not None:
+                if exit_code != 0:
+                    failure_reason = "install_qemu_exited_%d" % exit_code
+                break
+            if elapsed >= args.timeout:
+                failure_reason = "install_timeout"
+                break
+            time.sleep(0.25)
+    finally:
+        stop_qemu(proc, monitor)
+        stderr_file.close()
+        if cleanup_sock and os.path.exists(monitor_path):
+            os.unlink(monitor_path)
+    phases["install"] = round(time.monotonic() - phase_start, 2)
+    if args.firmware == "uefi":
+        ovmf_vars = os.path.join(out_dir, "OVMF_VARS_4M.fd")
+
+    # Phase 2: boot the installed system. The second-stage setup may reboot
+    # once more; keep booting the disk until the marker or a failure. Only
+    # output written after the install phase is examined, so a message from
+    # setup cannot be mistaken for a failure of the installed system.
+    serial_offset = os.path.getsize(serial_path) if os.path.exists(serial_path) else 0
+    if failure_reason is None:
+        setup_boots = 0
+        phase_start = time.monotonic()
+        while setup_boots < CORE_MAX_SETUP_BOOTS:
+            if time.monotonic() >= deadline:
+                failure_reason = "timeout"
+                break
+            setup_boots += 1
+            boots += 1
+            monitor_path, cleanup_sock = choose_monitor_sock_path(out_dir)
+            if os.path.exists(monitor_path):
+                os.unlink(monitor_path)
+            command = _core_make_command(
+                args, out_dir, serial_path, marker_path, monitor_path,
+                None, disk_path, "c", True, ovmf_vars)
+            last_command = command
+            stderr_path = os.path.join(
+                out_dir, "qemu-boot-%02d.stderr.log" % boots)
+            proc, stderr_file = start_qemu(command, stderr_path)
+            monitor = QemuMonitor(monitor_path)
+            monitor.connect(timeout=10.0)
+            boot_reason = None
+            marker_seen_at = None
+            try:
+                while True:
+                    now = time.monotonic()
+                    kernel_text = ""
+                    if os.path.exists(serial_path):
+                        size = os.path.getsize(serial_path)
+                        if size > serial_offset:
+                            with open(serial_path, "rb") as serial_file:
+                                serial_file.seek(serial_offset)
+                                kernel_text = serial_file.read(
+                                    size - serial_offset).decode(
+                                        "utf-8", "replace")
+                            serial_offset = size
+                    if marker_seen_at is None:
+                        # COM2 is the marker port when the guest has it; new
+                        # COM1 output is the fallback (the same line).
+                        status, _ = classify_core_log(
+                            kernel_text + "\n" + read_log_text(marker_path),
+                            timed_out=False)
+                        if status is True:
+                            marker_seen_at = now
+                    kernel_status, kernel_reason = classify_log(
+                        kernel_text, desktop_marker=None,
+                        timed_out=False)
+                    if kernel_status is False:
+                        boot_reason = kernel_reason
+                        break
+                    if marker_seen_at is not None:
+                        if now - marker_seen_at >= CORE_POST_MARKER_DELAY:
+                            break
+                    exit_code = proc.poll()
+                    if exit_code is not None:
+                        boot_reason = "exited" if exit_code == 0 else (
+                            "qemu_exited_%d" % exit_code)
+                        break
+                    if now >= deadline:
+                        boot_reason = "timeout"
+                        break
+                    time.sleep(0.25)
+            finally:
+                stop_qemu(proc, monitor)
+                stderr_file.close()
+                if cleanup_sock and os.path.exists(monitor_path):
+                    os.unlink(monitor_path)
+
+            if marker_seen_at is not None:
+                break
+            if boot_reason == "exited":
+                # Second-stage setup asked for another boot.
+                continue
+            failure_reason = "boot_" + (boot_reason or "unknown")
+            break
+        phases["boot"] = round(time.monotonic() - phase_start, 2)
+
+    passed = failure_reason is None
+    total_seconds = time.monotonic() - start_time
+    result = {
+        "pass": passed,
+        "reason": "core_shell_reached" if passed else failure_reason,
+        "seconds": round(total_seconds, 2),
+        "profile": "core",
+        "firmware": args.firmware,
+        "phases": phases,
+        "boots": boots,
+        "iso": iso_path,
+        "test_iso": test_iso,
+        "disk": disk_path,
+        "marker": CORE_SHELL_MARKER,
+        "command": last_command,
+        "serial_log": serial_path,
+        "marker_log": marker_path,
+    }
+    if not passed:
+        result["last_lines"] = extract_last_lines(
+            read_log_text(serial_path))
+        result["last_marker_lines"] = extract_last_lines(
+            read_log_text(marker_path), limit=10)
+    result_path = os.path.join(out_dir, "result.json")
+    with open(result_path, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=2)
+        f.write("\n")
+    print(json.dumps(result))
+    return 0 if passed else 1
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Boot a NobleOS ISO in QEMU and check serial output.")
+    parser.add_argument(
+        "--profile",
+        choices=("core", "desktop"),
+        default="desktop",
+        help="Build profile of the ISO: core installs to a disk and waits for "
+             "the core shell marker; desktop keeps the Explorer detection "
+             "(default: desktop)",
+    )
     parser.add_argument("iso", help="Path to the ISO image (e.g. bootcd.iso)")
     parser.add_argument(
         "--firmware",
@@ -479,6 +1006,12 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
+    if args.profile == "core":
+        if args.firmware == "uefi":
+            # Setup has no UEFI/GPT installation path, so the UEFI check
+            # boots the live image and looks for the same shell marker.
+            return run_core_live_boot_test(args)
+        return run_core_boot_test(args)
     return run_boot_test(args)
 
 

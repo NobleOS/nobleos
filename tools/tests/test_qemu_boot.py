@@ -251,3 +251,61 @@ class DesktopScreenshotDetectionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoreBootMarkerTest(unittest.TestCase):
+    def test_marker_passes(self):
+        passed, reason = qemu_boot.classify_core_log(
+            "some noise\r\n%s\r\n" % qemu_boot.CORE_SHELL_MARKER)
+        self.assertTrue(passed)
+        self.assertEqual(reason, "core_shell_reached")
+
+    def test_pending_without_marker(self):
+        self.assertEqual(
+            qemu_boot.classify_core_log("cmd banner\n", timed_out=False),
+            (None, "pending"))
+
+    def test_timeout_without_marker(self):
+        passed, reason = qemu_boot.classify_core_log("cmd banner\n",
+                                                     timed_out=True)
+        self.assertIs(passed, False)
+        self.assertEqual(reason, "timeout")
+
+    def test_unattend_gets_marker_and_unattended_setup(self):
+        source = "\n".join([
+            "[Unattend]",
+            "Signature = \"$ReactOS$\"",
+            "UnattendSetupEnabled = no",
+            "",
+            "[Env]",
+            "OLD_VALUE=1",
+            "",
+        ]) + "\n"
+        text = qemu_boot.core_test_unattend_text(source)
+        self.assertIn("UnattendSetupEnabled = yes", text)
+        self.assertNotIn("UnattendSetupEnabled = no", text)
+        self.assertNotIn("OLD_VALUE", text)
+        self.assertEqual(text.count("[Env]"), 1)
+        self.assertIn(qemu_boot.CORE_MARKER_ENV + "=1", text)
+
+    def test_unattend_without_enabled_key_is_still_enabled(self):
+        text = qemu_boot.core_test_unattend_text("[Unattend]\nSignature = x\n")
+        self.assertIn("UnattendSetupEnabled = yes", text)
+
+    def test_freeldr_ini_boots_setup(self):
+        self.assertIn("DefaultOS=Setup", qemu_boot.CORE_FREELOADER_INI)
+        self.assertIn("BootType=ReactOSSetup", qemu_boot.CORE_FREELOADER_INI)
+
+    def test_marker_serial_is_a_second_port(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cmd = qemu_boot.build_qemu_command(
+                iso_path="/tmp/bootcd.iso",
+                firmware="bios",
+                out_dir=tmp,
+                serial_log_path="/tmp/serial.log",
+                marker_log_path="/tmp/marker.log",
+                monitor_sock_path="/tmp/mon.sock",
+                use_kvm=False,
+            )
+            self.assertEqual(cmd.count("-serial"), 2)
+            self.assertIn("id=nobleos-marker", " ".join(cmd))
