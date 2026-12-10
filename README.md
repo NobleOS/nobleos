@@ -32,6 +32,13 @@ The image ships only the LLVM tools the build, tests and debugger use: `clang`
 `llvm-cov`, plus the clang headers and sanitizer/fuzzer runtimes. Other LLVM
 binaries, including `clangd`, are not included.
 
+The host tools (`widl`, `mkisofs`, `mkhive` and the rest) are not compiled on
+every configure.  Their sources are hashed with the host platform and compiler
+into a key, and configure downloads the matching package from the `host-tools`
+release instead; when a branch changes the tools the key changes, no package
+matches, and they are built from source.  Pass `-DNOBLEOS_HOST_TOOLS=source`
+to always build them from source.
+
 To build with the same environment in VS Code, open the repository in a dev container. `.devcontainer/devcontainer.json` builds `tools/container/Dockerfile` and runs as the non-root `builder` user. To build the image locally instead:
 
 ```sh
