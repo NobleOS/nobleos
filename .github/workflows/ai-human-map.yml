@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   check:
+    name: AI-Human-Map up to date
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

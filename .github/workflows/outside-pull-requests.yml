@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   check:
+    name: Outside pull request files
     # OWNER, MEMBER and COLLABORATOR are IASoft staff. The event reports staff
     # with private organization membership as CONTRIBUTOR, so the first step
     # also asks the API for the author's permission on this repository.
