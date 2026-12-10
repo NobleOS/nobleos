@@ -95,20 +95,20 @@ set(ISO_BOOT_FILES_OPTIONS
     -hide boot.catalog -sort ${CMAKE_CURRENT_BINARY_DIR}/bootfiles.sort)
 
 ## "El Torito" ISO boot options
-# ISO_BOOT_OPTIONS; ISO_BOOT_OPTIONS_REGTEST (only for BootCDRegTest)
+# ISO_BOOT_OPTIONS; ISO_BOOT_OPTIONS_TESTCD (only for TestCD)
 
 # BIOS-based PC boot entry and hybrid MBR (x86/x64 only)
 if(ARCH STREQUAL "i386" OR ARCH STREQUAL "amd64")
     set(ISO_BOOT_OPTIONS
         -eltorito-platform x86 -eltorito-boot loader/isoboot.bin -no-emul-boot -boot-load-size 4)
-    set(ISO_BOOT_OPTIONS_REGTEST
+    set(ISO_BOOT_OPTIONS_TESTCD
         -eltorito-platform x86 -eltorito-boot loader/isobtrt.bin -no-emul-boot -boot-load-size 4)
 
     set(ISO_HYBRID_DEPENDS isombr native-isohybrid)
     set(ISO_HYBRID_BOOTCD
         COMMAND ${_ISOHYBRID_CMD} -b ${_isombr_file} -t 0x96 ${REACTOS_BINARY_DIR}/bootcd.iso)
-    set(ISO_HYBRID_BOOTCDREGTEST
-        COMMAND ${_ISOHYBRID_CMD} -b ${_isombr_file} -t 0x96 ${REACTOS_BINARY_DIR}/bootcdregtest.iso)
+    set(ISO_HYBRID_TESTCD
+        COMMAND ${_ISOHYBRID_CMD} -b ${_isombr_file} -t 0x96 ${REACTOS_BINARY_DIR}/testcd.iso)
 endif()
 
 # EFI boot entry
@@ -118,10 +118,10 @@ if(DEFINED EFI_PLATFORM_ID)
 
     if(DEFINED ISO_BOOT_OPTIONS)
         list(APPEND ISO_BOOT_OPTIONS -eltorito-alt-boot)
-        list(APPEND ISO_BOOT_OPTIONS_REGTEST -eltorito-alt-boot)
+        list(APPEND ISO_BOOT_OPTIONS_TESTCD -eltorito-alt-boot)
     endif()
     list(APPEND ISO_BOOT_OPTIONS ${ISO_BOOT_EFI_OPTIONS})
-    list(APPEND ISO_BOOT_OPTIONS_REGTEST ${ISO_BOOT_EFI_OPTIONS})
+    list(APPEND ISO_BOOT_OPTIONS_TESTCD ${ISO_BOOT_EFI_OPTIONS})
 endif()
 
 
@@ -168,15 +168,15 @@ add_custom_target(bootcd
     DEPENDS ${ISO_HYBRID_DEPENDS} native-mkisofs livecd
     VERBATIM)
 
-## BootCDRegTest
+## TestCD
 # Create the file list
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/bootcdregtest.cmake.lst "${CMAKE_CURRENT_BINARY_DIR}/empty\n")
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/testcd.cmake.lst "${CMAKE_CURRENT_BINARY_DIR}/empty\n")
 
-add_custom_target(bootcdregtest
-    COMMAND native-mkisofs -quiet -o ${REACTOS_BINARY_DIR}/bootcdregtest.iso
-        ${ISO_COMMON_OPTIONS} ${ISO_BOOT_OPTIONS_REGTEST} ${ISO_BOOT_FILES_OPTIONS} ${ISO_LAYOUT_OPTIONS}
-        -path-list ${CMAKE_CURRENT_BINARY_DIR}/bootcdregtest.$<CONFIG>.lst
-    ${ISO_HYBRID_BOOTCDREGTEST}
+add_custom_target(testcd
+    COMMAND native-mkisofs -quiet -o ${REACTOS_BINARY_DIR}/testcd.iso
+        ${ISO_COMMON_OPTIONS} ${ISO_BOOT_OPTIONS_TESTCD} ${ISO_BOOT_FILES_OPTIONS} ${ISO_LAYOUT_OPTIONS}
+        -path-list ${CMAKE_CURRENT_BINARY_DIR}/testcd.$<CONFIG>.lst
+    ${ISO_HYBRID_TESTCD}
     DEPENDS ${ISO_HYBRID_DEPENDS} native-mkisofs
     VERBATIM)
 
@@ -201,6 +201,6 @@ add_custom_target(livecd
 
 if(DEFINED EFI_PLATFORM_ID)
     # For devices such as USB drives, add also the EFI boot image into efi/boot.
-    add_cd_file(TARGET efisys FILE ${CMAKE_CURRENT_BINARY_DIR}/efisys.bin DESTINATION loader NO_CAB FOR bootcd regtest)
-    add_cd_file(TARGET uefildr DESTINATION efi/boot NO_CAB NAME_ON_CD boot${EFI_PLATFORM_ID}.efi FOR bootcd regtest)
+    add_cd_file(TARGET efisys FILE ${CMAKE_CURRENT_BINARY_DIR}/efisys.bin DESTINATION loader NO_CAB FOR bootcd testcd)
+    add_cd_file(TARGET uefildr DESTINATION efi/boot NO_CAB NAME_ON_CD boot${EFI_PLATFORM_ID}.efi FOR bootcd testcd)
 endif()

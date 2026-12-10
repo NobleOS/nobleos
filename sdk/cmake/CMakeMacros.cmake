@@ -301,7 +301,7 @@ function(add_cd_file)
     list(FIND _CD_FOR "all" __cd)
     if(NOT __cd EQUAL -1)
         list(REMOVE_ITEM _CD_FOR "all")
-        list(APPEND _CD_FOR "bootcd;livecd;regtest")
+        list(APPEND _CD_FOR "bootcd;livecd;testcd")
     endif()
 
     # do we add it to bootcd?
@@ -361,7 +361,7 @@ function(add_cd_file)
     endif() #end livecd
 
     # do we add it to regtest?
-    list(FIND _CD_FOR regtest __cd)
+    list(FIND _CD_FOR testcd __cd)
     if(NOT __cd EQUAL -1)
         # whether or not we should put it in reactos.cab or directly on cd
         if(_CD_NO_CAB)
@@ -375,11 +375,11 @@ function(add_cd_file)
                 else()
                     get_filename_component(__file ${item} NAME)
                 endif()
-                set_property(GLOBAL APPEND PROPERTY BOOTCDREGTEST_FILE_LIST "${_CD_ARCH_DESTINATION}/${__file}=${item}")
+                set_property(GLOBAL APPEND PROPERTY TESTCD_FILE_LIST "${_CD_ARCH_DESTINATION}/${__file}=${item}")
             endforeach()
             # manage dependency
             if(_CD_TARGET)
-                add_dependencies(bootcdregtest ${_CD_TARGET} registry_inf)
+                add_dependencies(testcd ${_CD_TARGET} registry_inf)
             endif()
         else()
             #add it in reactos.cab
@@ -423,7 +423,7 @@ function(create_iso_lists)
         TARGET reactos_cab
         FILE ${CMAKE_CURRENT_BINARY_DIR}/reactos.cab
         DESTINATION reactos
-        NO_CAB FOR bootcd regtest)
+        NO_CAB FOR bootcd testcd)
 
 if(FALSE) ## Disabled until we want a RAMDISK ISO
     # Add the LiveImage into the BootCD
@@ -458,13 +458,13 @@ endif()
          INPUT ${REACTOS_BINARY_DIR}/boot/bootcd.cmake.lst)
 
     # Write the BootCDRegTest file list
-    get_property(_filelist GLOBAL PROPERTY BOOTCDREGTEST_FILE_LIST)
+    get_property(_filelist GLOBAL PROPERTY TESTCD_FILE_LIST)
     string(REPLACE ";" "\n" _filelist "${_filelist}")
-    file(APPEND ${REACTOS_BINARY_DIR}/boot/bootcdregtest.cmake.lst "${_filelist}")
+    file(APPEND ${REACTOS_BINARY_DIR}/boot/testcd.cmake.lst "${_filelist}")
     unset(_filelist)
     file(GENERATE
-         OUTPUT ${REACTOS_BINARY_DIR}/boot/bootcdregtest.$<CONFIG>.lst
-         INPUT ${REACTOS_BINARY_DIR}/boot/bootcdregtest.cmake.lst)
+         OUTPUT ${REACTOS_BINARY_DIR}/boot/testcd.$<CONFIG>.lst
+         INPUT ${REACTOS_BINARY_DIR}/boot/testcd.cmake.lst)
 endfunction()
 
 # Create module_clean targets
@@ -793,7 +793,7 @@ function(create_registry_hives)
     add_cd_file(TARGET registry_inf
                 FILE ${_registry_inf}
                 DESTINATION reactos
-                NO_CAB FOR bootcd regtest)
+                NO_CAB FOR bootcd testcd)
 
     # BootCD setup system hive
     add_custom_command(
@@ -808,7 +808,7 @@ function(create_registry_hives)
         FILE ${CMAKE_BINARY_DIR}/boot/bootdata/SETUPREG.HIV
         TARGET bootcd_hives
         DESTINATION reactos
-        NO_CAB FOR bootcd regtest)
+        NO_CAB FOR bootcd testcd)
 
     # LiveCD hives
     list(APPEND _livecd_inf_files
@@ -866,7 +866,7 @@ function(create_registry_hives)
             FILE ${CMAKE_BINARY_DIR}/boot/bootdata/BCD
             TARGET bcd_hive
             DESTINATION efi/boot
-            NO_CAB FOR bootcd regtest)
+            NO_CAB FOR bootcd testcd)
     endif()
 
 endfunction()
