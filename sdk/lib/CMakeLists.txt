@@ -27,7 +27,6 @@ endif()
 
 add_subdirectory(delayimp)
 add_subdirectory(dmilib)
-#add_subdirectory(dnslib) Nothing links to this lib.
 add_subdirectory(drivers)
 add_subdirectory(dxguid)
 add_subdirectory(epsapi)
@@ -46,9 +45,6 @@ add_subdirectory(pathcch)
 add_subdirectory(poguid)
 add_subdirectory(pseh)
 
-if(KDBG)
-    add_subdirectory(rossym)
-endif()
 
 add_subdirectory(rtl)
 add_subdirectory(scrnsave)
