@@ -102,6 +102,12 @@ else()
     set(_WINKD_ FALSE CACHE BOOL "Whether to compile with the KD protocol.")
 endif()
 
+# KDBG reads symbols through rossym, which is no longer in the tree. Debug
+# the kernel with LLDB or the KD protocol instead.
+if(KDBG)
+    message(FATAL_ERROR "KDBG is not supported: rossym was removed. Use LLDB or set _WINKD_.")
+endif()
+
 cmake_dependent_option(ISAPNP_ENABLE "Whether to enable the ISA PnP support." ON
                        "ARCH STREQUAL i386 AND NOT SARCH STREQUAL xbox" OFF)
 
