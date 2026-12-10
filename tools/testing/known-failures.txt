@@ -469,3 +469,10 @@ shell32:SHChangeNotify
 # reason: order-dependent: fails when its shard runs it without the modules that precede it in a full run (report 25)
 user32:AttachThreadInput
 user32:SetCursorPos
+
+# reason: needs a program or setting the strip removed (calc.exe, Internet Explorer's start and search pages, the .html association)
+hlink:hlink
+shdocvw:shdocvw
+shell32:PathProcessCommand
+shell32:assoc
+shlwapi:assoc
