@@ -26,6 +26,14 @@ The full licence texts are in the LICENSES/ directory, using SPDX names:
     LICENSES/MIT.txt
     LICENSES/Apache-2.0.txt
     LICENSES/CC0-1.0.txt
+    LICENSES/LGPL-2.0-or-later.txt
+    LICENSES/BSD-2-Clause-Patent.txt
+    LICENSES/BSD-2-Clause-Views.txt
+    LICENSES/HPND.txt
+    LICENSES/0BSD.txt
+    LICENSES/curl.txt
+    LICENSES/CC-BY-4.0.txt
+    LICENSES/LLVM-exception.txt
 
 The old root licence files were moved here: COPYING became
 LICENSES/GPL-2.0-or-later.txt (and LICENSES/GPL-2.0-only.txt for the same
