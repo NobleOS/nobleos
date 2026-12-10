@@ -4,11 +4,11 @@ NAME testdll.xyz
 
 EXPORTS
  FastcallFunction @6
- StdcallFunction
+ StdcallFunction @9
  Ret64Function @8
  Fastcalli386 @7
  Stdcalli386x64 @10
- StdcallVersionRange
- StdcallForwarderToSameDll=StdcallTargetInSameDll
- StubFunction
- StdcallSuccessStub
+ StdcallVersionRange @11
+ StdcallForwarderToSameDll=StdcallTargetInSameDll @12
+ StubFunction @13
+ StdcallSuccessStub @14

@@ -46,24 +46,31 @@ class TestCase:
         self.returncode = proc.returncode
         self.result_files = [ResultFile(tmpdir, tmpfile) for tmpfile in os.listdir(tmpdir)]
 
-    def verify(self):
-        if False:
+    def verify(self, update=False):
+        if self.returncode != 0:
+            print('Failed return code', self.returncode, 'for', self.prefix)
+            return False
+
+        self.result_files.sort(key=lambda elem: elem.filename)
+
+        if update:
+            result_names = set(result.filename for result in self.result_files)
             for result in self.result_files:
                 with open(os.path.join(DATA_DIR, result.filename), 'w') as content:
                     content.write(result.data)
-            return
+            for filename in os.listdir(DATA_DIR):
+                if filename.startswith(self.prefix) and filename not in result_names:
+                    os.remove(os.path.join(DATA_DIR, filename))
+            return True
 
-        if self.returncode != 0:
-            print('Failed return code', self.returncode, 'for', self.prefix)
-            return
-        self.expect_files.sort(key= lambda elem: elem.filename)
-        self.result_files.sort(key= lambda elem: elem.filename)
+        self.expect_files.sort(key=lambda elem: elem.filename)
         exp_len = len(self.expect_files)
         res_len = len(self.result_files)
         if exp_len != res_len:
             print('Not enough files for', self.prefix, 'got:', res_len, 'wanted:', exp_len)
-            return
+            return False
 
+        ok = True
         for n in range(len(self.expect_files)):
             exp = self.expect_files[n]
             res = self.result_files[n]
@@ -71,13 +78,16 @@ class TestCase:
                 # Content 100% the same, ignoring empty newlines
                 continue
 
+            ok = False
             exp_name = 'expected/' + exp.filename
             res_name = 'output/' + res.filename
-            exp = exp.data.splitlines()
-            res = res.data.splitlines()
-            diff = difflib.unified_diff(exp, res, fromfile=exp_name, tofile=res_name, lineterm='')
+            exp_lines = exp.data.splitlines()
+            res_lines = res.data.splitlines()
+            diff = difflib.unified_diff(exp_lines, res_lines, fromfile=exp_name, tofile=res_name, lineterm='')
             for line in diff:
                 print(line)
+
+        return ok
 
 
 TEST_CASES = [
@@ -98,16 +108,26 @@ TEST_CASES = [
 ]
 
 
-def run_test(testcase, cmd, all_files):
+def run_test(testcase, cmd, all_files, update):
     with tempfile.TemporaryDirectory() as tmpdirname:
         testcase.run(cmd, tmpdirname, all_files)
-        testcase.verify()
+        return testcase.verify(update)
 
 def main(args):
+    update = False
+    if args and args[0] == '--update':
+        update = True
+        args = args[1:]
     cmd = args[0] if args else 'spec2def'
     all_files = os.listdir(DATA_DIR)
+    failures = 0
     for testcase in TEST_CASES:
-        run_test(testcase, cmd, all_files)
+        if not run_test(testcase, cmd, all_files, update):
+            failures += 1
+    if failures:
+        print('%d of %d test cases failed' % (failures, len(TEST_CASES)), file=sys.stderr)
+        return 1
+    return 0
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))
