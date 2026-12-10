@@ -116,7 +116,8 @@ InfHostOpenBufferedFile(PHINF InfHandle,
 
   if (!INF_SUCCESS(Status))
     {
-      FREE(Cache);
+      /* Free the sections and lines the parser added before it failed. */
+      InfHostCloseFile((HINF)Cache);
       Cache = NULL;
     }
 
@@ -271,7 +272,8 @@ InfHostOpenFile(PHINF InfHandle,
 
   if (!INF_SUCCESS(Status))
     {
-      FREE(Cache);
+      /* Free the sections and lines the parser added before it failed. */
+      InfHostCloseFile((HINF)Cache);
       Cache = NULL;
     }
 
