@@ -190,11 +190,15 @@ jobs:
           rc=0
           attempt=1
           max_attempts=2
+          first=1
           # The unattended setup can end at the desktop without a user logon,
           # so the RunOnce entry that copies the launcher never runs.  Retry
           # once and keep the failed attempt's evidence.
           while :; do
-            rm -rf base
+            if [ "${first}" -eq 1 ]; then
+              rm -rf base
+              first=0
+            fi
             mkdir -p base
             rc=0
             # The runner has no /dev/kvm, so run under TCG explicitly.
@@ -316,6 +320,7 @@ jobs:
           rc=0
           attempt=1
           max_attempts=2
+          first=1
           # A run that never started rosautotest did not exercise the suite.
           # The overlay is thrown away and the untouched base disk retried.
           tests_started() {
@@ -326,7 +331,10 @@ jobs:
               "${out}/result.json"
           }
           while :; do
-            rm -rf "${out}"
+            if [ "${first}" -eq 1 ]; then
+              rm -rf "${out}"
+              first=0
+            fi
             mkdir -p "${out}"
             rc=0
             python3 tools/testing/qemu-regtest.py run \
