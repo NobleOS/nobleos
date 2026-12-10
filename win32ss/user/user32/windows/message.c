@@ -12,20 +12,7 @@
 
 WINE_DEFAULT_DEBUG_CHANNEL(user32);
 
-#ifdef __i386__
-/* For bad applications which provide bad (non stdcall) WndProc */
-extern
-LRESULT
-__cdecl
-CALL_EXTERN_WNDPROC(
-     WNDPROC WndProc,
-     HWND hWnd,
-     UINT Msg,
-     WPARAM wParam,
-     LPARAM lParam);
-#else
 #  define CALL_EXTERN_WNDPROC(proc, h, m, w, l) proc(h, m, w, l)
-#endif
 
 /* From wine: */
 /* flag for messages that contain pointers */

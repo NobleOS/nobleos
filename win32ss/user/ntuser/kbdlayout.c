@@ -137,104 +137,6 @@ IntGetKeyboardLayoutList(
     return ret;
 }
 
-#if 0 && DBG
-
-static VOID
-DumpKbdLayout(
-    IN PKBDTABLES pKbdTbl)
-{
-    PVK_TO_BIT pVkToBit;
-    PVK_TO_WCHAR_TABLE pVkToWchTbl;
-    PVSC_VK pVscVk;
-    ULONG i;
-
-    DbgPrint("Kbd layout: fLocaleFlags %x bMaxVSCtoVK %x\n",
-             pKbdTbl->fLocaleFlags, pKbdTbl->bMaxVSCtoVK);
-    DbgPrint("wMaxModBits %x\n",
-             pKbdTbl->pCharModifiers ? pKbdTbl->pCharModifiers->wMaxModBits
-                                     : 0);
-
-    if (pKbdTbl->pCharModifiers)
-    {
-        pVkToBit = pKbdTbl->pCharModifiers->pVkToBit;
-        if (pVkToBit)
-        {
-            for (; pVkToBit->Vk; ++pVkToBit)
-            {
-                DbgPrint("VkToBit %x -> %x\n", pVkToBit->Vk, pVkToBit->ModBits);
-            }
-        }
-
-        for (i = 0; i <= pKbdTbl->pCharModifiers->wMaxModBits; ++i)
-        {
-            DbgPrint("ModNumber %x -> %x\n", i, pKbdTbl->pCharModifiers->ModNumber[i]);
-        }
-    }
-
-    pVkToWchTbl = pKbdTbl->pVkToWcharTable;
-    if (pVkToWchTbl)
-    {
-        for (; pVkToWchTbl->pVkToWchars; ++pVkToWchTbl)
-        {
-            PVK_TO_WCHARS1 pVkToWch = pVkToWchTbl->pVkToWchars;
-
-            DbgPrint("pVkToWchTbl nModifications %x cbSize %x\n",
-                     pVkToWchTbl->nModifications, pVkToWchTbl->cbSize);
-            if (pVkToWch)
-            {
-                while (pVkToWch->VirtualKey)
-                {
-                    DbgPrint("pVkToWch VirtualKey %x Attributes %x wc { ",
-                             pVkToWch->VirtualKey, pVkToWch->Attributes);
-                    for (i = 0; i < pVkToWchTbl->nModifications; ++i)
-                    {
-                        DbgPrint("%x ", pVkToWch->wch[i]);
-                    }
-                    DbgPrint("}\n");
-                    pVkToWch = (PVK_TO_WCHARS1)(((PBYTE)pVkToWch) + pVkToWchTbl->cbSize);
-                }
-            }
-        }
-    }
-
-// TODO: DeadKeys, KeyNames, KeyNamesExt, KeyNamesDead
-
-    DbgPrint("pusVSCtoVK: { ");
-    if (pKbdTbl->pusVSCtoVK)
-    {
-        for (i = 0; i < pKbdTbl->bMaxVSCtoVK; ++i)
-        {
-            DbgPrint("%x -> %x, ", i, pKbdTbl->pusVSCtoVK[i]);
-        }
-    }
-    DbgPrint("}\n");
-
-    DbgPrint("pVSCtoVK_E0: { ");
-    pVscVk = pKbdTbl->pVSCtoVK_E0;
-    if (pVscVk)
-    {
-        for (; pVscVk->Vsc; ++pVscVk)
-        {
-            DbgPrint("%x -> %x, ", pVscVk->Vsc, pVscVk->Vk);
-        }
-    }
-    DbgPrint("}\n");
-
-    DbgPrint("pVSCtoVK_E1: { ");
-    pVscVk = pKbdTbl->pVSCtoVK_E1;
-    if (pVscVk)
-    {
-        for (; pVscVk->Vsc; ++pVscVk)
-        {
-            DbgPrint("%x -> %x, ", pVscVk->Vsc, pVscVk->Vk);
-        }
-    }
-    DbgPrint("}\n");
-
-// TODO: Ligatures
-}
-
-#endif // DBG
 
 #define KBDIMG_TAG 'ibKU'
 #define KBDIMG_MAXSIZE (1 * 1024 * 1024)
@@ -311,12 +213,6 @@ KbdBuildImage(
             pNt->FileHeader.Machine == IMAGE_FILE_MACHINE_ARM64)
         {
             imageBase = (ULONG_PTR)((PIMAGE_NT_HEADERS64)pNt)->OptionalHeader.ImageBase;
-        }
-#elif defined(_M_IX86)
-        if (pNt->OptionalHeader.Magic == IMAGE_NT_OPTIONAL_HDR32_MAGIC &&
-            pNt->FileHeader.Machine == IMAGE_FILE_MACHINE_I386)
-        {
-            imageBase = ((PIMAGE_NT_HEADERS32)pNt)->OptionalHeader.ImageBase;
         }
 #else
     #error Unsupported architecture.
@@ -1171,10 +1067,6 @@ UserLoadKbdDll(
     *ppKbdTables = pKbdTables;
     *ppKbdNlsTables = pKbdNlsTables;
 
-#if 0 && DBG
-    /* Dump keyboard layout */
-    DumpKbdLayout(*ppKbdTables);
-#endif
 
     return TRUE;
 }

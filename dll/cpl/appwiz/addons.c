@@ -28,13 +28,8 @@
 
 #define GECKO_VERSION "2.40"
 
-#ifdef __i386__
-#define ARCH_STRING "x86"
-#define GECKO_SHA "8a3adedf3707973d1ed4ac3b2e791486abf814bd"
-#else
 #define ARCH_STRING ""
 #define GECKO_SHA "???"
-#endif
 
 typedef struct {
     const char *version;

@@ -9,11 +9,6 @@
 
 #include "precomp.h"
 
-#ifdef _M_IX86
-/* Used for SharedUserData by GetMaxPageFileSize() in the PAE case */
-#define NTOS_MODE_USER
-#include <ndk/pstypes.h>
-#endif
 
 #define NDEBUG
 #include <debug.h>
@@ -31,12 +26,7 @@
 #define MAXIMUM_PAGEFILE_SIZE32         (4UL * 1024 - 1)
 #define MAXIMUM_PAGEFILE_SIZE64         (16UL * 1024 * 1024 - 1)
 
-#if defined(_M_IX86)
-/* 4095 MB */
-    #define MAXIMUM_PAGEFILE_SIZE       MAXIMUM_PAGEFILE_SIZE32
-/* PAE uses the same size as x64 */
-    #define MAXIMUM_PAGEFILE_SIZE_PAE   MAXIMUM_PAGEFILE_SIZE64
-#elif defined (_M_AMD64) || defined(_M_ARM64)
+#if defined (_M_AMD64) || defined(_M_ARM64)
 /* Around 16 TB */
     #define MAXIMUM_PAGEFILE_SIZE       MAXIMUM_PAGEFILE_SIZE64
 #elif defined (_M_IA64)
@@ -81,13 +71,6 @@ UINT
 GetMaxPageFileSize(
     _In_ PPAGEFILE PageFile)
 {
-#ifdef _M_IX86
-    /* For x86 PAE-enabled systems, where the maximum pagefile size is
-     * greater than 4 GB, verify also that the drive's filesystem on which
-     * the pagefile is stored can support it. */
-    if (SharedUserData->ProcessorFeatures[PF_PAE_ENABLED] && PageFile->bIsNotFAT)
-        return min(PageFile->FreeSize, MAXIMUM_PAGEFILE_SIZE_PAE);
-#endif
     return min(PageFile->FreeSize, MAXIMUM_PAGEFILE_SIZE);
 }
 

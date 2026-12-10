@@ -9,7 +9,6 @@
 
 
 
-#ifndef __i386__
 
 #define USE_GL_FUNC(name, proto_args, call_args, offset, stack)         \
 void GLAPIENTRY gl##name proto_args                                     \
@@ -31,7 +30,6 @@ ret_type GLAPIENTRY gl##name proto_args                                         
 
 #include "glfuncs.h"
 
-#endif //__i386__
 
 /* Unknown debug function */
 GLint GLAPIENTRY glDebugEntry(GLint unknown1, GLint unknown2)
