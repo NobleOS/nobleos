@@ -31,20 +31,25 @@ InfHostOpenBufferedFile(PHINF InfHandle,
   *InfHandle = NULL;
   *ErrorLine = (ULONG)-1;
 
-  /* Allocate file buffer */
+  /*
+   * Allocate the file buffer.  It is indexed as WCHAR below, so it must
+   * hold FileBufferSize WCHARs (not bytes); the extra two bytes also leave
+   * room for the parser's end-pointer lookahead.
+   */
   FileBufferSize = BufferSize + 2;
-  FileBuffer = MALLOC(FileBufferSize);
+  FileBuffer = MALLOC(FileBufferSize * sizeof(WCHAR));
   if (FileBuffer == NULL)
     {
       DPRINT1("MALLOC() failed\n");
       return(INF_STATUS_INSUFFICIENT_RESOURCES);
     }
 
+  ZEROMEMORY(FileBuffer, FileBufferSize * sizeof(WCHAR));
   MEMCPY(FileBuffer, Buffer, BufferSize);
 
-  /* Append string terminator */
-  FileBuffer[BufferSize] = 0;
-  FileBuffer[BufferSize + 1] = 0;
+  /* Append string terminator (bytes: the input is byte-addressed here) */
+  ((char *)FileBuffer)[BufferSize] = 0;
+  ((char *)FileBuffer)[BufferSize + 1] = 0;
 
   /* Allocate infcache header */
   Cache = (PINFCACHE)MALLOC(sizeof(INFCACHE));
