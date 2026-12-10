@@ -491,8 +491,6 @@ static inline struct target get_default_target(void)
     target.cpu = CPU_i386;
 #elif defined(__x86_64__)
     target.cpu = CPU_x86_64;
-#elif defined(__arm__)
-    target.cpu = CPU_ARM;
 #elif defined(__aarch64__)
     target.cpu = CPU_ARM64;
 #else

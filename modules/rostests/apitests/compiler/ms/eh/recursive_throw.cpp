@@ -50,7 +50,7 @@ int main(void)
     int n;
     LARGE_INTEGER freq,start,end;
 
-#if !defined(_M_AMD64) && !defined(_M_ARM) && !defined(_M_ARM64)
+#if !defined(_M_AMD64) && !defined(_M_ARM64)
     QueryPerformanceFrequency(&freq);
     QueryPerformanceCounter(&start);
 #endif
@@ -69,7 +69,7 @@ int main(void)
             printf("main catched level %d\n",throw_level);
         }
     }
-#if !defined(_M_AMD64) && !defined(_M_ARM) && !defined(_M_ARM64)
+#if !defined(_M_AMD64) && !defined(_M_ARM64)
     QueryPerformanceCounter(&end);
 #endif
 

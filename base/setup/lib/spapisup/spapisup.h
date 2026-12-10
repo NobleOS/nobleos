@@ -18,8 +18,6 @@
 #define INF_ARCH L"x86"
 #elif defined(_M_AMD64)
 #define INF_ARCH L"amd64"
-#elif defined(_M_ARM)
-#define INF_ARCH L"arm"
 #elif defined(_M_ARM64)
 #define INF_ARCH L"arm64"
 #elif defined(_M_IA64)

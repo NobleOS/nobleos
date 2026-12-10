@@ -1,17 +1,6 @@
 
 #include <syscalls.inc>
 
-#ifdef _M_ARM
-
-    TEXTAREA
-
-#define SVC_(name, argcount) STUB_U name
-
-#include "w32ksvc32.h"
-
-    END
-
-#else
 
 .code
 
@@ -25,5 +14,4 @@ SyscallId = HEX(1000)
 #endif
 
     END
-#endif
 

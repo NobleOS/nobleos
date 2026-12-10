@@ -55,10 +55,6 @@ extern void func_wcstoul(void);
 extern void func_wctomb(void);
 #if defined(_M_IX86)
 extern void func___getmainargs(void);
-#elif defined(_M_ARM)
-extern void func___rt_div(void);
-extern void func___fto64(void);
-extern void func___64tof(void);
 #endif
 
 extern void func_CommandLine(void);
@@ -123,10 +119,6 @@ const struct test winetest_testlist[] =
     { "__getmainargs", func___getmainargs },
 #elif defined(_M_AMD64)
     { "fpcontrol", func_fpcontrol },  // x86 / arm need fixing
-#elif defined(_M_ARM)
-    { "__rt_div", func___rt_div },
-    { "__fto64", func___fto64 },
-    { "__64tof", func___64tof },
 #endif
 
     { "CommandLine", func_CommandLine },

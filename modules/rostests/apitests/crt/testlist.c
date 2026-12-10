@@ -6,11 +6,6 @@ extern void func__mbsnbcat(void);
 extern void func__mbsncat(void);
 extern void func__mbsncmp(void);
 extern void func__mbsstr(void);
-#if defined(_M_ARM)
-extern void func___rt_div(void);
-extern void func___fto64(void);
-extern void func___64tof(void);
-#endif
 extern void func_ceil(void);
 extern void func_fabs(void);
 extern void func_floor(void);
@@ -66,11 +61,6 @@ const struct test winetest_testlist[] =
     { "rand_s", func_rand_s },
 #ifdef _M_AMD64 // x86 / arm need fixing
     { "fpcontrol", func_fpcontrol },
-#endif
-#if defined(_M_ARM)
-    { "__rt_div", func___rt_div },
-    { "__fto64", func___fto64 },
-    { "__64tof", func___64tof },
 #endif
 
     { 0, 0 }

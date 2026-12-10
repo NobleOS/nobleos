@@ -6,9 +6,6 @@
  */
 
 /* Don't use the inline fabsf, unless required */
-#if !defined(_CRTBLD) && defined(_M_ARM)
-#define _CRTBLD
-#endif
 #include "math_helpers.h"
 
 #ifdef _MSC_VER
