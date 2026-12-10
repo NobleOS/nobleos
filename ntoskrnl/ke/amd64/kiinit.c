@@ -75,16 +75,6 @@ KiInitMachineDependent(VOID)
         DPRINT("PAT support detected but not yet taken advantage of!\n");
     }
 
-//        /* Allocate the IOPM save area */
-//        Ki386IopmSaveArea = ExAllocatePoolWithTag(PagedPool,
-//                                                  IOPM_SIZE,
-//                                                  '  eK');
-//        if (!Ki386IopmSaveArea)
-//        {
-//            /* Bugcheck. We need this for V86/VDM support. */
-//            KeBugCheckEx(NO_PAGES_AVAILABLE, 2, IOPM_SIZE, 0, 0);
-//        }
-
 }
 
 static

@@ -317,9 +317,8 @@ PspDeleteProcess(IN PVOID ObjectBody)
     }
 
 #if defined(_X86_)
-    /* Clean Ldt and Vdm objects */
+    /* Clean Ldt objects */
     PspDeleteLdt(Process);
-    PspDeleteVdmObjects(Process);
 #endif
 
     /* Delete the Object Table */
@@ -854,9 +853,6 @@ PspExitThread(IN NTSTATUS ExitStatus)
 
         /* Dereference the process token */
         ObFastDereferenceObject(&CurrentProcess->Token, PrimaryToken);
-
-        /* Check if this is a VDM Process and rundown the VDM DPCs if so */
-        if (CurrentProcess->VdmObjects) { /* VdmRundownDpcs(CurrentProcess); */ }
 
         /* Kill the process in the Object Manager */
         ObKillProcess(CurrentProcess);

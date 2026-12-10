@@ -452,7 +452,7 @@ PspInitPhase0(IN PLOADER_PARAMETER_BLOCK LoaderBlock)
     PspCidTable = ExCreateHandleTable(NULL);
     if (!PspCidTable) return FALSE;
 
-    /* FIXME: Initialize LDT/VDM support */
+    /* FIXME: Initialize LDT support */
 
     /* Setup the reaper */
     ExInitializeWorkItem(&PspReaperWorkItem, PspReapRoutine, NULL);

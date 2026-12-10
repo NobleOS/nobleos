@@ -71,7 +71,6 @@
 #include "dbgk.h"
 #include "test.h"
 #include "inbv.h"
-#include "vdm.h"
 #include "hal.h"
 #include "hdl.h"
 #include "icif.h"

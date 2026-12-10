@@ -145,7 +145,7 @@ KeUpdateRunTime(IN PKTRAP_FRAME TrapFrame,
     Prcb->InterruptCount++;
 
     /* Check if we came from user mode */
-    if (KiUserTrap(TrapFrame) || (TrapFrame->EFlags & EFLAGS_V86_MASK))
+    if (KiUserTrap(TrapFrame))
     {
         /* Increase thread user time */
         Prcb->UserTime++;

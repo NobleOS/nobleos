@@ -846,14 +846,6 @@ KeSetSystemTime(
     IN PLARGE_INTEGER HalTime
 );
 
-ULONG
-NTAPI
-KeV86Exception(
-    ULONG ExceptionNr,
-    PKTRAP_FRAME Tf,
-    ULONG address
-);
-
 VOID
 NTAPI
 KiStartUnexpectedRange(
