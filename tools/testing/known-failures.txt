@@ -4,16 +4,9 @@
 
 # reason: bugchecks the kernel
 advapi32:security
-kernel32:JobObject
 kernel32:WriteFile
 kmtest:IoReadWrite
-kmtest:RtlExceptionKM
-kmtest:RtlStackKM
-ntdll:NtCompareTokens
-ntdll:NtDuplicateToken
 ntdll:NtQueryInformationProcess
-ntdll:NtQueryInformationThread
-ntdll:NtQueryOpenSubKeys
 ntdll:NtSetInformationProcess
 ntdll:NtSetInformationThread
 ntdll:exception
@@ -34,40 +27,28 @@ advapi32:crypt
 advapi32:eventlog
 advapi32:registry
 comctl32:imagelist
-comctl32:treeview
 compiler:pseh
 compiler:pseh_cpp
-crypt32:cert
-crypt32:encode
-delayimp_globalhook:delayimp_globalhook
-delayimp_runtimehook:delayimp_runtimehook
 gdi32:dib
 gdi32:metafile
 gdiplus:brush
 jscript:run
 kernel32:SetUnhandledExceptionFilter
 kernel32:SystemFirmware
-kernel32:lstrcpynW
-kmtest:RtlException
-kmtest:RtlStack
 msacm32:msacm
-msgina:ShellDimScreen
 mshtml:xmlhttprequest
 msvcrt:fpcontrol
 msvcrt:setjmp
 ntdll:NtAllocateVirtualMemory
 ntdll:NtMapViewOfSection
-ntdll:NtProtectVirtualMemory
 ntdll:RtlCopyMappedMemory
 ntdll:StackOverflow
 ntdll:large_int
 ntdll:rtl
 ntdll:setjmp
 psapi:psapi_main
-shell32:IQueryAssociations
 ucrtbase:setjmp
 umkm:SystemCall
-uxtheme:DrawThemeParentBackground
 wininet:http
 ws2_32:sock
 
@@ -277,7 +258,6 @@ ntdll:NtQueryInformationToken
 ntdll:NtQueryKey
 ntdll:NtUnloadDriver
 ntdll:NtWriteFile
-ntdll:RtlAllocateHeap
 ntdll:RtlCaptureContext
 ntdll:RtlCriticalSection
 ntdll:RtlDebugInformation
