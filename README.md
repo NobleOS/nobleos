@@ -8,7 +8,7 @@
 
 NobleOS is an operating system compatible with Windows applications and drivers. It aims at a Windows 10-style NT base with a Windows 7 style look, for x86-64 machines with UEFI.
 
-NobleOS is a fork of [ReactOS](https://reactos.org), and is built on decades of work by the ReactOS contributors. Wine-derived code comes from the [Wine project](https://www.winehq.org).
+NobleOS is based on [ReactOS](https://reactos.org), and is built on decades of work by the ReactOS contributors. Wine-derived code comes from the [Wine project](https://www.winehq.org).
 
 ## How NobleOS is built
 
