@@ -7,10 +7,6 @@ endif()
 
 add_definitions(-DHAVE_APITEST)
 
-if(MSVC_IDE)
-    add_definitions(-DWINETEST_MSVC_IDE_FORMATTING)
-endif()
-
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
     add_compile_options("-Wno-misleading-indentation") # Cause by todo_wine, etc.
 endif()
