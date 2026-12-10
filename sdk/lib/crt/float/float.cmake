@@ -9,15 +9,7 @@ list(APPEND CRT_FLOAT_SOURCE
     float/scalb.c
 )
 
-if(ARCH STREQUAL "i386")
-    list(APPEND CRT_FLOAT_SOURCE
-        float/i386/clearfp.c
-        float/i386/cntrlfp.c
-        float/i386/fpreset.c
-        float/i386/logb.c
-        float/i386/statfp.c
-    )
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND CRT_FLOAT_SOURCE
         float/amd64/_clearfp.c
         float/amd64/_control87.c

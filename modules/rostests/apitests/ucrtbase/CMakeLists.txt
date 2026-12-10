@@ -27,11 +27,7 @@ list(APPEND SOURCE
     testlist.c
 )
 
-if(ARCH STREQUAL "i386")
-    add_asm_files(ucrtbase_apitest_asm
-        ../crt/i386/setjmp_helper.s
-    )
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     add_asm_files(ucrtbase_apitest_asm
         ../crt/amd64/setjmp_helper.s
     )

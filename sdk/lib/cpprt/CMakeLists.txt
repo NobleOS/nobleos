@@ -10,9 +10,7 @@ if(MSVC)
         new_nothrow.cpp
         terminate.cpp
         typeinfo.cpp)
-    if(ARCH STREQUAL "i386")
-        add_asm_files(cpprt_asm i386/cpprt.s)
-    elseif(ARCH STREQUAL "amd64")
+    if(ARCH STREQUAL "amd64")
         add_asm_files(cpprt_asm amd64/cpprt.s)
     endif()
 else()

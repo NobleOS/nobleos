@@ -15,17 +15,7 @@ add_compile_definitions(
     _NTSYSTEM_
 )
 
-if(${ARCH} STREQUAL "i386")
-    list(APPEND VCRT_SETJMP_SOURCES
-        i386/longjmp.c
-    )
-    list(APPEND VCRT_SETJMP_ASM_SOURCES
-        i386/__longjmp_nounwind.s
-        i386/_seh_longjmp_unwind.s
-        i386/_setjmp.s
-        i386/_setjmp3.s
-    )
-elseif(${ARCH} STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND VCRT_SETJMP_SOURCES
         amd64/longjmp.c
     )
@@ -48,11 +38,7 @@ add_library(setjmp ${VCRT_SETJMP_SOURCES} ${vcrt_setjmp_asm})
 add_dependencies(setjmp psdk asm)
 
 
-if(${ARCH} STREQUAL "i386")
-    list(APPEND VCRUNTIME_ASM_SOURCES
-        i386/_chkesp.s
-    )
-elseif(${ARCH} STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND VCRUNTIME_ASM_SOURCES
 
     )
@@ -66,11 +52,6 @@ list(APPEND VCRUNTIME_SOURCES
     purecall.cpp
 )
 
-if(${ARCH} STREQUAL "i386")
-    list(APPEND VCRUNTIME_SOURCES
-        i386/_chkesp_failed.c
-    )
-endif()
 
 # Runtime library (linked into ucrtbase)
 add_library(vcruntime ${VCRUNTIME_SOURCES} $<TARGET_OBJECTS:setjmp>)

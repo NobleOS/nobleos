@@ -37,30 +37,7 @@ if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
         )
 endif()
 
-if(ARCH STREQUAL "i386")
-    # Clang wants __aulldiv for its optimizations
-    list(APPEND MSVCRTEX_ASM_SOURCE
-        except/i386/chkstk_asm.s
-        except/i386/chkstk_ms.s
-        math/i386/alldiv_asm.s
-        math/i386/aulldiv_asm.s
-        )
-    if (CMAKE_C_COMPILER_ID STREQUAL "Clang" AND NOT MSVC)
-        list(APPEND MSVCRTEX_ASM_SOURCE
-            math/i386/ceilf.S
-            math/i386/floorf.S)
-        list(APPEND MSVCRTEX_SOURCE
-            math/i386/sqrtf.c)
-    endif()
-    if(MSVC AND DLL_EXPORT_VERSION LESS 0x600)
-        list(APPEND MSVCRTEX_ASM_SOURCE
-            except/i386/__CxxFrameHandler3.s
-            math/i386/ftol2_asm.s
-            math/i386/ftoul2_legacy_asm.s)
-        list(APPEND MSVCRTEX_SOURCE
-            except/i386/CxxHandleV8Frame.c)
-    endif()
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND MSVCRTEX_ASM_SOURCE
         except/amd64/chkstk_ms.s)
     if(MSVC AND DLL_EXPORT_VERSION LESS 0x600)

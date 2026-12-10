@@ -101,18 +101,7 @@ list(APPEND SOURCE
     workitem.c
     rtl.h)
 
-if(ARCH STREQUAL "i386")
-    list(APPEND ASM_SOURCE
-        i386/debug_asm.S
-        i386/except_asm.s
-        i386/interlck.S
-        i386/rtlmem.s
-        i386/rtlswap.S
-        i386/res_asm.s)
-    list(APPEND SOURCE
-        i386/except.c
-        i386/thread.c)
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND ASM_SOURCE
         amd64/debug_asm.S
         amd64/except_asm.S

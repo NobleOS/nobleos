@@ -33,57 +33,7 @@ list(APPEND LIBCNTPR_MATH_SOURCE
     math/sincos.c
 )
 
-if(ARCH STREQUAL "i386")
-    list(APPEND LIBCNTPR_MATH_SOURCE
-        math/fabs.c
-        math/fabsf.c
-        math/i386/ci.c
-        math/i386/cicos.c
-        math/i386/cilog.c
-        math/i386/cipow.c
-        math/i386/cisin.c
-        math/i386/cisqrt.c
-        math/i386/ldexp.c
-        math/i386/libm_sse2.c
-    )
-    list(APPEND LIBCNTPR_MATH_ASM_SOURCE
-        math/i386/alldiv_asm.s
-        math/i386/alldvrm_asm.s
-        math/i386/allmul_asm.s
-        math/i386/allrem_asm.s
-        math/i386/allshl_asm.s
-        math/i386/allshr_asm.s
-        math/i386/atan_asm.s
-        math/i386/atan2_asm.s
-        math/i386/aulldiv_asm.s
-        math/i386/aulldvrm_asm.s
-        math/i386/aullrem_asm.s
-        math/i386/aullshr_asm.s
-        math/i386/ceil_asm.s
-        math/i386/cos_asm.s
-        # math/i386/fabs_asm.s # FIXME
-        math/i386/floor_asm.s
-        math/i386/ftol_asm.s
-        math/i386/ftol2_asm.s
-        math/i386/ftoul2_legacy_asm.s
-        math/i386/log_asm.s
-        math/i386/log10_asm.s
-        math/i386/pow_asm.s
-        math/i386/sin_asm.s
-        math/i386/sqrt_asm.s
-        math/i386/tan_asm.s
-    )
-    list(APPEND CRT_MATH_ASM_SOURCE
-        math/i386/ceilf.S
-        math/i386/floorf.S
-        math/i386/exp_asm.s
-        math/i386/fmod_asm.s
-        math/i386/fmodf_asm.s
-    )
-    list(APPEND CRT_MATH_SOURCE
-        math/_hypotf.c
-    )
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND LIBCNTPR_MATH_SOURCE
         math/amd64/_set_statfp.c
         # math/libm_sse2/_chgsign.c
@@ -222,13 +172,11 @@ elseif(ARCH STREQUAL "arm64")
     )
 endif()
 
-if(NOT ARCH STREQUAL "i386")
     list(APPEND CRT_MATH_SOURCE
         math/_copysignf.c
         math/log10f.c
         math/stubs.c
     )
-endif()
 
 if(NOT ARCH STREQUAL "amd64")
     list(APPEND CRT_MATH_SOURCE
@@ -269,9 +217,7 @@ list(APPEND CRT_MATH_ASM_SOURCE
     ${LIBCNTPR_MATH_ASM_SOURCE}
 )
 
-if(ARCH STREQUAL "i386")
-    list(APPEND ATAN2_ASM_SOURCE math/i386/atan2_asm.s)
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND ATAN2_SOURCE math/_invoke_matherr.c math/amd64/_set_statfp.c math/libm_sse2/_handle_error.c math/libm_sse2/atan2.c)
 elseif(ARCH STREQUAL "arm64")
     list(APPEND ATAN2_ASM_SOURCE math/arm64/atan2.s)

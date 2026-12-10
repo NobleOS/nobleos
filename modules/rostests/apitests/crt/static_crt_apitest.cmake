@@ -26,21 +26,8 @@ list(APPEND SOURCE_STATIC
     wctomb.c
 )
 
-if(ARCH STREQUAL "i386")
-    list(APPEND SOURCE_STATIC
-        # To be filled
-    )
-elseif(ARCH STREQUAL "amd64")
-    list(APPEND SOURCE_STATIC
-        # To be filled
-    )
-endif()
 
-if(ARCH STREQUAL "i386")
-    list(APPEND ASM_SOURCE_STATIC
-        i386/setjmp_helper.s
-    )
-elseif(ARCH STREQUAL "amd64")
+if(ARCH STREQUAL "amd64")
     list(APPEND ASM_SOURCE_STATIC
         amd64/setjmp_helper.s
     )
