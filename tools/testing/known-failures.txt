@@ -465,3 +465,7 @@ regedit:regedit
 
 # reason: intermittent (run 48377139793)
 shell32:SHChangeNotify
+
+# reason: order-dependent: fails when its shard runs it without the modules that precede it in a full run (report 25)
+user32:AttachThreadInput
+user32:SetCursorPos
