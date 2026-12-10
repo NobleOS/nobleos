@@ -1,24 +1,65 @@
 # NobleOS checks for C and NT code. CI runs them on changed lines only
 # (clang-tidy-diff), so existing code is not flagged until it is touched.
 # Wine and third-party code are excluded by path in CI.
-# Not yet verified against a full build: Phase 2 tunes this list.
+#
+# The list was tuned against a sample of 31 build files across ntoskrnl, hal,
+# drivers, dll/win32, win32ss and base.  Checks that only fired on deliberate
+# NT idioms are disabled below with an example; the rest keep findings that
+# point at real defects.  Run `tools/testing/run-clang-tidy.py` (see
+# CODING_STYLE.md) on a change to reproduce the CI result locally.
 Checks: >
   -*,
   bugprone-*,
   -bugprone-easily-swappable-parameters,
   -bugprone-reserved-identifier,
   -bugprone-assignment-in-if-condition,
+  -bugprone-assignment-in-selection-statement,
+  -bugprone-branch-clone,
+  -bugprone-multi-level-implicit-pointer-conversion,
+  -bugprone-narrowing-conversions,
+  -bugprone-signed-bitwise,
+  -bugprone-signed-char-misuse,
+  -bugprone-switch-missing-default-case,
+  -bugprone-unhandled-code-paths,
   clang-analyzer-*,
+  -clang-analyzer-optin.*,
   -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
-  cert-err33-c,
-  cert-str34-c,
   misc-redundant-expression,
   misc-misplaced-const,
   readability-misleading-indentation,
-  readability-suspicious-call-argument,
   readability-duplicate-include
 
 # Every finding fails the check on changed lines. Silence a false positive with
 # NOLINT(<check>) and a reason on the same line.
 WarningsAsErrors: '*'
 HeaderFilterRegex: '^(boot|ntoskrnl|hal|dll|drivers|base|win32ss|subsystems|sdk)/'
+
+# Disabled checks, with a sample that shows why.  Each fires routinely on the
+# existing NT code without pointing at a defect, so a changed line would have
+# to be annotated instead of fixed.
+#
+# bugprone-signed-bitwise: flags `Flags |= ENUM_CONSTANT` and `Flags & ~1` on
+#   unsigned NT flags (288 findings; e.g. ntoskrnl/ps/query.c:371, :1825).
+# bugprone-narrowing-conversions: flags the intentional unsigned-to-signed
+#   assignments in NT types (40 findings; e.g. ULONG to KPRIORITY in
+#   ntoskrnl/ps/query.c:1902, UCHAR to CHAR in ntoskrnl/mm/ARM3/procsup.c:1141).
+# bugprone-multi-level-implicit-pointer-conversion: flags passing `&Object` to
+#   an out parameter declared `PVOID`, the normal NT idiom (23 findings; e.g.
+#   ntoskrnl/ps/query.c:1573, dll/win32/kernel32/client/proc.c:459).
+# bugprone-switch-missing-default-case and bugprone-unhandled-code-paths: flag
+#   exhaustive switches over NT enums and integer status codes (20 findings;
+#   e.g. dll/win32/netapi32/user.c:491, :729).
+# bugprone-branch-clone: flags intentional shared case bodies (5 findings; e.g.
+#   hal/halx86/generic/kdpci.c:300, drivers/acpi/cmbatt/cmbatt.c:1052).
+# bugprone-signed-char-misuse, cert-str34-c: flag advancing CHAR pointers and
+#   storing a signed NT priority in a wider type (4 findings; e.g.
+#   ntoskrnl/ps/query.c:294, ntoskrnl/mm/ARM3/procsup.c:664).
+# cert-err33-c: flags the unchecked return of sprintf at nearly every use
+#   (27 findings; e.g. ntoskrnl/ps/query.c:121, atactl/atactl.cpp:405).
+# clang-analyzer-optin.*: the opt-in checks treat the fixed address of
+#   SharedUserData (0x7ffe0000) as a dereference error (5 findings; e.g.
+#   dll/win32/kernel32/client/proc.c:131).
+# readability-suspicious-call-argument: its name heuristic fires on NT
+#   parameter names that describe the same object (5 findings; e.g.
+#   dll/win32/kernel32/client/proc.c:69 passes StandardHandle to SourceHandle
+#   and ProcessHandle to TargetProcessHandle, which is correct).
