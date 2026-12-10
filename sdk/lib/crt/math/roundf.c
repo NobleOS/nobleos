@@ -9,7 +9,7 @@
 
 float roundf(float arg)
 {
-    if (arg < 0.0)
+    if (arg < 0.0f || (arg == 0.0f && _copysign(1.0, arg) < 0.0))
         return ceilf(arg - 0.5);
     else
         return floorf(arg + 0.5);

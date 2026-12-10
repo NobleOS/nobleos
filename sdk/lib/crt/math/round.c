@@ -9,7 +9,7 @@
 
 double round(double arg)
 {
-    if (arg < 0.0)
+    if (arg < 0.0 || (arg == 0.0 && _copysign(1.0, arg) < 0.0))
         return ceil(arg - 0.5);
     else
         return floor(arg + 0.5);
