@@ -112,6 +112,28 @@ jobs:
                        -DCMAKE_C_COMPILER_LAUNCHER=ccache \
                        -DCMAKE_CXX_COMPILER_LAUNCHER=ccache'
 
+      - name: Report host tools
+        run: |
+          set -euo pipefail
+          dir=out/build/amd64-clang-cl/host-tools
+          key=$(cat "${dir}/host-tools-key.txt" 2>/dev/null || echo unknown)
+          mode=$(cat "${dir}/host-tools-mode.txt" 2>/dev/null || echo unknown)
+          echo "Host tools: \`${key}\` (${mode})" >> "${GITHUB_STEP_SUMMARY}"
+
+      # The configure downloads a package when the key matches one.  This
+      # builds the tools from source in a separate directory and fails if the
+      # input list misses a file the build read, since that file could change
+      # the tools without changing the key.
+      - name: Check the host-tools input list
+        if: matrix.config == 'Debug'
+        run: |
+          set -euo pipefail
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e NOBLEOS_JOBS="$(nproc)" \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            python3 tools/check-host-tools-inputs.py
+
       - name: Build bootcd
         run: |
           set -euo pipefail

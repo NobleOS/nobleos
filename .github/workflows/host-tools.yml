@@ -1,0 +1,270 @@
+# PROJECT:     NobleOS Build System
+# LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+# PURPOSE:     Build and publish prebuilt host-tool packages
+# COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
+#
+# The host tools are identified by a key: the SHA-256 of their inputs, host
+# platform and compiler identity (sdk/cmake/host-tools-inputs.cmake).  On a
+# push to main this workflow computes the key and, if the release has no
+# package for it, builds the tools on Linux and Windows and uploads the
+# package and its .sha256 file to the "host-tools" release.  Keys that no
+# longer exist in the tree are pruned so the release keeps the newest 20 per
+# platform.  Every other build downloads the package; a tree that touches the
+# tools computes a new key, finds no package and builds from source.
+#
+# The jobs need contents: write to create the release and upload assets; no
+# other workflow has those permissions.
+
+name: Host tools
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: host-tools-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TOOLCHAIN_IMAGE: ghcr.io/nobleos/toolchain:latest
+  RELEASE_TAG: host-tools
+
+jobs:
+  linux:
+    name: Linux host tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compute the key
+        id: key
+        run: |
+          set -euo pipefail
+          key=$(cmake -DNOBLEOS_ROOT="${GITHUB_WORKSPACE}" \
+                      -P sdk/cmake/host-tools-key.cmake)
+          echo "key=${key}" >> "${GITHUB_OUTPUT}"
+          echo "Host tools key: \`${key}\`" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Check whether the package exists
+        id: package
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          name="nobleos-host-tools-linux-amd64-${{ steps.key.outputs.key }}.tar.zst"
+          sha="${name}.sha256"
+          assets=$(gh release view "${RELEASE_TAG}" \
+                     --repo "${GITHUB_REPOSITORY}" \
+                     --json assets --jq '.assets[].name' 2>/dev/null || true)
+          if grep -qxF "${name}" <<< "${assets}" && grep -qxF "${sha}" <<< "${assets}"; then
+            echo "exists=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "exists=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Pull the toolchain image
+        if: steps.package.outputs.exists == 'false'
+        run: docker pull "${TOOLCHAIN_IMAGE}"
+
+      - name: Build the host tools
+        if: steps.package.outputs.exists == 'false'
+        run: |
+          set -euo pipefail
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            bash -c 'set -euo pipefail
+                     cmake --preset amd64-clang-cl -DNOBLEOS_HOST_TOOLS=source
+                     cmake --build --preset amd64-clang-cl-debug \
+                       --target host-tools -j "$(nproc)"'
+
+      - name: Package and publish
+        if: steps.package.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          key="${{ steps.key.outputs.key }}"
+          name="nobleos-host-tools-linux-amd64-${key}.tar.zst"
+          # Package in the toolchain container: it has zstd, and only the
+          # executables at the top of the build directory are tools; the rest
+          # is the nested CMake build tree.
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            bash -c 'set -euo pipefail
+                     cd out/build/amd64-clang-cl/host-tools/bin
+                     files=$(find . -maxdepth 1 -type f -executable \
+                               ! -name ".*" -printf "%P\n" | sort)
+                     test -n "${files}"
+                     tar --zstd -cf /src/out/host-tools-package.tar.zst ${files}'
+          mv out/host-tools-package.tar.zst "${RUNNER_TEMP}/${name}"
+          cd "${RUNNER_TEMP}"
+          sha256sum "${name}" > "${name}.sha256"
+
+          if ! gh release view "${RELEASE_TAG}" \
+                 --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release create "${RELEASE_TAG}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "Host tools" \
+              --notes "Prebuilt host tools, keyed by the hash of their inputs. Published by the host-tools workflow." \
+              || gh release view "${RELEASE_TAG}" \
+                   --repo "${GITHUB_REPOSITORY}" >/dev/null
+          fi
+          gh release upload "${RELEASE_TAG}" "${name}" "${name}.sha256" \
+            --repo "${GITHUB_REPOSITORY}" --clobber
+
+          python3 "${GITHUB_WORKSPACE}/tools/prune-host-tools-assets.py" \
+            --release "${RELEASE_TAG}" --platform linux-amd64
+
+  windows:
+    name: Windows host tools
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out the tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Ninja and WinFlexBison
+        run: |
+          choco install ninja winflexbison3 --no-progress -y
+          # CMake's FindBISON and FindFLEX look for bison and flex; the
+          # chocolatey package installs win_bison and win_flex.
+          $tools = Join-Path $env:RUNNER_TEMP "host-tools-bin"
+          New-Item -ItemType Directory -Force $tools | Out-Null
+          Copy-Item (Get-Command win_bison).Source (Join-Path $tools "bison.exe")
+          Copy-Item (Get-Command win_flex).Source (Join-Path $tools "flex.exe")
+          $tools | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Install the pinned LLVM
+        run: |
+          $version = (Select-String -Path tools/toolchain/fetch-llvm.sh `
+                        -Pattern 'LLVM_VERSION="([^"]+)"').Matches[0].Groups[1].Value
+          $name = "clang+llvm-$version-x86_64-pc-windows-msvc"
+          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/$name.tar.xz"
+          # SHA-256 of the llvmorg-23.1.7 Windows x86_64 archive, taken from
+          # the release asset's published digest.
+          $sha256 = "3e54d03209f260e806a303304766ce1c8451b931f846fbfb94938416c632eac0"
+          $cache = Join-Path $env:LOCALAPPDATA "nobleos\llvm"
+          New-Item -ItemType Directory -Force $cache | Out-Null
+          $archive = Join-Path $env:RUNNER_TEMP "$name.tar.xz"
+          curl.exe -fL --retry 3 -o "$archive" "$url"
+          if ($LASTEXITCODE -ne 0) { throw "downloading $url failed" }
+          $actual = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
+          if ($actual -ne $sha256) { throw "SHA-256 mismatch for $name" }
+          tar -xJf "$archive" -C "$cache"
+          if ($LASTEXITCODE -ne 0) { throw "unpacking $name failed" }
+          "NOBLEOS_LLVM_CACHE=$cache" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "NOBLEOS_LLVM_ROOT=$cache\$name" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Join-Path $cache "$name\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Locate the Visual Studio environment
+        run: |
+          # clang-cl links with the Windows SDK and MSVC libraries, whose
+          # locations vcvarsall puts in LIB and INCLUDE.
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vcvars = & $vswhere -latest -products * `
+            -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+            -find "VC\Auxiliary\Build\vcvarsall.bat"
+          if (-not $vcvars) { throw "vcvarsall.bat not found" }
+          $vars = @{}
+          cmd /c "`"$vcvars`" x64 >nul && set" | ForEach-Object {
+            if ($_ -match '^([^=]+)=(.*)$') {
+              $vars[$matches[1]] = $matches[2]
+            }
+          }
+          # vcvarsall's PATH does not include the pinned LLVM or the
+          # WinFlexBison copies, and a later PATH in GITHUB_ENV replaces the
+          # one GITHUB_PATH added above, so keep this step's PATH as well.
+          $vars['Path'] = "$env:PATH;" + $vars['Path']
+          $vars.GetEnumerator() | ForEach-Object {
+            "$($_.Key)=$($_.Value)" |
+              Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+
+      - name: Compute the key
+        id: key
+        run: |
+          $keyFile = Join-Path $env:RUNNER_TEMP "host-tools-key.txt"
+          cmake -DNOBLEOS_ROOT="$env:GITHUB_WORKSPACE" `
+                -DNOBLEOS_HOST_TOOLS_KEY_FILE="$keyFile" `
+                -P sdk/cmake/host-tools-key.cmake
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $key = (Get-Content $keyFile -Raw).Trim()
+          "key=$key" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "Host tools key: ``$key``" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+      - name: Check whether the package exists
+        id: package
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $name = "nobleos-host-tools-win-amd64-${{ steps.key.outputs.key }}.zip"
+          $assets = gh release view "${env:RELEASE_TAG}" `
+                      --repo "$env:GITHUB_REPOSITORY" `
+                      --json assets --jq '.assets[].name' 2>$null
+          if ($LASTEXITCODE -eq 0 -and $assets -contains $name) {
+            "exists=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          } else {
+            "exists=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          }
+
+      - name: Build the host tools
+        if: steps.package.outputs.exists == 'false'
+        run: |
+          cmake --preset amd64-clang-cl -DNOBLEOS_HOST_TOOLS=source
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build --preset amd64-clang-cl-debug --target host-tools `
+            -j $env:NUMBER_OF_PROCESSORS
+
+      - name: Package and publish
+        if: steps.package.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $key = "${{ steps.key.outputs.key }}"
+          $name = "nobleos-host-tools-win-amd64-$key.zip"
+          $bin = "out/build/amd64-clang-cl/host-tools/bin"
+          $files = Get-ChildItem -Path $bin -File |
+            Where-Object { $_.Extension -eq ".exe" } | Sort-Object Name
+          if (-not $files) { throw "no host tools were built" }
+          $package = Join-Path $env:RUNNER_TEMP $name
+          Compress-Archive -Path $files.FullName -DestinationPath $package -Force
+          $hash = (Get-FileHash $package -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name" | Out-File -FilePath "${package}.sha256" -Encoding ascii
+
+          gh release view "${env:RELEASE_TAG}" `
+            --repo "$env:GITHUB_REPOSITORY" *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create "${env:RELEASE_TAG}" `
+              --repo "$env:GITHUB_REPOSITORY" `
+              --title "Host tools" `
+              --notes "Prebuilt host tools, keyed by the hash of their inputs. Published by the host-tools workflow."
+            if ($LASTEXITCODE -ne 0) {
+              # The other platform's job may have created it in the meantime.
+              gh release view "${env:RELEASE_TAG}" `
+                --repo "$env:GITHUB_REPOSITORY" *> $null
+              if ($LASTEXITCODE -ne 0) { exit 1 }
+            }
+          }
+          gh release upload "${env:RELEASE_TAG}" $package "${package}.sha256" `
+            --repo "$env:GITHUB_REPOSITORY" --clobber
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          python "$env:GITHUB_WORKSPACE/tools/prune-host-tools-assets.py" `
+            --release "${env:RELEASE_TAG}" --platform win-amd64

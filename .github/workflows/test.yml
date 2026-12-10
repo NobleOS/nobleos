@@ -101,6 +101,14 @@ jobs:
                        -DCMAKE_C_COMPILER_LAUNCHER=ccache \
                        -DCMAKE_CXX_COMPILER_LAUNCHER=ccache'
 
+      - name: Report host tools
+        run: |
+          set -euo pipefail
+          dir=out/build/amd64-clang-cl/host-tools
+          key=$(cat "${dir}/host-tools-key.txt" 2>/dev/null || echo unknown)
+          mode=$(cat "${dir}/host-tools-mode.txt" 2>/dev/null || echo unknown)
+          echo "Host tools: \`${key}\` (${mode})" >> "${GITHUB_STEP_SUMMARY}"
+
       - name: Build the regression-test CD
         run: |
           set -euo pipefail
