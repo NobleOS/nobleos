@@ -96,11 +96,7 @@ WinLdrPortInitialize(
     else
     {
         /* Pick correct port for address */
-#if defined(SARCH_PC98)
-        static const ULONG TestPorts[] = {1, 2};
-#else
         static const ULONG TestPorts[] = {2, 1};
-#endif
         PortAddress = UlongToPtr(BaseArray[TestPorts[0]]);
         if (CpDoesPortExist(PortAddress))
         {

@@ -228,8 +228,6 @@ acpi_up = "ACPI PC Uniprocessor"
 acpi_mp = "ACPI PC Multiprocessor"
 apic_up = "Standard APIC PC Uniprocessor"
 aacpi_up = "ACPI APIC PC Uniprocessor"
-xbox = "Original Xbox (x86 based)"
-pc98_up = "NEC PC-98 Uniprocessor"
 
 [Computer.NTamd64]
 x64_up = "Standard x64 Uniprocessor"
@@ -243,8 +241,6 @@ acpi_up = "ACPI UP"
 acpi_mp = "ACPI MP"
 apic_up = "APIC UP"
 aacpi_up = "AAPIC UP"
-xbox = "Xbox"
-pc98_up = "NEC PC-98 UP"
 
 [Map.Computer.NTamd64]
 x64_up = "X64 UP"
@@ -273,14 +269,6 @@ halapic.dll  = 1,,,,,,,2,,,hal.dll,1,2
 [Files.aacpi_up]
 ntoskrnl.exe = 1,,,,,,,2,,,,1,2
 halaacpi.dll  = 1,,,,,,,2,,,hal.dll,1,2
-
-[Files.xbox]
-ntoskrnl.exe = 1,,,,,,,2,,,,1,2
-halxbox.dll  = 1,,,,,,,2,,,hal.dll,1,2
-
-[Files.pc98_up]
-ntoskrnl.exe = 1,,,,,,,2,,,,1,2
-halpc98.dll  = 1,,,,,,,2,,,hal.dll,1,2
 
 [Files.x64_up]
 ntoskrnl.exe = 1,,,,,,,2,,,,1,2
@@ -322,7 +310,6 @@ vbe_1600x1200x32 = "VESA Display (1600x1200x32)",,vga,1600,1200,32
 ;<id> = <pnp id string>
 vga = "VGA Display"
 vbe = "VBE Display"
-xbox = "NV2A Framebuffer"
 
 [Keyboard]
 Default = "XT-, AT- or extended keyboard (83-105 keys)"

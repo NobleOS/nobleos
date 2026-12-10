@@ -62,7 +62,7 @@ CmdLineParse(
     {
         Setting += sizeof("video=") - sizeof(ANSI_NULL);
     }
-#if (defined(_M_IX86) || defined(_M_AMD64)) && !defined(SARCH_XBOX) && !defined(SARCH_PC98)
+#if defined(_M_IX86) || defined(_M_AMD64)
     else
     {
         Setting = strstr(CmdLine, "vga=");

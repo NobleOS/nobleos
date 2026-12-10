@@ -178,7 +178,7 @@ MenuNTOptions(
         if (AdvBootOptions[i].Id == ActionBootAcpiApic ||
             AdvBootOptions[i].Id == ActionBootAcpiSmp)
         {
-#if defined(SARCH_XBOX) || defined(SARCH_PC98) || defined(UEFIBOOT)
+#if defined(UEFIBOOT)
             continue;
 #endif
         }
