@@ -1,523 +1,376 @@
 {
-  "_comment": "Per-module wall time (seconds) from the JUnit report of a full Debug/bios regression run, and the test binaries each module owns on the installed disk. qemu-regtest.py balances shards by seconds; the file list lets 'run' work without --test-files.",
-  "generated_from": "NobleOS/nobleos workflow run 48493915834, job Regression tests (Debug, bios), junit.xml",
+  "_comment": "Per-module wall time (seconds) from the merged JUnit report of a regression run, plus a fixed cost for each guest crash, and the test binaries each module owns on the installed disk. qemu-regtest.py balances shards by seconds; the file list lets 'run' work without --test-files. Regenerate with update-module-durations.py.",
+  "generated_from": "NobleOS/nobleos workflow run 48628511153 (core profile), job Regression tests (Debug, bios), junit.xml",
   "files_from": "the test-files.txt written by qemu-regtest.py install for this tree (198 binaries, 164 modules)",
   "modules": {
     "acpi": {
-      "seconds": 0.12,
+      "seconds": 0.11,
       "files": [
         "acpi_apitest.exe"
       ]
     },
     "activeds": {
-      "seconds": 0.13,
+      "seconds": 0.11,
       "files": [
         "activeds_winetest.exe"
       ]
     },
     "advapi32": {
-      "seconds": 89.4,
+      "seconds": 97.3,
       "files": [
         "advapi32_apitest.exe",
         "advapi32_winetest.exe"
       ]
     },
-    "advpack": {
-      "seconds": 2.24,
-      "files": [
-        "advpack_apitest.exe",
-        "advpack_winetest.exe"
-      ]
-    },
     "afd": {
-      "seconds": 0.2,
+      "seconds": 0.34,
       "files": [
         "afd_apitest.exe"
       ]
     },
     "apisets": {
-      "seconds": 0.13,
+      "seconds": 0.19,
       "files": [
         "apisets_apitest.exe"
       ]
     },
     "apphelp": {
-      "seconds": 2.77,
+      "seconds": 4.15,
       "files": [
         "apphelp_apitest.exe"
       ]
     },
     "appshim": {
-      "seconds": 1.43,
+      "seconds": 1.15,
       "files": [
         "appshim_apitest.exe"
       ]
     },
     "atl": {
-      "seconds": 5.55,
+      "seconds": 5.19,
       "files": [
         "atl_apitest.exe",
         "atl_winetest.exe"
       ]
     },
     "atl100": {
-      "seconds": 9.66,
+      "seconds": 0.2,
       "files": [
         "atl100_winetest.exe"
       ]
     },
     "atl80": {
-      "seconds": 0.23,
+      "seconds": 0.2,
       "files": [
         "atl80_winetest.exe"
       ]
     },
-    "avifil32": {
-      "seconds": 0.38,
-      "files": [
-        "avifil32_winetest.exe"
-      ]
-    },
     "bcrypt": {
-      "seconds": 29.05,
+      "seconds": 43.83,
       "files": [
         "bcrypt_winetest.exe"
       ]
     },
-    "browseui": {
-      "seconds": 28.07,
-      "files": [
-        "browseui_apitest.exe",
-        "browseui_winetest.exe"
-      ]
-    },
     "cabinet": {
-      "seconds": 0.46,
+      "seconds": 0.43,
       "files": [
         "cabinet_winetest.exe"
       ]
     },
     "cmd": {
-      "seconds": 74.85,
+      "seconds": 102.53,
       "files": [
         "cmd_apitest.exe",
         "cmd_winetest.exe"
       ]
     },
     "com": {
-      "seconds": 6.63,
+      "seconds": 5.01,
       "files": [
         "com_apitest.exe"
       ]
     },
     "combase": {
-      "seconds": 1.37,
+      "seconds": 2.2,
       "files": [
         "combase_winetest.exe"
       ]
     },
     "comcat": {
-      "seconds": 0.76,
+      "seconds": 0.69,
       "files": [
         "comcat_winetest.exe"
       ]
     },
     "comctl32": {
-      "seconds": 97.34,
+      "seconds": 109.54,
       "files": [
         "comctl32_apitest.exe",
         "comctl32_winetest.exe"
       ]
     },
     "comdlg32": {
-      "seconds": 87.85,
+      "seconds": 51.7,
       "files": [
         "comdlg32_winetest.exe"
       ]
     },
     "compiler": {
-      "seconds": 0.31,
+      "seconds": 0.52,
       "files": [
         "compiler_apitest.exe"
       ]
     },
     "credui": {
-      "seconds": 0.19,
+      "seconds": 0.13,
       "files": [
         "credui_winetest.exe"
       ]
     },
     "crypt32": {
-      "seconds": 20.42,
+      "seconds": 33.32,
       "files": [
         "crypt32_apitest.exe",
         "crypt32_winetest.exe"
       ]
     },
     "cryptnet": {
-      "seconds": 0.64,
+      "seconds": 0.78,
       "files": [
         "cryptnet_winetest.exe"
       ]
     },
-    "cryptui": {
-      "seconds": 0.3,
-      "files": [
-        "cryptui_winetest.exe"
-      ]
-    },
-    "d3dcompiler_43": {
-      "seconds": 2.86,
-      "files": [
-        "d3dcompiler_43_winetest.exe"
-      ]
-    },
     "dbghelp": {
-      "seconds": 0.77,
+      "seconds": 0.58,
       "files": [
         "dbghelp_apitest.exe",
         "dbghelp_winetest.exe"
       ]
     },
     "dciman32": {
-      "seconds": 0.06,
+      "seconds": 0.05,
       "files": [
         "dciman32_apitest.exe"
       ]
     },
     "delayimp_globalhook": {
-      "seconds": 0.14,
+      "seconds": 0.27,
       "files": [
         "delayimp_globalhook_apitest.exe"
       ]
     },
     "delayimp_nohook": {
-      "seconds": 0.16,
+      "seconds": 0.17,
       "files": [
         "delayimp_nohook_apitest.exe"
       ]
     },
     "delayimp_runtimehook": {
-      "seconds": 0.13,
+      "seconds": 0.14,
       "files": [
         "delayimp_runtimehook_apitest.exe"
       ]
     },
-    "devenum": {
-      "seconds": 1.76,
-      "files": [
-        "devenum_winetest.exe"
-      ]
-    },
-    "dinput": {
-      "seconds": 1.92,
-      "files": [
-        "dinput_winetest.exe"
-      ]
-    },
-    "dinput8": {
-      "seconds": 2.04,
-      "files": [
-        "dinput8_winetest.exe"
-      ]
-    },
     "dnsapi": {
-      "seconds": 0.58,
+      "seconds": 0.84,
       "files": [
         "dnsapi_apitest.exe",
         "dnsapi_winetest.exe"
       ]
     },
-    "dplayx": {
-      "seconds": 42.78,
-      "files": [
-        "dplayx_winetest.exe"
-      ]
-    },
-    "dsound": {
-      "seconds": 1.18,
-      "files": [
-        "dsound_winetest.exe"
-      ]
-    },
-    "dxdiagn": {
-      "seconds": 10.49,
-      "files": [
-        "dxdiagn_winetest.exe"
-      ]
-    },
     "faultrep": {
-      "seconds": 0.17,
+      "seconds": 0.13,
       "files": [
         "faultrep_winetest.exe"
       ]
     },
-    "fontext": {
-      "seconds": 0.46,
-      "files": [
-        "fontext_apitest.exe"
-      ]
-    },
     "fusion": {
-      "seconds": 1.05,
+      "seconds": 0.34,
       "files": [
         "fusion_winetest.exe"
       ]
     },
     "gdi32": {
-      "seconds": 173.61,
+      "seconds": 379.93,
       "files": [
         "gdi32_apitest.exe",
         "gdi32_winetest.exe"
       ]
     },
     "gdiplus": {
-      "seconds": 42.94,
+      "seconds": 38.68,
       "files": [
         "gdiplus_winetest.exe"
       ]
     },
     "hid": {
-      "seconds": 0.14,
+      "seconds": 0.23,
       "files": [
         "hid_winetest.exe"
       ]
     },
-    "hlink": {
-      "seconds": 0.77,
-      "files": [
-        "hlink_winetest.exe"
-      ]
-    },
     "hnetcfg": {
-      "seconds": 0.2,
+      "seconds": 0.19,
       "files": [
         "hnetcfg_winetest.exe"
       ]
     },
     "imagehlp": {
-      "seconds": 0.36,
+      "seconds": 0.3,
       "files": [
         "imagehlp_winetest.exe"
       ]
     },
     "imm32": {
-      "seconds": 4.21,
+      "seconds": 4.63,
       "files": [
         "imm32_apitest.exe",
         "imm32_winetest.exe"
       ]
     },
-    "inetcomm": {
-      "seconds": 0.72,
-      "files": [
-        "inetcomm_winetest.exe"
-      ]
-    },
     "inetmib1": {
-      "seconds": 0.17,
+      "seconds": 0.14,
       "files": [
         "inetmib1_winetest.exe"
       ]
     },
     "interop": {
-      "seconds": 0.42,
+      "seconds": 0.34,
       "files": [
         "interop_unittest.exe"
       ]
     },
     "iphlpapi": {
-      "seconds": 1.63,
+      "seconds": 2.2,
       "files": [
         "iphlpapi_apitest.exe",
         "iphlpapi_winetest.exe"
       ]
     },
-    "itss": {
-      "seconds": 0.56,
-      "files": [
-        "itss_winetest.exe"
-      ]
-    },
     "jscript": {
-      "seconds": 1.28,
+      "seconds": 1.75,
       "files": [
         "jscript_winetest.exe"
       ]
     },
     "jsproxy": {
-      "seconds": 0.36,
+      "seconds": 0.47,
       "files": [
         "jsproxy_winetest.exe"
       ]
     },
     "kernel32": {
-      "seconds": 400.99,
+      "seconds": 464.18,
       "files": [
         "kernel32_apitest.exe",
         "kernel32_winetest.exe"
       ]
     },
     "kmtest": {
-      "seconds": 79.13,
+      "seconds": 192.22,
       "files": [
         "kmtest.exe"
       ]
     },
     "loadconfig": {
-      "seconds": 0.06,
+      "seconds": 0.11,
       "files": [
         "loadconfig_apitest.exe"
       ]
     },
-    "localspl": {
-      "seconds": 0.47,
-      "files": [
-        "localspl_apitest.exe",
-        "localspl_winetest.exe"
-      ]
-    },
-    "localui": {
-      "seconds": 0.19,
-      "files": [
-        "localui_winetest.exe"
-      ]
-    },
     "lz32": {
-      "seconds": 0.14,
+      "seconds": 0.22,
       "files": [
         "lz32_winetest.exe"
       ]
     },
-    "mapi32": {
-      "seconds": 0.86,
-      "files": [
-        "mapi32_winetest.exe"
-      ]
-    },
     "mlang": {
-      "seconds": 4.58,
+      "seconds": 4.3,
       "files": [
         "mlang_winetest.exe"
       ]
     },
-    "mmdevapi": {
-      "seconds": 0.59,
-      "files": [
-        "mmdevapi_winetest.exe"
-      ]
-    },
     "mountmgr": {
-      "seconds": 0.13,
+      "seconds": 0.46,
       "files": [
         "mountmgr_apitest.exe"
       ]
     },
     "mpr": {
-      "seconds": 0.28,
+      "seconds": 0.45,
       "files": [
         "mpr_winetest.exe"
       ]
     },
-    "msacm32": {
-      "seconds": 0.13,
-      "files": [
-        "msacm32_winetest.exe"
-      ]
-    },
     "mscms": {
-      "seconds": 0.14,
+      "seconds": 0.22,
       "files": [
         "mscms_winetest.exe"
       ]
     },
-    "mscoree": {
-      "seconds": 0.87,
-      "files": [
-        "mscoree_winetest.exe"
-      ]
-    },
     "msctf": {
-      "seconds": 4.47,
+      "seconds": 4.16,
       "files": [
         "msctf_winetest.exe"
       ]
     },
     "msgina": {
-      "seconds": 0.39,
+      "seconds": 1.44,
       "files": [
         "msgina_apitest.exe"
       ]
     },
-    "mshtml": {
-      "seconds": 3.22,
-      "files": [
-        "mshtml_winetest.exe"
-      ]
-    },
     "msi": {
-      "seconds": 40.68,
+      "seconds": 33.93,
       "files": [
         "msi_winetest.exe"
       ]
     },
     "msptcha": {
-      "seconds": 0.41,
+      "seconds": 0.53,
       "files": [
         "msptcha_apitest.exe"
       ]
     },
-    "msrle32": {
-      "seconds": 0.23,
-      "files": [
-        "msrle32_winetest.exe"
-      ]
-    },
     "mstask": {
-      "seconds": 0.49,
+      "seconds": 0.59,
       "files": [
         "mstask_winetest.exe"
       ]
     },
     "msvcrt": {
-      "seconds": 12.8,
+      "seconds": 13.03,
       "files": [
         "msvcrt_apitest.exe",
         "msvcrt_winetest.exe"
       ]
     },
     "msvcrtd": {
-      "seconds": 0.09,
+      "seconds": 0.13,
       "files": [
         "msvcrtd_winetest.exe"
       ]
     },
-    "msvfw32": {
-      "seconds": 2.25,
-      "files": [
-        "msvfw32_winetest.exe"
-      ]
-    },
     "msxml3": {
-      "seconds": 6.82,
+      "seconds": 6.52,
       "files": [
         "msxml3_winetest.exe"
       ]
     },
     "msxml4": {
-      "seconds": 0.64,
+      "seconds": 0.59,
       "files": [
         "msxml4_winetest.exe"
       ]
     },
     "msxml6": {
-      "seconds": 1.18,
+      "seconds": 2.08,
       "files": [
         "msxml6_winetest.exe"
       ]
     },
     "netapi32": {
-      "seconds": 0.83,
+      "seconds": 1.24,
       "files": [
         "netapi32_apitest.exe",
         "netapi32_winetest.exe"
@@ -529,168 +382,131 @@
         "netcfgx_winetest.exe"
       ]
     },
-    "netshell": {
-      "seconds": 0.67,
-      "files": [
-        "netshell_apitest.exe"
-      ]
-    },
     "npfs": {
-      "seconds": 0.22,
+      "seconds": 0.95,
       "files": [
         "npfs_apitest.exe"
       ]
     },
     "ntdll": {
-      "seconds": 182.67,
+      "seconds": 361.53,
       "files": [
         "ntdll_apitest.exe",
         "ntdll_winetest.exe"
       ]
     },
     "ntdsapi": {
-      "seconds": 0.11,
+      "seconds": 0.14,
       "files": [
         "ntdsapi_winetest.exe"
       ]
     },
     "odbccp32": {
-      "seconds": 0.27,
+      "seconds": 0.23,
       "files": [
         "odbccp32_winetest.exe"
       ]
     },
     "ole32": {
-      "seconds": 36.28,
+      "seconds": 48.96,
       "files": [
         "ole32_apitest.exe",
         "ole32_winetest.exe"
       ]
     },
     "oleacc": {
-      "seconds": 2.23,
+      "seconds": 1.47,
       "files": [
         "oleacc_winetest.exe"
       ]
     },
     "oleaut32": {
-      "seconds": 20.43,
+      "seconds": 18.53,
       "files": [
         "oleaut32_winetest.exe"
       ]
     },
-    "oledlg": {
-      "seconds": 0.2,
-      "files": [
-        "oledlg_winetest.exe"
-      ]
-    },
-    "opengl32": {
-      "seconds": 3.04,
-      "files": [
-        "opengl32_apitest.exe",
-        "opengl32_winetest.exe"
-      ]
-    },
     "partmgr": {
-      "seconds": 0.09,
+      "seconds": 0.06,
       "files": [
         "partmgr_apitest.exe"
       ]
     },
     "pathcch_static": {
-      "seconds": 0.09,
+      "seconds": 0.06,
       "files": [
         "pathcch_static_unittest.exe"
       ]
     },
     "pdh": {
-      "seconds": 3.2,
+      "seconds": 3.17,
       "files": [
         "pdh_winetest.exe"
       ]
     },
     "pefile": {
-      "seconds": 0.08,
+      "seconds": 0.14,
       "files": [
         "pefile_apitest.exe"
       ]
     },
     "powrprof": {
-      "seconds": 0.26,
+      "seconds": 0.2,
       "files": [
         "powrprof_apitest.exe"
       ]
     },
     "propsys": {
-      "seconds": 0.23,
+      "seconds": 0.25,
       "files": [
         "propsys_winetest.exe"
       ]
     },
     "psapi": {
-      "seconds": 0.31,
+      "seconds": 0.73,
       "files": [
         "psapi_apitest.exe",
         "psapi_winetest.exe"
       ]
     },
-    "qedit": {
-      "seconds": 3.53,
-      "files": [
-        "qedit_winetest.exe"
-      ]
-    },
     "qmgr": {
-      "seconds": 9.67,
+      "seconds": 14.69,
       "files": [
         "qmgr_winetest.exe"
       ]
     },
     "rasapi32": {
-      "seconds": 0.09,
+      "seconds": 0.16,
       "files": [
         "rasapi32_winetest.exe"
       ]
     },
     "reg": {
-      "seconds": 71.47,
+      "seconds": 74.09,
       "files": [
         "reg_winetest.exe"
       ]
     },
     "regedit": {
-      "seconds": 82.89,
+      "seconds": 88.26,
       "files": [
         "regedit_winetest.exe"
       ]
     },
-    "riched20": {
-      "seconds": 116.85,
-      "files": [
-        "riched20_winetest.exe"
-      ]
-    },
-    "riched32": {
-      "seconds": 4.73,
-      "files": [
-        "riched32_winetest.exe"
-      ]
-    },
     "rpcrt4": {
-      "seconds": 11.75,
+      "seconds": 10.07,
       "files": [
         "rpcrt4_winetest.exe"
       ]
     },
     "rsaenh": {
-      "seconds": 26.92,
+      "seconds": 19.25,
       "files": [
         "rsaenh_winetest.exe"
       ]
     },
     "rtl": {
-      "seconds": 0.24,
+      "seconds": 0.17,
       "files": [
         "rtl_unittest.exe"
       ]
@@ -702,323 +518,248 @@
       ]
     },
     "scrrun": {
-      "seconds": 0.99,
+      "seconds": 0.92,
       "files": [
         "scrrun_winetest.exe"
       ]
     },
     "secur32": {
-      "seconds": 1.85,
+      "seconds": 1.78,
       "files": [
         "secur32_winetest.exe"
       ]
     },
-    "serialui": {
-      "seconds": 0.09,
-      "files": [
-        "serialui_winetest.exe"
-      ]
-    },
     "services": {
-      "seconds": 1.66,
+      "seconds": 1.56,
       "files": [
         "services_winetest.exe"
       ]
     },
     "setupapi": {
-      "seconds": 6.5,
+      "seconds": 6.02,
       "files": [
         "setupapi_apitest.exe",
         "setupapi_winetest.exe"
       ]
     },
     "setuplib": {
-      "seconds": 0.06,
+      "seconds": 0.05,
       "files": [
         "setuplib_unittest.exe"
       ]
     },
     "sfc": {
-      "seconds": 0.17,
+      "seconds": 0.12,
       "files": [
         "sfc_apitest.exe"
       ]
     },
     "shcore": {
-      "seconds": 0.5,
+      "seconds": 0.7,
       "files": [
         "shcore_winetest.exe"
       ]
     },
-    "shdocvw": {
-      "seconds": 1.14,
-      "files": [
-        "shdocvw_apitest.exe",
-        "shdocvw_winetest.exe"
-      ]
-    },
     "shell32": {
-      "seconds": 307.95,
+      "seconds": 355.11,
       "files": [
         "shell32_apitest.exe",
         "shell32_winetest.exe"
       ]
     },
     "shlwapi": {
-      "seconds": 17.32,
+      "seconds": 13.16,
       "files": [
         "shlwapi_apitest.exe",
         "shlwapi_winetest.exe"
       ]
     },
     "snmpapi": {
-      "seconds": 0.09,
+      "seconds": 0.13,
       "files": [
         "snmpapi_winetest.exe"
       ]
     },
-    "spoolss": {
-      "seconds": 0.83,
-      "files": [
-        "spoolss_apitest.exe",
-        "spoolss_winetest.exe"
-      ]
-    },
-    "sti": {
-      "seconds": 0.16,
-      "files": [
-        "sti_winetest.exe"
-      ]
-    },
     "sxs": {
-      "seconds": 0.54,
+      "seconds": 0.78,
       "files": [
         "sxs_winetest.exe"
       ]
     },
     "tcpip": {
-      "seconds": 0.14,
+      "seconds": 0.11,
       "files": [
         "tcpip_drvtest.exe"
       ]
     },
-    "twain_32": {
-      "seconds": 0.16,
-      "files": [
-        "twain_32_winetest.exe"
-      ]
-    },
     "ucrtbase": {
-      "seconds": 8.28,
+      "seconds": 15.57,
       "files": [
         "ucrtbase_apitest.exe",
         "ucrtbase_winetest.exe"
       ]
     },
     "umkm": {
-      "seconds": 0.29,
+      "seconds": 0.33,
       "files": [
         "umkm_apitest.exe"
       ]
     },
-    "urlmon": {
-      "seconds": 24.65,
-      "files": [
-        "urlmon_winetest.exe"
-      ]
-    },
     "user32": {
-      "seconds": 445.2,
+      "seconds": 450.25,
       "files": [
         "user32_apitest.exe",
         "user32_winetest.exe"
       ]
     },
     "user32_dynamic": {
-      "seconds": 0.48,
+      "seconds": 0.13,
       "files": [
         "user32_dynamic_apitest.exe"
       ]
     },
     "userenv": {
-      "seconds": 0.52,
+      "seconds": 0.47,
       "files": [
         "userenv_apitest.exe",
         "userenv_winetest.exe"
       ]
     },
     "usp10": {
-      "seconds": 16.08,
+      "seconds": 11.02,
       "files": [
         "usp10_winetest.exe"
       ]
     },
     "utildll": {
-      "seconds": 0.08,
+      "seconds": 0.09,
       "files": [
         "utildll_apitest.exe"
       ]
     },
-    "uxtheme": {
-      "seconds": 1.43,
-      "files": [
-        "uxtheme_apitest.exe",
-        "uxtheme_winetest.exe"
-      ]
-    },
     "vbscript": {
-      "seconds": 3.01,
+      "seconds": 2.75,
       "files": [
         "vbscript_winetest.exe"
       ]
     },
     "version": {
-      "seconds": 1.84,
+      "seconds": 1.67,
       "files": [
         "version_apitest.exe",
         "version_winetest.exe"
       ]
     },
     "wbemdisp": {
-      "seconds": 60.13,
+      "seconds": 126.03,
       "files": [
         "wbemdisp_winetest.exe"
       ]
     },
     "wbemprox": {
-      "seconds": 10.42,
+      "seconds": 2.36,
       "files": [
         "wbemprox_winetest.exe"
       ]
     },
     "win32u": {
-      "seconds": 10.72,
+      "seconds": 13.54,
       "files": [
         "win32u_apitest.exe"
       ]
     },
     "windowscodecs": {
-      "seconds": 8.79,
+      "seconds": 8.62,
       "files": [
         "windowscodecs_winetest.exe"
       ]
     },
-    "windowscodecsext": {
-      "seconds": 0.17,
-      "files": [
-        "windowscodecsext_winetest.exe"
-      ]
-    },
     "winhttp": {
-      "seconds": 31.81,
+      "seconds": 43.25,
       "files": [
         "winhttp_apitest.exe",
         "winhttp_winetest.exe"
       ]
     },
     "wininet": {
-      "seconds": 15.8,
+      "seconds": 20.24,
       "files": [
         "wininet_apitest.exe",
         "wininet_winetest.exe"
       ]
     },
     "winmm": {
-      "seconds": 63.09,
+      "seconds": 31.54,
       "files": [
         "winmm_winetest.exe"
       ]
     },
-    "winprint": {
-      "seconds": 0.16,
-      "files": [
-        "winprint_apitest.exe"
-      ]
-    },
     "winspool": {
-      "seconds": 1.51,
+      "seconds": 1.48,
       "files": [
         "winspool_apitest.exe"
       ]
     },
     "wintrust": {
-      "seconds": 2.74,
+      "seconds": 2.71,
       "files": [
         "wintrust_winetest.exe"
       ]
     },
     "wlanapi": {
-      "seconds": 0.17,
+      "seconds": 0.2,
       "files": [
         "wlanapi_apitest.exe"
       ]
     },
     "wldap32": {
-      "seconds": 0.09,
+      "seconds": 0.11,
       "files": [
         "wldap32_winetest.exe"
       ]
     },
     "wmiutils": {
-      "seconds": 0.16,
+      "seconds": 0.19,
       "files": [
         "wmiutils_winetest.exe"
       ]
     },
-    "wmvcore": {
-      "seconds": 0.16,
-      "files": [
-        "wmvcore_winetest.exe"
-      ]
-    },
     "ws2_32": {
-      "seconds": 8.32,
+      "seconds": 71.91,
       "files": [
         "ws2_32_apitest.exe",
         "ws2_32_winetest.exe"
       ]
     },
     "wscript": {
-      "seconds": 3.8,
+      "seconds": 3.52,
       "files": [
         "wscript_apitest.exe",
         "wscript_winetest.exe"
       ]
     },
     "wshom": {
-      "seconds": 4.08,
+      "seconds": 3.83,
       "files": [
         "wshom_winetest.exe"
       ]
     },
     "wtsapi32": {
-      "seconds": 0.13,
+      "seconds": 0.22,
       "files": [
         "wtsapi32_winetest.exe"
       ]
     },
     "xcopy": {
-      "seconds": 3.45,
+      "seconds": 2.72,
       "files": [
         "xcopy_winetest.exe"
       ]
     },
-    "xinput1_3": {
-      "seconds": 0.2,
-      "files": [
-        "xinput1_3_winetest.exe"
-      ]
-    },
     "xmllite": {
-      "seconds": 0.52,
+      "seconds": 0.56,
       "files": [
         "xmllite_winetest.exe"
-      ]
-    },
-    "zipfldr": {
-      "seconds": 0.69,
-      "files": [
-        "zipfldr_apitest.exe"
       ]
     }
   }
