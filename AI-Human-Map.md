@@ -8,8 +8,8 @@ Who wrote the code in this repository: ReactOS Contributors, Claude and IASoft E
 
 | | Lines | ReactOS Contributors | Claude | IASoft Engineers |
 | --- | --- | --- | --- | --- |
-| Whole repository | 5,101,948 | **99.8%** | **0.1%** | **0.0%** |
-| Commits | |  | 86 | 99 |
+| Whole repository | 5,101,944 | **99.8%** | **0.1%** | **0.0%** |
+| Commits | |  | 87 | 99 |
 
 Commits assisted by other models: Gemini 4 Hydrogen 43, DeepSeek Flash 19
 
@@ -26,7 +26,7 @@ Measured at the code in `HEAD`, from the fork point `9425bc51790`. 5,393,484 mor
 | User-mode DLLs | 1,183,087 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
 | Programs and services | 967,135 | 99.8% | 0.0% | 0.2% | ReactOS Contributors |
 | Tests | 328,040 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
-| SDK and build | 1,249,196 | 99.9% | 0.1% | 0.0% | ReactOS Contributors |
+| SDK and build | 1,249,192 | 99.9% | 0.1% | 0.0% | ReactOS Contributors |
 | Other | 75,778 | 91.7% | 8.3% | 0.0% | ReactOS Contributors |
 
 <!-- /measured -->
