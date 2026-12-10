@@ -1,6 +1,7 @@
 /*
  *  ReactOS kernel
  *  Copyright (C) 1998, 1999, 2000, 2001 ReactOS Team
+ *  Copyright (C) 2026 I-A-S
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -19,22 +20,10 @@
 
 #pragma once
 
-#ifdef _M_IX86
-#include <internal/i386/ke.h>
-#include <internal/x86x64/ke.h>
-#elif defined(_M_PPC)
-#include <internal/powerpc/ke.h>
-#elif defined(_M_MIPS)
-#include <internal/mips/ke.h>
-#elif defined(_M_ARM)
-#include <internal/arm/ke.h>
-#elif defined(_M_AMD64)
+#ifdef _M_AMD64
 #include <internal/amd64/ke.h>
-#include <internal/x86x64/ke.h>
-#elif defined(_M_ARM64)
-#include <internal/arm64/ke.h>
 #else
-#error "Unknown processor"
+#error "Unsupported Architecture"
 #endif
 
 /* EOF */
