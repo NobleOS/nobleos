@@ -523,3 +523,36 @@ shdocvw:shdocvw
 shell32:PathProcessCommand
 shell32:assoc
 shlwapi:assoc
+
+# Known failures in core runs only. Each test needs a component that only the
+# desktop profile ships, or hits a bug that only shows without one; a desktop
+# run still treats these entries as unlisted.
+# reason (core): needs a DLL that only the desktop profile ships (avifil32, msvfw32, mscoree, mshtml, or the WebBrowser control in shdocvw)
+appshim:ignorefreelib
+atl100:atl
+atl:atl_ax
+comctl32:animate
+fusion:asmcache
+fusion:asmenum
+fusion:asmname
+fusion:fusion
+# reason (core): needs the print spooler (spoolsv), which only the desktop profile ships
+wbemprox:query
+winspool:EnumPrintProcessorDatatypes
+winspool:EnumPrinters
+winspool:GetPrintProcessorDirectoryA
+winspool:GetPrintProcessorDirectoryW
+winspool:OpenPrinter
+# reason (core): needs Explorer (the shell window, the notification area, or explorer.exe as a known file)
+kmtest:IoFilesystem
+shell32:systray
+user32:WndProc
+# reason (core): needs the .htm and .html associations that mshtml registers
+shlwapi:AssocQueryKey
+# reason (core): needs the Symbol font, which only the desktop profile installs
+comdlg32:fontdlg
+# reason (core): needs an audio driver, which only the desktop profile ships
+winmm:capture
+# reason (core): win32k bugs that show only without a taskbar: SM_CYFULLSCREEN uses a fixed taskbar height instead of the work area (ntuser/metric.c), and minimizing a top-level window takes the unfinished "Min off screen" path (ntuser/winpos.c)
+user32:CloseWindow
+user32:GetSystemMetrics
