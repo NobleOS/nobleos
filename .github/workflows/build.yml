@@ -109,8 +109,8 @@ jobs:
                      cmake --preset amd64-clang-cl \
                        -DCMAKE_C_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
                        -DCMAKE_CXX_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
-                       -DCMAKE_C_COMPILER_LAUNCHER=ccache \
-                       -DCMAKE_CXX_COMPILER_LAUNCHER=ccache'
+                       -DCMAKE_C_COMPILER_LAUNCHER=/src/tools/container/ccache-launch.sh \
+                       -DCMAKE_CXX_COMPILER_LAUNCHER=/src/tools/container/ccache-launch.sh'
 
       - name: Build bootcd
         run: |
