@@ -44,6 +44,7 @@ set(NOBLEOS_DESKTOP_DIRS
     base/applications/network/wlanconf
     base/applications/regedt32
     base/applications/utilman
+    base/applications/winver
     base/applications/wusa
     base/shell/explorer
     base/shell/filebrowser
