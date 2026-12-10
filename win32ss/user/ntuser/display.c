@@ -870,6 +870,9 @@ UserChangeDisplaySettings(
             /* Set new size of the monitor */
             UserUpdateMonitorSize((HDEV)ppdev);
 
+            /* The work area was reset with the monitor size */
+            UserUpdateWorkAreaMetrics();
+
             /* Update the SERVERINFO */
             gpsi->dmLogPixels = ppdev->gdiinfo.ulLogPixelsY;
             gpsi->Planes      = ppdev->gdiinfo.cPlanes;

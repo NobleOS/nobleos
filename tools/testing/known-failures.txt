@@ -553,6 +553,5 @@ shlwapi:AssocQueryKey
 comdlg32:fontdlg
 # reason (core): needs an audio driver, which only the desktop profile ships
 winmm:capture
-# reason (core): win32k bugs that show only without a taskbar: SM_CYFULLSCREEN uses a fixed taskbar height instead of the work area (ntuser/metric.c), and minimizing a top-level window takes the unfinished "Min off screen" path (ntuser/winpos.c)
+# reason (core): win32k bug that shows only without a taskbar: minimizing a top-level window takes the unfinished "Min off screen" path (ntuser/winpos.c)
 user32:CloseWindow
-user32:GetSystemMetrics

@@ -81,6 +81,7 @@ NTSTATUS FASTCALL InitSessionImpl(VOID);
 /*************** METRIC.C ***************/
 
 BOOL NTAPI InitMetrics(VOID);
+VOID NTAPI UserUpdateWorkAreaMetrics(VOID);
 LONG NTAPI UserGetSystemMetrics(ULONG Index);
 BOOL FASTCALL UserIsDBCSEnabled(VOID);
 BOOL FASTCALL UserIsIMMEnabled(VOID);
