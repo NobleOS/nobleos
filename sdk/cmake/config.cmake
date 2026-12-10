@@ -104,9 +104,6 @@ if(KDBG)
     message(FATAL_ERROR "KDBG is not supported: rossym was removed. Use LLDB or set _WINKD_.")
 endif()
 
-cmake_dependent_option(ISAPNP_ENABLE "Whether to enable the ISA PnP support." ON
-                       "ARCH STREQUAL i386 AND NOT SARCH STREQUAL xbox" OFF)
-
 set(GENERATE_DEPENDENCY_GRAPH FALSE CACHE BOOL
 "Whether to create a GraphML dependency graph of DLLs.")
 
