@@ -36,13 +36,20 @@ set NOBLEOS_IN_AUTORUN=1
 if exist "%SystemRoot%\system32\dbgprint.exe" "%SystemRoot%\system32\dbgprint.exe" CORE_AUTORUN_START
 
 :: Machine RunOnce entries, consumed one by one and run synchronously.
-for /f "tokens=1,2,*" %%a in ('reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" 2^>nul') do (
-    if /i "%%b"=="REG_SZ" (
-        if exist "%SystemRoot%\system32\dbgprint.exe" "%SystemRoot%\system32\dbgprint.exe" CORE_RUNONCE_ENTRY %%a
-        reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" /v "%%a" /f >nul 2>&1
-        start /wait "" %%c
-    )
+:: Explorer enumerates them from the last value to the first
+:: (base/shell/explorer/startup.cpp), and unattended setups rely on that
+:: order, so collect the names first and run them in reverse.
+set NOBLEOS_RUNONCE_COUNT=0
+for /f "tokens=1,2" %%a in ('reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" 2^>nul') do (
+    if /i "%%b"=="REG_SZ" call :push_runonce %%a
 )
+:runonce_next
+if %NOBLEOS_RUNONCE_COUNT% EQU 0 goto run_keys
+call :run_runonce %%NOBLEOS_RUNONCE_%NOBLEOS_RUNONCE_COUNT%%%
+set /a NOBLEOS_RUNONCE_COUNT-=1
+goto runonce_next
+
+:run_keys
 
 :: Machine Run entries, started in the background.
 for /f "tokens=1,2,*" %%a in ('reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" 2^>nul') do (
@@ -50,3 +57,19 @@ for /f "tokens=1,2,*" %%a in ('reg query "HKLM\SOFTWARE\Microsoft\Windows\Curren
     if /i "%%b"=="REG_SZ" start "" %%c
     if /i "%%b"=="REG_EXPAND_SZ" start "" %%c
 )
+goto :eof
+
+:push_runonce
+set /a NOBLEOS_RUNONCE_COUNT+=1
+set "NOBLEOS_RUNONCE_%NOBLEOS_RUNONCE_COUNT%=%~1"
+goto :eof
+
+:run_runonce
+for /f "tokens=1,2,*" %%a in ('reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" /v "%~1" 2^>nul') do (
+    if /i "%%b"=="REG_SZ" (
+        if exist "%SystemRoot%\system32\dbgprint.exe" "%SystemRoot%\system32\dbgprint.exe" CORE_RUNONCE_ENTRY %%a
+        reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" /v "%%a" /f >nul 2>&1
+        start /wait "" %%c
+    )
+)
+goto :eof
