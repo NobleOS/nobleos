@@ -3,7 +3,7 @@
 # PURPOSE:     Build the regression-test CD and gate the suite on known failures
 # COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
 #
-# The job builds the Debug bootcdregtest ISO in the pinned toolchain
+# The job builds the Debug testcd ISO in the pinned toolchain
 # container.  The tests themselves run on the runner with the distribution's
 # QEMU.  A hosted runner has no /dev/kvm, so the guest runs under TCG
 # (-cpu max).
@@ -103,6 +103,7 @@ jobs:
             "${TOOLCHAIN_IMAGE}" \
             bash -c 'ccache --zero-stats &&
                      cmake --preset amd64-clang-cl \
+                       -DNOBLEOS_PROFILE=core \
                        -DENABLE_ROSTESTS=ON \
                        -DCMAKE_C_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
                        -DCMAKE_CXX_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
@@ -122,10 +123,10 @@ jobs:
             -v "${GITHUB_WORKSPACE}:/src" -w /src \
             "${TOOLCHAIN_IMAGE}" \
             cmake --build --preset amd64-clang-cl-debug \
-              --target bootcdregtest -j "$(nproc)"
+              --target testcd -j "$(nproc)"
           seconds=$(( $(date +%s) - start ))
-          test -f out/build/amd64-clang-cl/bootcdregtest.iso
-          ls -lh out/build/amd64-clang-cl/bootcdregtest.iso
+          test -f out/build/amd64-clang-cl/testcd.iso
+          ls -lh out/build/amd64-clang-cl/testcd.iso
           echo "Build time: ${seconds} s" >> "${GITHUB_STEP_SUMMARY}"
           docker run --rm --user "$(id -u):$(id -g)" \
             -e HOME=/tmp -e CCACHE_DIR=/src/.ccache \
@@ -146,7 +147,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: regtest-iso
-          path: out/build/amd64-clang-cl/bootcdregtest.iso
+          path: out/build/amd64-clang-cl/testcd.iso
           retention-days: 7
           if-no-files-found: error
 
@@ -203,7 +204,7 @@ jobs:
             rc=0
             # The runner has no /dev/kvm, so run under TCG explicitly.
             python3 tools/testing/qemu-regtest.py install \
-              iso/bootcdregtest.iso \
+              iso/testcd.iso \
               --disk base/disk.qcow2 --out base \
               --firmware bios --accel tcg --timeout 3600 || rc=$?
             if [ "${rc}" -eq 0 ]; then
@@ -459,6 +460,7 @@ jobs:
           python3 tools/testing/check-known-failures.py merged/junit.xml \
             --result merged/result.json \
             --known-failures tools/testing/known-failures.txt \
+            --profile core \
             --summary "${summary}" || rc=$?
           if [ -f "${summary}" ]; then
             cat "${summary}" >> "${GITHUB_STEP_SUMMARY}"

@@ -3,11 +3,14 @@
 # PURPOSE:     Build Debug and Release bootcd ISOs and boot each one under BIOS and UEFI
 # COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
 #
-# Every run builds the bootcd target of both configurations in the pinned
-# toolchain container with ccache, then boots the four resulting images in
-# QEMU.  The boot jobs use TCG: the container is not given /dev/kvm, so
-# qemu-boot.py falls back to TCG (-cpu max).  A boot job fails when the
-# desktop does not come up, and when QEMU did not actually run under TCG.
+# Every run builds the core bootcd target of both configurations in the
+# pinned toolchain container with ccache, builds the desktop Debug bootcd
+# without booting it, then boots the four core images in QEMU.  The boot jobs
+# run on the runner, which has no /dev/kvm, so qemu-boot.py uses TCG
+# (-cpu max).  A boot job fails when the core system does not reach its shell
+# marker, and when QEMU did not actually run under TCG.  The core boot
+# installs to a disk, so the jobs install QEMU, qemu-img and xorriso on the
+# runner.
 #
 # The container is started with `docker run` rather than a job `container:`
 # so the host can free disk space first and so the container user matches the
@@ -163,6 +166,93 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+  # The desktop profile is only built; the boot and test jobs use core.
+  build-desktop:
+    name: Build desktop bootcd (Debug)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out the tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/share/swift \
+            /usr/local/lib/android \
+            /usr/local/share/boost \
+            /opt/ghc \
+            /opt/hostedtoolcache/CodeQL
+          sudo apt-get clean
+          df -h /
+
+      - name: Pull the toolchain image
+        run: |
+          set -euo pipefail
+          docker pull "${TOOLCHAIN_IMAGE}"
+          docker image inspect --format '{{index .RepoDigests 0}}' "${TOOLCHAIN_IMAGE}"
+
+      - name: Restore the compiler cache
+        id: ccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-desktop-Debug-pch-ts2-${{ hashFiles('tools/container/Dockerfile', 'tools/toolchain/fetch-llvm.sh') }}-${{ github.run_id }}
+          restore-keys: |
+            ccache-desktop-Debug-pch-ts2-${{ hashFiles('tools/container/Dockerfile', 'tools/toolchain/fetch-llvm.sh') }}-
+
+      - name: Configure
+        run: |
+          set -euo pipefail
+          mkdir -p .ccache
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e CCACHE_DIR=/src/.ccache \
+            -e CCACHE_SLOPPINESS=pch_defines,time_macros,file_stat_matches,include_file_ctime,include_file_mtime \
+            -e CCACHE_COMPRESS=true \
+            -e CCACHE_MAXSIZE=4G \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            bash -c 'ccache --zero-stats &&
+                     cmake --preset amd64-clang-cl-desktop \
+                       -DCMAKE_C_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
+                       -DCMAKE_CXX_FLAGS="/clang:-Xclang /clang:-fno-pch-timestamp" \
+                       -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+                       -DCMAKE_CXX_COMPILER_LAUNCHER=ccache'
+
+      - name: Build bootcd
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e CCACHE_DIR=/src/.ccache \
+            -e CCACHE_SLOPPINESS=pch_defines,time_macros,file_stat_matches,include_file_ctime,include_file_mtime \
+            -e CCACHE_COMPRESS=true \
+            -e CCACHE_MAXSIZE=4G \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" \
+            cmake --build --preset amd64-clang-cl-desktop-debug --target bootcd -j "$(nproc)"
+          seconds=$(( $(date +%s) - start ))
+          test -f out/build/amd64-clang-cl-desktop/bootcd.iso
+          ls -lh out/build/amd64-clang-cl-desktop/bootcd.iso
+          echo "Build time: ${seconds} s" >> "${GITHUB_STEP_SUMMARY}"
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e CCACHE_DIR=/src/.ccache \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            "${TOOLCHAIN_IMAGE}" ccache --show-stats
+
+      # Only pushes to main save the cache; see the build job.
+      - name: Save the compiler cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ${{ steps.ccache.outputs.cache-primary-key }}
+
   boot:
     name: Boot (${{ matrix.config }}, ${{ matrix.firmware }})
     needs: build
@@ -191,11 +281,18 @@ jobs:
           sudo apt-get clean
           df -h /
 
-      - name: Pull the toolchain image
+      - name: Install QEMU and ISO tools
         run: |
           set -euo pipefail
-          docker pull "${TOOLCHAIN_IMAGE}"
-          docker image inspect --format '{{index .RepoDigests 0}}' "${TOOLCHAIN_IMAGE}"
+          # The core boot installs the bootcd to a disk and reads the ready
+          # marker from a second serial port, so the harness runs on the
+          # runner with the distribution's QEMU and needs xorriso to add the
+          # test-only unattend data to a copy of the ISO.
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            qemu-system-x86 qemu-utils ovmf xorriso
+          qemu-img --version | head -n 1
+          xorriso --version 2>&1 | head -n 1
 
       - name: Download bootcd.iso
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -210,16 +307,12 @@ jobs:
           mkdir -p "${out}"
           start=$(date +%s)
           rc=0
-          # No /dev/kvm is passed into the container, so qemu-boot.py runs
-          # the guest under TCG.
-          docker run --rm --user "$(id -u):$(id -g)" \
-            -e HOME=/tmp \
-            -v "${GITHUB_WORKSPACE}:/src" -w /src \
-            "${TOOLCHAIN_IMAGE}" \
-            python3 tools/testing/qemu-boot.py iso/bootcd.iso \
-              --firmware "${{ matrix.firmware }}" \
-              --out "${out}" \
-              --timeout 600 || rc=$?
+          # The hosted runner has no /dev/kvm, so qemu-boot.py uses TCG.
+          python3 tools/testing/qemu-boot.py iso/bootcd.iso \
+            --profile core \
+            --firmware "${{ matrix.firmware }}" \
+            --out "${out}" \
+            --timeout 3600 || rc=$?
           seconds=$(( $(date +%s) - start ))
           cat "${out}/result.json" || true
           echo "Boot time: ${seconds} s" >> "${GITHUB_STEP_SUMMARY}"
@@ -247,7 +340,7 @@ jobs:
           PY
           echo "Acceleration: TCG (-cpu max)" >> "${GITHUB_STEP_SUMMARY}"
           if [ "${rc}" -ne 0 ]; then
-            echo "::error::the desktop did not come up (exit ${rc})"
+            echo "::error::the core system did not reach the shell marker (exit ${rc})"
             exit "${rc}"
           fi
 
