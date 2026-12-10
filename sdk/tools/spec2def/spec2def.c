@@ -1725,12 +1725,15 @@ int main(int argc, char *argv[])
     if (pexports == NULL)
     {
         fprintf(stderr, "error: could not parse file!\n");
+        free(pszSource);
         return -1;
     }
 
     if (ApplyOrdinals(pexports, cExports) < 0)
     {
         fprintf(stderr, "error: could not apply ordinals!\n");
+        free(pexports);
+        free(pszSource);
         return -1;
     }
 
@@ -1741,6 +1744,7 @@ int main(int argc, char *argv[])
         if (!file)
         {
             fprintf(stderr, "error: could not open output file %s\n", pszDefFileName);
+            free(pszSource);
             return -5;
         }
 
@@ -1762,6 +1766,7 @@ int main(int argc, char *argv[])
         if (!file)
         {
             fprintf(stderr, "error: could not open output file %s\n", pszStubFileName);
+            free(pszSource);
             return -5;
         }
 
@@ -1783,6 +1788,7 @@ int main(int argc, char *argv[])
         if (!file)
         {
             fprintf(stderr, "error: could not open output file %s\n", pszLibStubName);
+            free(pszSource);
             return -5;
         }
 
@@ -1806,6 +1812,7 @@ int main(int argc, char *argv[])
         if (!file)
         {
             fprintf(stderr, "error: could not open output file %s\n", pszImpLibAliasFileName);
+            free(pszSource);
             return -5;
         }
 
@@ -1823,6 +1830,7 @@ int main(int argc, char *argv[])
     }
 
     free(pexports);
+    free(pszSource);
 
     return 0;
 }
