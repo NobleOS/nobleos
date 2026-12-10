@@ -90,9 +90,6 @@ typedef struct _BASE_CREATE_PROCESS
     HANDLE ThreadHandle;
     CLIENT_ID ClientId;
     ULONG CreationFlags;
-    ULONG VdmBinaryType;
-    ULONG VdmTask;
-    HANDLE hVDM;
     BASE_SXS_CREATEPROCESS_MSG Sxs;
     PVOID PebAddressNative;
     ULONG PebAddressWow64;

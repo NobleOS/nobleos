@@ -9,7 +9,6 @@ list(APPEND SOURCE
     init.c
     proc.c
     sndsntry.c
-    vdm.c
     nls.c
     basesrv.h)
 

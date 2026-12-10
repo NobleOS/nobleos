@@ -11,7 +11,6 @@
 /* INCLUDES *******************************************************************/
 
 #include "basesrv.h"
-#include "vdm.h"
 
 #include <winreg.h>
 
@@ -35,6 +34,19 @@ ULONG ProtectionMode = 0;
 
 PINIFILE_MAPPING BaseSrvIniFileMapping;
 
+/* Handler for the API slots that are no longer implemented. The slots are
+ * kept so that the API numbering stays stable. */
+static
+NTSTATUS
+NTAPI
+BaseSrvNotSupported(IN OUT PCSR_API_MESSAGE ApiMessage,
+                    IN OUT PCSR_REPLY_CODE ReplyCode OPTIONAL)
+{
+    UNREFERENCED_PARAMETER(ApiMessage);
+    UNREFERENCED_PARAMETER(ReplyCode);
+    return STATUS_NOT_SUPPORTED;
+}
+
 // Windows Server 2003 table from http://j00ru.vexillium.org/csrss_list/api_list.html#Windows_2k3
 PCSR_API_ROUTINE BaseServerApiDispatchTable[BasepMaxApiNumber - BASESRV_FIRST_API_NUMBER] =
 {
@@ -43,22 +55,22 @@ PCSR_API_ROUTINE BaseServerApiDispatchTable[BasepMaxApiNumber - BASESRV_FIRST_AP
     BaseSrvGetTempFile,
     BaseSrvExitProcess,
     BaseSrvDebugProcess,
-    BaseSrvCheckVDM,
-    BaseSrvUpdateVDMEntry,
-    BaseSrvGetNextVDMCommand,
-    BaseSrvExitVDM,
-    BaseSrvIsFirstVDM,
-    BaseSrvGetVDMExitCode,
-    BaseSrvSetReenterCount,
+    BaseSrvNotSupported,    // BasepCheckVDM
+    BaseSrvNotSupported,    // BasepUpdateVDMEntry
+    BaseSrvNotSupported,    // BasepGetNextVDMCommand
+    BaseSrvNotSupported,    // BasepExitVDM
+    BaseSrvNotSupported,    // BasepIsFirstVDM
+    BaseSrvNotSupported,    // BasepGetVDMExitCode
+    BaseSrvNotSupported,    // BasepSetReenterCount
     BaseSrvSetProcessShutdownParam,
     BaseSrvGetProcessShutdownParam,
     BaseSrvNlsSetUserInfo,
     BaseSrvNlsSetMultipleUserInfo,
     BaseSrvNlsCreateSection,
-    BaseSrvSetVDMCurDirs,
-    BaseSrvGetVDMCurDirs,
-    BaseSrvBatNotification,
-    BaseSrvRegisterWowExec,
+    BaseSrvNotSupported,    // BasepSetVDMCurDirs
+    BaseSrvNotSupported,    // BasepGetVDMCurDirs
+    BaseSrvNotSupported,    // BasepBatNotification
+    BaseSrvNotSupported,    // BasepRegisterWowExec
     BaseSrvSoundSentryNotification,
     BaseSrvRefreshIniFileMapping,
     BaseSrvDefineDosDevice,
@@ -532,10 +544,6 @@ BaseInitializeStaticServerData(IN PCSR_SERVER_DLL LoadedServerDll)
     Status = BaseSrvInitializeIniFileMappings(BaseStaticServerData);
     ASSERT(NT_SUCCESS(Status));
 
-    /* FIXME: Should query the registry for these */
-    BaseStaticServerData->DefaultSeparateVDM = FALSE;
-    BaseStaticServerData->IsWowTaskReady = FALSE;
-
     /* Allocate a security descriptor and create it */
     BnoSd = RtlAllocateHeap(BaseSrvHeap, 0, 1024);
     ASSERT(BnoSd);
@@ -683,8 +691,7 @@ VOID
 NTAPI
 BaseClientDisconnectRoutine(IN PCSR_PROCESS CsrProcess)
 {
-    /* Cleanup VDM resources */
-    BaseSrvCleanupVDMResources(CsrProcess);
+    UNREFERENCED_PARAMETER(CsrProcess);
 }
 
 CSR_SERVER_DLL_INIT(ServerDllInitialization)
@@ -709,9 +716,6 @@ CSR_SERVER_DLL_INIT(ServerDllInitialization)
     /* Initialize DOS devices management */
     BaseInitDefineDosDevice();
 
-    /* Initialize VDM support */
-    BaseInitializeVDM();
-
     /* All done */
     return STATUS_SUCCESS;
 }
@@ -732,6 +736,12 @@ DllMain(IN HINSTANCE hInstanceDll,
     }
 
     return TRUE;
+}
+
+CSR_API(BaseSrvRefreshIniFileMapping)
+{
+    DPRINT1("%s not yet implemented\n", __FUNCTION__);
+    return STATUS_NOT_IMPLEMENTED;
 }
 
 /* EOF */

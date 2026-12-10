@@ -9,7 +9,6 @@
 /* INCLUDES *******************************************************************/
 
 #include "basesrv.h"
-#include "vdm.h"
 
 #define NDEBUG
 #include <debug.h>
@@ -71,7 +70,7 @@ CSR_API(BaseSrvCreateProcess)
     HANDLE ProcessHandle, ThreadHandle;
     PCSR_THREAD CsrThread;
     PCSR_PROCESS Process;
-    ULONG Flags = 0, DebugFlags = 0, VdmPower = 0;
+    ULONG Flags = 0, DebugFlags = 0;
 
     /* Get the current client thread */
     CsrThread = CsrGetClientThread();
@@ -82,13 +81,6 @@ CSR_API(BaseSrvCreateProcess)
     /* Extract the flags out of the process handle */
     Flags = (ULONG_PTR)CreateProcessRequest->ProcessHandle & 3;
     CreateProcessRequest->ProcessHandle = (HANDLE)((ULONG_PTR)CreateProcessRequest->ProcessHandle & ~3);
-
-    /* Some things should be done if this is a VDM process */
-    if (CreateProcessRequest->VdmBinaryType)
-    {
-        /* We need to set the VDM power later on */
-        VdmPower = 1;
-    }
 
     /* Duplicate the process handle */
     Status = NtDuplicateObject(Process->ProcessHandle,
@@ -117,22 +109,6 @@ CSR_API(BaseSrvCreateProcess)
         DPRINT1("Failed to duplicate thread handle: %lx\n", Status);
         NtClose(ProcessHandle);
         return Status;
-    }
-
-    /* If this is a VDM process, request VDM power */
-    if (VdmPower)
-    {
-        Status = NtSetInformationProcess(ProcessHandle,
-                                         ProcessWx86Information,
-                                         &VdmPower,
-                                         sizeof(VdmPower));
-        if (!NT_SUCCESS(Status))
-        {
-            DPRINT1("Failed to get VDM powers\n");
-            NtClose(ProcessHandle);
-            NtClose(ThreadHandle);
-            return Status;
-        }
     }
 
     /* Flags conversion. FIXME: More need conversion */
@@ -179,31 +155,6 @@ CSR_API(BaseSrvCreateProcess)
                                 Process->ClientId.UniqueThread,
                                 0,
                                 Flags);
-    }
-
-    /* Check if this is a VDM process */
-    if (CreateProcessRequest->VdmBinaryType)
-    {
-        PVDM_CONSOLE_RECORD ConsoleRecord;
-
-        if (CreateProcessRequest->VdmTask != 0)
-        {
-            /* Get the console record using the task ID */
-            Status = GetConsoleRecordBySessionId(CreateProcessRequest->VdmTask,
-                                                 &ConsoleRecord);
-        }
-        else
-        {
-            /* Get the console record using the console handle */
-            Status = BaseSrvGetConsoleRecord(CreateProcessRequest->hVDM,
-                                             &ConsoleRecord);
-        }
-
-        /* Check if it failed */
-        if (!NT_SUCCESS(Status)) return Status;
-
-        /* Store the process ID of the VDM in the console record */
-        ConsoleRecord->ProcessId = HandleToUlong(CreateProcessRequest->ClientId.UniqueProcess);
     }
 
     /* Return the result of this operation */
