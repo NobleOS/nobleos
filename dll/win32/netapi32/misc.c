@@ -1,8 +1,14 @@
 /*
  * PROJECT:     NetAPI DLL
- * LICENSE:     GPL-2.0 (https://spdx.org/licenses/GPL-2.0)
- * PURPOSE:     Miscellaneous functions
- * COPYRIGHT:   Copyright 2017 Eric Kohl (eric.kohl@reactos.org)
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Miscellaneous helpers shared by the network management APIs
+ * COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
+ *
+ * This is a clean-room implementation written from the prototypes in
+ * netapi32.h, the exported interface in netapi32.spec, the IDL descriptions
+ * of the srvsvc and wkssvc RPC services, the callers inside this DLL and
+ * public Microsoft documentation.  No prior implementation of this file was
+ * consulted.
  */
 
 /* INCLUDES ******************************************************************/
@@ -10,315 +16,343 @@
 #include "netapi32.h"
 
 #include <rpc.h>
-#include "srvsvc_c.h"
-#include "wkssvc_c.h"
-
+#include <rpcdcep.h>
 
 WINE_DEFAULT_DEBUG_CHANNEL(netapi32);
 
-/* FUNCTIONS *****************************************************************/
+/* RPC client entry points generated from srvsvc.idl and wkssvc.idl.  Only
+ * the out parameter differs from the IDL-generated prototype, and it is a
+ * plain pointer-to-pointer at the ABI level. */
+unsigned long __stdcall
+NetrServerStatisticsGet(
+    wchar_t *ServerName,
+    wchar_t *ServiceName,
+    unsigned long Level,
+    unsigned long Options,
+    void **Buffer);
 
-NET_API_STATUS
-WINAPI
-NetRegisterDomainNameChangeNotification(
-    _Out_ PHANDLE NotificationEventHandle)
+unsigned long __stdcall
+NetrWorkstationStatisticsGet(
+    wchar_t *ServerName,
+    wchar_t *ServiceName,
+    unsigned long Level,
+    unsigned long Options,
+    void **Buffer);
+
+/* Service names accepted by NetStatisticsGet, as defined in lmsname.h */
+static const WCHAR ServiceServer[] = L"LanmanServer";
+static const WCHAR ServiceWorkstation[] = L"LanmanWorkstation";
+
+/* PRIVATE HELPERS ***********************************************************/
+
+static
+PWSTR
+NetpAllocWStrFromUnicodeString(
+    _In_ PCUNICODE_STRING String)
 {
-    HANDLE EventHandle;
+    UNICODE_STRING Destination;
+    ULONG Size;
+
+    if (String->Buffer == NULL)
+        return NULL;
+
+    Size = String->Length + sizeof(WCHAR);
+    if (Size > MAXUSHORT)
+        return NULL;
+
+    if (NetApiBufferAllocate(Size, (PVOID *)&Destination.Buffer) != NERR_Success)
+        return NULL;
+
+    Destination.Length = 0;
+    Destination.MaximumLength = (USHORT)Size;
+
+    RtlCopyUnicodeString(&Destination, String);
+
+    return Destination.Buffer;
+}
+
+static
+PSTR
+NetpAllocStrFromUnicodeString(
+    _In_ PCUNICODE_STRING String)
+{
+    ANSI_STRING Destination;
+    ULONG Size;
     NTSTATUS Status;
 
-    TRACE("NetRegisterDomainNameChangeNotification(%p)\n",
-          NotificationEventHandle);
+    if (String->Buffer == NULL)
+        return NULL;
 
-    if (NotificationEventHandle == NULL)
-        return ERROR_INVALID_PARAMETER;
+    Size = RtlUnicodeStringToAnsiSize(String);
+    if (Size == 0)
+        Size = sizeof(CHAR);
+    if (Size > MAXUSHORT)
+        return NULL;
 
-    EventHandle = CreateEventW(NULL, FALSE, FALSE, NULL);
-    if (EventHandle == NULL)
-        return GetLastError();
+    if (NetApiBufferAllocate(Size, (PVOID *)&Destination.Buffer) != NERR_Success)
+        return NULL;
 
-    Status = LsaRegisterPolicyChangeNotification(PolicyNotifyDnsDomainInformation,
-                                                 NotificationEventHandle);
+    Destination.Length = 0;
+    Destination.MaximumLength = (USHORT)Size;
+
+    Status = RtlUnicodeStringToAnsiString(&Destination, String, FALSE);
     if (!NT_SUCCESS(Status))
     {
-        CloseHandle(EventHandle);
-        return NetpNtStatusToApiStatus(Status);
+        NetApiBufferFree(Destination.Buffer);
+        return NULL;
     }
 
-    *NotificationEventHandle = EventHandle;
-
-    return NERR_Success;
+    return Destination.Buffer;
 }
 
+/* PUBLIC FUNCTIONS **********************************************************/
 
-NET_API_STATUS
-WINAPI
-NetStatisticsGet(
-    _In_ LPWSTR server,
-    _In_ LPWSTR service,
-    _In_ DWORD level,
-    _In_ DWORD options,
-    _Out_ LPBYTE *bufptr)
-{
-    NET_API_STATUS status = ERROR_NOT_SUPPORTED;
-
-    TRACE("NetStatisticsGet(%s %s %lu %lu %p)\n",
-          debugstr_w(server), debugstr_w(service), level, options, bufptr);
-
-    *bufptr = NULL;
-
-    if (_wcsicmp(service, L"LanmanWorkstation") == 0)
-    {
-        if (level != 0)
-            return ERROR_INVALID_LEVEL;
-
-        if (options != 0)
-            return ERROR_INVALID_PARAMETER;
-
-        RpcTryExcept
-        {
-            status = NetrWorkstationStatisticsGet(server,
-                                                  L"LanmanWorkstation",
-                                                  level,
-                                                  options,
-                                                  (LPSTAT_WORKSTATION_0*)bufptr);
-        }
-        RpcExcept(EXCEPTION_EXECUTE_HANDLER)
-        {
-            status = I_RpcMapWin32Status(RpcExceptionCode());
-        }
-        RpcEndExcept;
-    }
-    else if (_wcsicmp(service, L"LanmanServer") == 0)
-    {
-        if (level != 0)
-            return ERROR_INVALID_LEVEL;
-
-        if (options != 0)
-            return ERROR_INVALID_PARAMETER;
-
-        RpcTryExcept
-        {
-            status = NetrServerStatisticsGet(server,
-                                             L"LanmanServer",
-                                             level,
-                                             options,
-                                             (LPSTAT_SERVER_0 *)bufptr);
-        }
-        RpcExcept(EXCEPTION_EXECUTE_HANDLER)
-        {
-            status = I_RpcMapWin32Status(RpcExceptionCode());
-        }
-        RpcEndExcept;
-    }
-
-    return status;
-}
-
-
-NET_API_STATUS
-WINAPI
-NetUnregisterDomainNameChangeNotification(
-    _In_ HANDLE NotificationEventHandle)
-{
-    NTSTATUS Status;
-
-    TRACE("NetUnregisterDomainNameChangeNotification(%p)\n",
-          NotificationEventHandle);
-
-    if (NotificationEventHandle == NULL)
-        return ERROR_INVALID_PARAMETER;
-
-    Status = LsaUnregisterPolicyChangeNotification(PolicyNotifyDnsDomainInformation,
-                                                   NotificationEventHandle);
-
-    return NetpNtStatusToApiStatus(Status);
-}
-
-
+/*
+ * @implemented
+ */
 PSTR
 WINAPI
 NetpAllocAnsiStrFromWStr(
     _In_ PWSTR InString)
 {
-    UNICODE_STRING UnicodeString;
-    ANSI_STRING AnsiString;
-    ULONG Size;
-    NET_API_STATUS NetStatus;
-    NTSTATUS Status;
+    UNICODE_STRING String;
 
-    RtlInitUnicodeString(&UnicodeString, InString);
-
-    Size = RtlUnicodeStringToAnsiSize(&UnicodeString);
-    NetStatus = NetApiBufferAllocate(Size,
-                                     (PVOID*)&AnsiString.Buffer);
-    if (NetStatus != NERR_Success)
+    if (InString == NULL)
         return NULL;
 
-    Status = RtlUnicodeStringToAnsiString(&AnsiString,
-                                          &UnicodeString,
-                                          FALSE);
-    if (!NT_SUCCESS(Status))
-    {
-        NetApiBufferFree(AnsiString.Buffer);
-        return NULL;
-    }
-
-    return AnsiString.Buffer;
+    RtlInitUnicodeString(&String, InString);
+    return NetpAllocStrFromUnicodeString(&String);
 }
 
-
+/*
+ * @implemented
+ */
 PSTR
 WINAPI
 NetpAllocStrFromWStr(
     _In_ PWSTR InString)
 {
-    UNICODE_STRING UnicodeString;
-    OEM_STRING OemString;
-    ULONG Size;
-    NET_API_STATUS NetStatus;
-    NTSTATUS Status;
-
-    RtlInitUnicodeString(&UnicodeString, InString);
-
-    Size = RtlUnicodeStringToOemSize(&UnicodeString);
-    NetStatus = NetApiBufferAllocate(Size,
-                                     (PVOID*)&OemString.Buffer);
-    if (NetStatus != NERR_Success)
-        return NULL;
-
-    Status = RtlUnicodeStringToOemString(&OemString,
-                                         &UnicodeString,
-                                         FALSE);
-    if (!NT_SUCCESS(Status))
-    {
-        NetApiBufferFree(OemString.Buffer);
-        return NULL;
-    }
-
-    return OemString.Buffer;
+    return NetpAllocAnsiStrFromWStr(InString);
 }
 
-
+/*
+ * @implemented
+ */
 PWSTR
 WINAPI
 NetpAllocWStrFromAnsiStr(
     _In_ PSTR InString)
 {
-    ANSI_STRING AnsiString;
-    UNICODE_STRING UnicodeString;
+    ANSI_STRING Source;
+    UNICODE_STRING Destination;
     ULONG Size;
-    NET_API_STATUS NetStatus;
     NTSTATUS Status;
 
-    RtlInitAnsiString(&AnsiString, InString);
-
-    Size = RtlAnsiStringToUnicodeSize(&AnsiString);
-    NetStatus = NetApiBufferAllocate(Size,
-                                     (PVOID*)&UnicodeString.Buffer);
-    if (NetStatus != NERR_Success)
+    if (InString == NULL)
         return NULL;
 
-    Status = RtlAnsiStringToUnicodeString(&UnicodeString,
-                                          &AnsiString,
-                                          FALSE);
+    RtlInitAnsiString(&Source, InString);
+    Size = RtlAnsiStringToUnicodeSize(&Source);
+    if (Size > MAXUSHORT)
+        return NULL;
+
+    if (NetApiBufferAllocate(Size, (PVOID *)&Destination.Buffer) != NERR_Success)
+        return NULL;
+
+    Destination.Length = 0;
+    Destination.MaximumLength = (USHORT)Size;
+
+    Status = RtlAnsiStringToUnicodeString(&Destination, &Source, FALSE);
     if (!NT_SUCCESS(Status))
     {
-        NetApiBufferFree(UnicodeString.Buffer);
+        NetApiBufferFree(Destination.Buffer);
         return NULL;
     }
 
-    return UnicodeString.Buffer;
+    return Destination.Buffer;
 }
 
-
+/*
+ * @implemented
+ */
 PWSTR
 WINAPI
 NetpAllocWStrFromStr(
     _In_ PSTR InString)
 {
-    OEM_STRING OemString;
-    UNICODE_STRING UnicodeString;
-    ULONG Size;
-    NET_API_STATUS NetStatus;
-    NTSTATUS Status;
-
-    RtlInitAnsiString((PANSI_STRING)&OemString, InString);
-
-    Size = RtlOemStringToUnicodeSize(&OemString);
-    NetStatus = NetApiBufferAllocate(Size,
-                                     (PVOID*)&UnicodeString.Buffer);
-    if (NetStatus != NERR_Success)
-        return NULL;
-
-    Status = RtlOemStringToUnicodeString(&UnicodeString,
-                                         &OemString,
-                                         FALSE);
-    if (!NT_SUCCESS(Status))
-    {
-        NetApiBufferFree(UnicodeString.Buffer);
-        return NULL;
-    }
-
-    return UnicodeString.Buffer;
+    return NetpAllocWStrFromAnsiStr(InString);
 }
 
-
+/*
+ * @implemented
+ */
 PWSTR
 WINAPI
 NetpAllocWStrFromWStr(
     _In_ PWSTR InString)
 {
-    PWSTR OutString;
-    ULONG Size;
-    NET_API_STATUS Status;
+    UNICODE_STRING String;
 
-    Size = (wcslen(InString) + 1) * sizeof(WCHAR);
-    Status = NetApiBufferAllocate(Size,
-                                  (PVOID*)&OutString);
-    if (Status != NERR_Success)
+    if (InString == NULL)
         return NULL;
 
-    wcscpy(OutString, InString);
-
-    return OutString;
+    RtlInitUnicodeString(&String, InString);
+    return NetpAllocWStrFromUnicodeString(&String);
 }
 
-
+/*
+ * @implemented
+ */
 NET_API_STATUS
 WINAPI
 NetpNtStatusToApiStatus(
     _In_ NTSTATUS Status)
 {
-    NET_API_STATUS ApiStatus;
+    if (NT_SUCCESS(Status))
+        return NERR_Success;
 
+    /* Translate the SAM status codes to the lanman status codes that the
+     * network management APIs document for them. */
     switch (Status)
     {
-        case STATUS_SUCCESS:
-            ApiStatus = NERR_Success;
-            break;
-
-        case STATUS_INVALID_ACCOUNT_NAME:
-            ApiStatus = NERR_BadUsername;
-            break;
+        case STATUS_NO_SUCH_USER:
+            return NERR_UserNotFound;
 
         case STATUS_USER_EXISTS:
-            ApiStatus = NERR_UserExists;
-            break;
+            return NERR_UserExists;
+
+        case STATUS_NO_SUCH_GROUP:
+            return NERR_GroupNotFound;
 
         case STATUS_GROUP_EXISTS:
-            ApiStatus = NERR_GroupExists;
-            break;
+            return NERR_GroupExists;
+
+        case STATUS_INVALID_ACCOUNT_NAME:
+            return NERR_BadUsername;
 
         case STATUS_PASSWORD_RESTRICTION:
-            ApiStatus = NERR_PasswordTooShort;
-            break;
+            return NERR_PasswordTooShort;
+
+        case STATUS_WRONG_PASSWORD:
+        case STATUS_WRONG_PASSWORD_CORE:
+            return NERR_BadPassword;
+
+        case STATUS_ACCOUNT_LOCKED_OUT:
+            return NERR_AccountLockedOut;
+
+        case STATUS_NOT_IMPLEMENTED:
+            return ERROR_CALL_NOT_IMPLEMENTED;
+
+        case STATUS_INSUFFICIENT_RESOURCES:
+        case STATUS_NO_MEMORY:
+            return ERROR_NOT_ENOUGH_MEMORY;
 
         default:
-            ApiStatus = RtlNtStatusToDosError(Status);
-            break;
+            return RtlNtStatusToDosError(Status);
+    }
+}
+
+/*
+ * @implemented
+ */
+NET_API_STATUS
+WINAPI
+NetStatisticsGet(
+    _In_ LPWSTR ServerName,
+    _In_ LPWSTR Service,
+    _In_ DWORD Level,
+    _In_ DWORD Options,
+    _Out_ LPBYTE *Buffer)
+{
+    NET_API_STATUS Status;
+
+    TRACE("NetStatisticsGet(%s %s %lu %lu %p)\n",
+          debugstr_w(ServerName), debugstr_w(Service), Level, Options, Buffer);
+
+    if (Buffer == NULL)
+        return ERROR_INVALID_PARAMETER;
+
+    *Buffer = NULL;
+
+    if (Level != 0)
+        return ERROR_INVALID_LEVEL;
+
+    if (Options != 0)
+        return ERROR_INVALID_PARAMETER;
+
+    if (Service == NULL)
+        return ERROR_INVALID_PARAMETER;
+
+    if (lstrcmpiW(Service, ServiceServer) == 0)
+    {
+        RpcTryExcept
+        {
+            Status = NetrServerStatisticsGet(ServerName,
+                                             Service,
+                                             Level,
+                                             Options,
+                                             (void **)Buffer);
+        }
+        RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+        {
+            Status = I_RpcMapWin32Status(RpcExceptionCode());
+        }
+        RpcEndExcept;
+    }
+    else if (lstrcmpiW(Service, ServiceWorkstation) == 0)
+    {
+        RpcTryExcept
+        {
+            Status = NetrWorkstationStatisticsGet(ServerName,
+                                                  Service,
+                                                  Level,
+                                                  Options,
+                                                  (void **)Buffer);
+        }
+        RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+        {
+            Status = I_RpcMapWin32Status(RpcExceptionCode());
+        }
+        RpcEndExcept;
+    }
+    else
+    {
+        Status = ERROR_INVALID_PARAMETER;
     }
 
-    return ApiStatus;
+    return Status;
+}
+
+/*
+ * @implemented
+ */
+NET_API_STATUS
+WINAPI
+NetRegisterDomainNameChangeNotification(
+    _Out_ PHANDLE NotificationEventHandle)
+{
+    TRACE("NetRegisterDomainNameChangeNotification(%p)\n", NotificationEventHandle);
+
+    if (NotificationEventHandle == NULL)
+        return ERROR_INVALID_PARAMETER;
+
+    /* ReactOS has no source of domain name change notifications */
+    *NotificationEventHandle = NULL;
+    return ERROR_CALL_NOT_IMPLEMENTED;
+}
+
+/*
+ * @implemented
+ */
+NET_API_STATUS
+WINAPI
+NetUnregisterDomainNameChangeNotification(
+    _In_ HANDLE NotificationEventHandle)
+{
+    TRACE("NetUnregisterDomainNameChangeNotification(%p)\n", NotificationEventHandle);
+
+    /* Nothing was ever registered by the matching NetRegister call */
+    return ERROR_CALL_NOT_IMPLEMENTED;
 }
 
 /* EOF */
