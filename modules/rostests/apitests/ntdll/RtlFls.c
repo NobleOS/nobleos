@@ -134,7 +134,7 @@ void NTAPI FlsTestCallback(PVOID lpFlsData)
     FlsCallbackCount++;
 }
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 
 VOID NTAPI FlsBadCallback(PVOID lpFlsData)
 {
@@ -181,7 +181,7 @@ ULONG FlsBadCallbackFilter(PEXCEPTION_POINTERS ExceptionPointers)
     return EXCEPTION_CONTINUE_EXECUTION;
 }
 
-#endif // defined(_M_IX86) || defined(_M_AMD64)
+#endif // defined(_M_AMD64)
 
 void Test_RtlFlsAllocFree(void)
 {
@@ -381,7 +381,7 @@ void Test_RtlFlsAllocFree(void)
     //PRTL_FLS_DATA_WIN10 flsData2 = CONTAINING_RECORD(flsData->ListEntry.Blink, RTL_FLS_DATA_WIN10, ListEntry);
     //PVOID* Element2 = &flsData2->ValueArrays[0]->Elements[g_SharedFlsIndex3 - 1];
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     // The 3rd shared index has a bad callback and needs SEH handling */
     _SEH2_TRY
     {

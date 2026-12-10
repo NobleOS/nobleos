@@ -31,7 +31,6 @@ extern void func_wcstombs(void);
 extern void func_wcstoul(void);
 extern void func_wctomb(void);
 extern void func__wsystem(void);
-extern void func___getmainargs(void);
 
 extern void func_static_construct(void);
 extern void func_static_init(void);

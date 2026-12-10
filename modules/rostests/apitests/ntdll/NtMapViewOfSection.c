@@ -10,11 +10,7 @@
 
 #include <pseh/pseh2.h>
 
-#ifdef _M_IX86
-#define IsX86() TRUE
-#else
 #define IsX86() FALSE
-#endif
 
 void
 Test_PageFileSection(void)
@@ -900,11 +896,7 @@ Test_ImageSection(void)
                                 ViewShare,
                                 0, // AllocationType
                                 PAGE_READONLY);
-#ifdef _M_IX86
-    ok_ntstatus(Status, STATUS_SUCCESS);
-#else
     ok_ntstatus(Status, STATUS_IMAGE_MACHINE_TYPE_MISMATCH);
-#endif
     if (!NT_SUCCESS(Status))
     {
         skip("Failed to map view of image section\n");
@@ -986,11 +978,7 @@ Test_ImageSection(void)
                                 ViewShare,
                                 0,
                                 PAGE_READONLY);
-#ifdef _M_IX86
-    ok_ntstatus(Status, STATUS_SUCCESS);
-#else
     ok_ntstatus(Status, STATUS_IMAGE_MACHINE_TYPE_MISMATCH);
-#endif
     if (!NT_SUCCESS(Status))
     {
         skip("Failed to map view of image section\n");

@@ -53,9 +53,6 @@ extern void func_tan(void);
 extern void func_wcstombs(void);
 extern void func_wcstoul(void);
 extern void func_wctomb(void);
-#if defined(_M_IX86)
-extern void func___getmainargs(void);
-#endif
 
 extern void func_CommandLine(void);
 extern void func_ieee(void);
@@ -115,9 +112,7 @@ const struct test winetest_testlist[] =
     { "wcstoul", func_wcstoul },
     { "wctomb", func_wctomb },
 
-#if defined(_M_IX86)
-    { "__getmainargs", func___getmainargs },
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
     { "fpcontrol", func_fpcontrol },  // x86 / arm need fixing
 #endif
 

@@ -19,14 +19,6 @@ unsigned int get_native_fpcw(void)
 {
 #ifdef _M_AMD64
     return _mm_getcsr();
-#elif defined (_M_IX86)
-    unsigned short fpcw;
-#if defined(_MSC_VER)
-    __asm fstsw[fpcw];
-#else
-    __asm__ __volatile__("fstsw %0" : "=m" (fpcw) : );
-#endif
-    return fpcw;
 #else
     #error "Unsupported architecture"
     return 0;
@@ -37,13 +29,6 @@ void set_native_fpcw(unsigned int value)
 {
 #ifdef _M_AMD64
     _mm_setcsr(value);
-#elif defined (_M_IX86)
-    unsigned short fpcw = (unsigned short)value;
-#if defined(_MSC_VER)
-    __asm fldcw[fpcw];
-#else
-    __asm__ __volatile__("fldcw %0" : : "m" (fpcw));
-#endif
 #else
 #error "Unsupported architecture"
 #endif
@@ -58,11 +43,7 @@ void set_native_fpcw(unsigned int value)
     __control87_2
 */
 
-#ifdef _M_IX86
-#define ON_IX86(x) x
-#else
 #define ON_IX86(x)
-#endif
 
 #ifdef _M_AMD64
 #define ON_AMD64(x) x
@@ -116,7 +97,7 @@ void Test_controlfp(void)
     _fpreset();
 }
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 void Test_control87(void)
 {
     unsigned int native_fpcw, fpcw;
@@ -165,7 +146,7 @@ struct
     { OP_Invalid, 0xffffffff, _SW_INVALID, 0, ON_IX86(0x1) ON_AMD64(0xff81) ON_ARM(0) },
     { OP_Invalid, ~_EM_INVALID, _SW_INVALID, STATUS_FLOAT_INVALID_OPERATION, ON_IX86(0) ON_AMD64(0xff01) ON_ARM(0) },
     { OP_Invalid, ~_MCW_EM, _SW_INVALID, STATUS_FLOAT_INVALID_OPERATION, ON_IX86(0) ON_AMD64(0xe101) ON_ARM(0) },
-#if defined(_M_IX86) || defined(_M_AMD64) // || defined(_M_ARM64) ?
+#if defined(_M_AMD64) // || defined(_M_ARM64) ?
     { OP_Denormal, 0xffffffff, _SW_DENORMAL | _SW_INEXACT ON_AMD64(| _SW_UNDERFLOW), 0, ON_IX86(0x22) ON_AMD64(0xffb2) ON_ARM(0)},
     { OP_Denormal, ~_EM_DENORMAL, _SW_DENORMAL, STATUS_FLOAT_INVALID_OPERATION, ON_IX86(0x3800) ON_AMD64(0xfe82) ON_ARM(0) },
     { OP_Denormal, ~_MCW_EM, _SW_DENORMAL, STATUS_FLOAT_INVALID_OPERATION, ON_IX86(0x3800) ON_AMD64(0xe002) ON_ARM(0) },
@@ -189,7 +170,7 @@ void Test_exceptions(void)
         ok_hex(_statusfp(), 0);
 
         _controlfp(g_exception_Testcases[i].Fpcw, 0xffffffff);
-#if defined(_M_IX86) || defined(_M_AMD64) // || defined(_M_ARM64) ?
+#if defined(_M_AMD64) // || defined(_M_ARM64) ?
         if (g_exception_Testcases[i].Operation == OP_Denormal)
             _control87(g_exception_Testcases[i].Fpcw, 0xffffffff);
 #endif
@@ -231,14 +212,8 @@ void Test_exceptions(void)
         }
         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
         {
-#ifdef _M_IX86
-            /* On x86 we need to clear before doing any other fp operations, otherwise it will throw again */
-            statusfp = _clearfp();
-            native_fpcw = get_native_fpcw();
-#else
             native_fpcw = get_native_fpcw();
             statusfp = _clearfp();
-#endif
             status = _SEH2_GetExceptionCode();
         }
         _SEH2_END;
@@ -274,7 +249,7 @@ START_TEST(fpcontrol)
     ok_hex(fpcw, ON_IX86(0x9001f) ON_AMD64(0x8001f) ON_ARM(0));
 
     Test_controlfp();
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     Test_control87();
 #endif
     Test_exceptions();

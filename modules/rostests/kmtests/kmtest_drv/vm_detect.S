@@ -16,19 +16,11 @@
  * BOOLEAN
  * VmIsVMware(VOID);
  */
-#ifdef _M_IX86
-PUBLIC _VmIsVMware
-_VmIsVMware:
-    push ebx
-    push ecx
-    push edx
-#else
 PUBLIC VmIsVMware
 VmIsVMware:
     push rbx
     push rcx
     push rdx
-#endif
 
     mov eax, VMWARE_SIGNATURE
     mov ebx, 0
@@ -38,15 +30,9 @@ VmIsVMware:
     cmp ebx, VMWARE_SIGNATURE
     sete al
 
-#ifdef _M_IX86
-    pop edx
-    pop ecx
-    pop ebx
-#else
     pop rdx
     pop rcx
     pop rbx
-#endif
 
     ret
 

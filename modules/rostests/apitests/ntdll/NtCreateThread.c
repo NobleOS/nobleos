@@ -60,34 +60,6 @@ InitializeTestContext(PCONTEXT Context)
     Context->R14 = 0xF00000000000000E;
     Context->R15 = 0xF00000000000000F;
 
-#elif defined(_M_IX86)
-
-    /* Control */
-    Context->Esp = (ULONG)(TestThreadStartupStack + PAGE_SIZE - 16);
-    Context->Eip = (ULONG)ThreadStartupThunk;
-
-    /* Set Eflags. These get sanitized, but 0x100 (trap flag) makes it trap instantly. */
-    Context->EFlags = 0xFFFFFFFF;
-    Context->EFlags &= ~0x100; // Disable trap flag, because it would make the thread trap instantly
-    Context->EFlags &= ~0x00020000; // Disable V86 flag
-
-    /* Integer (these are copied) */
-    Context->Eax = 0xF0000000;
-    Context->Ecx = 0xF0000001;
-    Context->Edx = 0xF0000002;
-    Context->Ebx = 0xF0000003;
-    Context->Ebp = 0xF0000005;
-    Context->Esi = 0xF0000006;
-    Context->Edi = 0xF0000007;
-
-    /* FIXME: Initialize segments to prevent ReactOS from crashing in the kernel */
-    Context->SegCs = KGDT_R3_CODE | RPL_MASK;
-    Context->SegSs = KGDT_R3_DATA | RPL_MASK;
-    Context->SegDs = KGDT_R3_DATA | RPL_MASK;
-    Context->SegEs = KGDT_R3_DATA | RPL_MASK;
-    Context->SegFs = KGDT_R3_TEB | RPL_MASK;
-    Context->SegGs = 0;
-
 #else
 
 #pragma message("Missing CONTEXT setup in NtCreateThread test")
@@ -102,7 +74,7 @@ TestThreadProc(IN PVOID StartContext)
 {
     TestThreadFunctionCalled = TRUE;
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     CONTEXT Context;
 
     /* Get the debug registers and floating point */
@@ -114,9 +86,6 @@ TestThreadProc(IN PVOID StartContext)
     TestThreadStartupContext.Dr3 = Context.Dr3;
     TestThreadStartupContext.Dr6 = Context.Dr6;
     TestThreadStartupContext.Dr7 = Context.Dr7;
-#if defined(_M_IX86)
-    TestThreadStartupContext.FloatSave = Context.FloatSave;
-#endif
 #endif
 
     /* Terminate current thread */
@@ -250,46 +219,6 @@ START_TEST(NtCreateThread)
     ok_eq_hex64(TestThreadStartupContext.Dr6, 0x0000000000000000ull);
     ok_eq_hex64(TestThreadStartupContext.Dr7, 0x0000000000000000ull);
 
-#elif defined(_M_IX86)
-
-    /* Control */
-    ok_eq_hex(TestThreadStartupContext.Esp, Context.Esp);
-    ok_eq_hex(TestThreadStartupContext.EFlags, IsWow64 ? 0x00240ED7 : 0x003C4ED7);
-
-    /* Integer (copied) */
-    ok_eq_hex(TestThreadStartupContext.Eax, Context.Eax);
-    ok_eq_hex(TestThreadStartupContext.Ecx, Context.Ecx);
-    ok_eq_hex(TestThreadStartupContext.Edx, Context.Edx);
-    ok_eq_hex(TestThreadStartupContext.Ebx, Context.Ebx);
-    ok_eq_hex(TestThreadStartupContext.Ebp, Context.Ebp);
-    ok_eq_hex(TestThreadStartupContext.Esi, Context.Esi);
-    ok_eq_hex(TestThreadStartupContext.Edi, Context.Edi);
-
-    /* Segments (hardcoded, the upper 16 bits are left uninitialized by RtlCaptureContext) */
-    ok_eq_hex((USHORT)TestThreadStartupContext.SegCs, IsWow64 ? KGDT64_R3_CMCODE | RPL_MASK : KGDT_R3_CODE | RPL_MASK);
-    ok_eq_hex((USHORT)TestThreadStartupContext.SegDs, IsWow64 ? KGDT64_R3_DATA | RPL_MASK : KGDT_R3_DATA | RPL_MASK);
-    ok_eq_hex((USHORT)TestThreadStartupContext.SegEs, IsWow64 ? KGDT64_R3_DATA | RPL_MASK : KGDT_R3_DATA | RPL_MASK);
-    ok_eq_hex((USHORT)TestThreadStartupContext.SegFs, IsWow64 ? KGDT64_R3_CMTEB | RPL_MASK : KGDT_R3_TEB | RPL_MASK);
-    ok_eq_hex((USHORT)TestThreadStartupContext.SegGs, IsWow64 ? KGDT64_R3_DATA | RPL_MASK : 0x0000);
-    ok_eq_hex((USHORT)TestThreadStartupContext.SegSs, IsWow64 ? KGDT64_R3_DATA | RPL_MASK : KGDT_R3_DATA | RPL_MASK);
-
-    /* Floating point (hardcoded) */
-    ok_eq_hex(TestThreadStartupContext.FloatSave.ControlWord, IsWow64 ? 0x27F : 0xFFFF0A6A);
-    ok_eq_hex(TestThreadStartupContext.FloatSave.StatusWord, IsWow64 ? 0 : 0xFFFF2A2A);
-    ok_eq_hex(TestThreadStartupContext.FloatSave.TagWord, IsWow64 ? 0x0000FFFF : 0xFFFF0000);
-    ok_eq_hex(TestThreadStartupContext.FloatSave.ErrorOffset, IsWow64 ? 0 : 0xAAAAAAAA);
-    ok_eq_hex(TestThreadStartupContext.FloatSave.ErrorSelector, IsWow64 ? 0 : 0x02AAAAAA);
-    ok_eq_hex(TestThreadStartupContext.FloatSave.DataOffset, IsWow64 ? 0 : 0xAAAAAAAA);
-    ok_eq_hex(TestThreadStartupContext.FloatSave.DataSelector, IsWow64 ? 0 : 0xFFFFAAAA);
-
-    /* Debug registers (reset to 0) */
-    ok_eq_hex(TestThreadStartupContext.Dr0, 0x00000000);
-    ok_eq_hex(TestThreadStartupContext.Dr1, 0x00000000);
-    ok_eq_hex(TestThreadStartupContext.Dr2, 0x00000000);
-    ok_eq_hex(TestThreadStartupContext.Dr3, 0x00000000);
-    ok_eq_hex(TestThreadStartupContext.Dr6, 0x00000000);
-    ok_eq_hex(TestThreadStartupContext.Dr7, 0x00000000);
-
 #else
 
 #pragma message("Missing CONTEXT validation in NtCreateThread test")
@@ -297,7 +226,7 @@ START_TEST(NtCreateThread)
 
 #endif
 
-#if defined(_M_AMD64) || defined(_M_IX86)
+#if defined(_M_AMD64)
     /* Test Eflags set to 0 */
     Context.EFlags = 0;
     TestThreadStartupContext.EFlags = 0xCCCCCCCC;
@@ -316,7 +245,6 @@ START_TEST(NtCreateThread)
     ok_eq_hex(TestThreadStartupContext.EFlags, 0x202);
 #endif
 
-#if !defined(_M_IX86) // FIXME: This crashes on x86
     /* Test different InitialTeb values */
     InitialTeb.PreviousStackBase = Stack;
     InitialTeb.PreviousStackLimit = NULL;
@@ -341,5 +269,4 @@ START_TEST(NtCreateThread)
                             &InitialTeb,
                             FALSE);
     ok_eq_hex(Status, (GetNTVersion() >= _WIN32_WINNT_WIN10) ? STATUS_NOT_SUPPORTED : STATUS_SUCCESS);
-#endif
 }

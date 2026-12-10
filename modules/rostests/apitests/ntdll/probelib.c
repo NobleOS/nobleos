@@ -111,13 +111,11 @@ QuerySetProcessValidator(
                     break;
                 }
 
-#ifndef _M_IX86
                 case ProcessLdtInformation:
                 {
                     SpecialStatus = STATUS_NOT_IMPLEMENTED;
                     break;
                 }
-#endif
             }
 
             /* Query the information */
@@ -139,11 +137,7 @@ QuerySetProcessValidator(
             {
                 case ProcessIoPortHandlers:
                 {
-#ifndef _M_IX86
                     SpecialStatus = STATUS_NOT_IMPLEMENTED;
-#else
-                    SpecialStatus = STATUS_INVALID_PARAMETER;
-#endif
                     break;
                 }
 
@@ -214,14 +208,12 @@ QuerySetProcessValidator(
                     break;
                 }
 
-#ifndef _M_IX86
                 case ProcessLdtInformation:
                 case ProcessLdtSize:
                 {
                     SpecialStatus = STATUS_NOT_IMPLEMENTED;
                     break;
                 }
-#endif
             }
 
             /* Set the information */

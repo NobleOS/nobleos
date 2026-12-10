@@ -1447,29 +1447,7 @@ START_TEST(env)
         return;
     }
 
-#ifdef _M_IX86
-    /* New version of Win10 */
-    if (g_WinVersion == WINVER_WIN10 && ShimDataType == 3)
-        g_ShimDataSize = 4096;
-
-    if (g_WinVersion == g_ModuleVersion)
-    {
-        Test_layers(szApphelp);
-        Test_repeatlayer(szApphelp);
-    }
-    else
-    {
-        skip("Tests requiring process launch, reported OS version (0x%lx) does not match apphelp version (0x%lx)\n", g_WinVersion, g_ModuleVersion);
-    }
-
-    {
-        Test_GetMatchingExe();
-    }
-
-    Test_ApphelpCheckRunApp(szApphelp);
-#else
     skip("FIXME: apphelp:env tests invalid for non-x86 platforms.\n");
-#endif
     if (g_LayerDB)
         pSdbReleaseDatabase(g_LayerDB);
 }

@@ -14,10 +14,6 @@
 #pragma runtime_checks("s", off)
 #endif
 
-#ifdef _M_IX86
-#define NTC_SEGMENT_BITS (0xFFFF)
-#define NTC_EFLAGS_BITS  (0x3C0CD5)
-#endif
 
 void continuePoint(void);
 
@@ -71,61 +67,6 @@ static ULONG64 randULONG64(void)
 
 void check(CONTEXT * pContext)
 {
-#ifdef _M_IX86
-    ok(pContext->ContextFlags == CONTEXT_FULL,
-       "ContextFlags=0x%lx\n", pContext->ContextFlags);
-
-    /* Random data segments */
-    ok((pContext->SegGs & NTC_SEGMENT_BITS) ==
-       (continueContext.SegGs & NTC_SEGMENT_BITS),
-       "SegGs=0x%lx / 0x%lx\n", pContext->SegGs, continueContext.SegGs);
-
-    ok((pContext->SegFs & NTC_SEGMENT_BITS) ==
-       (continueContext.SegFs & NTC_SEGMENT_BITS),
-       "SegFs=0x%lx / 0x%lx\n", pContext->SegFs, continueContext.SegFs);
-
-    ok((pContext->SegEs & NTC_SEGMENT_BITS) ==
-       (continueContext.SegEs & NTC_SEGMENT_BITS),
-       "SegEs=0x%lx / 0x%lx\n", pContext->SegEs, continueContext.SegEs);
-
-    ok((pContext->SegDs & NTC_SEGMENT_BITS) ==
-       (continueContext.SegDs & NTC_SEGMENT_BITS),
-       "SegDs=0x%lx / 0x%lx\n", pContext->SegDs, continueContext.SegDs);
-
-    /* Integer registers */
-    ok(pContext->Edi == continueContext.Edi,
-       "Edi: 0x%lx != 0x%lx\n", pContext->Edi, continueContext.Edi);
-    ok(pContext->Esi == continueContext.Esi,
-       "Esi: 0x%lx != 0x%lx\n", pContext->Esi, continueContext.Esi);
-    ok(pContext->Ebx == continueContext.Ebx,
-       "Ebx: 0x%lx != 0x%lx\n", pContext->Ebx, continueContext.Ebx);
-    ok(pContext->Edx == continueContext.Edx,
-       "Edx: 0x%lx != 0x%lx\n", pContext->Edx, continueContext.Edx);
-    ok(pContext->Ecx == continueContext.Ecx,
-       "Ecx: 0x%lx != 0x%lx\n", pContext->Ecx, continueContext.Ecx);
-    ok(pContext->Eax == continueContext.Eax,
-       "Eax: 0x%lx != 0x%lx\n", pContext->Eax, continueContext.Eax);
-
-    /* Control registers and segments */
-    ok(pContext->Ebp == continueContext.Ebp,
-       "Ebp: 0x%lx != 0x%lx\n", pContext->Ebp, continueContext.Ebp);
-    ok(pContext->Eip == continueContext.Eip,
-       "Eip: 0x%lx != 0x%lx\n", pContext->Eip, continueContext.Eip);
-    ok(pContext->Esp == continueContext.Esp,
-       "Esp: 0x%lx != 0x%lx\n", pContext->Esp, continueContext.Esp);
-
-    ok((pContext->SegCs & NTC_SEGMENT_BITS) ==
-       (continueContext.SegCs & NTC_SEGMENT_BITS),
-       "SegCs: 0x%lx != 0x%lx\n", pContext->SegCs, continueContext.SegCs);
-
-    ok((pContext->EFlags & NTC_EFLAGS_BITS) ==
-       (continueContext.EFlags & NTC_EFLAGS_BITS),
-       "EFlags: 0x%lx != 0x%lx\n", pContext->EFlags, continueContext.EFlags);
-
-    ok((pContext->SegSs & NTC_SEGMENT_BITS) ==
-       (continueContext.SegSs & NTC_SEGMENT_BITS),
-       "SegSs: 0x%lx != 0x%lx\n", pContext->SegSs, continueContext.SegSs);
-#else
     ok_eq_hex64(pContext->ContextFlags, CONTEXT_FULL | CONTEXT_SEGMENTS);
     ok_eq_hex(pContext->MxCsr, continueContext.MxCsr);
     ok_eq_hex(pContext->SegCs, continueContext.SegCs);
@@ -170,7 +111,6 @@ void check(CONTEXT * pContext)
 
     // Clear the frame register to prevent unwinding, which is broken
     ((_JUMP_BUFFER*)&jmpbuf)->Frame = 0;
-#endif
 
     /* Return where we came from */
     longjmp(jmpbuf, 1);
@@ -192,30 +132,7 @@ START_TEST(NtContinue)
         continueContext.ContextFlags = CONTEXT_FULL;
         GetThreadContext(GetCurrentThread(), &continueContext);
 
-#ifdef _M_IX86
-        continueContext.ContextFlags = CONTEXT_FULL;
-
-        /* Fill the integer registers with random values */
-        continueContext.Edi = randULONG();
-        continueContext.Esi = randULONG();
-        continueContext.Ebx = randULONG();
-        continueContext.Edx = randULONG();
-        continueContext.Ecx = randULONG();
-        continueContext.Eax = randULONG();
-        continueContext.Ebp = randULONG();
-
-        /* Randomize all the allowed flags (determined experimentally with WinDbg) */
-        continueContext.EFlags = randULONG() & 0x3C0CD5;
-
-        /* Randomize the stack pointer as much as possible */
-        continueContext.Esp = (ULONG)(((ULONG_PTR)&bogus) & 0xFFFFFFFF) +
-                              sizeof(bogus) - (randULONG() & 0xF) * 4;
-
-        /* continuePoint() is implemented in assembler */
-        continueContext.Eip = (ULONG)((ULONG_PTR)continuePoint & 0xFFFFFFF);
-
-        /* Can't do a lot about segments */
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
         continueContext.ContextFlags = CONTEXT_FULL | CONTEXT_DEBUG_REGISTERS;
 
         /* Fill the integer registers with random values */

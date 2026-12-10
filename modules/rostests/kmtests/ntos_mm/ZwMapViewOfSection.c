@@ -168,15 +168,9 @@ SimpleErrorChecks(HANDLE FileHandleReadOnly, HANDLE FileHandleWriteOnly, HANDLE 
     }
 
     //zero bits
-#ifdef _M_IX86
-    TestMapView(WriteSectionHandle, NtCurrentProcess(), &BaseAddress, 1, 0, NULL, &ViewSize, ViewUnmap, 0, PAGE_READWRITE, STATUS_SUCCESS, STATUS_SUCCESS);
-    TestMapView(WriteSectionHandle, NtCurrentProcess(), &BaseAddress, 5, 0, NULL, &ViewSize, ViewUnmap, 0, PAGE_READWRITE, STATUS_SUCCESS, STATUS_SUCCESS);
-    TestMapView(WriteSectionHandle, NtCurrentProcess(), &BaseAddress, -1, 0, NULL, &ViewSize, ViewUnmap, 0, PAGE_READWRITE, STATUS_INVALID_PARAMETER_4, IGNORE);
-#else
     TestMapView(WriteSectionHandle, NtCurrentProcess(), &BaseAddress, 1, 0, NULL, &ViewSize, ViewUnmap, 0, PAGE_READWRITE, GetNTVersion() >= _WIN32_WINNT_WIN8 ? STATUS_INVALID_PARAMETER_4 : STATUS_SUCCESS, STATUS_SUCCESS);
     TestMapView(WriteSectionHandle, NtCurrentProcess(), &BaseAddress, 5, 0, NULL, &ViewSize, ViewUnmap, 0, PAGE_READWRITE, GetNTVersion() >= _WIN32_WINNT_WIN8 ? STATUS_INVALID_PARAMETER_4 : STATUS_SUCCESS, STATUS_SUCCESS);
     TestMapView(WriteSectionHandle, NtCurrentProcess(), &BaseAddress, -1, 0, NULL, &ViewSize, ViewUnmap, 0, PAGE_READWRITE, STATUS_SUCCESS, IGNORE);
-#endif
     TestMapView(WriteSectionHandle, NtCurrentProcess(), &BaseAddress, 20, 0, NULL, &ViewSize, ViewUnmap, 0, PAGE_READWRITE, STATUS_NO_MEMORY, IGNORE);
     TestMapView(WriteSectionHandle, NtCurrentProcess(), &BaseAddress, 21, 0, NULL, &ViewSize, ViewUnmap, 0, PAGE_READWRITE, STATUS_NO_MEMORY, IGNORE);
     TestMapView(WriteSectionHandle, NtCurrentProcess(), &BaseAddress, 22, 0, NULL, &ViewSize, ViewUnmap, 0, PAGE_READWRITE, STATUS_INVALID_PARAMETER_4, IGNORE);
@@ -271,29 +265,8 @@ AdvancedErrorChecks(HANDLE FileHandleReadOnly, HANDLE FileHandleWriteOnly)
 
     //test first conditional branch
     ViewSize = -1;
-#ifdef _M_IX86
-    NTSTATUS MapStatus;
-
-    switch (GetNTVersion())
-    {
-        case _WIN32_WINNT_WIN8:
-        case _WIN32_WINNT_WINBLUE:
-            MapStatus = STATUS_INVALID_VIEW_SIZE;
-            break;
-        case _WIN32_WINNT_WIN10:
-            MapStatus = STATUS_CONFLICTING_ADDRESSES;
-            break;
-        default:
-            MapStatus = STATUS_SUCCESS;
-            break;
-    }
-
-    MmTestMapView(SectionObject, PsGetCurrentProcess(), &BaseAddress, 0, TestStringSize,
-                  &SectionOffset, &ViewSize, ViewUnmap, MEM_RESERVE, PAGE_READWRITE, MapStatus, IGNORE);
-#else
     MmTestMapView(SectionObject, PsGetCurrentProcess(), &BaseAddress, 0, TestStringSize,
                   &SectionOffset, &ViewSize, ViewUnmap, MEM_RESERVE, PAGE_READWRITE, STATUS_INVALID_VIEW_SIZE, IGNORE);
-#endif
 
     //test second conditional branch
     ViewSize = 1;
@@ -350,11 +323,7 @@ SystemProcessWorker(PVOID StartContext)
     UNREFERENCED_PARAMETER(StartContext);
 
     if (GetNTVersion() >= _WIN32_WINNT_WIN8)
-#ifdef _M_IX86
-        PtrCnt = 64;
-#else
         PtrCnt = 65536;
-#endif
     else
         PtrCnt = 4;
 
@@ -412,11 +381,7 @@ BehaviorChecks(HANDLE FileHandleReadOnly, HANDLE FileHandleWriteOnly)
     ULONG PtrCnt;
 
     if (GetNTVersion() >= _WIN32_WINNT_WIN8)
-#ifdef _M_IX86
-        PtrCnt = 34;
-#else
         PtrCnt = 32770;
-#endif
     else
         PtrCnt = 3;
 
@@ -569,11 +534,7 @@ PageFileBehaviorChecks()
     ULONG PtrCnt;
 
     if (GetNTVersion() >= _WIN32_WINNT_WIN8)
-#ifdef _M_IX86
-        PtrCnt = 34;
-#else
         PtrCnt = 32770;
-#endif
     else
         PtrCnt = 3;
 
