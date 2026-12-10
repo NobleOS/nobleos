@@ -71,7 +71,16 @@ extern "C" {
 
 /*** memcopy must be memmove ***/
 void* __cdecl memmove(void* dest, const void* source, size_t num);
-__INTRIN_INLINE void* __cdecl memcpy(void* dest, const void* source, size_t num)
+/*
+ * Do not make this always_inline: when such a definition is not inlined
+ * (for example for a variable-length call at -O0) the compiler emits an
+ * out-of-line copy of it without unwind information. A fault inside that
+ * copy then cannot be dispatched through SEH, because the unwinder has no
+ * function entry describing its stack frame. Calls left over by the
+ * compiler's memcpy lowering must bind to the real memcpy function, which
+ * does have unwind data.
+ */
+extern __inline__ __attribute__((__gnu_inline__, artificial)) void* __cdecl memcpy(void* dest, const void* source, size_t num)
 {
     return memmove(dest, source, num);
 }
