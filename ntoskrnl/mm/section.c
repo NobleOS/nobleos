@@ -44,7 +44,6 @@
 /* INCLUDES *****************************************************************/
 
 #include <ntoskrnl.h>
-#include <cc/newcc.h>
 #include <cc/section/newmm.h>
 #define NDEBUG
 #include <debug.h>
@@ -60,7 +59,6 @@ extern MMSESSION MmSession;
 
 static LARGE_INTEGER TinyTime = {{-1L, -1L}};
 
-#ifndef NEWCC
 KEVENT MmWaitPageEvent;
 
 VOID
@@ -81,7 +79,6 @@ _MmUnlockSectionSegment(PMM_SECTION_SEGMENT Segment, const char *file, int line)
     ExReleaseFastMutex(&Segment->Lock);
     //DPRINT("MmUnlockSectionSegment(%p,%s:%d)\n", Segment, file, line);
 }
-#endif
 
 static
 PMM_SECTION_SEGMENT
@@ -3438,15 +3435,6 @@ MmMapViewOfSegment(
     else
         Granularity = PAGE_SIZE;
 
-#ifdef NEWCC
-    if (Segment->Flags & MM_DATAFILE_SEGMENT)
-    {
-        LARGE_INTEGER FileOffset;
-        FileOffset.QuadPart = ViewOffset;
-        ObReferenceObject(Section);
-        return _MiMapViewOfSegment(AddressSpace, Segment, BaseAddress, ViewSize, Protect, &FileOffset, AllocationType, __FILE__, __LINE__);
-    }
-#endif
     Status = MmCreateMemoryArea(AddressSpace,
                                 MEMORY_AREA_SECTION_VIEW,
                                 BaseAddress,
@@ -3582,16 +3570,6 @@ MmUnmapViewOfSegment(PMMSUPPORT AddressSpace,
 
     Segment = MemoryArea->SectionData.Segment;
 
-#ifdef NEWCC
-    if (Segment->Flags & MM_DATAFILE_SEGMENT)
-    {
-        MmUnlockAddressSpace(AddressSpace);
-        Status = MmUnmapViewOfCacheSegment(AddressSpace, BaseAddress);
-        MmLockAddressSpace(AddressSpace);
-
-        return Status;
-    }
-#endif
 
     MemoryArea->DeleteInProgress = TRUE;
 
@@ -3646,11 +3624,7 @@ MiRosUnmapViewOfSection(
     AddressSpace = &Process->Vm;
 
     if (MemoryArea == NULL ||
-#ifdef NEWCC
-            ((MemoryArea->Type != MEMORY_AREA_SECTION_VIEW) && (MemoryArea->Type != MEMORY_AREA_CACHE)) ||
-#else
             (MemoryArea->Type != MEMORY_AREA_SECTION_VIEW) ||
-#endif
             MemoryArea->DeleteInProgress)
 
     {
@@ -4808,7 +4782,6 @@ MmCreateSection (OUT PVOID  * Section,
         }
     }
 
-#ifndef NEWCC
     if (!(AllocationAttributes & SEC_IMAGE))
     {
         Status =  MmCreateDataFileSection(SectionObject,
@@ -4820,18 +4793,6 @@ MmCreateSection (OUT PVOID  * Section,
                                           FileObject,
                                           FileHandle != NULL);
     }
-#else
-    else
-    {
-        Status = MmCreateCacheSection(SectionObject,
-                                      DesiredAccess,
-                                      ObjectAttributes,
-                                      MaximumSize,
-                                      SectionPageProtection,
-                                      AllocationAttributes,
-                                      FileObject);
-    }
-#endif
 
 Exit:
 
