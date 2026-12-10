@@ -298,8 +298,7 @@ list(APPEND SOURCE
     ${REACTOS_SOURCE_DIR}/ntoskrnl/wmi/guidobj.c
     ${REACTOS_SOURCE_DIR}/ntoskrnl/wmi/smbios.c
     ${REACTOS_SOURCE_DIR}/ntoskrnl/wmi/wmi.c
-    ${REACTOS_SOURCE_DIR}/ntoskrnl/wmi/wmidrv.c
-)
+    ${REACTOS_SOURCE_DIR}/ntoskrnl/wmi/wmidrv.c)
 
 list(APPEND ASM_SOURCE ${REACTOS_SOURCE_DIR}/ntoskrnl/ex/zw.S)
 
@@ -312,13 +311,13 @@ if(ARCH STREQUAL "amd64")
         ${REACTOS_SOURCE_DIR}/ntoskrnl/ke/amd64/zeropage.S)
     list(APPEND SOURCE
         ${REACTOS_SOURCE_DIR}/ntoskrnl/config/amd64/cmhardwr.c
-        
+
         ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/amd64/page.c
         ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/amd64/init.c
         ${REACTOS_SOURCE_DIR}/ntoskrnl/mm/amd64/procsup.c
 
         ${REACTOS_SOURCE_DIR}/ntoskrnl/kd64/amd64/kdx64.c
-        
+
         ${REACTOS_SOURCE_DIR}/ntoskrnl/ke/amd64/context.c
         ${REACTOS_SOURCE_DIR}/ntoskrnl/ke/amd64/cpu.c
         ${REACTOS_SOURCE_DIR}/ntoskrnl/ke/amd64/except.c
@@ -336,8 +335,7 @@ if(ARCH STREQUAL "amd64")
         ${REACTOS_SOURCE_DIR}/ntoskrnl/ke/amd64/xstate.c
         ${REACTOS_SOURCE_DIR}/ntoskrnl/ke/amd64/cacheinfo.c
         ${REACTOS_SOURCE_DIR}/ntoskrnl/ke/amd64/cpuinfo.c
-        ${REACTOS_SOURCE_DIR}/ntoskrnl/ps/amd64/psctx.c
-)
+        ${REACTOS_SOURCE_DIR}/ntoskrnl/ps/amd64/psctx.c)
 endif()
 
 if(NOT _WINKD_)

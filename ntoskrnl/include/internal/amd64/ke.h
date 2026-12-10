@@ -514,10 +514,6 @@ NTAPI
 KiInitializeXStateConfiguration(
     _In_ ULONG Processor);
 
-#ifdef __cplusplus
-} // extern "C"
-#endif
-
 #define CPU_VENDOR_STR_LEN 13
 
 VOID
@@ -543,6 +539,10 @@ KiGetCpuCacheDescriptors(
     _Out_writes_(MaxCount) PCACHE_DESCRIPTOR CacheDescriptors,
     _In_ ULONG MaxCount,
     _In_ CPU_VENDORS Vendor);
+
+#ifdef __cplusplus
+} // extern "C"
+#endif
 
 #endif /* __NTOSKRNL_INCLUDE_INTERNAL_AMD64_KE_H */
 

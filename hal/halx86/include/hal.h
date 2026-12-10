@@ -52,10 +52,7 @@
 #include <internal/amd64/mm.h>
 #include "internal/amd64/intrin_i.h"
 #else
-#define KeGetCurrentThread _KeGetCurrentThread
-#include <internal/i386/ke.h>
-#include <internal/i386/mm.h>
-#include "internal/i386/intrin_i.h"
+#error "Unsupported Architecture"
 #endif
 
 #define TAG_HAL    ' laH'

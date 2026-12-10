@@ -2252,25 +2252,6 @@ KdSystemDebugControl(
             return STATUS_SUCCESS;
         }
 
-#if defined(_M_IX86) && !defined(_WINKD_) // See ke/i386/traphdlr.c
-        /* Register a debug callback */
-        case 'CsoR':
-        {
-            switch (InputBufferLength)
-            {
-                case ID_Win32PreServiceHook:
-                    KeWin32PreServiceHook = InputBuffer;
-                    break;
-
-                case ID_Win32PostServiceHook:
-                    KeWin32PostServiceHook = InputBuffer;
-                    break;
-
-            }
-            break;
-        }
-#endif
-
         /* Special case for stack frame dumps */
         case 'DsoR':
         {

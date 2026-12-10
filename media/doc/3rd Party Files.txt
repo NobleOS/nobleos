@@ -153,14 +153,6 @@ Used Version: git commit 5477b93
 License: BSD-3-Clause (https://opensource.org/licenses/BSD-3-Clause)
 URL: https://github.com/coolstar/sklhdaudbus/tree/master
 
-Title: PCI hardware IDs database
-Path: hal/halx86/legacy/bus/pci_classes.ids
-Path: hal/halx86/legacy/bus/pci_vendors.ids
-Used Version: 2026.01.31
-License: GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later.html)
-URL: https://pci-ids.ucw.cz/
-URL: https://github.com/pciutils/pciids
-
 Title: DejaVu Fonts
 Path: media/fonts
 Used Version: 2.37
