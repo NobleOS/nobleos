@@ -28,7 +28,6 @@
 # absent-on-core: mshtml
 # absent-on-core: msrle32
 # absent-on-core: msvfw32
-# absent-on-core: netcfgx
 # absent-on-core: netshell
 # absent-on-core: oledlg
 # absent-on-core: opengl32
