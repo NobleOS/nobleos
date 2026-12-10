@@ -97,7 +97,17 @@ VOID NTAPI
 KeQuerySystemTime(
     OUT PLARGE_INTEGER CurrentTime)
 {
-    CurrentTime->QuadPart = 0;
+    volatile UCHAR *Ptr = (volatile UCHAR *)CurrentTime;
+    ULONG i;
+
+    /*
+     * HBASE_BLOCK is byte-packed, so TimeStamp is not 8-byte aligned.
+     * Assigning through CurrentTime->QuadPart (or letting the compiler
+     * turn a memcpy into an 8-byte store) is undefined behaviour.  x86
+     * tolerates it, but the host tests build this file with UBSan.
+     */
+    for (i = 0; i < sizeof(LARGE_INTEGER); i++)
+        Ptr[i] = 0;
 }
 
 PVOID NTAPI
