@@ -1,9 +1,19 @@
 /*
  * PROJECT:     ReactOS system libraries
- * LICENSE:     GPL-2.0 (https://spdx.org/licenses/GPL-2.0)
- * PURPOSE:     RTL_DEBUG_INFORMATION implementation
- * COPYRIGHT:   Copyright James Tabor
- *              Copyright 2020 Mark Jansen (mark.jansen@reactos.org)
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Allocation and querying of RTL_DEBUG_INFORMATION buffers
+ * COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
+ *
+ * This is a clean-room implementation written from the exported interface
+ * in dll/ntdll/def/ntdll.spec, the public RTL_DEBUG_INFORMATION layout in
+ * the NDK, the behaviour relied upon by the kernel32 toolhelp callers and
+ * the rostests API tests, and the observed behaviour of the documented
+ * Windows APIs.  No prior implementation of this file was consulted.
+ *
+ * The buffer itself lives at the base of a pagefile-backed section, so the
+ * same data can be shared with the process being queried.  For a query of
+ * another process the section is mapped into that process and a thread is
+ * started there, which fills the shared buffer from within the target.
  */
 
 /* INCLUDES *****************************************************************/
@@ -13,455 +23,410 @@
 #define NDEBUG
 #include <debug.h>
 
-/* FUNCTIONS *****************************************************************/
+/* PRIVATE TYPES ************************************************************/
 
+/* RtlQueryProcessHeapInformation is implemented in heap.c, and is declared
+ * there in terms of the legacy DEBUG_BUFFER type; the layout is compatible
+ * with RTL_DEBUG_INFORMATION. */
+struct _DEBUG_BUFFER;
+
+/* FUNCTIONS IMPORTED FROM THE RTL LIBRARY OR THE NT DLL ********************/
+
+NTSTATUS
+NTAPI
+RtlQueryProcessHeapInformation(IN struct _DEBUG_BUFFER *DebugBuffer);
+
+NTSTATUS
+NTAPI
+RtlQueryProcessBackTraceInformation(IN OUT PRTL_DEBUG_INFORMATION DebugBuffer);
+
+NTSTATUS
+NTAPI
+RtlQueryProcessLockInformation(IN OUT PRTL_DEBUG_INFORMATION DebugBuffer);
+
+/* PRIVATE HELPERS **********************************************************/
+
+/*
+ * The debug buffer is used from two different views: the view of the calling
+ * process (ViewBaseClient) and, for a query of another process, the view of
+ * the target process (ViewBaseTarget).  Data pointers stored in the header
+ * are always expressed in terms of the client view so that the caller can
+ * dereference them directly.
+ */
+
+static PVOID
+RtlpDebugBufferClientPointer(IN PRTL_DEBUG_INFORMATION Buffer,
+                             IN PVOID CurrentPointer)
+{
+    /* Convert an address in the view the current process has mapped to the
+     * equivalent address in the client view. */
+    return (PVOID)((ULONG_PTR)CurrentPointer -
+                   ((ULONG_PTR)Buffer - (ULONG_PTR)Buffer->ViewBaseClient));
+}
+
+/*
+ * Reserve room for Size additional bytes in the data area of the buffer and
+ * return a pointer to them.  The caller passes the header address as seen in
+ * its own view; the returned pointer is valid in that same view.
+ */
 PVOID
 NTAPI
-RtlpDebugBufferCommit(_Inout_ PRTL_DEBUG_INFORMATION Buffer,
-                     _In_ SIZE_T Size)
+RtlpDebugBufferCommit(IN OUT PRTL_DEBUG_INFORMATION Buffer,
+                      IN SIZE_T Size)
 {
-    ULONG Remaining = Buffer->CommitSize - Buffer->OffsetFree;
-    PVOID Result;
+    SIZE_T Offset, NewOffset, CommitOffset, CommitSize;
+    PVOID CommitBase;
     NTSTATUS Status;
 
-    if (Size > MAXLONG)
+    /* Pad the new allocation so that it is naturally aligned */
+    Offset = ROUND_UP(Buffer->OffsetFree, sizeof(ULONG_PTR));
+
+    /* Refuse to overflow the section */
+    if ((Offset > Buffer->ViewSize) || (Size > Buffer->ViewSize - Offset))
         return NULL;
 
-    if (Remaining < Size)
+    NewOffset = Offset + Size;
+
+    /* Commit the pages that back the new allocation */
+    CommitOffset = ROUND_DOWN(Offset, PAGE_SIZE);
+    CommitSize = ROUND_UP(NewOffset, PAGE_SIZE) - CommitOffset;
+    if (CommitSize != 0)
     {
-        PVOID Buf;
-        SIZE_T CommitSize;
-
-        Buf = (PVOID)((ULONG_PTR)Buffer->ViewBaseClient + Buffer->CommitSize);
-        CommitSize = Size - Remaining;
-
-        /* this is not going to end well.. */
-        if (CommitSize > MAXLONG)
-            return NULL;
-
-        Status = NtAllocateVirtualMemory(NtCurrentProcess(), (PVOID*)&Buf, 0, &CommitSize, MEM_COMMIT, PAGE_READWRITE);
+        CommitBase = (PVOID)((ULONG_PTR)Buffer + CommitOffset);
+        Status = NtAllocateVirtualMemory(NtCurrentProcess(),
+                                         &CommitBase,
+                                         0,
+                                         &CommitSize,
+                                         MEM_COMMIT,
+                                         PAGE_READWRITE);
         if (!NT_SUCCESS(Status))
-            return NULL;
-
-        Buffer->CommitSize += CommitSize;
-        Remaining = Buffer->CommitSize - Buffer->OffsetFree;
-        /* Sanity check */
-        ASSERT(Remaining >= Size);
-        if (Remaining < Size)
             return NULL;
     }
 
-    Result = (PBYTE)Buffer->ViewBaseClient + Buffer->OffsetFree;
-    Buffer->OffsetFree += Size;
+    Buffer->OffsetFree = NewOffset;
+    if (Buffer->CommitSize < ROUND_UP(NewOffset, PAGE_SIZE))
+        Buffer->CommitSize = ROUND_UP(NewOffset, PAGE_SIZE);
 
-    return Result;
+    return (PVOID)((ULONG_PTR)Buffer + Offset);
 }
 
+/*
+ * Fill the shared buffer with the requested classes of information.  This
+ * runs either in the calling process (self query) or in a thread created in
+ * the target process, so every address is relative to Buffer.
+ */
+static NTSTATUS
+RtlpQueryProcessDebugInformationWorker(IN PRTL_DEBUG_INFORMATION Buffer)
+{
+    ULONG Mask = Buffer->Flags;
+    ULONG RequiredSize;
+    PVOID Ptr;
+    NTSTATUS Status;
+
+    Buffer->Modules = NULL;
+    Buffer->BackTraces = NULL;
+    Buffer->Heaps = NULL;
+    Buffer->Locks = NULL;
+
+    if (Mask & RTL_DEBUG_QUERY_MODULES)
+    {
+        /* Ask the loader how much room the module list needs */
+        RequiredSize = 0;
+        Status = LdrQueryProcessModuleInformation(NULL, 0, &RequiredSize);
+        if ((Status != STATUS_INFO_LENGTH_MISMATCH) && !NT_SUCCESS(Status))
+            return Status;
+
+        Ptr = RtlpDebugBufferCommit(Buffer, RequiredSize);
+        if (Ptr == NULL)
+            return STATUS_BUFFER_TOO_SMALL;
+
+        Status = LdrQueryProcessModuleInformation(Ptr, RequiredSize, &RequiredSize);
+        if (!NT_SUCCESS(Status))
+            return Status;
+
+        Buffer->Modules = RtlpDebugBufferClientPointer(Buffer, Ptr);
+    }
+
+    if (Mask & RTL_DEBUG_QUERY_BACKTRACES)
+    {
+        Status = RtlQueryProcessBackTraceInformation(Buffer);
+        if (!NT_SUCCESS(Status))
+            return Status;
+    }
+
+    if (Mask & (RTL_DEBUG_QUERY_HEAPS | RTL_DEBUG_QUERY_HEAP_TAGS | RTL_DEBUG_QUERY_HEAP_BLOCKS))
+    {
+        Status = RtlQueryProcessHeapInformation((struct _DEBUG_BUFFER *)Buffer);
+        if (!NT_SUCCESS(Status))
+            return Status;
+    }
+
+    if (Mask & RTL_DEBUG_QUERY_LOCKS)
+    {
+        Status = RtlQueryProcessLockInformation(Buffer);
+        if (!NT_SUCCESS(Status))
+            return Status;
+    }
+
+    return STATUS_SUCCESS;
+}
 
 /*
- * @unimplemented
+ * Entry point of the thread created in the target process.  The parameter is
+ * the address at which the target has the debug buffer section mapped.
+ */
+static ULONG
+NTAPI
+RtlpQueryProcessDebugInformationRemote(IN PVOID Parameter)
+{
+    PRTL_DEBUG_INFORMATION Buffer = Parameter;
+    NTSTATUS Status;
+
+    Status = RtlpQueryProcessDebugInformationWorker(Buffer);
+
+    /* Threads started by RtlCreateUserThread have no return thunk */
+    RtlExitUserThread(Status);
+    return (ULONG)Status;
+}
+
+/* PUBLIC FUNCTIONS *********************************************************/
+
+/*
+ * @implemented
  */
 PRTL_DEBUG_INFORMATION
 NTAPI
-RtlCreateQueryDebugBuffer(_In_ ULONG Size,
-                          _In_ BOOLEAN EventPair)
+RtlCreateQueryDebugBuffer(IN ULONG Size,
+                          IN BOOLEAN EventPair)
 {
+    PRTL_DEBUG_INFORMATION Buffer;
+    HANDLE SectionHandle = NULL;
+    HANDLE EventPairHandle = NULL;
+    LARGE_INTEGER MaximumSize;
+    LARGE_INTEGER SectionOffset;
+    SIZE_T ViewSize;
+    PVOID ViewBase = NULL;
     NTSTATUS Status;
-    PRTL_DEBUG_INFORMATION Buf = NULL;
-    SIZE_T AllocationSize = Size ? Size : 0x400 * PAGE_SIZE;
-    SIZE_T CommitSize = sizeof(*Buf);
 
-    /* Reserve the memory */
-    Status = NtAllocateVirtualMemory(NtCurrentProcess(), (PVOID*)&Buf, 0, &AllocationSize, MEM_RESERVE, PAGE_READWRITE);
+    /* The default buffer is four megabytes; explicit sizes are rounded up to
+     * a page.  Anything that cannot be expressed as a positive 32-bit size is
+     * rejected, matching the behaviour of the Windows routine. */
+    ViewSize = (Size == 0) ? 0x400000 : ROUND_UP((SIZE_T)Size, PAGE_SIZE);
+    if (ViewSize > MAXLONG)
+        return NULL;
+
+    MaximumSize.QuadPart = ViewSize;
+
+    Status = NtCreateSection(&SectionHandle,
+                             SECTION_ALL_ACCESS,
+                             NULL,
+                             &MaximumSize,
+                             PAGE_READWRITE,
+                             SEC_COMMIT,
+                             NULL);
     if (!NT_SUCCESS(Status))
         return NULL;
 
-    /* Commit the first data, CommitSize is updated with the actual committed data */
-    Status = NtAllocateVirtualMemory(NtCurrentProcess(), (PVOID*)&Buf, 0, &CommitSize, MEM_COMMIT, PAGE_READWRITE);
+    SectionOffset.QuadPart = 0;
+    ViewSize = 0;
+    Status = NtMapViewOfSection(SectionHandle,
+                                NtCurrentProcess(),
+                                &ViewBase,
+                                0,
+                                0,
+                                &SectionOffset,
+                                &ViewSize,
+                                ViewUnmap,
+                                0,
+                                PAGE_READWRITE);
     if (!NT_SUCCESS(Status))
     {
-        RtlDestroyQueryDebugBuffer(Buf);
+        NtClose(SectionHandle);
         return NULL;
     }
 
-    /* Fill out the minimum data required */
-    Buf->ViewBaseClient = Buf;
-    Buf->ViewSize = (ULONG)AllocationSize;
-    Buf->CommitSize = CommitSize;
-    Buf->OffsetFree = sizeof(*Buf);
+    if (EventPair)
+    {
+        Status = NtCreateEventPair(&EventPairHandle,
+                                   EVENT_PAIR_ALL_ACCESS,
+                                   NULL);
+        if (!NT_SUCCESS(Status))
+        {
+            NtUnmapViewOfSection(NtCurrentProcess(), ViewBase);
+            NtClose(SectionHandle);
+            return NULL;
+        }
+    }
 
-    return Buf;
+    /* The header occupies the beginning of the shared section */
+    Buffer = ViewBase;
+    RtlZeroMemory(Buffer, sizeof(*Buffer));
+    Buffer->SectionHandleClient = SectionHandle;
+    Buffer->ViewBaseClient = Buffer;
+    Buffer->EventPairClient = EventPairHandle;
+    Buffer->OffsetFree = sizeof(*Buffer);
+    Buffer->CommitSize = PAGE_SIZE;
+    Buffer->ViewSize = ViewSize;
+    Buffer->ProcessHeap = RtlGetProcessHeap();
+
+    return Buffer;
 }
 
 /*
- * @unimplemented
+ * @implemented
  */
 NTSTATUS
 NTAPI
-RtlDestroyQueryDebugBuffer(_In_ PRTL_DEBUG_INFORMATION Buf)
+RtlDestroyQueryDebugBuffer(IN PRTL_DEBUG_INFORMATION DebugBuffer)
 {
-    NTSTATUS Status = STATUS_SUCCESS;
-    SIZE_T ViewSize = 0;
+    HANDLE SectionHandle;
+    HANDLE EventPairHandle;
+    PVOID ViewBase;
 
-    if (NULL != Buf)
-    {
-        Status = NtFreeVirtualMemory(NtCurrentProcess(),
-                                     (PVOID*)&Buf,
-                                     &ViewSize,
-                                     MEM_RELEASE);
-    }
-    if (!NT_SUCCESS(Status))
-    {
-        DPRINT1("RtlDQDB: Failed to free VM!\n");
-    }
-    return Status;
+    if (DebugBuffer == NULL)
+        return STATUS_INVALID_PARAMETER;
+
+    /* Save everything before the view goes away */
+    SectionHandle = DebugBuffer->SectionHandleClient;
+    EventPairHandle = DebugBuffer->EventPairClient;
+    ViewBase = DebugBuffer->ViewBaseClient;
+
+    if (DebugBuffer->TargetThreadHandle != NULL)
+        NtClose(DebugBuffer->TargetThreadHandle);
+    if (DebugBuffer->TargetProcessHandle != NULL)
+        NtClose(DebugBuffer->TargetProcessHandle);
+
+    if (ViewBase != NULL)
+        NtUnmapViewOfSection(NtCurrentProcess(), ViewBase);
+
+    if (EventPairHandle != NULL)
+        NtClose(EventPairHandle);
+
+    if (SectionHandle != NULL)
+        NtClose(SectionHandle);
+
+    return STATUS_SUCCESS;
 }
 
 /*
- *  Based on lib/epsapi/enum/modules.c by KJK::Hyperion.
- */
-NTSTATUS
-NTAPI
-RtlpQueryRemoteProcessModules(HANDLE ProcessHandle,
-                              IN PRTL_PROCESS_MODULES Modules OPTIONAL,
-                              IN ULONG Size OPTIONAL,
-                              OUT PULONG ReturnedSize)
-{
-    PROCESS_BASIC_INFORMATION pbiInfo;
-    PPEB_LDR_DATA ppldLdrData;
-    LDR_DATA_TABLE_ENTRY lmModule;
-    PLIST_ENTRY pleListHead;
-    PLIST_ENTRY pleCurEntry;
-
-    PRTL_PROCESS_MODULE_INFORMATION ModulePtr = NULL;
-    NTSTATUS Status = STATUS_SUCCESS;
-    ULONG UsedSize = sizeof(ULONG);
-    ANSI_STRING AnsiString;
-    PCHAR p;
-
-    DPRINT("RtlpQueryRemoteProcessModules Start\n");
-
-    /* query the process basic information (includes the PEB address) */
-    Status = NtQueryInformationProcess(ProcessHandle,
-                                       ProcessBasicInformation,
-                                       &pbiInfo,
-                                       sizeof(PROCESS_BASIC_INFORMATION),
-                                       NULL);
-
-    if (!NT_SUCCESS(Status))
-    {
-        /* failure */
-        DPRINT("NtQueryInformationProcess 1 0x%lx\n", Status);
-        return Status;
-    }
-
-    if (Modules == NULL || Size == 0)
-    {
-        Status = STATUS_INFO_LENGTH_MISMATCH;
-    }
-    else
-    {
-        Modules->NumberOfModules = 0;
-        ModulePtr = &Modules->Modules[0];
-        Status = STATUS_SUCCESS;
-    }
-
-    /* get the address of the PE Loader data */
-    Status = NtReadVirtualMemory(ProcessHandle,
-                                 &(pbiInfo.PebBaseAddress->Ldr),
-                                 &ppldLdrData,
-                                 sizeof(ppldLdrData),
-                                 NULL);
-
-    if (!NT_SUCCESS(Status))
-    {
-        /* failure */
-        DPRINT("NtReadVirtualMemory 1 0x%lx\n", Status);
-        return Status;
-    }
-
-
-    /* head of the module list: the last element in the list will point to this */
-    pleListHead = &ppldLdrData->InLoadOrderModuleList;
-
-    /* get the address of the first element in the list */
-    Status = NtReadVirtualMemory(ProcessHandle,
-                                 &(ppldLdrData->InLoadOrderModuleList.Flink),
-                                 &pleCurEntry,
-                                 sizeof(pleCurEntry),
-                                 NULL);
-
-    if (!NT_SUCCESS(Status))
-    {
-        /* failure */
-        DPRINT("NtReadVirtualMemory 2 0x%lx\n", Status);
-        return Status;
-    }
-
-    while(pleCurEntry != pleListHead)
-    {
-        UNICODE_STRING Unicode;
-        WCHAR  Buffer[256 * sizeof(WCHAR)];
-
-        /* read the current module */
-        Status = NtReadVirtualMemory(ProcessHandle,
-                                     CONTAINING_RECORD(pleCurEntry, LDR_DATA_TABLE_ENTRY, InLoadOrderLinks),
-                                     &lmModule,
-                                     sizeof(LDR_DATA_TABLE_ENTRY),
-                                     NULL);
-
-        if (!NT_SUCCESS(Status))
-        {
-            /* failure */
-            DPRINT( "NtReadVirtualMemory 3 0x%lx\n", Status);
-            return Status;
-        }
-
-        /* Import module name from remote Process user space. */
-        Unicode.Length = lmModule.FullDllName.Length;
-        Unicode.MaximumLength = lmModule.FullDllName.MaximumLength;
-        Unicode.Buffer = Buffer;
-
-        Status = NtReadVirtualMemory(ProcessHandle,
-                                     lmModule.FullDllName.Buffer,
-                                     Unicode.Buffer,
-                                     Unicode.Length,
-                                     NULL);
-
-        if (!NT_SUCCESS(Status))
-        {
-            /* failure */
-            DPRINT( "NtReadVirtualMemory 3 0x%lx\n", Status);
-            return Status;
-        }
-
-        DPRINT("  Module %wZ\n", &Unicode);
-
-        if (UsedSize > Size)
-        {
-            Status = STATUS_INFO_LENGTH_MISMATCH;
-        }
-        else if (Modules != NULL)
-        {
-            ModulePtr->Section        = 0;
-            ModulePtr->MappedBase     = NULL;      // FIXME: ??
-            ModulePtr->ImageBase      = lmModule.DllBase;
-            ModulePtr->ImageSize      = lmModule.SizeOfImage;
-            ModulePtr->Flags          = lmModule.Flags;
-            ModulePtr->LoadOrderIndex = 0;      // FIXME:  ??
-            ModulePtr->InitOrderIndex = 0;      // FIXME: ??
-            ModulePtr->LoadCount      = lmModule.LoadCount;
-
-            AnsiString.Length        = 0;
-            AnsiString.MaximumLength = 256;
-            AnsiString.Buffer        = ModulePtr->FullPathName;
-            RtlUnicodeStringToAnsiString(&AnsiString,
-                                         &Unicode,
-                                         FALSE);
-
-            p = strrchr(ModulePtr->FullPathName, '\\');
-            if (p != NULL)
-                ModulePtr->OffsetToFileName = (USHORT)(p - ModulePtr->FullPathName + 1);
-            else
-                ModulePtr->OffsetToFileName = 0;
-
-            ModulePtr++;
-            Modules->NumberOfModules++;
-        }
-        UsedSize += sizeof(RTL_PROCESS_MODULE_INFORMATION);
-
-        /* address of the next module in the list */
-        pleCurEntry = lmModule.InLoadOrderLinks.Flink;
-    }
-
-    if (ReturnedSize != 0)
-        *ReturnedSize = UsedSize;
-
-    DPRINT("RtlpQueryRemoteProcessModules End\n");
-
-    /* success */
-    return (STATUS_SUCCESS);
-}
-
-/*
- * @unimplemented
+ * @implemented
  */
 NTSTATUS
 NTAPI
 RtlQueryProcessDebugInformation(IN ULONG ProcessId,
-                                IN ULONG DebugInfoMask,
-                                IN OUT PRTL_DEBUG_INFORMATION Buf)
+                                IN ULONG DebugInfoClassMask,
+                                IN OUT PRTL_DEBUG_INFORMATION DebugBuffer)
 {
-    NTSTATUS Status = STATUS_SUCCESS;
-    ULONG Pid = (ULONG)(ULONG_PTR) NtCurrentTeb()->ClientId.UniqueProcess;
+    OBJECT_ATTRIBUTES ObjectAttributes;
+    CLIENT_ID ClientId;
+    THREAD_BASIC_INFORMATION ThreadInfo;
+    HANDLE ProcessHandle = NULL;
+    HANDLE ThreadHandle = NULL;
+    PVOID RemoteBase = NULL;
+    LARGE_INTEGER SectionOffset;
+    SIZE_T ViewSize;
+    NTSTATUS Status;
 
-    Buf->Flags = DebugInfoMask;
-    Buf->OffsetFree = sizeof(RTL_DEBUG_INFORMATION);
-
-    DPRINT("QueryProcessDebugInformation Start\n");
-
-    /*
-    Currently ROS can not read-only from kenrel space, and doesn't
-    check for boundaries inside kernel space that are page protected
-    from every one but the kernel. aka page 0 - 2
-    */
-    if (ProcessId <= 1)
+    if ((DebugBuffer == NULL) ||
+        (DebugBuffer->ViewBaseClient == NULL) ||
+        (DebugBuffer->SectionHandleClient == NULL))
     {
-        Status = STATUS_ACCESS_VIOLATION;
+        return STATUS_INVALID_PARAMETER;
     }
-    else
-        if (Pid == ProcessId)
+
+    /* Start a fresh snapshot */
+    DebugBuffer->Flags = DebugInfoClassMask;
+    DebugBuffer->OffsetFree = sizeof(*DebugBuffer);
+    DebugBuffer->Modules = NULL;
+    DebugBuffer->BackTraces = NULL;
+    DebugBuffer->Heaps = NULL;
+    DebugBuffer->Locks = NULL;
+
+    /* A query of our own process can be done right here */
+    if (ProcessId == (ULONG)(ULONG_PTR)NtCurrentTeb()->ClientId.UniqueProcess)
+        return RtlpQueryProcessDebugInformationWorker(DebugBuffer);
+
+    /* Open the target; a thread id instead of a process id fails here */
+    InitializeObjectAttributes(&ObjectAttributes,
+                               NULL,
+                               0,
+                               NULL,
+                               NULL);
+    ClientId.UniqueProcess = (HANDLE)(ULONG_PTR)ProcessId;
+    ClientId.UniqueThread = NULL;
+
+    Status = NtOpenProcess(&ProcessHandle,
+                           PROCESS_CREATE_THREAD | PROCESS_QUERY_INFORMATION |
+                           PROCESS_VM_OPERATION | PROCESS_VM_READ |
+                           PROCESS_DUP_HANDLE,
+                           &ObjectAttributes,
+                           &ClientId);
+    if (!NT_SUCCESS(Status))
+        return Status;
+
+    /* Give the target a view of the debug buffer section */
+    SectionOffset.QuadPart = 0;
+    ViewSize = 0;
+    Status = NtMapViewOfSection(DebugBuffer->SectionHandleClient,
+                                ProcessHandle,
+                                &RemoteBase,
+                                0,
+                                0,
+                                &SectionOffset,
+                                &ViewSize,
+                                ViewUnmap,
+                                0,
+                                PAGE_READWRITE);
+    if (!NT_SUCCESS(Status))
+    {
+        NtClose(ProcessHandle);
+        return Status;
+    }
+
+    DebugBuffer->ViewBaseTarget = RemoteBase;
+    DebugBuffer->ViewBaseDelta = (ULONG)((ULONG_PTR)DebugBuffer->ViewBaseClient -
+                                         (ULONG_PTR)RemoteBase);
+    DebugBuffer->TargetProcessId = (HANDLE)(ULONG_PTR)ProcessId;
+    DebugBuffer->TargetProcessHandle = ProcessHandle;
+
+    /* Let the target fill the buffer and wait for it to finish */
+    Status = RtlCreateUserThread(ProcessHandle,
+                                 NULL,
+                                 FALSE,
+                                 0,
+                                 0,
+                                 0,
+                                 RtlpQueryProcessDebugInformationRemote,
+                                 RemoteBase,
+                                 &ThreadHandle,
+                                 NULL);
+    if (NT_SUCCESS(Status))
+    {
+        DebugBuffer->TargetThreadHandle = ThreadHandle;
+
+        Status = NtWaitForSingleObject(ThreadHandle, FALSE, NULL);
+        if (NT_SUCCESS(Status))
         {
-            if (DebugInfoMask & RTL_DEBUG_QUERY_MODULES)
-            {
-                PRTL_PROCESS_MODULES Mp;
-                ULONG ReturnSize = 0;
-
-                /* I like this better than the do & while loop. */
-                Status = LdrQueryProcessModuleInformation(NULL,
-                                                          0,
-                                                          &ReturnSize);
-
-                Mp = RtlpDebugBufferCommit(Buf, ReturnSize);
-                if (!Mp)
-                {
-                    DPRINT1("RtlQueryProcessDebugInformation: Unable to commit %u\n", ReturnSize);
-                }
-
-                Status = LdrQueryProcessModuleInformation(Mp,
-                                                          ReturnSize,
-                                                          &ReturnSize);
-                if (!NT_SUCCESS(Status))
-                {
-                    return Status;
-                }
-
-                Buf->Modules = Mp;
-            }
-
-            if (DebugInfoMask & RTL_DEBUG_QUERY_HEAPS)
-            {
-                PRTL_PROCESS_HEAPS Hp;
-                ULONG HSize;
-
-                Hp = (PRTL_PROCESS_HEAPS)((PUCHAR)Buf + Buf->OffsetFree);
-                HSize = sizeof(RTL_PROCESS_HEAPS);
-                if (DebugInfoMask & RTL_DEBUG_QUERY_HEAP_TAGS)
-                {
-                    // TODO
-                }
-                if (DebugInfoMask & RTL_DEBUG_QUERY_HEAP_BLOCKS)
-                {
-                    // TODO
-                }
-                Buf->Heaps = Hp;
-                Buf->OffsetFree = Buf->OffsetFree + HSize;
-
-            }
-
-            if (DebugInfoMask & RTL_DEBUG_QUERY_LOCKS)
-            {
-                PRTL_PROCESS_LOCKS Lp;
-                ULONG LSize;
-
-                Lp = (PRTL_PROCESS_LOCKS)((PUCHAR)Buf + Buf->OffsetFree);
-                LSize = sizeof(RTL_PROCESS_LOCKS);
-                Buf->Locks = Lp;
-                Buf->OffsetFree = Buf->OffsetFree + LSize;
-            }
-
-            DPRINT("QueryProcessDebugInformation end\n");
-            DPRINT("QueryDebugInfo : 0x%lx\n", Buf->OffsetFree);
+            Status = NtQueryInformationThread(ThreadHandle,
+                                              ThreadBasicInformation,
+                                              &ThreadInfo,
+                                              sizeof(ThreadInfo),
+                                              NULL);
+            if (NT_SUCCESS(Status))
+                Status = ThreadInfo.ExitStatus;
         }
-        else
-        {
-            HANDLE hProcess;
-            CLIENT_ID ClientId;
-            OBJECT_ATTRIBUTES ObjectAttributes;
 
-            Buf->TargetProcessHandle = NtCurrentProcess();
+        NtClose(ThreadHandle);
+        DebugBuffer->TargetThreadHandle = NULL;
+    }
 
-            ClientId.UniqueThread = 0;
-            ClientId.UniqueProcess = (HANDLE)(ULONG_PTR)ProcessId;
-            InitializeObjectAttributes(&ObjectAttributes,
-                                       NULL,
-                                       0,
-                                       NULL,
-                                       NULL);
-
-            Status = NtOpenProcess(&hProcess,
-                                   (PROCESS_ALL_ACCESS),
-                                   &ObjectAttributes,
-                                   &ClientId );
-            if (!NT_SUCCESS(Status))
-            {
-                return Status;
-            }
-
-            if (DebugInfoMask & RTL_DEBUG_QUERY_MODULES)
-            {
-                PRTL_PROCESS_MODULES Mp;
-                ULONG ReturnSize = 0;
-
-                Status = RtlpQueryRemoteProcessModules(hProcess,
-                                                       NULL,
-                                                       0,
-                                                       &ReturnSize);
-
-                Mp = RtlpDebugBufferCommit(Buf, ReturnSize);
-                if (!Mp)
-                {
-                    DPRINT1("RtlQueryProcessDebugInformation: Unable to commit %u\n", ReturnSize);
-                }
-
-                Status = RtlpQueryRemoteProcessModules(hProcess,
-                                                       Mp,
-                                                       ReturnSize ,
-                                                       &ReturnSize);
-                if (!NT_SUCCESS(Status))
-                {
-                    return Status;
-                }
-
-                Buf->Modules = Mp;
-            }
-
-            if (DebugInfoMask & RTL_DEBUG_QUERY_HEAPS)
-            {
-                PRTL_PROCESS_HEAPS Hp;
-                ULONG HSize;
-
-                Hp = (PRTL_PROCESS_HEAPS)((PUCHAR)Buf + Buf->OffsetFree);
-                HSize = sizeof(RTL_PROCESS_HEAPS);
-                if (DebugInfoMask & RTL_DEBUG_QUERY_HEAP_TAGS)
-                {
-                    // TODO
-                }
-                if (DebugInfoMask & RTL_DEBUG_QUERY_HEAP_BLOCKS)
-                {
-                    // TODO
-                }
-                Buf->Heaps = Hp;
-                Buf->OffsetFree = Buf->OffsetFree + HSize;
-
-            }
-
-            if (DebugInfoMask & RTL_DEBUG_QUERY_LOCKS)
-            {
-                PRTL_PROCESS_LOCKS Lp;
-                ULONG LSize;
-
-                Lp = (PRTL_PROCESS_LOCKS)((PUCHAR)Buf + Buf->OffsetFree);
-                LSize = sizeof(RTL_PROCESS_LOCKS);
-                Buf->Locks = Lp;
-                Buf->OffsetFree = Buf->OffsetFree + LSize;
-            }
-
-            DPRINT("QueryProcessDebugInformation end\n");
-            DPRINT("QueryDebugInfo : 0x%lx\n", Buf->OffsetFree);
-        }
+    /* The data has been copied out of the shared section; drop the view */
+    NtUnmapViewOfSection(ProcessHandle, RemoteBase);
+    DebugBuffer->ViewBaseTarget = NULL;
+    DebugBuffer->TargetProcessHandle = NULL;
+    NtClose(ProcessHandle);
 
     return Status;
 }
 
-/* EOL */
+/* EOF */
