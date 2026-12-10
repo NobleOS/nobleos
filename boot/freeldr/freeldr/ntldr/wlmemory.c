@@ -166,9 +166,6 @@ MempSetupPagingForRegion(
     }
 }
 
-#ifdef _M_ARM
-#define PKTSS PVOID
-#endif
 
 BOOLEAN
 WinLdrSetupMemoryLayout(IN OUT PLOADER_PARAMETER_BLOCK LoaderBlock)

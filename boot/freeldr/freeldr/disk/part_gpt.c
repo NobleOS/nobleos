@@ -7,7 +7,6 @@
 
 /* INCLUDES ******************************************************************/
 
-#ifndef _M_ARM
 // #include <freeldr.h>
 #include "part_gpt.h"
 
@@ -102,4 +101,3 @@ DiskGetGptPartitionEntry(
     return TRUE;
 }
 
-#endif
