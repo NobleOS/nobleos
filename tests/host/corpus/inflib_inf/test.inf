@@ -1,0 +1,9 @@
+[Version]
+Signature="$Windows NT$"
+Class=Test
+
+[Section]
+String=Value
+Number=42
+Hex=0x2A
+List=a,b,c
