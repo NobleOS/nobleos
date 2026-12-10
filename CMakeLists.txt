@@ -1,12 +1,20 @@
-
 cmake_minimum_required(VERSION 3.17.0)
 
 include(CMakeDependentOption)
 
 project(REACTOS)
 
+set(NOBLEOS_ROOT "${CMAKE_CURRENT_LIST_DIR}" CACHE INTERNAL "")
+
+#if (NOT MSVC OR NOT CMAKE_C_COMPILER_ID STREQUAL "Clang")
+#    message(FATAL_ERROR "NobleOS is designed to be compiled using clang-cl.")
+#endif()
 if(MSVC_IDE)
     message(FATAL_ERROR "NobleOS does not support compiling from Visual Studio.")
+endif()
+string(TOLOWER "${CMAKE_HOST_SYSTEM_PROCESSOR}" lowercase_CMAKE_HOST_SYSTEM_PROCESSOR)
+if((NOT lowercase_CMAKE_HOST_SYSTEM_PROCESSOR STREQUAL x86_64) AND (NOT lowercase_CMAKE_HOST_SYSTEM_PROCESSOR STREQUAL amd64))
+    message(FATAL_ERROR "NobleOS currently only supports being compiled from an amd64 host.")
 endif()
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
@@ -65,58 +73,49 @@ if (MSVC AND CMAKE_C_COMPILER_ID STREQUAL "Clang")
         "$<$<COMPILE_LANGUAGE:C,CXX>:/clang:-gno-codeview-command-line>"
         "$<$<COMPILE_LANGUAGE:C,CXX>:/Brepro>"
     )
-elseif (NOT MSVC AND ((CMAKE_C_COMPILER_ID STREQUAL "GNU") AND (CMAKE_C_COMPILER_VERSION VERSION_GREATER_EQUAL "8.0.0")
-               OR (CMAKE_C_COMPILER_ID STREQUAL "Clang") AND (CMAKE_C_COMPILER_VERSION VERSION_GREATER_EQUAL "10.0.0")))
-    # Thankfully, GCC has this
-    add_compile_options(-ffile-prefix-map=${REACTOS_SOURCE_DIR}=)
-    add_compile_options(-ffile-prefix-map=${_PATH_PREFIX}=)
-else()
-    string(LENGTH ${_PATH_PREFIX} _PATH_PREFIX_LENGTH)
-    string(LENGTH ${REACTOS_SOURCE_DIR} REACTOS_SOURCE_DIR_LENGTH)
-    math(EXPR REACTOS_SOURCE_DIR_LENGTH "${REACTOS_SOURCE_DIR_LENGTH} + 1")
-    add_compile_definitions("$<$<COMPILE_LANGUAGE:C,CXX>:__RELFILE__=&__FILE__[__FILE__[0] == '.' ? ${_PATH_PREFIX_LENGTH} : ${REACTOS_SOURCE_DIR_LENGTH}]>")
 endif()
 
 # Bison and Flex support
 find_package(BISON REQUIRED)
 find_package(FLEX REQUIRED)
 
-if(NOT CMAKE_CROSSCOMPILING)
+if (NOBLEOS_BUILDING_HOST_TOOLS)
     set(TOOLS_FOLDER ${CMAKE_CURRENT_BINARY_DIR})
     add_definitions(-DTARGET_${ARCH})
 
     if(MSVC)
-        if(ARCH STREQUAL "i386")
-            add_definitions(/D_X86_ /D__i386__ /DWIN32 /D_WINDOWS)
-        elseif(ARCH STREQUAL "amd64")
-            add_definitions(-D_AMD64_ -D__x86_64__ /DWIN32 -D_WINDOWS)
-        elseif(ARCH STREQUAL "arm")
-            add_definitions(-D__arm__)
-        elseif(ARCH STREQUAL "arm64")
-            add_definitions(-D__aarch64__)
-        endif()
-        if(MSVC_VERSION GREATER 1699)
-            add_definitions(/D_ALLOW_KEYWORD_MACROS)
-        endif()
+        add_definitions(-D_AMD64_ -D__x86_64__ /DWIN32 -D_WINDOWS)
+    endif()
+    if(MSVC_VERSION GREATER 1699)
+        add_definitions(/D_ALLOW_KEYWORD_MACROS)
     endif()
     if(CMAKE_LINKER MATCHES "lld-link")
         add_link_options(/Brepro)
     endif()
-    add_subdirectory(sdk/include/host)
 
+    add_subdirectory(sdk/include/host)
     add_subdirectory(dll/win32/dbghelp)
     add_subdirectory(sdk/tools)
     add_subdirectory(sdk/lib)
 
-    set(NATIVE_TARGETS asmpp bin2c widl gendib cabman fatten hpp isohybrid mkhive mkisofs obj2bin spec2def geninc mkshelllink utf16le xml2sdb)
-    if(NOT MSVC)
-        list(APPEND NATIVE_TARGETS pefixup)
-        if (ARCH STREQUAL "i386")
-            list(APPEND NATIVE_TARGETS rsym)
-        endif()
-    endif()
-
-    install(TARGETS ${NATIVE_TARGETS})
+    install(TARGETS
+        asmpp
+        bin2c
+        widl
+        gendib
+        cabman
+        fatten
+        hpp
+        isohybrid
+        mkhive
+        mkisofs
+        obj2bin
+        spec2def
+        geninc
+        mkshelllink
+        utf16le
+        xml2sdb
+    )
 else()
     # Add host tools target
     include(sdk/cmake/host-tools.cmake)
