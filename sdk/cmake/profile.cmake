@@ -142,7 +142,6 @@ set(NOBLEOS_DESKTOP_DIRS
     win32ss/printing/monitors
     win32ss/printing/processors
     win32ss/printing/providers
-    subsystems/mvdm
 )
 
 # uxtheme is listed as desktop in the strip inventory, but core shell32,
