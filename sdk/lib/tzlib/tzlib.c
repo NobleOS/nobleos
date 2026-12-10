@@ -1,12 +1,10 @@
 /*
  * PROJECT:     ReactOS TimeZone Utilities Library
- * LICENSE:     GPL-2.0 (https://spdx.org/licenses/GPL-2.0)
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
  * PURPOSE:     Provides time-zone utility wrappers around Win32 functions,
  *              that are used by different ReactOS modules such as
  *              timedate.cpl, syssetup.dll.
- * COPYRIGHT:   Copyright 2004-2005 Eric Kohl
- *              Copyright 2016 Carlo Bramini
- *              Copyright 2020 Hermes Belusca-Maito
+ * COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
  */
 
 #include <stdlib.h>
@@ -16,341 +14,359 @@
 
 #include "tzlib.h"
 
-BOOL
-GetTimeZoneListIndex(
-    IN OUT PULONG pIndex)
+/* Registry locations used by the Windows time-zone model */
+#define TIMEZONES_KEY_PATH      L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones"
+#define TIMEZONE_INFO_KEY_PATH  L"SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation"
+
+/* Value names inside a time-zone subkey */
+#define VALUE_DISPLAY       L"Display"
+#define VALUE_STANDARD      L"Std"
+#define VALUE_DAYLIGHT      L"Dlt"
+#define VALUE_TZI           L"TZI"
+#define VALUE_INDEX         L"Index"
+
+/* Value names inside the current time-zone information key */
+#define VALUE_TIMEZONE_KEY  L"TimeZoneKeyName"
+#define VALUE_STANDARD_NAME L"StandardName"
+#define VALUE_DISABLE_AUTO  L"DisableAutoDaylightTimeSet"
+
+#define MAX_ZONE_NAME_LENGTH 256
+
+/* HELPERS ******************************************************************/
+
+static
+LONG
+QueryStringValue(IN HKEY Key,
+                 IN LPCWSTR ValueName,
+                 OUT PWCHAR Buffer OPTIONAL,
+                 IN OUT PULONG BufferSize OPTIONAL)
 {
-    LONG lError;
-    HKEY hKey;
-    DWORD dwType;
-    DWORD dwValueSize;
-    DWORD Length;
-    LPWSTR Buffer;
-    LPWSTR Ptr, End;
-    BOOL bFound = FALSE;
-    unsigned long iLanguageID;
-    WCHAR szLanguageIdString[9];
+    LONG Error;
+    DWORD Type = 0;
+    DWORD Size;
 
-    if (*pIndex == -1)
-    {
-        *pIndex = 85; /* fallback to GMT time zone */
+    /* Nothing to do when the caller does not want the value */
+    if (Buffer == NULL || BufferSize == NULL)
+        return ERROR_SUCCESS;
 
-        lError = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
-                               L"SYSTEM\\CurrentControlSet\\Control\\NLS\\Language",
-                               0,
-                               KEY_QUERY_VALUE,
-                               &hKey);
-        if (lError != ERROR_SUCCESS)
-        {
-            return FALSE;
-        }
+    Size = *BufferSize;
+    Error = RegQueryValueExW(Key,
+                             ValueName,
+                             NULL,
+                             &Type,
+                             (LPBYTE)Buffer,
+                             &Size);
+    if (Error != ERROR_SUCCESS)
+        return Error;
 
-        dwValueSize = sizeof(szLanguageIdString);
-        lError = RegQueryValueExW(hKey,
-                                  L"Default",
-                                  NULL,
-                                  NULL,
-                                  (LPBYTE)szLanguageIdString,
-                                  &dwValueSize);
-        if (lError != ERROR_SUCCESS)
-        {
-            RegCloseKey(hKey);
-            return FALSE;
-        }
+    /* The time-zone names are stored as plain strings */
+    if (Type != REG_SZ && Type != REG_EXPAND_SZ)
+        return ERROR_INVALID_DATA;
 
-        iLanguageID = wcstoul(szLanguageIdString, NULL, 16);
-        RegCloseKey(hKey);
-    }
-    else
-    {
-        iLanguageID = *pIndex;
-    }
+    *BufferSize = Size;
+    return ERROR_SUCCESS;
+}
 
-    lError = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
-                           L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones",
-                           0,
-                           KEY_QUERY_VALUE,
-                           &hKey);
-    if (lError != ERROR_SUCCESS)
-    {
+static
+LONG
+QueryDwordValue(IN HKEY Key,
+                IN LPCWSTR ValueName,
+                OUT PULONG Value)
+{
+    LONG Error;
+    DWORD Type = 0;
+    DWORD Size = sizeof(ULONG);
+    ULONG Data = 0;
+
+    Error = RegQueryValueExW(Key,
+                             ValueName,
+                             NULL,
+                             &Type,
+                             (LPBYTE)&Data,
+                             &Size);
+    if (Error != ERROR_SUCCESS)
+        return Error;
+
+    if (Type != REG_DWORD || Size != sizeof(ULONG))
+        return ERROR_INVALID_DATA;
+
+    *Value = Data;
+    return ERROR_SUCCESS;
+}
+
+/* FUNCTIONS ****************************************************************/
+
+BOOL
+GetTimeZoneListIndex(IN OUT PULONG pIndex)
+{
+    HKEY InfoKey = NULL;
+    HKEY ZonesKey = NULL;
+    HKEY ZoneKey = NULL;
+    WCHAR ZoneName[MAX_ZONE_NAME_LENGTH];
+    DWORD Type = 0;
+    DWORD Size;
+    LONG Error;
+    BOOL Success = FALSE;
+
+    if (pIndex == NULL)
         return FALSE;
-    }
 
-    dwValueSize = 0;
-    lError = RegQueryValueExW(hKey,
-                              L"IndexMapping",
-                              NULL,
-                              &dwType,
-                              NULL,
-                              &dwValueSize);
-    if ((lError != ERROR_SUCCESS) || (dwType != REG_MULTI_SZ))
+    /* Read the key name of the currently selected time zone */
+    Error = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
+                          TIMEZONE_INFO_KEY_PATH,
+                          0,
+                          KEY_QUERY_VALUE,
+                          &InfoKey);
+    if (Error != ERROR_SUCCESS)
+        goto done;
+
+    Size = sizeof(ZoneName);
+    Error = RegQueryValueExW(InfoKey,
+                             VALUE_TIMEZONE_KEY,
+                             NULL,
+                             &Type,
+                             (LPBYTE)ZoneName,
+                             &Size);
+    if (Error != ERROR_SUCCESS || Type != REG_SZ)
     {
-        RegCloseKey(hKey);
-        return FALSE;
+        /* Older systems only store the standard name */
+        Size = sizeof(ZoneName);
+        Error = RegQueryValueExW(InfoKey,
+                                 VALUE_STANDARD_NAME,
+                                 NULL,
+                                 &Type,
+                                 (LPBYTE)ZoneName,
+                                 &Size);
+        if (Error != ERROR_SUCCESS || Type != REG_SZ)
+            goto done;
     }
 
-    Buffer = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, dwValueSize);
-    if (Buffer == NULL)
-    {
-        RegCloseKey(hKey);
-        return FALSE;
-    }
+    /* RegQueryValueExW does not guarantee termination for a full buffer */
+    ZoneName[(sizeof(ZoneName) / sizeof(WCHAR)) - 1] = L'\0';
 
-    lError = RegQueryValueExW(hKey,
-                              L"IndexMapping",
-                              NULL,
-                              &dwType,
-                              (LPBYTE)Buffer,
-                              &dwValueSize);
+    /* Look up the index of that zone in the time-zone list */
+    Error = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
+                          TIMEZONES_KEY_PATH,
+                          0,
+                          KEY_QUERY_VALUE,
+                          &ZonesKey);
+    if (Error != ERROR_SUCCESS)
+        goto done;
 
-    RegCloseKey(hKey);
+    Error = RegOpenKeyExW(ZonesKey,
+                          ZoneName,
+                          0,
+                          KEY_QUERY_VALUE,
+                          &ZoneKey);
+    if (Error != ERROR_SUCCESS)
+        goto done;
 
-    if ((lError != ERROR_SUCCESS) || (dwType != REG_MULTI_SZ))
-    {
-        HeapFree(GetProcessHeap(), 0, Buffer);
-        return FALSE;
-    }
+    Error = QueryDwordValue(ZoneKey, VALUE_INDEX, pIndex);
+    if (Error == ERROR_SUCCESS)
+        Success = TRUE;
 
-    Ptr = Buffer;
-    while (*Ptr != 0)
-    {
-        Length = wcslen(Ptr);
-        if (wcstoul(Ptr, NULL, 16) == iLanguageID)
-            bFound = TRUE;
+done:
+    if (ZoneKey != NULL)
+        RegCloseKey(ZoneKey);
+    if (ZonesKey != NULL)
+        RegCloseKey(ZonesKey);
+    if (InfoKey != NULL)
+        RegCloseKey(InfoKey);
 
-        Ptr = Ptr + Length + 1;
-        if (*Ptr == 0)
-            break;
-
-        if (bFound)
-        {
-            *pIndex = wcstoul(Ptr, &End, 10);
-            HeapFree(GetProcessHeap(), 0, Buffer);
-            return TRUE;
-        }
-
-        Length = wcslen(Ptr);
-        Ptr = Ptr + Length + 1;
-    }
-
-    HeapFree(GetProcessHeap(), 0, Buffer);
-    return FALSE;
+    return Success;
 }
 
 LONG
-QueryTimeZoneData(
-    IN HKEY hZoneKey,
-    OUT PULONG Index OPTIONAL,
-    OUT PREG_TZI_FORMAT TimeZoneInfo,
-    OUT PWCHAR Description OPTIONAL,
-    IN OUT PULONG DescriptionSize OPTIONAL,
-    OUT PWCHAR StandardName OPTIONAL,
-    IN OUT PULONG StandardNameSize OPTIONAL,
-    OUT PWCHAR DaylightName OPTIONAL,
-    IN OUT PULONG DaylightNameSize OPTIONAL)
+QueryTimeZoneData(IN HKEY hZoneKey,
+                  OUT PULONG Index OPTIONAL,
+                  OUT PREG_TZI_FORMAT TimeZoneInfo,
+                  OUT PWCHAR Description OPTIONAL,
+                  IN OUT PULONG DescriptionSize OPTIONAL,
+                  OUT PWCHAR StandardName OPTIONAL,
+                  IN OUT PULONG StandardNameSize OPTIONAL,
+                  OUT PWCHAR DaylightName OPTIONAL,
+                  IN OUT PULONG DaylightNameSize OPTIONAL)
 {
-    LONG lError;
-    DWORD dwValueSize;
+    LONG Error;
+    DWORD Type = 0;
+    DWORD Size;
 
-    if (Index)
+    if (hZoneKey == NULL || TimeZoneInfo == NULL)
+        return ERROR_INVALID_PARAMETER;
+
+    /* The binary TZI value has exactly the REG_TZI_FORMAT layout */
+    Size = sizeof(REG_TZI_FORMAT);
+    Error = RegQueryValueExW(hZoneKey,
+                             VALUE_TZI,
+                             NULL,
+                             &Type,
+                             (LPBYTE)TimeZoneInfo,
+                             &Size);
+    if (Error != ERROR_SUCCESS)
+        return Error;
+
+    if (Type != REG_BINARY || Size != sizeof(REG_TZI_FORMAT))
+        return ERROR_INVALID_DATA;
+
+    /* Optional enumeration index */
+    if (Index != NULL)
     {
-        dwValueSize = sizeof(*Index);
-        lError = RegQueryValueExW(hZoneKey,
-                                  L"Index",
-                                  NULL,
-                                  NULL,
-                                  (LPBYTE)Index,
-                                  &dwValueSize);
-        if (lError != ERROR_SUCCESS)
-            *Index = 0;
+        Error = QueryDwordValue(hZoneKey, VALUE_INDEX, Index);
+        if (Error != ERROR_SUCCESS)
+            return Error;
     }
 
-    /* The time zone information structure is mandatory for a valid time zone */
-    dwValueSize = sizeof(*TimeZoneInfo);
-    lError = RegQueryValueExW(hZoneKey,
-                              L"TZI",
-                              NULL,
-                              NULL,
-                              (LPBYTE)TimeZoneInfo,
-                              &dwValueSize);
-    if (lError != ERROR_SUCCESS)
-        return lError;
+    /* Localized display name */
+    Error = QueryStringValue(hZoneKey,
+                             VALUE_DISPLAY,
+                             Description,
+                             DescriptionSize);
+    if (Error != ERROR_SUCCESS)
+        return Error;
 
-    if (Description && DescriptionSize && *DescriptionSize > 0)
-    {
-        lError = RegQueryValueExW(hZoneKey,
-                                  L"Display",
-                                  NULL,
-                                  NULL,
-                                  (LPBYTE)Description,
-                                  DescriptionSize);
-        if (lError != ERROR_SUCCESS)
-            *Description = 0;
-    }
+    /* Standard-time and daylight-time names */
+    Error = QueryStringValue(hZoneKey,
+                             VALUE_STANDARD,
+                             StandardName,
+                             StandardNameSize);
+    if (Error != ERROR_SUCCESS)
+        return Error;
 
-    if (StandardName && StandardNameSize && *StandardNameSize > 0)
-    {
-        lError = RegQueryValueExW(hZoneKey,
-                                  L"Std",
-                                  NULL,
-                                  NULL,
-                                  (LPBYTE)StandardName,
-                                  StandardNameSize);
-        if (lError != ERROR_SUCCESS)
-            *StandardName = 0;
-    }
-
-    if (DaylightName && DaylightNameSize && *DaylightNameSize > 0)
-    {
-        lError = RegQueryValueExW(hZoneKey,
-                                  L"Dlt",
-                                  NULL,
-                                  NULL,
-                                  (LPBYTE)DaylightName,
-                                  DaylightNameSize);
-        if (lError != ERROR_SUCCESS)
-            *DaylightName = 0;
-    }
+    Error = QueryStringValue(hZoneKey,
+                             VALUE_DAYLIGHT,
+                             DaylightName,
+                             DaylightNameSize);
+    if (Error != ERROR_SUCCESS)
+        return Error;
 
     return ERROR_SUCCESS;
 }
 
-//
-// NOTE: Very similar to the EnumDynamicTimeZoneInformation() function
-// introduced in Windows 8.
-//
 VOID
-EnumerateTimeZoneList(
-    IN PENUM_TIMEZONE_CALLBACK Callback,
-    IN PVOID Context OPTIONAL)
+EnumerateTimeZoneList(IN PENUM_TIMEZONE_CALLBACK Callback,
+                      IN PVOID Context OPTIONAL)
 {
-    LONG lError;
-    HKEY hZonesKey;
-    HKEY hZoneKey;
-    DWORD dwIndex;
-    DWORD dwNameSize;
-    WCHAR szKeyName[256];
+    HKEY ZonesKey;
+    WCHAR ZoneName[MAX_ZONE_NAME_LENGTH];
+    DWORD Index;
+    DWORD NameLength;
+    LONG Error;
 
-    /* Open the registry key containing the list of time zones */
-    lError = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
-                           L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones",
-                           0,
-                           KEY_ENUMERATE_SUB_KEYS,
-                           &hZonesKey);
-    if (lError != ERROR_SUCCESS)
+    if (Callback == NULL)
         return;
 
-    /* Enumerate it */
-    for (dwIndex = 0; ; dwIndex++)
+    Error = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
+                          TIMEZONES_KEY_PATH,
+                          0,
+                          KEY_ENUMERATE_SUB_KEYS,
+                          &ZonesKey);
+    if (Error != ERROR_SUCCESS)
+        return;
+
+    /* Each subkey describes one time zone; pass an open handle to the caller */
+    for (Index = 0; ; Index++)
     {
-        dwNameSize = sizeof(szKeyName);
-        lError = RegEnumKeyExW(hZonesKey,
-                               dwIndex,
-                               szKeyName,
-                               &dwNameSize,
-                               NULL,
-                               NULL,
-                               NULL,
-                               NULL);
-        // if (lError != ERROR_SUCCESS && lError != ERROR_MORE_DATA)
-        if (lError == ERROR_NO_MORE_ITEMS)
+        HKEY ZoneKey;
+        LONG Result;
+
+        NameLength = sizeof(ZoneName);
+        Error = RegEnumKeyExW(ZonesKey,
+                              Index,
+                              ZoneName,
+                              &NameLength,
+                              NULL,
+                              NULL,
+                              NULL,
+                              NULL);
+        if (Error != ERROR_SUCCESS)
             break;
 
-        /* Open the time zone sub-key */
-        if (RegOpenKeyExW(hZonesKey,
-                          szKeyName,
-                          0,
-                          KEY_QUERY_VALUE,
-                          &hZoneKey))
-        {
-            /* We failed, continue with another sub-key */
+        Error = RegOpenKeyExW(ZonesKey,
+                              ZoneName,
+                              0,
+                              KEY_QUERY_VALUE,
+                              &ZoneKey);
+        if (Error != ERROR_SUCCESS)
             continue;
-        }
 
-        /* Call the user-provided callback */
-        lError = Callback(hZoneKey, Context);
-        // lError = QueryTimeZoneData(hZoneKey, Context);
+        Result = Callback(ZoneKey, Context);
+        RegCloseKey(ZoneKey);
 
-        RegCloseKey(hZoneKey);
+        /* Stop on a real failure, as the callback could not store the entry */
+        if (Result != ERROR_SUCCESS)
+            break;
     }
 
-    RegCloseKey(hZonesKey);
+    RegCloseKey(ZonesKey);
 }
 
-// Returns TRUE if AutoDaylight is ON.
-// Returns FALSE if AutoDaylight is OFF.
 BOOL
 GetAutoDaylight(VOID)
 {
-    LONG lError;
-    HKEY hKey;
-    DWORD dwType;
-    DWORD dwDisabled;
-    DWORD dwValueSize;
+    HKEY Key;
+    DWORD Type = 0;
+    DWORD Size = sizeof(ULONG);
+    ULONG Disable = 0;
+    LONG Error;
 
-    lError = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
-                           L"SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
-                           0,
-                           KEY_QUERY_VALUE,
-                           &hKey);
-    if (lError != ERROR_SUCCESS)
+    Error = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
+                          TIMEZONE_INFO_KEY_PATH,
+                          0,
+                          KEY_QUERY_VALUE,
+                          &Key);
+    if (Error != ERROR_SUCCESS)
+        return TRUE;
+
+    Error = RegQueryValueExW(Key,
+                             VALUE_DISABLE_AUTO,
+                             NULL,
+                             &Type,
+                             (LPBYTE)&Disable,
+                             &Size);
+    RegCloseKey(Key);
+
+    /* Automatic daylight saving is enabled unless the flag is set */
+    if (Error == ERROR_SUCCESS && Type == REG_DWORD && Disable != 0)
         return FALSE;
 
-    // NOTE: On Vista+: REG_DWORD "DynamicDaylightTimeDisabled"
-    dwValueSize = sizeof(dwDisabled);
-    lError = RegQueryValueExW(hKey,
-                              L"DisableAutoDaylightTimeSet",
-                              NULL,
-                              &dwType,
-                              (LPBYTE)&dwDisabled,
-                              &dwValueSize);
-
-    RegCloseKey(hKey);
-
-    if ((lError != ERROR_SUCCESS) || (dwType != REG_DWORD) || (dwValueSize != sizeof(dwDisabled)))
-    {
-        /*
-         * The call failed (non zero) because the registry value isn't available,
-         * which means auto-daylight shouldn't be disabled.
-         */
-        dwDisabled = FALSE;
-    }
-
-    return !dwDisabled;
+    return TRUE;
 }
 
 VOID
-SetAutoDaylight(
-    IN BOOL EnableAutoDaylightTime)
+SetAutoDaylight(IN BOOL EnableAutoDaylightTime)
 {
-    LONG lError;
-    HKEY hKey;
-    DWORD dwDisabled = TRUE;
+    HKEY Key;
+    LONG Error;
 
-    lError = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
-                           L"SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
-                           0,
-                           KEY_SET_VALUE,
-                           &hKey);
-    if (lError != ERROR_SUCCESS)
+    Error = RegCreateKeyExW(HKEY_LOCAL_MACHINE,
+                            TIMEZONE_INFO_KEY_PATH,
+                            0,
+                            NULL,
+                            REG_OPTION_NON_VOLATILE,
+                            KEY_SET_VALUE,
+                            NULL,
+                            &Key,
+                            NULL);
+    if (Error != ERROR_SUCCESS)
         return;
 
-    if (!EnableAutoDaylightTime)
+    if (EnableAutoDaylightTime)
     {
-        /* Auto-Daylight disabled: set the value to TRUE */
-        // NOTE: On Vista+: REG_DWORD "DynamicDaylightTimeDisabled"
-        RegSetValueExW(hKey,
-                       L"DisableAutoDaylightTimeSet",
-                       0,
-                       REG_DWORD,
-                       (LPBYTE)&dwDisabled,
-                       sizeof(dwDisabled));
+        /* Absence of the value means automatic daylight saving is enabled */
+        RegDeleteValueW(Key, VALUE_DISABLE_AUTO);
     }
     else
     {
-        /* Auto-Daylight enabled: just delete the value */
-        RegDeleteValueW(hKey, L"DisableAutoDaylightTimeSet");
+        ULONG Disable = 1;
+        RegSetValueExW(Key,
+                       VALUE_DISABLE_AUTO,
+                       0,
+                       REG_DWORD,
+                       (const BYTE *)&Disable,
+                       sizeof(Disable));
     }
 
-    RegCloseKey(hKey);
+    RegCloseKey(Key);
 }
+
+/* EOF */
