@@ -1,10 +1,6 @@
 
 add_definitions(-DFAST_MATH -DTHREADS)
 
-if(ARCH STREQUAL "i386")
-    list(APPEND ASM_SOURCE asm-386.S)
-    add_definitions(-DUSE_ASM)
-endif()
 
 add_asm_files(mesa_asm ${ASM_SOURCE})
 

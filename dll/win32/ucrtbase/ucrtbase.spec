@@ -1,19 +1,3 @@
-@ cdecl -arch=i386 _CIacos()
-@ cdecl -arch=i386 _CIasin()
-@ cdecl -arch=i386 _CIatan()
-@ cdecl -arch=i386 _CIatan2()
-@ cdecl -arch=i386 _CIcos()
-@ cdecl -arch=i386 _CIcosh()
-@ cdecl -arch=i386 _CIexp()
-@ cdecl -arch=i386 _CIfmod()
-@ cdecl -arch=i386 _CIlog()
-@ cdecl -arch=i386 _CIlog10()
-@ cdecl -arch=i386 _CIpow()
-@ cdecl -arch=i386 _CIsin()
-@ cdecl -arch=i386 _CIsinh()
-@ cdecl -arch=i386 _CIsqrt()
-@ cdecl -arch=i386 _CItan()
-@ cdecl -arch=i386 _CItanh()
 @ cdecl -stub _Cbuild(ptr double double)
 @ stub _Cmulcc
 @ stub _Cmulcr
@@ -47,7 +31,6 @@
 @ cdecl -dbg _CrtSetReportHookW2() # FIXME: params
 @ cdecl -dbg _CrtSetReportMode() # FIXME: params
 @ stdcall _CxxThrowException(ptr ptr)
-@ cdecl -arch=i386 -norelay _EH_prolog()
 @ cdecl _Exit(long)
 @ stub _FCbuild
 @ stub _FCmulcc
@@ -86,7 +69,6 @@
 @ cdecl -norelay __CxxFrameHandler2(ptr ptr ptr ptr) __CxxFrameHandler
 @ cdecl -norelay __CxxFrameHandler3(ptr ptr ptr ptr) __CxxFrameHandler
 @ cdecl -stub -arch=x86_64 __CxxFrameHandler4(ptr long ptr ptr)
-@ stdcall -arch=i386 __CxxLongjmpUnwind(ptr)
 @ cdecl __CxxQueryExceptionSize()
 @ cdecl __CxxRegisterExceptionObject(ptr ptr)
 @ cdecl __CxxUnregisterExceptionObject(ptr long)
@@ -113,7 +95,6 @@
 @ cdecl __conio_common_vcwprintf_p(int64 wstr ptr ptr)
 @ cdecl __conio_common_vcwprintf_s(int64 wstr ptr ptr)
 @ cdecl __conio_common_vcwscanf(int64 wstr ptr ptr)
-@ cdecl -stub -arch=i386 __control87_2(long long ptr ptr)
 @ cdecl __current_exception()
 @ cdecl __current_exception_context()
 @ cdecl __daylight()
@@ -133,27 +114,6 @@
 @ cdecl __iscsymf(long)
 @ cdecl __iswcsym(long)
 @ cdecl __iswcsymf(long)
-@ cdecl -arch=i386 -norelay __libm_sse2_acos()
-@ cdecl -arch=i386 -norelay __libm_sse2_acosf()
-@ cdecl -arch=i386 -norelay __libm_sse2_asin()
-@ cdecl -arch=i386 -norelay __libm_sse2_asinf()
-@ cdecl -arch=i386 -norelay __libm_sse2_atan()
-@ cdecl -arch=i386 -norelay __libm_sse2_atan2()
-@ cdecl -arch=i386 -norelay __libm_sse2_atanf()
-@ cdecl -arch=i386 -norelay __libm_sse2_cos()
-@ cdecl -arch=i386 -norelay __libm_sse2_cosf()
-@ cdecl -arch=i386 -norelay __libm_sse2_exp()
-@ cdecl -arch=i386 -norelay __libm_sse2_expf()
-@ cdecl -arch=i386 -norelay __libm_sse2_log()
-@ cdecl -arch=i386 -norelay __libm_sse2_log10()
-@ cdecl -arch=i386 -norelay __libm_sse2_log10f()
-@ cdecl -arch=i386 -norelay __libm_sse2_logf()
-@ cdecl -arch=i386 -norelay __libm_sse2_pow()
-@ cdecl -arch=i386 -norelay __libm_sse2_powf()
-@ cdecl -arch=i386 -norelay __libm_sse2_sin()
-@ cdecl -arch=i386 -norelay __libm_sse2_sinf()
-@ cdecl -arch=i386 -norelay __libm_sse2_tan()
-@ cdecl -arch=i386 -norelay __libm_sse2_tanf()
 @ cdecl __p___argc()
 @ cdecl __p___argv()
 @ cdecl __p___wargv()
@@ -267,7 +227,6 @@
 @ cdecl _chdrive(long)
 @ cdecl _chgsign(double)
 @ cdecl _chgsignf(float)
-@ cdecl -arch=i386 -norelay _chkesp()
 @ cdecl _chmod(str long)
 @ cdecl _chsize(long long)
 @ cdecl _chsize_s(long int64)
@@ -321,9 +280,6 @@
 @ cdecl _eof(long)
 @ cdecl _errno()
 @ cdecl -stub _except1(long long double double long ptr)
-@ cdecl -arch=i386 _except_handler2(ptr ptr ptr ptr)
-@ cdecl -arch=i386 _except_handler3(ptr ptr ptr ptr)
-@ cdecl -arch=i386 _except_handler4_common(ptr ptr ptr ptr ptr ptr)
 @ varargs _execl(str str)
 @ varargs _execle(str str)
 @ varargs _execlp(str str)
@@ -405,7 +361,6 @@
 @ cdecl _ftime64(ptr)
 @ cdecl -arch=win64 -impsym _ftime(ptr) _ftime64
 @ cdecl _ftime64_s(ptr)
-@ cdecl -arch=i386 -ret64 _ftol()
 @ cdecl _fullpath(ptr str long)
 @ cdecl -dbg _fullpath_dbg(ptr str long long str long)
 @ cdecl _futime32(long ptr)
@@ -462,7 +417,6 @@
 @ cdecl _getwche_nolock()
 @ cdecl _getws(ptr)
 @ cdecl _getws_s(ptr long)
-@ cdecl -arch=i386 _global_unwind2(ptr)
 @ cdecl _gmtime32(ptr)
 @ cdecl _gmtime32_s(ptr ptr)
 @ cdecl _gmtime64(ptr)
@@ -602,21 +556,8 @@
 @ cdecl _ldunscale(ptr ptr) _dunscale
 @ cdecl _lfind(ptr ptr ptr long ptr)
 @ cdecl _lfind_s(ptr ptr ptr long ptr ptr)
-@ cdecl -arch=i386 -norelay _libm_sse2_acos_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_asin_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_atan_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_cos_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_exp_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_log10_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_log_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_pow_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_sin_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_sqrt_precise()
-@ cdecl -arch=i386 -norelay _libm_sse2_tan_precise()
 @ cdecl _loaddll(str)
 @ cdecl -arch=win64 _local_unwind(ptr ptr) ntdll._local_unwind
-@ cdecl -arch=i386 _local_unwind2(ptr long)
-@ cdecl -arch=i386 _local_unwind4(ptr ptr long)
 @ cdecl _localtime32(ptr)
 @ cdecl _localtime32_s(ptr ptr)
 @ cdecl _localtime64(ptr)
@@ -626,7 +567,6 @@
 @ cdecl _locking(long long long)
 @ cdecl _logb(double) # logb
 @ cdecl -arch=!i386 _logbf(float) logbf
-@ cdecl -stub -arch=i386 _longjmpex(ptr long)
 @ cdecl _lrotl(long long)
 @ cdecl _lrotr(long long)
 @ cdecl _lsearch(ptr ptr ptr long ptr)
@@ -792,22 +732,6 @@
 @ cdecl -dbg _msize_dbg(ptr long)
 @ cdecl _nextafter(double double) nextafter
 @ cdecl -arch=x86_64 _nextafterf(float float) nextafterf
-@ cdecl -arch=i386 _o__CIacos() _CIacos
-@ cdecl -arch=i386 _o__CIasin() _CIasin
-@ cdecl -arch=i386 _o__CIatan() _CIatan
-@ cdecl -arch=i386 _o__CIatan2() _CIatan2
-@ cdecl -arch=i386 _o__CIcos() _CIcos
-@ cdecl -arch=i386 _o__CIcosh() _CIcosh
-@ cdecl -arch=i386 _o__CIexp() _CIexp
-@ cdecl -arch=i386 _o__CIfmod() _CIfmod
-@ cdecl -arch=i386 _o__CIlog() _CIlog
-@ cdecl -arch=i386 _o__CIlog10() _CIlog10
-@ cdecl -arch=i386 _o__CIpow() _CIpow
-@ cdecl -arch=i386 _o__CIsin() _CIsin
-@ cdecl -arch=i386 _o__CIsinh() _CIsinh
-@ cdecl -arch=i386 _o__CIsqrt() _CIsqrt
-@ cdecl -arch=i386 _o__CItan() _CItan
-@ cdecl -arch=i386 _o__CItanh() _CItanh
 @ cdecl _o__Getdays() _Getdays
 @ cdecl _o__Getmonths() _Getmonths
 @ cdecl _o__Gettnames() _Gettnames
@@ -832,27 +756,6 @@
 @ cdecl _o___daylight() __daylight
 @ cdecl _o___dstbias() __dstbias
 @ cdecl _o___fpe_flt_rounds() __fpe_flt_rounds
-@ cdecl -arch=i386 -norelay _o___libm_sse2_acos() __libm_sse2_acos
-@ cdecl -arch=i386 -norelay _o___libm_sse2_acosf() __libm_sse2_acosf
-@ cdecl -arch=i386 -norelay _o___libm_sse2_asin() __libm_sse2_asin
-@ cdecl -arch=i386 -norelay _o___libm_sse2_asinf() __libm_sse2_asinf
-@ cdecl -arch=i386 -norelay _o___libm_sse2_atan() __libm_sse2_atan
-@ cdecl -arch=i386 -norelay _o___libm_sse2_atan2() __libm_sse2_atan2
-@ cdecl -arch=i386 -norelay _o___libm_sse2_atanf() __libm_sse2_atanf
-@ cdecl -arch=i386 -norelay _o___libm_sse2_cos() __libm_sse2_cos
-@ cdecl -arch=i386 -norelay _o___libm_sse2_cosf() __libm_sse2_cosf
-@ cdecl -arch=i386 -norelay _o___libm_sse2_exp() __libm_sse2_exp
-@ cdecl -arch=i386 -norelay _o___libm_sse2_expf() __libm_sse2_expf
-@ cdecl -arch=i386 -norelay _o___libm_sse2_log() __libm_sse2_log
-@ cdecl -arch=i386 -norelay _o___libm_sse2_log10() __libm_sse2_log10
-@ cdecl -arch=i386 -norelay _o___libm_sse2_log10f() __libm_sse2_log10f
-@ cdecl -arch=i386 -norelay _o___libm_sse2_logf() __libm_sse2_logf
-@ cdecl -arch=i386 -norelay _o___libm_sse2_pow() __libm_sse2_pow
-@ cdecl -arch=i386 -norelay _o___libm_sse2_powf() __libm_sse2_powf
-@ cdecl -arch=i386 -norelay _o___libm_sse2_sin() __libm_sse2_sin
-@ cdecl -arch=i386 -norelay _o___libm_sse2_sinf() __libm_sse2_sinf
-@ cdecl -arch=i386 -norelay _o___libm_sse2_tan() __libm_sse2_tan
-@ cdecl -arch=i386 -norelay _o___libm_sse2_tanf() __libm_sse2_tanf
 @ cdecl _o___p___argc() __p___argc
 @ cdecl _o___p___argv() __p___argv
 @ cdecl _o___p___wargv() __p___wargv
@@ -1183,17 +1086,6 @@
 @ cdecl _o__ldunscale(ptr ptr) _dunscale
 @ cdecl _o__lfind(ptr ptr ptr long ptr) _lfind
 @ cdecl _o__lfind_s(ptr ptr ptr long ptr ptr) _lfind_s
-@ cdecl -arch=i386 -norelay _o__libm_sse2_acos_precise() _libm_sse2_acos_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_asin_precise() _libm_sse2_asin_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_atan_precise() _libm_sse2_atan_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_cos_precise() _libm_sse2_cos_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_exp_precise() _libm_sse2_exp_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_log10_precise() _libm_sse2_log10_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_log_precise() _libm_sse2_log_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_pow_precise() _libm_sse2_pow_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_sin_precise() _libm_sse2_sin_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_sqrt_precise() _libm_sse2_sqrt_precise
-@ cdecl -arch=i386 -norelay _o__libm_sse2_tan_precise() _libm_sse2_tan_precise
 @ cdecl _o__loaddll(str) _loaddll
 @ cdecl _o__localtime32(ptr) _localtime32
 @ cdecl _o__localtime32_s(ptr ptr) _localtime32_s
@@ -1941,9 +1833,6 @@
 @ cdecl _seh_filter_dll(long ptr) # __CppXcptFilter
 @ cdecl _seh_filter_exe(long ptr) # _XcptFilter
 @ cdecl -arch=win64 _set_FMA3_enable(long)
-@ stdcall -arch=i386 _seh_longjmp_unwind4(ptr)
-@ stdcall -arch=i386 _seh_longjmp_unwind(ptr)
-@ cdecl -stub -arch=i386 _set_SSE2_enable(long)
 @ cdecl _set_abort_behavior(long long)
 @ cdecl _set_app_type(long)
 @ cdecl _set_controlfp(long long) _controlfp
@@ -1959,7 +1848,6 @@
 @ cdecl _set_se_translator(ptr)
 @ cdecl _set_thread_local_invalid_parameter_handler(ptr)
 @ cdecl _seterrormode(long)
-@ cdecl -arch=i386 -norelay _setjmp3(ptr long)
 @ cdecl _setmaxstdio(long)
 @ cdecl _setmbcp(long)
 @ cdecl _setmode(long long)
@@ -1985,7 +1873,6 @@
 @ cdecl _stat64i32(str ptr)
 @ cdecl -arch=win64 -impsym _stat(ptr) _stat64i32
 @ cdecl _statusfp()
-@ cdecl -stub -arch=i386 _statusfp2(ptr ptr)
 @ cdecl _strcoll_l(str str ptr)
 @ cdecl _strdate(ptr)
 @ cdecl _strdate_s(ptr long)

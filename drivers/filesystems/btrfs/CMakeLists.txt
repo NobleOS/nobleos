@@ -61,7 +61,7 @@ list(APPEND SOURCE
     ${ZSTD_SRC_FILES}
     btrfs_drv.h)
 
-if((ARCH STREQUAL "i386") OR (ARCH STREQUAL "amd64"))
+if(ARCH STREQUAL "amd64")
     list(APPEND ASM_SOURCE crc32c.S xor.S)
     add_asm_files(btrfs_asm ${ASM_SOURCE})
 endif()

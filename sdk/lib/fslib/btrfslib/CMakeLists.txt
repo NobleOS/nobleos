@@ -9,7 +9,7 @@ list(APPEND SOURCE
     ${REACTOS_SOURCE_DIR}/drivers/filesystems/btrfs/xxhash.c
     btrfslib.c)
 
-if((ARCH STREQUAL "i386") OR (ARCH STREQUAL "amd64"))
+if(ARCH STREQUAL "amd64")
     list(APPEND ASM_SOURCE ${REACTOS_SOURCE_DIR}/drivers/filesystems/btrfs/crc32c.S)
     add_asm_files(btrfs_asm ${ASM_SOURCE})
 endif()

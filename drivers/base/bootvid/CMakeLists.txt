@@ -56,7 +56,7 @@ function(add_bootvid _target _configfile)
     add_cd_file(TARGET ${_target} DESTINATION reactos/system32 NO_CAB NAME_ON_CD ${_bviddata_NAME_ON_CD} FOR all)
 endfunction()
 
-if((ARCH STREQUAL "i386") OR (ARCH STREQUAL "amd64"))
+if(ARCH STREQUAL "amd64")
     add_bootvid(bootvid i386/pc/vgabvid.cmake)
 endif()
 add_bootvid(lfbbvid framebuf/lfbbvid.cmake)
