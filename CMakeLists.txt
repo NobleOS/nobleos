@@ -34,7 +34,7 @@ set(CMAKE_CXX_STANDARD 11)
 if(ARCH AND NOT ARCH STREQUAL "amd64")
     message(FATAL_ERROR "NobleOS only supports amd64 at the moment.")
 endif()
-set(${ARCH} "amd64")
+set(ARCH "amd64" CACHE STRING "Target architecture" FORCE)
 set(WINARCH ${ARCH})
 set_property(CACHE ARCH PROPERTY STRINGS "amd64")
 
