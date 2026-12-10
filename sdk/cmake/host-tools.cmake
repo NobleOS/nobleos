@@ -23,9 +23,6 @@ function(setup_host_tools)
     list(TRANSFORM HOST_TOOLS PREPEND "${REACTOS_BINARY_DIR}/host-tools/bin/" OUTPUT_VARIABLE HOST_TOOLS_OUTPUT)
     if (CMAKE_HOST_WIN32)
         list(TRANSFORM HOST_TOOLS_OUTPUT APPEND ".exe")
-        if(MSVC_IDE)
-            set(HOST_EXTRA_DIR "$(ConfigurationName)/")
-        endif()
         set(HOST_EXE_SUFFIX ".exe")
         set(HOST_MODULE_SUFFIX ".dll")
     else()
@@ -90,14 +87,6 @@ function(setup_host_tools)
             -DCMAKE_AR=${CMAKE_AR}
             -DCMAKE_RC_COMPILER=${CMAKE_RC_COMPILER}
             -DCMAKE_MT=${CMAKE_MT})
-    endif()
-
-    if (MSVC_IDE)
-        # Required for Bison/Flex wrappers created by /CMakeLists.txt.
-        list(APPEND CMAKE_HOST_TOOLS_EXTRA_ARGS
-            -DROS_SAVED_BISON_PKGDATADIR=${ROS_SAVED_BISON_PKGDATADIR}
-            -DROS_SAVED_M4=${ROS_SAVED_M4}
-            )
     endif()
 
     if(NOT DEFINED HOST_BUILD_TYPE)

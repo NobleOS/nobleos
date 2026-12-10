@@ -90,10 +90,7 @@ if(ARCH STREQUAL "i386")
     endif()
 endif()
 
-# VS 12+ requires /FS when used in parallel compilations
-if(NOT MSVC_IDE)
-    add_compile_options(/FS)
-endif()
+add_compile_options(/FS)
 
 # For Ninja builds with MSVC, serialize link operations to avoid PDB contention
 if(CMAKE_GENERATOR STREQUAL "Ninja" AND CMAKE_C_COMPILER_ID STREQUAL "MSVC")
@@ -138,16 +135,6 @@ add_compile_options(/wd4244 /wd4290 /wd4800 /wd4200 /wd4214)
 # FIXME: Temporarily disable C4018 until we fix more of the others. CORE-10113
 add_compile_options(/wd4018)
 
-# Allow all warnings on msbuild/VS IDE
-if (MSVC_IDE)
-    set(ALLOW_WARNINGS TRUE)
-endif()
-
-# On x86 Debug builds, if it's not Clang-CL or msbuild, treat all warnings as errors
-if ((ARCH STREQUAL "i386") AND (CMAKE_BUILD_TYPE STREQUAL "Debug") AND (CMAKE_C_COMPILER_ID STREQUAL "MSVC") AND (NOT MSVC_IDE))
-    set(TREAT_ALL_WARNINGS_AS_ERRORS TRUE)
-endif()
-
 # Define ALLOW_WARNINGS=TRUE on the cmake/configure command line to bypass errors
 if (ALLOW_WARNINGS)
     # Nothing
@@ -181,7 +168,7 @@ add_compile_options(/we4013 /we4020 /we4022 /we4028 /we4047 /we4090 /we4098 /we4
 # - C4101: unreferenced local variable
 # - C4189: local variable initialized but not referenced
 # Not in Release mode, msbuild generator doesn't like CMAKE_BUILD_TYPE
-if(MSVC_IDE OR CMAKE_BUILD_TYPE STREQUAL "Debug")
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_compile_options(/we4101 /we4189)
 elseif(CMAKE_CONFIGURATION_TYPES)
     add_compile_options($<$<CONFIG:Debug>:/we4101> $<$<CONFIG:Debug>:/we4189>)
@@ -228,10 +215,6 @@ elseif(ARCH STREQUAL "amd64")
     set(_hotpatch_link_flag "/FUNCTIONPADMIN:6")
 endif()
 
-if(MSVC_IDE AND (NOT DEFINED USE_FOLDER_STRUCTURE))
-    set(USE_FOLDER_STRUCTURE TRUE)
-endif()
-
 if(RUNTIME_CHECKS)
     add_definitions(-D__RUNTIME_CHECKS__)
     add_compile_options(/RTC1)
@@ -252,23 +235,13 @@ string(REPLACE "/implib:<TARGET_IMPLIB>" "" CMAKE_CXX_CREATE_SHARED_LIBRARY "${C
 string(REPLACE "/implib:<TARGET_IMPLIB>" "" CMAKE_C_CREATE_SHARED_MODULE "${CMAKE_C_CREATE_SHARED_MODULE}")
 string(REPLACE "/implib:<TARGET_IMPLIB>" "" CMAKE_CXX_CREATE_SHARED_MODULE "${CMAKE_CXX_CREATE_SHARED_MODULE}")
 
-# HACK2: CMake lacks the ability to completely remove the 'implib' argument for solution files...
-# To work around this, we just let it create a dummy file
-if(MSVC_IDE)
-    set(CMAKE_IMPORT_LIBRARY_SUFFIX ".dummy")
-endif()
-
-
 if(CMAKE_DISABLE_NINJA_DEPSLOG)
     set(cl_includes_flag "")
 else()
     set(cl_includes_flag "/showIncludes")
 endif()
 
-if(MSVC_IDE)
-    # For VS builds we'll only have en-US in resource files
-    add_definitions(/DLANGUAGE_EN_US)
-elseif(CMAKE_RC_COMPILER MATCHES "llvm-rc")
+if(CMAKE_RC_COMPILER MATCHES "llvm-rc")
     # llvm-rc ignores #pragma code_page(65001) after preprocessing; all .rc files
     # in the source tree are valid UTF-8 (verified by tools/check-rc-utf8.py).
     set(CMAKE_RC_COMPILE_OBJECT "<CMAKE_RC_COMPILER> /nologo /X /C 65001 <INCLUDES> <FLAGS> <DEFINES> ${I18N_DEFS} /fo <OBJECT> <SOURCE>")
@@ -282,29 +255,26 @@ if(MSVC_VERSION GREATER_EQUAL 1936)
     set(_quiet_flag "/quiet")
 endif()
 
-# We don't put <INCLUDES> <DEFINES> <FLAGS> because this is handled in add_asm_files macro
-if (NOT MSVC_IDE)
-    if(NOT CMAKE_ASM_MASM_COMPILER)
-        set(CMAKE_ASM_DEPFILE_FORMAT gcc)
-        set(CMAKE_DEPFILE_FLAGS_ASM "-MD -MT <DEP_TARGET> -MF <DEP_FILE>")
-        # <FLAGS> contains clang-cl slash options (/Ob0, /GF, ...), so pass the
-        # depfile flags explicitly in the rule rather than via <FLAGS>.
-        if(CMAKE_GENERATOR MATCHES "Ninja")
-            set(_asm_depfile_flags "-MD -MT <OBJECT> -MF <DEP_FILE>")
-        else()
-            set(_asm_depfile_flags "")
-        endif()
-        if(CMAKE_ASM_COMPILER_ID STREQUAL "Clang")
-            set(_asm_prefix_flags "-ffile-prefix-map=${REACTOS_SOURCE_DIR}=. -ffile-prefix-map=${REACTOS_BINARY_DIR}=.")
-        else()
-            set(_asm_prefix_flags "")
-        endif()
-        set(CMAKE_ASM_COMPILE_OBJECT "<CMAKE_ASM_COMPILER> --target=${CMAKE_ASM_COMPILER_TARGET} -x assembler-with-cpp -nostdinc ${_asm_prefix_flags} ${_asm_depfile_flags} -o <OBJECT> -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm <INCLUDES> <DEFINES> -D__ASM__ -c <SOURCE>")
-    elseif(ARCH STREQUAL "arm" OR ARCH STREQUAL "arm64")
-        set(CMAKE_ASM_MASM_COMPILE_OBJECT "<CMAKE_ASM_MASM_COMPILER> -nologo -o <OBJECT> <SOURCE>")
+if(NOT CMAKE_ASM_MASM_COMPILER)
+    set(CMAKE_ASM_DEPFILE_FORMAT gcc)
+    set(CMAKE_DEPFILE_FLAGS_ASM "-MD -MT <DEP_TARGET> -MF <DEP_FILE>")
+    # <FLAGS> contains clang-cl slash options (/Ob0, /GF, ...), so pass the
+    # depfile flags explicitly in the rule rather than via <FLAGS>.
+    if(CMAKE_GENERATOR MATCHES "Ninja")
+        set(_asm_depfile_flags "-MD -MT <OBJECT> -MF <DEP_FILE>")
     else()
-        set(CMAKE_ASM_MASM_COMPILE_OBJECT "<CMAKE_ASM_MASM_COMPILER> /nologo ${_quiet_flag} /Cp /Fo <OBJECT> /c /Ta <SOURCE>")
+        set(_asm_depfile_flags "")
     endif()
+    if(CMAKE_ASM_COMPILER_ID STREQUAL "Clang")
+        set(_asm_prefix_flags "-ffile-prefix-map=${REACTOS_SOURCE_DIR}=. -ffile-prefix-map=${REACTOS_BINARY_DIR}=.")
+    else()
+        set(_asm_prefix_flags "")
+    endif()
+    set(CMAKE_ASM_COMPILE_OBJECT "<CMAKE_ASM_COMPILER> --target=${CMAKE_ASM_COMPILER_TARGET} -x assembler-with-cpp -nostdinc ${_asm_prefix_flags} ${_asm_depfile_flags} -o <OBJECT> -I${REACTOS_SOURCE_DIR}/sdk/include/asm -I${REACTOS_BINARY_DIR}/sdk/include/asm <INCLUDES> <DEFINES> -D__ASM__ -c <SOURCE>")
+elseif(ARCH STREQUAL "arm" OR ARCH STREQUAL "arm64")
+    set(CMAKE_ASM_MASM_COMPILE_OBJECT "<CMAKE_ASM_MASM_COMPILER> -nologo -o <OBJECT> <SOURCE>")
+else()
+    set(CMAKE_ASM_MASM_COMPILE_OBJECT "<CMAKE_ASM_MASM_COMPILER> /nologo ${_quiet_flag} /Cp /Fo <OBJECT> /c /Ta <SOURCE>")
 endif()
 
 if(_VS_ANALYZE_)
@@ -731,46 +701,18 @@ function(add_linker_script _target _linker_script_file)
     else()
         set(_no_std_includes_flag "/X")
     endif()
-    if(MSVC_IDE)
-        # MSBuild (and the VS IDE) uses response files when invoking CL or LINK.
-        # We cannot specify a custom response file on the linker command-line,
-        # because it would instead be included in the MSBuild's auto-generated
-        # response file, which does not support this.
-        # We therefore make the configuration step depend on the linker script
-        # and pre-process it during configuration, so as to retrieve the custom
-        # linker options that will be appended to the linker command-line.
-        set_property(DIRECTORY #"${CMAKE_CURRENT_SOURCE_DIR}"
-                     APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_file_full_path}")
-        # ("#Alt": Alternative solution if not using OUTPUT_VARIABLE)
-        execute_process(
-            COMMAND ${CMAKE_C_COMPILER} /nologo ${_no_std_includes_flag} /D__LINKER__ /EP /c "${_file_full_path}"
-            #OUTPUT_FILE "${_gen_rsp_file}" #Alt
-            OUTPUT_VARIABLE linker_options
-            ERROR_QUIET
-            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-            RESULT_VARIABLE linker_rsp_result
-            OUTPUT_STRIP_TRAILING_WHITESPACE)
-        if(NOT linker_rsp_result EQUAL 0)
-            message(FATAL_ERROR "Generating pre-processed linker options for target '${_target}' failed with error ${linker_rsp_result}.")
-        endif()
-        #file(STRINGS ${_gen_rsp_file} linker_options) #Alt
-        string(REGEX REPLACE "[\r\n]+" ";" linker_options "${linker_options}")
-        string(STRIP "${linker_options}" linker_options)
-        target_link_options(${_target} PRIVATE ${linker_options})
-    else()
-        # Generate at compile-time a linker response file and append it
-        # to the linker command-line.
-        # ("#Alt": Alternative solution if not using TARGET PRE_LINK)
-        add_custom_command(
-            #OUTPUT ${_gen_rsp_file} #Alt
-            TARGET ${_target} PRE_LINK
-            COMMAND ${CMAKE_C_COMPILER} /nologo ${_no_std_includes_flag} /D__LINKER__ /EP /c "${_file_full_path}" > "${_gen_rsp_file}"
-            #DEPENDS ${_file_full_path} #Alt
-            VERBATIM)
-        set_source_files_properties(${_gen_rsp_file} PROPERTIES GENERATED TRUE)
-        target_link_options(${_target} PRIVATE "@\"${_gen_rsp_file}\"")
-        set_property(TARGET ${_target} APPEND PROPERTY LINK_DEPENDS ${_file_full_path}) # ${_gen_rsp_file}
-    endif()
+    # Generate at compile-time a linker response file and append it
+    # to the linker command-line.
+    # ("#Alt": Alternative solution if not using TARGET PRE_LINK)
+    add_custom_command(
+        #OUTPUT ${_gen_rsp_file} #Alt
+        TARGET ${_target} PRE_LINK
+        COMMAND ${CMAKE_C_COMPILER} /nologo ${_no_std_includes_flag} /D__LINKER__ /EP /c "${_file_full_path}" > "${_gen_rsp_file}"
+        #DEPENDS ${_file_full_path} #Alt
+        VERBATIM)
+    set_source_files_properties(${_gen_rsp_file} PROPERTIES GENERATED TRUE)
+    target_link_options(${_target} PRIVATE "@\"${_gen_rsp_file}\"")
+    set_property(TARGET ${_target} APPEND PROPERTY LINK_DEPENDS ${_file_full_path}) # ${_gen_rsp_file}
 endfunction()
 
 # handle C++ options
