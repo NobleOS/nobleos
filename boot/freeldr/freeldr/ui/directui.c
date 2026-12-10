@@ -160,4 +160,4 @@ UiDisplayMenu(
                           Context);
 }
 
-#endif // _M_ARM
+#endif

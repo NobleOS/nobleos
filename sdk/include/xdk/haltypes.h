@@ -445,7 +445,7 @@ typedef VOID
     _In_ struct _KEXCEPTION_FRAME *ExceptionFrame,
     _In_ PVOID Exception);
 
-#endif /* defined(_ARM_) || defined(_ARM64_) */
+#endif /* defined(_ARM64_) */
 
 #if defined(_X86_) || defined(_IA64_)
 typedef

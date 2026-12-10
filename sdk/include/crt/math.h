@@ -171,7 +171,7 @@ _Check_return_ _CRTIMP int __cdecl _fpclassf(_In_ float x);
 #if defined(__x86_64) || defined(_M_AMD64) || defined(__arm64__) || defined(_M_ARM64)
 _Check_return_ _CRTIMP int __cdecl _finitef(_In_ float x);
 _Check_return_ _CRTIMP float __cdecl _logbf(_In_ float x);
-#endif /* _M_AMD64 || _M_ARM || _M_ARM64 */
+#endif /* _M_AMD64 || _M_ARM64 */
 
 #if defined(__ia64__) || defined (_M_IA64)
 _Check_return_ _CRTIMP float __cdecl ldexpf(_In_ float x, _In_ int y);
@@ -187,7 +187,7 @@ _Check_return_ float __cdecl fabsf(_In_ float x);
 _Check_return_ _CRT_JIT_INTRINSIC _CRTIMP float __cdecl fabsf(_In_ float x);
 #else
 _Check_return_ __CRT_INLINE float __CRTDECL fabsf(_In_ float x) { return ((float)fabs((double)x)); }
-#endif /* _M_IA64 || _M_ARM || _M_ARM64 */
+#endif /* _M_IA64 || _M_ARM64 */
 
 _Check_return_ float __cdecl _chgsignf(_In_ float x);
 _Check_return_ float __cdecl _copysignf(_In_ float x, _In_ float y);
@@ -216,7 +216,7 @@ _Check_return_ float __cdecl tanhf(_In_ float x);
 /* Make sure intrinsics don't get in our way */
 #if defined(_M_AMD64) || defined(_M_ARM64)
 #pragma function(acosf,asinf,atanf,atan2f,ceilf,cosf,coshf,expf,floorf,fmodf,logf,log10f,powf,sinf,sinhf,sqrtf,tanf,tanhf)
-#endif /* defined(_M_AMD64) || defined(_M_ARM) || defined(_M_ARM64) */
+#endif /* defined(_M_AMD64) || defined(_M_ARM64) */
 #if (_MSC_VER >= 1920)
 #pragma function(_hypotf)
 #endif
