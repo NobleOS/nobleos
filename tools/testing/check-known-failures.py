@@ -32,6 +32,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 REASON_RE = re.compile(r"^#\s*reason:\s*(?P<reason>.*)$")
+ABSENT_RE = re.compile(r"^#\s*absent-on-core:\s*(?P<module>[^\s:]+)$")
 ENTRY_RE = re.compile(r"^[^\s:]+:[^\s:]+$")
 
 
@@ -66,6 +67,21 @@ def parse_known_failures(text):
                 "line %d: duplicate entry %r" % (lineno, line))
         entries[line] = reason
     return entries
+
+
+def parse_absent_modules(text):
+    """Return the modules marked ``# absent-on-core: <module>``.
+
+    These are suites that the core testcd does not contain because their
+    component is desktop-only. The gate must not report their known-failure
+    entries as missing, but every other absent module is still an error.
+    """
+    absent = set()
+    for raw_line in text.splitlines():
+        match = ABSENT_RE.match(raw_line.strip())
+        if match:
+            absent.add(match.group("module"))
+    return absent
 
 
 def parse_junit(path):
@@ -103,17 +119,21 @@ def module_of(key):
     return key.split(":", 1)[0]
 
 
-def evaluate(cases, known, result):
+def evaluate(cases, known, result, absent_modules=()):
     """Compare a run with the known-failures entries.
 
     `cases` maps module:test to a passed/failed boolean, `known` maps
-    module:test to a reason and `result` is the parsed result.json.  Returns
+    module:test to a reason, `result` is the parsed result.json and
+    `absent_modules` names suites that the profile does not ship. Returns
     a dict with the derived lists and whether the gate passes.
     """
+    absent = set(absent_modules or ())
+    effective_known = {key: reason for key, reason in known.items()
+                       if module_of(key) not in absent}
     failing = sorted(key for key, failed in cases.items() if failed)
-    new_failures = [key for key in failing if key not in known]
+    new_failures = [key for key in failing if key not in effective_known]
     newly_passing = sorted(
-        key for key in known if key in cases and not cases[key])
+        key for key in effective_known if key in cases and not cases[key])
 
     reached_checkpoint = result.get("pass") is True
     # A run that never reached its checkpoint did not execute the suite, so
@@ -122,8 +142,9 @@ def evaluate(cases, known, result):
     listed_missing = []
     missing_modules = []
     if reached_checkpoint:
-        listed_missing = sorted(key for key in known if key not in cases)
-        known_modules = {module_of(key) for key in known}
+        listed_missing = sorted(
+            key for key in effective_known if key not in cases)
+        known_modules = {module_of(key) for key in effective_known}
         result_modules = {module_of(key) for key in cases}
         missing_modules = sorted(known_modules - result_modules)
 
@@ -199,6 +220,10 @@ def parse_args(argv=None):
     parser.add_argument(
         "--summary", default=None,
         help="Write a Markdown summary to this file")
+    parser.add_argument(
+        "--profile", choices=("core", "desktop"), default="core",
+        help="Build profile of the run; core ignores suites marked "
+             "'# absent-on-core' (default: core)")
     return parser.parse_args(argv)
 
 
@@ -207,7 +232,9 @@ def main(argv=None):
 
     try:
         with open(args.known_failures, "r", encoding="utf-8") as f:
-            known = parse_known_failures(f.read())
+            known_text = f.read()
+        known = parse_known_failures(known_text)
+        absent = parse_absent_modules(known_text)
     except (OSError, UnicodeError) as e:
         print("error: cannot read %s: %s" % (args.known_failures, e),
               file=sys.stderr)
@@ -235,7 +262,8 @@ def main(argv=None):
             print("error: %s" % e, file=sys.stderr)
             return 2
 
-    report = evaluate(cases, known, result)
+    report = evaluate(cases, known, result,
+                      absent if args.profile == "core" else ())
     summary = render_summary(report)
 
     if args.summary:

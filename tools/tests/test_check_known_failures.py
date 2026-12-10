@@ -313,3 +313,49 @@ class SummaryAndMainTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AbsentSuiteProfileTest(unittest.TestCase):
+    KNOWN_WITH_ABSENT = KNOWN + "\n# absent-on-core: advpack\n"
+
+    def test_absent_directive_is_parsed(self):
+        self.assertEqual(
+            gate.parse_absent_modules(self.KNOWN_WITH_ABSENT), {"advpack"})
+
+    def test_absent_module_is_not_reported_missing(self):
+        known = gate.parse_known_failures(self.KNOWN_WITH_ABSENT)
+        known["advpack:DelNode"] = "fails on the inherited ReactOS code"
+        report = gate.evaluate(
+            {"kernel32:JobObject": True, "ntdll:file": True,
+             "user32:dialog": True},
+            known, {"pass": True, "reason": "checkpoint"},
+            absent_modules=gate.parse_absent_modules(self.KNOWN_WITH_ABSENT))
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["missing_modules"], [])
+        self.assertEqual(report["listed_missing"], [])
+
+    def test_unlisted_absent_module_still_fails(self):
+        report = gate.evaluate(
+            {"kernel32:JobObject": True, "user32:dialog": True},
+            gate.parse_known_failures(KNOWN),
+            {"pass": True, "reason": "checkpoint"})
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["missing_modules"], ["ntdll"])
+
+    def test_desktop_profile_keeps_the_absent_module_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            junit_path = os.path.join(tmp, "junit.xml")
+            result_path = os.path.join(tmp, "result.json")
+            known_path = os.path.join(tmp, "known-failures.txt")
+            write_junit(junit_path, [("kernel32", "JobObject", "passed")])
+            write_result(result_path)
+            with open(known_path, "w", encoding="utf-8") as f:
+                f.write(self.KNOWN_WITH_ABSENT + "advpack:DelNode\n")
+            stderr = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(stderr):
+                code = gate.main([
+                    junit_path, "--known-failures", known_path,
+                    "--result", result_path, "--profile", "desktop"])
+        self.assertEqual(code, 1)
+        self.assertIn("no results for module: advpack", stderr.getvalue())
