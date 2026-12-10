@@ -489,14 +489,8 @@ MyRtlCompareMemory(
   (RtlCompareMemory(s1,s2,(s1)->Length)))
 */
 #ifndef CDRW_W32
-#ifdef _X86_
-
-// This is an illegal use of INT3
-#define UDFBreakPoint() __asm int 3
-#else // _X86_
 
 #define UDFBreakPoint() DbgBreakPoint()
-#endif // _X86_
 
 #ifdef BRUTE
 #define BrutePoint() UDFBreakPoint()
@@ -519,14 +513,8 @@ MyRtlCompareMemory(
 #else //CDRW_W32
 
 #ifdef BRUTE
-#ifdef _X86_
-
-// This is an illegal use of INT3
-#define BrutePoint() __asm int 3
-#else // _X86_
 
 #define BrutePoint() DbgBreakPoint()
-#endif // _X86_
 #else
 #define BrutePoint() {}
 #endif // BRUTE

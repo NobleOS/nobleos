@@ -2176,9 +2176,7 @@ NtSetInformationProcess(
             }
 
             /* Only supported on x86 */
-#if defined (_X86_)
-            Ke386SetIOPL();
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
             /* On x64 this function isn't implemented.
                On Windows 2003 it returns success.
                On Vista+ it returns STATUS_NOT_IMPLEMENTED. */
@@ -3313,29 +3311,8 @@ NtQueryInformationThread(
         /* LDT and GDT information */
         case ThreadDescriptorTableEntry:
         {
-#if defined(_X86_)
-            /* Reference the thread */
-            Status = ObReferenceObjectByHandle(ThreadHandle,
-                                               THREAD_QUERY_INFORMATION,
-                                               PsThreadType,
-                                               PreviousMode,
-                                               (PVOID*)&Thread,
-                                               NULL);
-            if (!NT_SUCCESS(Status))
-                break;
-
-            /* Call the worker routine */
-            Status = PspQueryDescriptorThread(Thread,
-                                              ThreadInformation,
-                                              ThreadInformationLength,
-                                              ReturnLength);
-
-            /* Dereference the thread */
-            ObDereferenceObject(Thread);
-#else
             /* Only implemented on x86 */
             Status = STATUS_NOT_IMPLEMENTED;
-#endif
             break;
         }
 

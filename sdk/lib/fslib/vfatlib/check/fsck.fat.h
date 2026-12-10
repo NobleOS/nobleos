@@ -48,9 +48,6 @@ typedef unsigned __int64 __u64;
 
 #endif
 
-#ifdef _M_IX86
-#include "byteorder.h"
-#endif
 
 #if __BYTE_ORDER == __BIG_ENDIAN
 #include "byteswap.h"

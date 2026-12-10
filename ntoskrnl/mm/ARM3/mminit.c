@@ -1778,24 +1778,6 @@ MiBuildPagedPool(VOID)
     MI_WRITE_VALID_PTE(PointerPte, TempPte);
 #endif
 
-#ifdef _M_IX86
-    //
-    // Let's get back to paged pool work: size it up.
-    // By default, it should be twice as big as nonpaged pool.
-    //
-    MmSizeOfPagedPoolInBytes = 2 * MmMaximumNonPagedPoolInBytes;
-    if (MmSizeOfPagedPoolInBytes > ((ULONG_PTR)MmNonPagedPoolExpansionStart -
-                                    (ULONG_PTR)MmPagedPoolStart))
-    {
-        //
-        // On the other hand, we have limited VA space, so make sure that the VA
-        // for paged pool doesn't overflow into nonpaged pool VA. Otherwise, set
-        // whatever maximum is possible.
-        //
-        MmSizeOfPagedPoolInBytes = (ULONG_PTR)MmNonPagedPoolExpansionStart -
-                                   (ULONG_PTR)MmPagedPoolStart;
-    }
-#endif // _M_IX86
 
     //
     // Get the size in pages and make sure paged pool is at least 32MB.
@@ -1809,16 +1791,6 @@ MiBuildPagedPool(VOID)
     //
     NumberOfPdes = (NumberOfPages + (PTE_PER_PAGE - 1)) / PTE_PER_PAGE;
 
-#ifdef _M_IX86
-    SIZE_T MaxNumberOfPdes;
-    SIZE_T MaxBytes;
-
-    MaxBytes = (ULONG_PTR)MmNonPagedPoolExpansionStart - (ULONG_PTR)MmPagedPoolStart;
-    MaxNumberOfPdes = MaxBytes / PDE_MAPPED_VA;
-
-    ASSERT(MaxNumberOfPdes != 0);
-    NumberOfPdes = min(NumberOfPdes, MaxNumberOfPdes);
-#endif // _M_IX86
 
     //
     // Recompute the PDE-aligned size of the paged pool, in bytes and pages.
@@ -1826,13 +1798,6 @@ MiBuildPagedPool(VOID)
     MmSizeOfPagedPoolInBytes = NumberOfPdes * PTE_PER_PAGE * PAGE_SIZE;
     MmSizeOfPagedPoolInPages = MmSizeOfPagedPoolInBytes >> PAGE_SHIFT;
 
-#ifdef _M_IX86
-    //
-    // Let's be really sure this doesn't overflow into nonpaged pool expansion VA
-    //
-    ASSERT((MmSizeOfPagedPoolInBytes + (ULONG_PTR)MmPagedPoolStart) <=
-           (ULONG_PTR)MmNonPagedPoolExpansionStart);
-#endif // _M_IX86
 
     //
     // This is where paged pool ends

@@ -133,13 +133,8 @@ DbgWaitForSingleObject_(
 
 #ifdef UDF_DBG
 
-#ifdef _X86_
-// This is an illegal use of INT3
-#define UDFBreakPoint() { __asm int 3 }
-#else // _X86_
 
 #define UDFBreakPoint() DbgBreakPoint()
-#endif // _X86_
 
 #ifdef BRUTE
 #define BrutePoint() UDFBreakPoint()
@@ -234,17 +229,6 @@ DbgCompareMemory(PVOID d, PVOID s, ULONG l) {
 #define ValidateFileInfo(fi)  {}
 #endif
 
-#if defined (_X86_) && defined (_MSC_VER)
-
-__inline VOID UDFTouch(IN PVOID addr)
-{
-    __asm {
-        mov  eax,addr
-        mov  al,[byte ptr eax]
-    }
-}
-
-#else   // NO X86 optimization , use generic C/C++
 
 __inline VOID UDFTouch(IN PVOID addr)
 {
@@ -252,7 +236,6 @@ __inline VOID UDFTouch(IN PVOID addr)
     a = a;
 }
 
-#endif // _X86_
 
 #else // UDF_DBG
 

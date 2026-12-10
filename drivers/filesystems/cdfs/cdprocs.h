@@ -65,10 +65,6 @@ Abstract:
 
 //**** x86 compiler bug ****
 
-#if defined(_M_IX86)
-#undef Int64ShraMod32
-#define Int64ShraMod32(a, b) ((LONGLONG)(a) >> (b))
-#endif
 
 #ifndef Min
 #define Min(a, b)   ((a) < (b) ? (a) : (b))

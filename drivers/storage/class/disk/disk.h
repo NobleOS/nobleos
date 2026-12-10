@@ -79,7 +79,7 @@ Revision History:
 #endif
 
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 
 //
 // Disk device data
@@ -89,8 +89,7 @@ typedef enum _DISK_GEOMETRY_SOURCE {
     DiskGeometryUnknown,
     DiskGeometryFromBios,
     DiskGeometryFromPort,
-    DiskGeometryFromNec98,
-    DiskGeometryGuessedFromBios,
+    DiskGeometryGuessedFromBios = 4,
     DiskGeometryFromDefault,
     DiskGeometryFromNT4
 } DISK_GEOMETRY_SOURCE, *PDISK_GEOMETRY_SOURCE;
@@ -345,7 +344,7 @@ typedef struct _DISK_DATA {
     //
     BOOLEAN FailurePredictionEnabled;
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
     //
     // This flag indiciates that a non-default geometry for this drive has
     // already been determined by the disk driver.  This field is ignored
@@ -809,7 +808,7 @@ NTSTATUS DiskInitializeReregistration(
 
 extern GUIDREGINFO DiskWmiFdoGuidList[];
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 NTSTATUS
 DiskReadDriveCapacity(
     IN PDEVICE_OBJECT Fdo
@@ -819,7 +818,7 @@ DiskReadDriveCapacity(
 #endif
 
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 
 NTSTATUS
 DiskSaveDetectInfo(
@@ -840,7 +839,7 @@ DiskDriverReinitialization (
 
 #endif
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 NTSTATUS
 DiskGetDetectInfo(
     IN PFUNCTIONAL_DEVICE_EXTENSION FdoExtension,

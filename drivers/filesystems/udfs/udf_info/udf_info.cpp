@@ -18,28 +18,7 @@
 
 #define         UDF_BUG_CHECK_ID                UDF_FILE_UDF_INFO
 
-#ifdef _X86_
-static const int8 valid_char_arr[] =
-              {1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1,
-               1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1,
-               1,0,1,0, 0,0,0,0, 0,0,1,1, 1,0,0,1,
-               0,0,0,0, 0,0,0,0, 0,0,1,1, 1,1,1,1,
-               0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,  // @ABCDE....
-               0,0,0,0, 0,0,0,0, 0,0,0,1, 1,1,0,0,  // ....Z[/]^_
-               0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,  // `abcde....
-               0,0,0,0, 0,0,0,0, 0,0,0,1, 1,1,0,1,  // ....z{|}~
-
-               0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
-               0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
-               0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
-               0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
-               0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
-               1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
-               0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,
-               0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0};
-#else   // NO X86 optimization , use generic C/C++
 static const char valid_char_arr[] = {"*/:?\"<>|\\"};
-#endif // _X86_
 
 #define DOS_CRC_MODULUS 41
 #define hexChar crcChar
@@ -324,7 +303,6 @@ UDFReadFileEntry(
     return STATUS_SUCCESS;
 } // UDFReadFileEntry()
 
-#if !defined (_X86_) || !defined (_MSC_VER)
 /*
     Decides if a Unicode character matches one of a list
     of ASCII characters.
@@ -349,7 +327,6 @@ UDFUnicodeInString(
     }
     return(found);
 } // end UDFUnicodeInString()
-#endif // _X86_
 
 /*
     Decides whether character passed is an illegal character for a
@@ -360,11 +337,6 @@ UDFUnicodeInString(
 #pragma warning(disable:4035)               // re-enable below
 #endif
 
-#ifdef _X86_
-#ifdef _MSC_VER
-__declspec (naked)
-#endif
-#endif // _X86_
 BOOLEAN
 __fastcall
 UDFIsIllegalChar(
@@ -372,32 +344,9 @@ UDFIsIllegalChar(
     )
 {
     // Genuine illegal char's for DOS.
-#if defined (_X86_) && defined (_MSC_VER)
-  _asm {
-    push ebx
-
-    xor  eax,eax
-//  mov  ax,chr
-    mov  ax,cx
-    or   ah,ah
-    jnz  ERR_IIC
-
-    lea  ebx,[valid_char_arr]
-    xlatb
-    jmp  short ERR_IIC2
-ERR_IIC:
-    mov  al,1
-ERR_IIC2:
-
-    pop  ebx
-    ret
-  }
-
-#else   // NO X86 optimization , use generic C/C++
     /* FIXME */
     //return ((ch < 0x20) || UDFUnicodeInString((uint8*)&valid_char_arr, ch));
     return ((chr < 0x20) || UDFUnicodeInString((uint8*)&valid_char_arr, chr));
-#endif // _X86_
 } // end UDFIsIllegalChar()
 
 #ifdef _MSC_VER
@@ -4282,9 +4231,6 @@ UDFCompareFileInfo(
 #pragma warning(disable:4035)               // re-enable below
 #endif
 
-#if defined(_X86_) && defined(_MSC_VER) && !defined(__clang__)
-__declspec (naked)
-#endif // _X86_
 uint32
 __fastcall
 crc32(
@@ -4292,43 +4238,6 @@ crc32(
     IN uint32 len // EDX
     )
 {
-#if defined(_X86_) && defined(_MSC_VER) && !defined(__clang__)
-//    uint32 _Size = len;
-
-    __asm {
-        push  ebx
-        push  ecx
-        push  edx
-        push  esi
-
-        xor   eax,eax
-        mov   esi,ecx  // ESI <- s
-        mov   ecx,edx  // ECX <- len
-
-        jecxz EO_CRC
-
-        lea   ebx,[crc32_tab]
-        xor   edx,edx
-
-CRC_loop:
-
-        mov   dl,al
-        xor   dl,[esi]
-        shr   eax,8
-        xor   eax,[dword ptr ebx+edx*4]
-        inc   esi
-        loop  CRC_loop
-
-EO_CRC:
-
-        pop   esi
-        pop   edx
-        pop   ecx
-        pop   ebx
-
-        ret
-    }
-#else  // NO X86 optimization , use generic C/C++
     uint32 i;
     uint32 crc32val = 0;
 
@@ -4337,7 +4246,6 @@ EO_CRC:
             crc32_tab[(crc32val ^ (*s)) & 0xff] ^ (crc32val >> 8);
     }
     return crc32val;
-#endif // _X86_
 } // end crc32()
 
 /*
@@ -4348,9 +4256,6 @@ EO_CRC:
     The polynomial used is: x^16 + x^12 + x^15 + 1
 */
 
-#if defined(_X86_) && defined(_MSC_VER) && !defined(__clang__)
-__declspec (naked)
-#endif // _X86_
 uint16
 __fastcall
 UDFUnicodeCksum(
@@ -4358,52 +4263,6 @@ UDFUnicodeCksum(
     uint32 n  // EDX
     )
 {
-#if defined(_X86_) && defined(_MSC_VER) && !defined(__clang__)
-//    uint32 _Size = n;
-
-    __asm {
-        push  ebx
-        push  ecx
-        push  edx
-        push  esi
-
-        xor   eax,eax
-        mov   esi,ecx
-        mov   ecx,edx
-
-        jecxz EO_uCRC
-
-        lea   ebx,[CrcTable]
-        xor   edx,edx
-
-uCRC_loop:
-
-        mov   dl,ah            // dl = (Crc >> 8)
-        xor   dl,[esi+1]       // dl = ((Crc >> 8) ^ (*s >> 8)) & 0xff
-        mov   ah,al
-        mov   al,dh            // ax = (Crc << 8)
-        xor   ax,[word ptr ebx+edx*2]  // ax = ...........
-
-        mov   dl,ah
-        xor   dl,[esi]
-        mov   ah,al
-        mov   al,dh
-        xor   ax,[word ptr ebx+edx*2]
-
-        inc   esi
-        inc   esi
-        loop  uCRC_loop
-
-EO_uCRC:
-
-        pop   esi
-        pop   edx
-        pop   ecx
-        pop   ebx
-
-        ret
-    }
-#else  // NO X86 optimization , use generic C/C++
     uint16 Crc = 0;
     while (n--) {
         Crc = CrcTable[(Crc >> 8 ^ (*s >> 8)) & 0xff] ^ (Crc << 8);
@@ -4411,12 +4270,8 @@ EO_uCRC:
     }
     return Crc;
 
-#endif // _X86_
 } // end UDFUnicodeCksum()
 
-#if defined(_X86_) && defined(_MSC_VER) && !defined(__clang__)
-__declspec (naked)
-#endif // _X86_
 uint16
 __fastcall
 UDFUnicodeCksum150(
@@ -4424,77 +4279,6 @@ UDFUnicodeCksum150(
     uint32 n  // EDX
     )
 {
-#if defined(_X86_) && defined(_MSC_VER) && !defined(__clang__)
-//    uint32 _Size = n;
-
-    __asm {
-        push  ebx
-        push  ecx
-        push  edx
-        push  esi
-        push  edi
-
-        xor   eax,eax
-        mov   esi,ecx
-        mov   ecx,edx
-        xor   edi,edi
-
-        jecxz EO_uCRC
-
-        //lea   ebx,[CrcTable]
-        xor   edx,edx
-        xor   ebx,ebx
-
-uCRC_loop:
-
-        mov   dl,ah            // dl = (Crc >> 8)
-        or    edi,edx          // if(*s & 0xff00) Use16 = TRUE;
-        xor   dl,[esi+1]       // dl = ((Crc >> 8) ^ (*s >> 8)) & 0xff
-        mov   ah,al
-        mov   al,0             // ax = (Crc << 8)
-        xor   ax,[word ptr CrcTable+edx*2]  // ax = ...........
-
-        mov   dl,ah
-        xor   dl,[esi]
-        mov   ah,al
-        mov   al,0
-        xor   ax,[word ptr CrcTable+edx*2]
-
-        or    edi,edi          // if(!Use16) {
-        jnz   use16_1
-
-        rol   eax,16
-
-        mov   bl,ah            // dl = (Crc >> 8)
-        xor   bl,[esi]         // dl = ((Crc >> 8) ^ (*s >> 8)) & 0xff
-        mov   ah,al
-        mov   al,0             // ax = (Crc << 8)
-        xor   ax,[word ptr CrcTable+ebx*2]  // ax = ...........
-
-        rol   eax,16
-use16_1:
-        inc   esi
-        inc   esi
-        loop  uCRC_loop
-
-EO_uCRC:
-
-        or    edi,edi          // if(!Use16) {
-        jnz   use16_2
-
-        rol   eax,16           // }
-use16_2:
-        and   eax,0xffff
-
-        pop   edi
-        pop   esi
-        pop   edx
-        pop   ecx
-        pop   ebx
-
-        ret
-    }
-#else  // NO X86 optimization , use generic C/C++
     uint16 Crc = 0;
     uint16 Crc2 = 0;
     BOOLEAN Use16 = FALSE;
@@ -4510,7 +4294,6 @@ use16_2:
         Crc = CrcTable[(Crc >> 8 ^ (*s++ & 0xff)) & 0xff] ^ (Crc << 8);
     }
     return Use16 ? Crc : Crc2;
-#endif // _X86_
 } // end UDFUnicodeCksum150()
 
 /*
@@ -4519,9 +4302,6 @@ use16_2:
     The OSTA-UDF(tm) 1.50 standard states that using CRCs is mandatory.
     The polynomial used is: x^16 + x^12 + x^15 + 1
 */
-#if defined(_X86_) && defined(_MSC_VER) && !defined(__clang__)
-__declspec (naked)
-#endif // _X86_
 uint16
 __fastcall
 UDFCrc(
@@ -4529,49 +4309,10 @@ UDFCrc(
     IN SIZE_T Size  // EDX
     )
 {
-#if defined(_X86_) && defined(_MSC_VER) && !defined(__clang__)
-//    uint32 _Size = Size;
-
-    __asm {
-        push  ebx
-        push  ecx
-        push  edx
-        push  esi
-
-        mov   esi,ecx
-        mov   ecx,edx
-        xor   eax,eax
-
-        jecxz EO_CRC
-
-        lea   ebx,[CrcTable]
-        xor   edx,edx
-
-CRC_loop:
-
-        mov   dl,ah
-        xor   dl,[esi]
-        mov   ah,al
-        mov   al,dh
-        xor   ax,[word ptr ebx+edx*2]
-        inc   esi
-        loop  CRC_loop
-
-EO_CRC:
-
-        pop   esi
-        pop   edx
-        pop   ecx
-        pop   ebx
-
-        ret
-    }
-#else  // NO X86 optimization , use generic C/C++
     uint16 Crc = 0;
     while (Size--)
         Crc = CrcTable[(Crc >> 8 ^ *Data++) & 0xff] ^ (Crc << 8);
     return Crc;
-#endif // _X86_
 
 } // end UDFCrc()
 

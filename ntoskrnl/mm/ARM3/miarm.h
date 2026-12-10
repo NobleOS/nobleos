@@ -30,9 +30,6 @@ extern "C" {
 
 /* Size of all page directories for a process */
 #define SYSTEM_PD_SIZE (PPE_PER_PAGE * PD_SIZE)
-#ifdef _M_IX86
-C_ASSERT(SYSTEM_PD_SIZE == PAGE_SIZE);
-#endif
 
 //
 // Protection Bits part of the internal memory manager Protection Mask, from:
@@ -79,34 +76,7 @@ C_ASSERT(SYSTEM_PD_SIZE == PAGE_SIZE);
 // while on certain architectures such as ARM, it is enabling the cache which
 // requires a flag.
 //
-#if defined(_M_IX86)
-//
-// Access Flags
-//
-#define PTE_READONLY            0 // Doesn't exist on x86
-#define PTE_EXECUTE             0 // Not worrying about NX yet
-#define PTE_EXECUTE_READ        0 // Not worrying about NX yet
-#define PTE_READWRITE           0x2
-#define PTE_WRITECOPY           0x200
-#define PTE_EXECUTE_READWRITE   0x2 // Not worrying about NX yet
-#define PTE_EXECUTE_WRITECOPY   0x200
-#define PTE_PROTOTYPE           0x400
-
-//
-// State Flags
-//
-#define PTE_VALID               0x1
-#define PTE_ACCESSED            0x20
-#define PTE_DIRTY               0x40
-
-//
-// Cache flags
-//
-#define PTE_ENABLE_CACHE        0
-#define PTE_DISABLE_CACHE       0x18
-#define PTE_WRITECOMBINED_CACHE 0x08
-#define PTE_PROTECT_MASK        0x61A
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
 //
 // Access Flags
 //

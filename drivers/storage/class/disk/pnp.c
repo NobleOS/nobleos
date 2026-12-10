@@ -438,7 +438,7 @@ Return Value:
         FREE_POOL(dmSkew);
     }
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 
     //
     // Try to read the signature off the disk and determine the correct drive

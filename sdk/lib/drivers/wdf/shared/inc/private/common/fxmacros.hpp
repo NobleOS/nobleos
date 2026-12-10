@@ -227,21 +227,13 @@ DECLSPEC_ALIGN(MEMORY_ALLOCATION_ALIGNMENT) FxContextHeader _fieldname##Context
 __pragma(warning(suppress: 4127)) while(constant)
 
 #if DBG
-  #if defined(_X86_)
-    #define TRAP() {_asm {int 3}}
-  #else
     #define TRAP() DbgBreakPoint()
-  #endif
 #else // DBG
   #define TRAP()
 #endif // DBG
 
 #if FX_SUPER_DBG
-  #if defined(_X86_)
-    #define COVERAGE_TRAP() {_asm {int 3}}
-  #else
     #define COVERAGE_TRAP() DbgBreakPoint()
-  #endif
 #else // FX_SUPER_DBG
     #define COVERAGE_TRAP()
 #endif // FX_SUPER_DBG

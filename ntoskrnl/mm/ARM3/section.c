@@ -210,14 +210,7 @@ MiMakeProtectionMask(IN ULONG Protect)
         if (ProtectMask == MM_NOACCESS) return MM_INVALID_PROTECTION;
 
         /* Select write-combining, or safely fall back if PAT is unavailable. */
-#if defined(_M_IX86)
-        if (KeFeatureBits & KF_PAT)
-            ProtectMask |= MM_WRITECOMBINE;
-        else
-            ProtectMask |= MM_NOCACHE;
-#else
         ProtectMask |= MM_WRITECOMBINE;
-#endif
     }
 
     /* Return the final MM PTE protection mask */
@@ -1190,11 +1183,6 @@ MiMapViewOfDataSection(
     /* Get the segment for this section */
     Segment = ControlArea->Segment;
 
-#ifdef _M_IX86
-    /* ALlow being less restrictive on x86. */
-    if (AllocationType & MEM_DOS_LIM)
-        Granularity = PAGE_SIZE;
-#endif
 
     /* One can only reserve a file-based mapping, not shared memory! */
     if ((AllocationType & MEM_RESERVE) && !(ControlArea->FilePointer))
@@ -3291,7 +3279,7 @@ NtMapViewOfSection(
     ACCESS_MASK DesiredAccess;
     ULONG ProtectionMask;
     KPROCESSOR_MODE PreviousMode = ExGetPreviousMode();
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     static const ULONG ValidAllocationType = (MEM_TOP_DOWN | MEM_LARGE_PAGES |
             MEM_DOS_LIM | SEC_NO_CHANGE | MEM_RESERVE);
 #else

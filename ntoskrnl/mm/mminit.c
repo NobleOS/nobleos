@@ -107,10 +107,6 @@ MiInitSystemMemoryAreas(VOID)
     // Debugger mapping
     MiCreateArm3StaticMemoryArea(MI_DEBUG_MAPPING, PAGE_SIZE, FALSE);
 
-#if defined(_X86_)
-    // Reserved HAL area (includes KUSER_SHARED_DATA and KPCR)
-    MiCreateArm3StaticMemoryArea((PVOID)MM_HAL_VA_START, MM_HAL_VA_END - MM_HAL_VA_START + 1, FALSE);
-#else /* _X86_ */
 #ifndef _M_AMD64
     // KPCR, one page per CPU. Only for 32-bit kernel.
     MiCreateArm3StaticMemoryArea(PCR, PAGE_SIZE * KeNumberProcessors, FALSE);
@@ -118,7 +114,6 @@ MiInitSystemMemoryAreas(VOID)
 
     // KUSER_SHARED_DATA
     MiCreateArm3StaticMemoryArea((PVOID)KI_USER_SHARED_DATA, PAGE_SIZE, FALSE);
-#endif /* _X86_ */
 
     MmUnlockAddressSpace(MmGetKernelAddressSpace());
 }
@@ -135,13 +130,6 @@ MiDbgDumpAddressSpace(VOID)
             KSEG0_BASE,
             (ULONG_PTR)KSEG0_BASE + MmBootImageSize,
             "Boot Loaded Image");
-#ifdef _M_IX86
-    DPRINT1("          0x%p - 0x%p\t%s\n",
-            MmSystemPteSpaceStart,
-            (PVOID)((ULONG_PTR)MmSystemPteSpaceStart +
-                    (MmNumberOfSystemPtes + 1) * PAGE_SIZE),
-            "System PTE Space");
-#endif
     DPRINT1("          0x%p - 0x%p\t%s\n",
             MmPfnDatabase,
             (ULONG_PTR)MmPfnDatabase + (MxPfnAllocation << PAGE_SHIFT),
@@ -174,13 +162,11 @@ MiDbgDumpAddressSpace(VOID)
             MmPagedPoolStart,
             (ULONG_PTR)MmPagedPoolStart + MmSizeOfPagedPoolInBytes,
             "ARM3 Paged Pool");
-#ifndef _M_IX86
     DPRINT1("          0x%p - 0x%p\t%s\n",
             MmSystemPteSpaceStart,
             (PVOID)((ULONG_PTR)MmSystemPteSpaceStart +
                     ((MmNumberOfSystemPtes + 1) * PAGE_SIZE)),
             "System PTE Space");
-#endif
     DPRINT1("          0x%p - 0x%p\t%s\n",
             MmNonPagedPoolExpansionStart, MmNonPagedPoolEnd,
             "Non Paged Pool Expansion PTE Space");

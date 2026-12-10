@@ -7,7 +7,7 @@
 
 /* INCLUDES ******************************************************************/
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 
 #include <asm.inc>
 
@@ -19,31 +19,11 @@
 #define NUMBER_OF_NTUSER_OTHER_PFNS 11
 #define RTL_NUMBER_OF_NTUSER_PFNS (2 * NUMBER_OF_NTUSER_AW_PFNS + NUMBER_OF_NTUSER_OTHER_PFNS)
 
-#if defined(_M_IX86)
-EXTERN _RtlpNtUserPfns:DWORD
-#else
 EXTERN RtlpNtUserPfns:QWORD
-#endif
 
 /* ARCH SPECIFIC MACROS ******************************************************/
 
-#if defined(_M_IX86)
-
-#ifdef _USE_ML
-MACRO(DEFINE_NTUSER_PFN_THUNK, Index)
-    ALIGN 16
-    RtlpNtUserPfnDispatch&Index:
-        jmp dword ptr _RtlpNtUserPfns[Index * 4]
-ENDM
-#else
-MACRO(DEFINE_NTUSER_PFN_THUNK, Index)
-    ALIGN 16
-    RtlpNtUserPfnDispatch\Index:
-        jmp dword ptr _RtlpNtUserPfns[\Index * 4]
-ENDM
-#endif
-
-#elif defined(_M_AMD64)
+#if defined(_M_AMD64)
 
 #ifdef _USE_ML
 MACRO(DEFINE_NTUSER_PFN_THUNK, Index)
@@ -78,8 +58,6 @@ ENDM
 
 #ifdef _WIN64
 .code64
-#elif defined(_M_IX86)
-.code
 #endif
 
 /* Generate the thunk functions */
@@ -91,7 +69,7 @@ ENDR
 
 /* DISPATCH POINTER TABLE ****************************************************/
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 .const
 #else
 #endif
@@ -118,14 +96,8 @@ ENDM
 #endif
 #endif
 
-#if defined(_M_IX86)
-ASSUME CS:NOTHING
-PUBLIC _NtDllUserStubs
-_NtDllUserStubs:
-#else
 PUBLIC NtDllUserStubs
 NtDllUserStubs:
-#endif
 
 Index = 0
 REPEAT RTL_NUMBER_OF_NTUSER_PFNS

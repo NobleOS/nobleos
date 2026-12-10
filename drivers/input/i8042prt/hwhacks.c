@@ -187,7 +187,7 @@ i8042StoreSMBiosTables(
     ZwClose(KeyHandle);
 }
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
 /**
  * @brief
  * This gets Hyper-V host OS build number reported via the CPUID
@@ -284,7 +284,7 @@ i8042InitializeHwHacks(
     /* Free the buffer */
     ExFreePoolWithTag(AllData, 'BTMS');
 
-#if defined(_M_IX86) || defined(_M_AMD64)
+#if defined(_M_AMD64)
     /* The Y-axis workaround requires both the Hyper-V SMBIOS identity and
      * an affected host build number range.
      * The SMBIOS check keeps other hypervisors that expose the Hyper-V

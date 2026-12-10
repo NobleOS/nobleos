@@ -37,11 +37,7 @@ typedef IO_STACK_LOCATION EXTENDED_IO_STACK_LOCATION, *PEXTENDED_IO_STACK_LOCATI
 #define EXT_DEBUG_BREAKPOINT FALSE
 
 #if EXT2_DEBUG && EXT_DEBUG_BREAKPOINT
-//#if _X86_
-//#define DbgBreak()      __asm int 3
-//#else
 #define DbgBreak()      KdBreakPoint()
-//#endif
 #else
 #define DbgBreak()
 #endif

@@ -507,9 +507,7 @@ NdisReadConfiguration(
     }
     else if (RtlEqualUnicodeString(Keyword, &ProcessorTypeKey, TRUE))
     {
-#if defined(_M_IX86)
-        LocalUlong = NdisProcessorX86;
-#elif defined(_M_MIPS)
+#if defined(_M_MIPS)
         LocalUlong = NdisProcessorMips;
 #elif defined(_M_ALPHA)
         LocalUlong = NdisProcessorAlpha;

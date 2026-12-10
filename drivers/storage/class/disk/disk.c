@@ -128,7 +128,7 @@ DiskBootDriverReinit(
 {
     IoRegisterDriverReinitialization(DriverObject, DiskDriverReinit, NULL);
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 
     DiskDriverReinitialization(DriverObject, Nothing, Count);
 
@@ -180,7 +180,7 @@ Return Value:
     //
     WPP_INIT_TRACING(DriverObject, RegistryPath);
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 
     //
     // Read the information NtDetect squirreled away about the disks in this
@@ -284,7 +284,7 @@ DiskUnload(
 {
     PAGED_CODE();
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
     DiskCleanupDetectInfo(DriverObject);
 #else
     // NB: Need to use UNREFERENCED_PARAMETER to prevent build error

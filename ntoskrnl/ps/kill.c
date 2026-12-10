@@ -316,10 +316,6 @@ PspDeleteProcess(IN PVOID ObjectBody)
         Process->SectionObject = NULL;
     }
 
-#if defined(_X86_)
-    /* Clean Ldt objects */
-    PspDeleteLdt(Process);
-#endif
 
     /* Delete the Object Table */
     if (Process->ObjectTable)

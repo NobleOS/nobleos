@@ -77,7 +77,6 @@ Licence:
 
 #define	IO_WD1	        0x1F0		/* Primary Fixed Disk Controller */
 #define	IO_WD2	        0x170		/* Secondary Fixed Disk Controller */
-#define IP_PC98_BANK    0x432
 #define	IO_FLOPPY_INT	0x3F6		/* AltStatus inside Floppy I/O range */
 
 #define PCI_ADDRESS_IOMASK              0xfffffff0
@@ -88,7 +87,6 @@ Licence:
 #define ATA_PCCARD_ALTOFFSET		0x0e	/* do for PCCARD devices */
 #define ATA_ALTIOSIZE			0x01	/* alternate registers size */
 #define ATA_BMIOSIZE			0x20
-#define ATA_PC98_BANKIOSIZE             0x01
 //#define ATA_MAX_LBA28                   DEF_U64(0x0fffffff)
 // Hitachi 1 Tb HDD didn't allow LBA28 with BCount > 1 beyond this LBA
 #define ATA_MAX_IOLBA28                 DEF_U64(0x0fffff80)

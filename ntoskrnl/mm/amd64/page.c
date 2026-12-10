@@ -927,21 +927,5 @@ MmInitGlobalKernelPageDirectory(VOID)
     /* Nothing to do here */
 }
 
-#ifdef _M_IX86
-BOOLEAN
-Mmi386MakeKernelPageTableGlobal(PVOID Address)
-{
-    PMMPDE PointerPde = MiAddressToPde(Address);
-    PMMPTE PointerPte = MiAddressToPte(Address);
-
-    if (PointerPde->u.Hard.Valid == 0)
-    {
-        if (!MiSynchronizeSystemPde(PointerPde))
-            return FALSE;
-        return PointerPte->u.Hard.Valid != 0;
-    }
-    return FALSE;
-}
-#endif
 
 /* EOF */

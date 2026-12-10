@@ -5971,7 +5971,7 @@ static void init_serial(bool first_time) {
 }
 #endif
 
-#if !defined(__REACTOS__) && (defined(_X86_) || defined(_AMD64_))
+#if !defined(__REACTOS__) && (defined(_AMD64_))
 static void check_cpu() {
     bool have_sse2 = false, have_sse42 = false, have_avx2 = false;
     int cpu_info[4];
@@ -6332,7 +6332,7 @@ NTSTATUS __stdcall DriverEntry(_In_ PDRIVER_OBJECT DriverObject, _In_ PUNICODE_S
 
     TRACE("DriverEntry\n");
 
-#if !defined(__REACTOS__) && (defined(_X86_) || defined(_AMD64_))
+#if !defined(__REACTOS__) && (defined(_AMD64_))
     check_cpu();
 #endif
 

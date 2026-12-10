@@ -137,9 +137,6 @@ KeInitializeProcess(IN OUT PKPROCESS Process,
     Process->DirectoryTableBase[0] = DirectoryTableBase[0];
     Process->DirectoryTableBase[1] = DirectoryTableBase[1];
     Process->AutoAlignment = Enable;
-#if defined(_M_IX86)
-    Process->IopmOffset = KiComputeIopmOffset(IO_ACCESS_MAP_NONE);
-#endif
 
     /* Initialize the lists */
     InitializeListHead(&Process->ThreadListHead);

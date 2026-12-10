@@ -29,7 +29,7 @@ Revision History:
 #include "geometry.tmh"
 #endif
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 
 DISK_GEOMETRY_SOURCE
 DiskUpdateGeometry(
@@ -1672,5 +1672,5 @@ Return Value:
     return Status;
 }
 
-#endif // defined(_X86_) || defined(_AMD64_)
+#endif // defined(_AMD64_)
 

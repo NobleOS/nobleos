@@ -50,7 +50,7 @@
 #include "../crc32c.h"
 #include "../xxhash.h"
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
 #ifndef _MSC_VER
 #include <cpuid.h>
 #else
@@ -1315,7 +1315,7 @@ static bool is_power_of_two(ULONG i) {
     return ((i != 0) && !(i & (i - 1)));
 }
 
-#if !defined(__REACTOS__) && (defined(_X86_) || defined(_AMD64_))
+#if !defined(__REACTOS__) && (defined(_AMD64_))
 static void check_cpu() {
     unsigned int cpuInfo[4];
     bool have_sse42;
@@ -1374,7 +1374,7 @@ static NTSTATUS NTAPI FormatEx2(PUNICODE_STRING DriveRoot, FMIFS_MEDIA_FLAG Medi
 
     CloseHandle(token);
 
-#if defined(_X86_) || defined(_AMD64_)
+#if defined(_AMD64_)
     check_cpu();
 #endif
 #endif

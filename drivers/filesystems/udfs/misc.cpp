@@ -280,25 +280,6 @@ UDFExceptionFilter(
     for(i=0;i<PtrExceptionPointers->ExceptionRecord->NumberParameters;i++) {
         UDFPrint(("       %x\n",PtrExceptionPointers->ExceptionRecord->ExceptionInformation[i]));
     }
-#ifdef _X86_
-    UDFPrint(("Exception context:\n"));
-    if(PtrExceptionPointers->ContextRecord->ContextFlags & CONTEXT_INTEGER) {
-        UDFPrint(("EAX=%8.8x   ",PtrExceptionPointers->ContextRecord->Eax));
-        UDFPrint(("EBX=%8.8x   ",PtrExceptionPointers->ContextRecord->Ebx));
-        UDFPrint(("ECX=%8.8x   ",PtrExceptionPointers->ContextRecord->Ecx));
-        UDFPrint(("EDX=%8.8x\n",PtrExceptionPointers->ContextRecord->Edx));
-
-        UDFPrint(("ESI=%8.8x   ",PtrExceptionPointers->ContextRecord->Esi));
-        UDFPrint(("EDI=%8.8x   ",PtrExceptionPointers->ContextRecord->Edi));
-    }
-    if(PtrExceptionPointers->ContextRecord->ContextFlags & CONTEXT_CONTROL) {
-        UDFPrint(("EBP=%8.8x   ",PtrExceptionPointers->ContextRecord->Esp));
-        UDFPrint(("ESP=%8.8x\n",PtrExceptionPointers->ContextRecord->Ebp));
-
-        UDFPrint(("EIP=%8.8x\n",PtrExceptionPointers->ContextRecord->Eip));
-    }
-//    UDFPrint(("Flags: %s %s    ",PtrExceptionPointers->ContextRecord->Eip));
-#endif //_X86_
 
 #endif // UDF_DBG
 

@@ -511,33 +511,15 @@ GdiGetRgnAttr(HRGN hrgn)
     return prgnattr;
 }
 
-#ifdef _M_IX86
-FLOATL FASTCALL EFtoF(EFLOAT_S * efp);
-#define FOtoF(pfo) EFtoF((EFLOAT_S*)pfo)
-#else
 #define FOtoF(pfo) (*(pfo))
-#endif
 
 /* This is an inlined version of lrintf. */
 FORCEINLINE
 int
 _lrintf(float f)
 {
-#if defined(_M_IX86) && defined(__GNUC__)
-    int result;
-    __asm__ __volatile__ ("fistpl %0" : "=m" (result) : "t" (f) : "st");
-    return result;
-#elif defined(_M_IX86) && defined(_MSC_VER)
-    int result;
-    __asm
-    {
-        fld f;
-        fistp result;
-    }
-#else
     /* slow, but portable */
     return (int)(f >= 0 ? f+0.5 : f-0.5);
-#endif
 }
 
 HBRUSH

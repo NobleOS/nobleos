@@ -36,11 +36,7 @@ Abstract:
 //  neccesary to throw an exception.
 //
 
-#if defined(_M_IX86)
-#define OVERFLOW_READ_THRESHHOLD         (0xE00)
-#else
 #define OVERFLOW_READ_THRESHHOLD         (0x1000)
-#endif // defined(_M_IX86)
 
 
 //
