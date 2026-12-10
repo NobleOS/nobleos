@@ -11,17 +11,6 @@
 /* Now do the NT6 ones proper */
 #define SYSFUNCS_NT6_ONLY
 
-#ifdef _M_ARM
-
-    TEXTAREA
-
-#define SVC_(name, argcount) STUB_U name
-
-#include <sysfuncs.h>
-
-    END
-
-#else
 
 .code
 
@@ -30,4 +19,3 @@
 #include <sysfuncs.h>
 
 END
-#endif

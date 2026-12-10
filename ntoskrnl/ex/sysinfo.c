@@ -1827,9 +1827,7 @@ QSI_DEF(SystemExceptionInformation)
         {
             AlignmentFixupCount += Prcb->KeAlignmentFixupCount;
             ExceptionDispatchCount += Prcb->KeExceptionDispatchCount;
-#ifndef _M_ARM
             FloatingEmulationCount += Prcb->KeFloatingEmulationCount;
-#endif // _M_ARM
         }
     }
 

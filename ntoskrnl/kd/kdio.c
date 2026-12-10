@@ -627,7 +627,7 @@ KdSendPacket(
                        ExceptionRecord->ExceptionFlags,
                        WaitStateChange->u.Exception.FirstChance ? "FirstChance" : "LastChance",
                        ExceptionRecord->ExceptionInformation[0]);
-#if defined(_M_IX86) || defined(_M_AMD64) || defined(_M_ARM) || defined(_M_ARM64)
+#if defined(_M_IX86) || defined(_M_AMD64) || defined(_M_ARM64)
 extern VOID NTAPI RtlpBreakWithStatusInstruction(VOID);
             if ((ExceptionRecord->ExceptionCode == STATUS_BREAKPOINT) &&
                 ((PVOID)(ULONG_PTR)ExceptionRecord->ExceptionAddress == (PVOID)RtlpBreakWithStatusInstruction))
@@ -638,8 +638,6 @@ extern VOID NTAPI RtlpBreakWithStatusInstruction(VOID);
                     ContextRecord->Eax;
 #elif defined(_M_AMD64)
                     (ULONG)ContextRecord->Rcx;
-#elif defined(_M_ARM)
-                    ContextRecord->R0;
 #else // defined(_M_ARM64)
                     (ULONG)ContextRecord->X0;
 #endif
