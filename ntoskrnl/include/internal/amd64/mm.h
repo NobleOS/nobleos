@@ -3,7 +3,29 @@
  */
 #pragma once
 
-#include <internal/x86x64/mm.h>
+/* Macros for portable PTE modification */
+#define MI_MAKE_PTE_CACHED(Pte)                                        \
+    do                                                                 \
+    {                                                                  \
+        (Pte)->u.Hard.CacheDisable = 0;                                \
+        (Pte)->u.Hard.WriteThrough = 0;                                \
+    } while (0)
+
+/* Both bits are set so the PAT index lands on UC, not UC-minus. */
+#define MI_MAKE_PTE_NON_CACHED(Pte)                                    \
+    do                                                                 \
+    {                                                                  \
+        (Pte)->u.Hard.CacheDisable = 1;                                \
+        (Pte)->u.Hard.WriteThrough = 1;                                \
+    } while (0)
+
+/* PAT1 is programmed as WC, without PAT fall back to UC. */
+#define MI_MAKE_PTE_WRITE_COMBINE(Pte)                                 \
+    do                                                                 \
+    {                                                                  \
+        (Pte)->u.Hard.CacheDisable = !(KeFeatureBits & KF_PAT);        \
+        (Pte)->u.Hard.WriteThrough = 1;                                \
+    } while (0)
 
 #define _MI_PAGING_LEVELS 4
 #define _MI_HAS_NO_EXECUTE 1
@@ -368,4 +390,3 @@ MiIsPdeForAddressValid(PVOID Address)
             (MiAddressToPpe(Address)->u.Hard.Valid) &&
             (MiAddressToPde(Address)->u.Hard.Valid));
 }
-
