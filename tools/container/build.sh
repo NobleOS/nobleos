@@ -113,7 +113,7 @@ if [[ -n "${ccache_dir}" ]]; then
         -e CCACHE_COMPRESS=true
         -e CCACHE_MAXSIZE=30G
     )
-    configure_args='-DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache "-DCMAKE_C_FLAGS=/clang:-Xclang /clang:-fno-pch-timestamp" "-DCMAKE_CXX_FLAGS=/clang:-Xclang /clang:-fno-pch-timestamp"'
+    configure_args='-DCMAKE_C_COMPILER_LAUNCHER=/src/tools/container/ccache-launch.sh -DCMAKE_CXX_COMPILER_LAUNCHER=/src/tools/container/ccache-launch.sh "-DCMAKE_C_FLAGS=/clang:-Xclang /clang:-fno-pch-timestamp" "-DCMAKE_CXX_FLAGS=/clang:-Xclang /clang:-fno-pch-timestamp"'
 fi
 run_args+=(-e NOBLEOS_CONFIGURE_ARGS="${configure_args}" "${image}")
 
