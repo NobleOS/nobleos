@@ -134,7 +134,7 @@ jobs:
           echo "Build time: ${seconds} s" >> "${GITHUB_STEP_SUMMARY}"
           # The source tree is mounted read-only above, so a build step that
           # writes into it fails there. Also check nothing was left behind.
-          leftovers=$(git status --porcelain --ignored --untracked-files=all | grep -v -E '^!! (out|\.ccache)/' || true)
+          leftovers=$(git status --porcelain --ignored --untracked-files=all | grep -v -E '^(!!|\?\?) "?(out|\.ccache)/' || true)
           if [ -n "${leftovers}" ]; then
             echo "::error::The build wrote files outside out/:"
             echo "${leftovers}"
