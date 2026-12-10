@@ -11,7 +11,7 @@ int StubFunction()
 
 int StdcallSuccessStub(void* a0)
 {
-	DbgPrint("WARNING: calling stub StdcallSuccessStub(0x%p)\n", (void*)a0);
+	DbgPrint("WARNING: calling stub StdcallSuccessStub(0x%p)\n", a0);
 	return 0;
 }
 
