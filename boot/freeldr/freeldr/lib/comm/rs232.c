@@ -19,7 +19,6 @@
  *  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-#ifndef _M_ARM
 
 /* INCLUDES *******************************************************************/
 
@@ -115,4 +114,3 @@ BOOLEAN Rs232PortInUse(PUCHAR Base)
 #endif
 }
 
-#endif /* !_M_ARM */

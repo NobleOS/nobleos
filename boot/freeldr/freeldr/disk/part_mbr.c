@@ -6,7 +6,6 @@
  *              Copyright 2016 Wim Hueskes
  */
 
-#ifndef _M_ARM
 // #include <freeldr.h>
 #include "part_mbr.h"
 
@@ -230,4 +229,3 @@ DiskGetMbrPartitionEntry(
     return TRUE;
 }
 
-#endif

@@ -8,7 +8,6 @@
  *              Copyright 2025-2026 Hermès Bélusca-Maïto <hermes.belusca-maito@reactos.org>
  */
 
-#ifndef _M_ARM
 #include <freeldr.h>
 
 #include <debug.h>
@@ -232,4 +231,3 @@ DiskGetPartitionEntry(
     return FALSE;
 }
 
-#endif

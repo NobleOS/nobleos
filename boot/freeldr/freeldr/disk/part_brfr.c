@@ -6,7 +6,6 @@
  *              Copyright 2019 Stanislav Motylkov <x86corez@gmail.com>
  */
 
-#ifndef _M_ARM
 // #include <freeldr.h>
 
 /* BRFR signature at disk offset 0x600 (== 3 * 0x200) */
@@ -72,4 +71,3 @@ DiskGetBrfrPartitionEntry(
     return TRUE;
 }
 
-#endif
