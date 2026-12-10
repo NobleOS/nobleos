@@ -74,9 +74,6 @@
 /* Console API Client Definitions */
 #include "include/console.h"
 
-/* Virtual DOS Machines (VDM) Support Definitions */
-#include "include/vdm.h"
-
 /* Undo hacks in wine/unicode.h */
 #undef tolowerW
 static inline WCHAR tolowerW( WCHAR ch )

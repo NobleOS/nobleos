@@ -33,18 +33,7 @@ CSR_API(BaseSrvSetTermsrvClientTimeZone);
 /* sndsntry.c */
 CSR_API(BaseSrvSoundSentryNotification);
 
-/* vdm.c */
-CSR_API(BaseSrvCheckVDM);
-CSR_API(BaseSrvUpdateVDMEntry);
-CSR_API(BaseSrvGetNextVDMCommand);
-CSR_API(BaseSrvExitVDM);
-CSR_API(BaseSrvIsFirstVDM);
-CSR_API(BaseSrvGetVDMExitCode);
-CSR_API(BaseSrvSetReenterCount);
-CSR_API(BaseSrvSetVDMCurDirs);
-CSR_API(BaseSrvGetVDMCurDirs);
-CSR_API(BaseSrvBatNotification);
-CSR_API(BaseSrvRegisterWowExec);
+/* init.c */
 CSR_API(BaseSrvRefreshIniFileMapping);
 
 /* nls.c */
