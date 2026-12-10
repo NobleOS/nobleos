@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 */6 * * *" # catch a map left out of date for more than 24 hours
 
 permissions:
   contents: read
@@ -21,6 +23,6 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-pil
       - name: Unit tests
         run: python3 -m unittest discover -s tools/tests
-      # The map is refreshed in batches, so being out of date is only reported.
-      - name: Every commit is credited
+      # The map is refreshed in batches; it may lag up to 24 hours behind the latest commit.
+      - name: Every commit is credited and the map is at most 24 hours behind
         run: python3 tools/authorship_map.py --check --allow-stale
