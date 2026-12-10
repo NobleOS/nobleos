@@ -71,22 +71,28 @@ bash tools/container/build.sh -j 8 -- bash -c '
 
 ## CI
 
+The build profile is selected with `-DNOBLEOS_PROFILE=core` (the default) or
+`-DNOBLEOS_PROFILE=desktop`. `core` is a headless system that boots to a
+`cmd.exe` shell; `desktop` is the graphical system.
+
 Every pull request and every push to `main` runs `.github/workflows/build.yml`:
 
-- **Build** builds the `bootcd` target for Debug and Release in the pinned
-  toolchain container, reusing a per-configuration ccache.
-- **Boot** starts each Debug and Release ISO in QEMU under TCG (KVM is not
-  used on hosted runners), on BIOS and UEFI, and fails if the desktop does
-  not come up.
+- **Build** builds the core `bootcd` target for Debug and Release in the
+  pinned toolchain container, reusing a per-configuration ccache. A separate
+  job builds the desktop Debug `bootcd` without booting it.
+- **Boot** installs each Debug and Release core ISO to a disk in QEMU under
+  TCG (KVM is not used on hosted runners), on BIOS and UEFI, and fails if the
+  shell does not start after logon. The desktop detection is unchanged and is
+  not part of this workflow.
 
-The ISOs are attached to the run as the `bootcd-Debug` and `bootcd-Release`
-artifacts. Each boot job uploads its `serial.log`, screenshots,
-`qemu.stderr.log` and `result.json` as `boot-<config>-<firmware>`. All
-artifacts are kept for 7 days.
+The core ISOs are attached to the run as the `bootcd-Debug` and
+`bootcd-Release` artifacts. Each boot job uploads its `serial.log`,
+`marker.log` (the second serial port), `qemu-*.stderr.log` and `result.json`
+as `boot-<config>-<firmware>`. All artifacts are kept for 7 days.
 
 `.github/workflows/test.yml` is started by hand (from the Actions tab, or
 `gh workflow run test.yml --ref <branch>`); it doesn't run on pull requests
-until the suite is fast enough. It builds the Debug `bootcdregtest` CD and runs the
+until the suite is fast enough. It builds the Debug `testcd` CD and runs the
 full regression suite in QEMU under TCG on BIOS. The gate compares the JUnit
 report with `tools/testing/known-failures.txt` and fails if the run did not
 reach its checkpoint or if a test that is not listed fails, crashes, times
