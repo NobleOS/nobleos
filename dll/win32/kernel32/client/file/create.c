@@ -557,7 +557,7 @@ OpenDataFile(HANDLE hFile, DWORD dwUnused)
 }
 
 /*
- * @unimplemented
+ * @implemented
  */
 HANDLE
 WINAPI
@@ -566,8 +566,97 @@ ReOpenFile(IN HANDLE hOriginalFile,
            IN DWORD dwShareMode,
            IN DWORD dwFlags)
 {
-   STUB;
-   return INVALID_HANDLE_VALUE;
+   OBJECT_ATTRIBUTES ObjectAttributes;
+   IO_STATUS_BLOCK IoStatusBlock;
+   UNICODE_STRING EmptyName;
+   HANDLE FileHandle;
+   NTSTATUS Status;
+   ULONG Flags = 0;
+
+   TRACE("ReOpenFile(%p, %lx, %lx, %lx)\n",
+         hOriginalFile, dwDesiredAccess, dwShareMode, dwFlags);
+
+   /* File attributes can only be specified when the file is created */
+   if (dwFlags & FILE_ATTRIBUTE_VALID_FLAGS)
+   {
+      SetLastError(ERROR_INVALID_PARAMETER);
+      return INVALID_HANDLE_VALUE;
+   }
+
+   /* translate the flags the same way CreateFileW does */
+   if (!(dwFlags & FILE_FLAG_OVERLAPPED))
+      Flags |= FILE_SYNCHRONOUS_IO_NONALERT;
+
+   if (dwFlags & FILE_FLAG_WRITE_THROUGH)
+      Flags |= FILE_WRITE_THROUGH;
+
+   if (dwFlags & FILE_FLAG_NO_BUFFERING)
+      Flags |= FILE_NO_INTERMEDIATE_BUFFERING;
+
+   if (dwFlags & FILE_FLAG_RANDOM_ACCESS)
+      Flags |= FILE_RANDOM_ACCESS;
+
+   if (dwFlags & FILE_FLAG_SEQUENTIAL_SCAN)
+      Flags |= FILE_SEQUENTIAL_ONLY;
+
+   if (dwFlags & FILE_FLAG_DELETE_ON_CLOSE)
+   {
+      Flags |= FILE_DELETE_ON_CLOSE;
+      dwDesiredAccess |= DELETE;
+   }
+
+   if (dwFlags & FILE_FLAG_BACKUP_SEMANTICS)
+   {
+      if (dwDesiredAccess & GENERIC_ALL)
+         Flags |= FILE_OPEN_FOR_BACKUP_INTENT | FILE_OPEN_REMOTE_INSTANCE;
+      else
+      {
+         if (dwDesiredAccess & GENERIC_READ)
+            Flags |= FILE_OPEN_FOR_BACKUP_INTENT;
+
+         if (dwDesiredAccess & GENERIC_WRITE)
+            Flags |= FILE_OPEN_REMOTE_INSTANCE;
+      }
+   }
+
+   if (dwFlags & FILE_FLAG_OPEN_REPARSE_POINT)
+      Flags |= FILE_OPEN_REPARSE_POINT;
+
+   if (dwFlags & FILE_FLAG_OPEN_NO_RECALL)
+      Flags |= FILE_OPEN_NO_RECALL;
+
+   /* the handle may always be waited on and its attributes queried */
+   dwDesiredAccess |= SYNCHRONIZE | FILE_READ_ATTRIBUTES;
+
+   /* Reopen the object relative to the original handle, without a name */
+   RtlInitEmptyUnicodeString(&EmptyName, NULL, 0);
+   InitializeObjectAttributes(&ObjectAttributes,
+                              &EmptyName,
+                              0,
+                              hOriginalFile,
+                              NULL);
+
+   if (!(dwFlags & FILE_FLAG_POSIX_SEMANTICS))
+      ObjectAttributes.Attributes |= OBJ_CASE_INSENSITIVE;
+
+   Status = NtCreateFile(&FileHandle,
+                         dwDesiredAccess,
+                         &ObjectAttributes,
+                         &IoStatusBlock,
+                         NULL,
+                         0,
+                         dwShareMode,
+                         FILE_OPEN,
+                         Flags,
+                         NULL,
+                         0);
+   if (!NT_SUCCESS(Status))
+   {
+      BaseSetLastNTError(Status);
+      return INVALID_HANDLE_VALUE;
+   }
+
+   return FileHandle;
 }
 
 /* EOF */
