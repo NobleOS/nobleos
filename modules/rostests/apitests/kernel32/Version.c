@@ -15,6 +15,59 @@
 #define COMPAT_MINOR    2
 #define COMPAT_BUILD    9200
 
+static void
+CheckRegistryString(HKEY Key, const WCHAR *Name, const WCHAR *Expected)
+{
+    WCHAR Buffer[128];
+    DWORD Size = sizeof(Buffer);
+    DWORD Type = 0;
+    LONG Result;
+
+    Result = RegQueryValueExW(Key, Name, NULL, &Type, (LPBYTE)Buffer, &Size);
+    ok_eq_long(Result, ERROR_SUCCESS);
+    ok_eq_ulong(Type, REG_SZ);
+    ok(!wcscmp(Buffer, Expected), "%S = '%S', expected '%S'\n",
+       Name, Buffer, Expected);
+}
+
+static void
+TestRegistry(VOID)
+{
+    HKEY Key;
+    DWORD Value, Size, Type;
+    LONG Result;
+
+    Result = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
+                           L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+                           0, KEY_QUERY_VALUE, &Key);
+    ok_eq_long(Result, ERROR_SUCCESS);
+    if (Result != ERROR_SUCCESS)
+        return;
+
+    /* Windows 10 keeps its NT version 6.3 in this value */
+    CheckRegistryString(Key, L"CurrentVersion", L"6.3");
+    CheckRegistryString(Key, L"CurrentBuild", L"19045");
+    CheckRegistryString(Key, L"CurrentBuildNumber", L"19045");
+
+    Size = sizeof(Value);
+    Type = 0;
+    Result = RegQueryValueExW(Key, L"CurrentMajorVersionNumber", NULL, &Type,
+                              (LPBYTE)&Value, &Size);
+    ok_eq_long(Result, ERROR_SUCCESS);
+    ok_eq_ulong(Type, REG_DWORD);
+    ok_eq_ulong(Value, REAL_MAJOR);
+
+    Size = sizeof(Value);
+    Type = 0;
+    Result = RegQueryValueExW(Key, L"CurrentMinorVersionNumber", NULL, &Type,
+                              (LPBYTE)&Value, &Size);
+    ok_eq_long(Result, ERROR_SUCCESS);
+    ok_eq_ulong(Type, REG_DWORD);
+    ok_eq_ulong(Value, REAL_MINOR);
+
+    RegCloseKey(Key);
+}
+
 static BOOL
 CheckReportedVersion(DWORD Major,
                      DWORD Minor,
@@ -100,6 +153,9 @@ START_TEST(Version)
 
     ok_eq_long(IsWindows8OrGreater(), TRUE);
     ok_eq_long(IsWindows10OrGreater(), FALSE);
+
+    /* The registry carries the Windows 10 version values */
+    TestRegistry();
 
     /* Run the same checks in a binary whose manifest declares Windows 10 */
     Length = GetModuleFileNameW(NULL, Path, ARRAYSIZE(Path));
