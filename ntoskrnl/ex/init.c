@@ -784,16 +784,13 @@ ExpIsLoaderValid(IN PLOADER_PARAMETER_BLOCK LoaderBlock)
     /* Validate the size (Windows 2003 loader doesn't provide more) */
     if (Extension->Size < LOADER_PARAMETER_EXTENSION_MIN_SIZE) return FALSE;
 
-    /* Don't validate upper versions */
-    if (Extension->MajorVersion > VER_PRODUCTMAJORVERSION) return TRUE;
-
-    /* Fail if this is NT 4 */
-    if (Extension->MajorVersion < VER_PRODUCTMAJORVERSION) return FALSE;
-
-    /* Fail if this is XP */
-    if (Extension->MinorVersion < VER_PRODUCTMINORVERSION) return FALSE;
-
-    /* This is 2003 or newer, approve it */
+    /*
+     * FreeLdr reports the Windows Server 2003 loader version (5.2) while it
+     * provides the complete loader parameter extension, so the extension
+     * size above is the only usable compatibility check. Comparing the
+     * loader version against the product version would reject FreeLdr now
+     * that the product reports 10.0.
+     */
     return TRUE;
 }
 
@@ -1339,6 +1336,10 @@ ExpInitializeExecutive(IN ULONG Cpu,
     /* Set the OS Version */
     SharedUserData->NtMajorVersion = NtMajorVersion;
     SharedUserData->NtMinorVersion = NtMinorVersion;
+
+    /* NtBuildNumber lives at offset 0x260, which the kernel's (NT 5.2) view
+     * of the shared data still covers with a reserved field */
+    *(PULONG)((PCHAR)SharedUserData + 0x260) = NtBuildNumber & 0xFFFF;
 
     /* Set the machine type */
     SharedUserData->ImageNumberLow = IMAGE_FILE_MACHINE_NATIVE;

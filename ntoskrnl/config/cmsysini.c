@@ -2300,16 +2300,20 @@ CmpSetVersionData(VOID)
         goto Quit;
     }
 
-    /* Set the 'CurrentVersion' value */
+    /*
+     * Set the 'CurrentVersion' value. Windows 10 still reports 6.3 in this
+     * value, even though the OS version itself is 10.0.
+     */
     RtlInitUnicodeString(&ValueName, L"CurrentVersion");
+    RtlInitUnicodeString(&ValueData, L"6.3");
     NtSetValueKey(CurrentVersionKeyHandle,
                   &ValueName,
                   0,
                   REG_SZ,
-                  CmVersionString.Buffer,
-                  CmVersionString.Length + sizeof(WCHAR));
+                  ValueData.Buffer,
+                  ValueData.Length + sizeof(WCHAR));
 
-    /* Set the 'CurrentBuildNumber' value */
+    /* Set the 'CurrentBuildNumber' and 'CurrentBuild' values */
     RtlInitUnicodeString(&ValueName, L"CurrentBuildNumber");
     RtlInitEmptyUnicodeString(&ValueData, Buffer, sizeof(Buffer));
     RtlIntegerToUnicodeString(NtBuildNumber & 0xFFFF, 10, &ValueData);
@@ -2319,6 +2323,29 @@ CmpSetVersionData(VOID)
                   REG_SZ,
                   ValueData.Buffer,
                   ValueData.Length + sizeof(WCHAR));
+    RtlInitUnicodeString(&ValueName, L"CurrentBuild");
+    NtSetValueKey(CurrentVersionKeyHandle,
+                  &ValueName,
+                  0,
+                  REG_SZ,
+                  ValueData.Buffer,
+                  ValueData.Length + sizeof(WCHAR));
+
+    /* Set the 'CurrentMajorVersionNumber' and 'CurrentMinorVersionNumber' values */
+    RtlInitUnicodeString(&ValueName, L"CurrentMajorVersionNumber");
+    NtSetValueKey(CurrentVersionKeyHandle,
+                  &ValueName,
+                  0,
+                  REG_DWORD,
+                  &NtMajorVersion,
+                  sizeof(NtMajorVersion));
+    RtlInitUnicodeString(&ValueName, L"CurrentMinorVersionNumber");
+    NtSetValueKey(CurrentVersionKeyHandle,
+                  &ValueName,
+                  0,
+                  REG_DWORD,
+                  &NtMinorVersion,
+                  sizeof(NtMinorVersion));
 
     /* Set the 'BuildLab' value */
     RtlInitUnicodeString(&ValueName, L"BuildLab");
