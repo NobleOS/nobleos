@@ -17,6 +17,7 @@ private:
     bool m_Submit;
     bool m_ListModules;
     string m_Comment;
+    wstring m_JournalFolder;
     wstring m_Module;
     string m_Test;
 
@@ -38,6 +39,7 @@ public:
     unsigned long GetRepeatCount() const { return m_RepeatCount; }
     bool ListModulesOnly() const { return m_ListModules; }
     const string& GetComment() const { return m_Comment; }
+    const wstring& GetJournalFolder() const { return m_JournalFolder; }
     const wstring& GetModule() const { return m_Module; }
     const string& GetTest() const { return m_Test; }
 
