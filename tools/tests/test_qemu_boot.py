@@ -255,31 +255,6 @@ class CoreBootMarkerTest(unittest.TestCase):
         self.assertIs(passed, False)
         self.assertEqual(reason, "timeout")
 
-    def test_unattend_gets_marker_and_unattended_setup(self):
-        source = "\n".join([
-            "[Unattend]",
-            "Signature = \"$ReactOS$\"",
-            "UnattendSetupEnabled = no",
-            "",
-            "[Env]",
-            "OLD_VALUE=1",
-            "",
-        ]) + "\n"
-        text = qemu_boot.core_test_unattend_text(source)
-        self.assertIn("UnattendSetupEnabled = yes", text)
-        self.assertNotIn("UnattendSetupEnabled = no", text)
-        self.assertNotIn("OLD_VALUE", text)
-        self.assertEqual(text.count("[Env]"), 1)
-        self.assertIn(qemu_boot.CORE_MARKER_ENV + "=1", text)
-
-    def test_unattend_without_enabled_key_is_still_enabled(self):
-        text = qemu_boot.core_test_unattend_text("[Unattend]\nSignature = x\n")
-        self.assertIn("UnattendSetupEnabled = yes", text)
-
-    def test_freeldr_ini_boots_setup(self):
-        self.assertIn("DefaultOS=Setup", qemu_boot.CORE_FREELOADER_INI)
-        self.assertIn("BootType=ReactOSSetup", qemu_boot.CORE_FREELOADER_INI)
-
     def test_marker_serial_is_a_second_port(self):
         with tempfile.TemporaryDirectory() as tmp:
             cmd = qemu_boot.build_qemu_command(

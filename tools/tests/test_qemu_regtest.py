@@ -30,60 +30,115 @@ def load_regtest():
 
 regtest = load_regtest()
 
-UNATTEND = """[Unattend]
-Signature = "$ReactOS$"
-UnattendSetupEnabled = yes
+class TestDiskTest(unittest.TestCase):
+    def test_mbr_has_one_bootable_fat32_partition(self):
+        import struct
 
-[GuiRunOnce]
-%SystemRoot%\\system32\\cmd.exe /c "regtest.cmd"
+        partition_size = 4096 * 512
+        mbr = regtest.test_disk_mbr(partition_size)
+        self.assertEqual(len(mbr), 512)
+        self.assertEqual(mbr[510:512], b"\x55\xaa")
+        entry = mbr[446:462]
+        self.assertEqual(entry[0], 0x80)
+        self.assertEqual(entry[4], 0x0C)
+        lba, sectors = struct.unpack("<II", entry[8:16])
+        self.assertEqual(lba, regtest.TEST_DISK_PARTITION_LBA)
+        self.assertEqual(sectors, 4096)
 
-[Display]
-BitsPerPel = 16
-"""
+    def test_test_disk_is_at_least_two_gigabytes(self):
+        self.assertGreaterEqual(regtest.DEFAULT_TEST_DISK_SIZE, 2 * 1024 ** 3)
+
+    def test_sparse_copy_keeps_data_and_skips_holes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src_path = os.path.join(tmp, "src")
+            dst_path = os.path.join(tmp, "dst")
+            with open(src_path, "wb") as f:
+                f.truncate(1024 * 1024)
+                f.seek(2048)
+                f.write(b"hello")
+                f.seek(512 * 1024)
+                f.write(b"world")
+            try:
+                fd = os.open(src_path, os.O_RDONLY)
+                try:
+                    os.lseek(fd, 0, os.SEEK_DATA)
+                finally:
+                    os.close(fd)
+            except OSError:
+                self.skipTest("SEEK_DATA is not supported here")
+
+            with open(dst_path, "wb") as dst:
+                dst.truncate(2 * 1024 * 1024)
+                with open(src_path, "rb") as src:
+                    regtest._copy_data_extents(src, dst, 4096, 1024 * 1024)
+
+            with open(dst_path, "rb") as f:
+                f.seek(4096 + 2048)
+                self.assertEqual(f.read(5), b"hello")
+                f.seek(4096 + 512 * 1024)
+                self.assertEqual(f.read(5), b"world")
+                f.seek(4096 + 100)
+                self.assertEqual(f.read(1), b"\0")
+            # The 1 MiB holes must stay holes rather than be written out.
+            self.assertLess(os.stat(dst_path).st_blocks * 512, 1024 * 1024)
 
 
-class SubsetUnattendTest(unittest.TestCase):
-    def test_replaces_gui_run_once(self):
-        text = regtest.subset_unattend_text(UNATTEND, ["kernel32_apitest"])
-        self.assertIn("[GuiRunOnce]", text)
-        self.assertNotIn('"regtest.cmd"', text)
-        self.assertIn("rosautotest.exe /n kernel32_apitest", text)
-        self.assertIn(regtest.SUBSET_CHECKPOINT, text)
-        self.assertIn("redirtest1.dll", text)
-        # The rest of the file is preserved.
-        self.assertIn("UnattendSetupEnabled = yes", text)
-        self.assertIn("[Display]", text)
-        self.assertIn("BitsPerPel = 16", text)
+class SubsetSelectorTest(unittest.TestCase):
+    def test_whole_modules_use_the_journal(self):
+        self.assertTrue(regtest.selectors_use_journal(["kernel32", "ntdll"]))
+        self.assertEqual(regtest.subset_checkpoint(["kernel32", "ntdll"]),
+                         regtest.CHECKPOINT)
 
-    def test_subset_matches_full_run_environment(self):
-        text = regtest.subset_unattend_text(UNATTEND, ["ole32:usrmarshal"])
-        line = next(l for l in text.splitlines() if "rosautotest.exe" in l)
-        self.assertIn("set WINETEST_PLATFORM=reactos&&", line)
-        self.assertIn("set WINETEST_DEBUG=0&&", line)
-        self.assertIn("cd /d %SystemRoot%\\bin&&", line)
-        self.assertTrue(line.rstrip().endswith('rosautotest.exe /n ole32 usrmarshal"'))
+    def test_a_single_test_uses_its_own_invocation(self):
+        self.assertFalse(regtest.selectors_use_journal(["ole32:usrmarshal"]))
+        self.assertEqual(regtest.subset_checkpoint(["ole32:usrmarshal"]),
+                         regtest.SUBSET_CHECKPOINT)
 
-    def test_module_and_test_selector(self):
-        text = regtest.subset_unattend_text(UNATTEND, ["kernel32:actctx"])
-        self.assertIn("rosautotest.exe /n kernel32 actctx", text)
+    def test_a_test_binary_name_is_not_a_module(self):
+        # rosautotest treats a selector ending in "test" as a file name.
+        self.assertFalse(regtest.selectors_use_journal(["kernel32_apitest"]))
+        self.assertEqual(regtest.subset_checkpoint(["kernel32_apitest"]),
+                         regtest.SUBSET_CHECKPOINT)
 
-    def test_entries_are_written_in_reverse_order(self):
-        # Explorer runs RunOnce values from the highest index down, so the
-        # first line of the section is the command that must run last.
-        text = regtest.subset_unattend_text(
-            UNATTEND, ["kernel32_apitest", "ntdll_winetest"])
-        body = text.split("[GuiRunOnce]\n", 1)[1].split("[Display]")[0]
-        lines = body.strip().splitlines()
-        self.assertIn(regtest.SUBSET_CHECKPOINT, lines[0])
-        self.assertIn("rosautotest.exe /n ntdll_winetest", lines[1])
-        self.assertIn("rosautotest.exe /n kernel32_apitest", lines[2])
-        self.assertIn("redirtest2.dll", lines[3])
-        self.assertIn("redirtest1.dll", lines[4])
+    def test_skip_list_hides_other_modules(self):
+        files = ["advapi32_winetest.exe", "ntdll_winetest.exe",
+                 "kernel32_apitest.exe"]
+        skip = regtest.build_skip_list(files, ["ntdll"])
+        self.assertEqual(skip, ["advapi32_winetest.exe",
+                                "kernel32_apitest.exe"])
 
-    def test_no_gui_run_once_section_is_appended(self):
-        text = regtest.subset_unattend_text("[Unattend]\nSignature = x\n", ["ntdll"])
-        self.assertIn("[GuiRunOnce]", text)
-        self.assertTrue(text.rstrip().endswith("kernel32test_versioned.dll\""))
+    def test_selector_keeps_its_module(self):
+        files = ["kernel32_winetest.exe", "kernel32_apitest.exe",
+                 "ntdll_winetest.exe"]
+        self.assertEqual(regtest.selectors_skip_list(files, ["ntdll"]),
+                         ["kernel32_apitest.exe", "kernel32_winetest.exe"])
+        self.assertEqual(
+            regtest.selectors_skip_list(files, ["kernel32_apitest"]),
+            ["ntdll_winetest.exe"])
+        self.assertEqual(
+            regtest.selectors_skip_list(files, ["kernel32:actctx"]),
+            ["ntdll_winetest.exe"])
+
+
+class ListIsoTestFilesTest(unittest.TestCase):
+    def test_lists_test_binaries_under_reactos_bin(self):
+        listing = "\n".join([
+            "'/reactos/bin'",
+            "'/reactos/bin/ntdll_winetest.exe'",
+            "'/reactos/bin/kernel32_apitest.exe'",
+            "'/reactos/bin/rosautotest.exe'",
+            "'/reactos/bin/testdata'",
+            "'/reactos/bin/redirtest1.dll'",
+            "",
+        ])
+        completed = mock.Mock(stdout=listing)
+        with mock.patch.object(regtest.shutil, "which",
+                               return_value="/usr/bin/xorriso"), \
+                mock.patch.object(regtest.subprocess, "run",
+                                  return_value=completed):
+            names = regtest.list_iso_test_files("/tmp/testcd.iso")
+        self.assertEqual(names, ["kernel32_apitest.exe",
+                                 "ntdll_winetest.exe"])
 
 
 class SelectorTest(unittest.TestCase):
@@ -279,7 +334,7 @@ class WatchRunTest(unittest.TestCase):
 class TestTimeoutArgumentTest(unittest.TestCase):
     def test_default_is_1200_seconds(self):
         for argv in (
-            ["run", "--disk", "d", "--shard", "0/1", "--out", "o"],
+            ["testcd.iso", "--out", "o", "--shard", "0/1"],
             ["testcd.iso", "--out", "o"],
         ):
             args = regtest.parse_args(argv)
@@ -287,7 +342,7 @@ class TestTimeoutArgumentTest(unittest.TestCase):
 
     def test_zero_is_accepted(self):
         args = regtest.parse_args(
-            ["run", "--disk", "d", "--shard", "0/1", "--out", "o",
+            ["testcd.iso", "--out", "o", "--shard", "0/1",
              "--test-timeout", "0"])
         self.assertEqual(args.test_timeout, 0)
 

@@ -135,58 +135,5 @@ class ModuleDurationsTest(unittest.TestCase):
                          ["kernel32_winetest.exe"])
 
 
-class ExchangeMbrTest(unittest.TestCase):
-    def test_one_bootable_fat16_partition(self):
-        mbr = regtest.exchange_mbr()
-        self.assertEqual(len(mbr), 512)
-        self.assertEqual(mbr[510:512], b"\x55\xaa")
-        entry = mbr[446:462]
-        self.assertEqual(entry[0], 0x80)
-        self.assertEqual(entry[4], regtest.MBR_FAT16_TYPE)
-        lba = int.from_bytes(entry[8:12], "little")
-        sectors = int.from_bytes(entry[12:16], "little")
-        self.assertEqual(lba, 2048)
-        self.assertEqual(sectors * 512, regtest.EXCHANGE_PARTITION_SIZE)
-        # The filesystem sits at the partition's LBA.
-        self.assertEqual(lba * 512, 1024 * 1024)
-
-    def test_exchange_image_has_room_for_the_partition(self):
-        self.assertGreaterEqual(
-            regtest.EXCHANGE_SIZE,
-            regtest.EXCHANGE_PARTITION_LBA * 512 +
-            regtest.EXCHANGE_PARTITION_SIZE)
-
-
-class InstallUnattendTest(unittest.TestCase):
-    UNATTEND = """[Unattend]
-Signature = "$ReactOS$"
-
-[GuiRunOnce]
-%SystemRoot%\\system32\\cmd.exe /c "regtest.cmd"
-
-[Display]
-BitsPerPel = 16
-"""
-
-    def test_replaces_run_once(self):
-        text = regtest.install_unattend_text(self.UNATTEND)
-        self.assertIn("[GuiRunOnce]", text)
-        self.assertNotIn("regtest.cmd", text)
-        self.assertIn("nobleos-shard.cmd install", text)
-        self.assertIn("copy /y", text)
-        self.assertIn("nobleos-shard\\shard.cmd", text)
-        self.assertIn("[Display]", text)
-        self.assertIn("BitsPerPel = 16", text)
-
-    def test_copy_runs_before_launcher(self):
-        # Values are written in reverse order because Explorer runs the
-        # highest index first.
-        text = regtest.install_unattend_text(self.UNATTEND)
-        body = text.split("[GuiRunOnce]\n", 1)[1].split("[Display]")[0]
-        lines = [line for line in body.strip().splitlines() if line]
-        self.assertIn("nobleos-shard.cmd install", lines[0])
-        self.assertIn("copy /y", lines[1])
-
-
 if __name__ == "__main__":
     unittest.main()
