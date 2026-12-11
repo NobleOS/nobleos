@@ -18,7 +18,7 @@
 static void
 CheckRegistryString(HKEY Key, const WCHAR *Name, const WCHAR *Expected)
 {
-    WCHAR Buffer[128];
+    WCHAR Buffer[128] = { 0 };
     DWORD Size = sizeof(Buffer);
     DWORD Type = 0;
     LONG Result;
