@@ -8,9 +8,9 @@
 # without booting it, then boots the four core images in QEMU.  The boot jobs
 # run on the runner, which has no /dev/kvm, so qemu-boot.py uses TCG
 # (-cpu max).  A boot job fails when the core system does not reach its shell
-# marker, and when QEMU did not actually run under TCG.  The core boot
-# installs to a disk, so the jobs install QEMU, qemu-img and xorriso on the
-# runner.
+# marker, and when QEMU did not actually run under TCG.  Both firmwares boot
+# the live image, so the jobs install QEMU and xorriso (for the test-only
+# marker CD) on the runner.
 #
 # The container is started with `docker run` rather than a job `container:`
 # so the host can free disk space first and so the container user matches the
@@ -315,14 +315,13 @@ jobs:
       - name: Install QEMU and ISO tools
         run: |
           set -euo pipefail
-          # The core boot installs the bootcd to a disk and reads the ready
-          # marker from a second serial port, so the harness runs on the
-          # runner with the distribution's QEMU and needs xorriso to add the
-          # test-only unattend data to a copy of the ISO.
+          # The core boot boots the live image and reads the ready marker
+          # from a second serial port, so the harness runs on the runner with
+          # the distribution's QEMU and needs xorriso to build the small
+          # test-only marker CD.
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            qemu-system-x86 qemu-utils ovmf xorriso
-          qemu-img --version | head -n 1
+            qemu-system-x86 ovmf xorriso
           xorriso --version 2>&1 | head -n 1
 
       - name: Download bootcd.iso
