@@ -1,11 +1,14 @@
-# CodeQL runs only when started by hand (Actions > CodeQL > Run workflow), not on every
-# push or pull request: a full C/C++ scan is slow, and most changes don't need one.
-# Run it on a branch before merging a large code change, and on main now and then.
+# CodeQL scans main every night and can be started by hand (Actions > CodeQL > Run
+# workflow). It doesn't run on every push or pull request: a full C/C++ scan is slow,
+# and most changes don't need one. Run it on a branch before merging a large code change.
 #
 # C/C++ uses build-mode none, so CodeQL reads the sources without building them.
 name: CodeQL
 
 on:
+  schedule:
+    # Every night at 01:30 UTC, on the default branch, all languages.
+    - cron: "30 1 * * *"
   workflow_dispatch:
     inputs:
       languages:
@@ -25,7 +28,7 @@ jobs:
     steps:
       - id: pick
         env:
-          LANGS: ${{ inputs.languages }}
+          LANGS: ${{ inputs.languages || 'all' }}
         run: |
           all="actions c-cpp csharp javascript-typescript python"
           [ "$LANGS" = all ] && LANGS=$all
