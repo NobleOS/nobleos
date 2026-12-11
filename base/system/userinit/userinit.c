@@ -556,7 +556,8 @@ Restart:
 
     if (bIsLiveCD)
     {
-        State.NextPage = LOCALEPAGE;
+        /* The live image has no setup pages: start the shell directly. */
+        State.NextPage = DONE;
         State.Run = SHELL;
     }
     else
