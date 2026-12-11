@@ -55,6 +55,7 @@ BasepInitCompatibleVersion(IN PINIT_ONCE InitOnce,
                            OUT PVOID *Context)
 {
     ACTIVATION_CONTEXT_COMPATIBILITY_INFORMATION *CompatInfo;
+    PIMAGE_NT_HEADERS NtHeaders;
     SIZE_T Size = 0;
     ULONG i, j;
     NTSTATUS Status;
@@ -118,7 +119,28 @@ BasepInitCompatibleVersion(IN PINIT_ONCE InitOnce,
         }
     }
 
-    /* No supportedOS element: Windows reports Windows 8 */
+    /*
+     * No supportedOS element. Windows also looks at the OS version in the
+     * image's PE optional header: a binary built for 6.3 or later is
+     * reported as its own version instead of Windows 8.
+     */
+    NtHeaders = RtlImageNtHeader(NtCurrentPeb()->ImageBaseAddress);
+    if (NtHeaders &&
+        (NtHeaders->OptionalHeader.MajorOperatingSystemVersion > 6 ||
+         (NtHeaders->OptionalHeader.MajorOperatingSystemVersion == 6 &&
+          NtHeaders->OptionalHeader.MinorOperatingSystemVersion >= 3)))
+    {
+        /* A binary built for Windows 10 or later sees the real version */
+        if (NtHeaders->OptionalHeader.MajorOperatingSystemVersion >= 10)
+            return TRUE;
+
+        CompatibleVersion.dwMajorVersion = 6;
+        CompatibleVersion.dwMinorVersion = 3;
+        CompatibleVersion.dwBuildNumber = 9600;
+        return TRUE;
+    }
+
+    /* Otherwise Windows reports Windows 8 */
     CompatibleVersion.dwMajorVersion = 6;
     CompatibleVersion.dwMinorVersion = 2;
     CompatibleVersion.dwBuildNumber = 9200;
