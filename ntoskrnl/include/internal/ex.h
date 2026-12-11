@@ -63,7 +63,6 @@ extern ULONG NtBuildNumber;
 extern ULONG CmNtSpBuildNumber;
 extern ULONG CmNtCSDVersion;
 extern ULONG CmNtCSDReleaseType;
-extern UNICODE_STRING CmVersionString;
 extern UNICODE_STRING CmCSDVersionString;
 extern CHAR NtBuildLab[];
 

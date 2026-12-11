@@ -62,7 +62,6 @@ ULONG ExSuiteMask;
 ULONG CmNtSpBuildNumber;
 ULONG CmNtCSDVersion;
 ULONG CmNtCSDReleaseType;
-UNICODE_STRING CmVersionString;
 UNICODE_STRING CmCSDVersionString;
 
 CHAR NtBuildLab[] = KERNEL_VERSION_BUILD_STR "."
@@ -943,7 +942,6 @@ ExpInitializeExecutive(IN ULONG Cpu,
     ANSI_STRING CSDString;
     size_t Remaining = 0;
     PCHAR RcEnd = NULL;
-    CHAR VersionBuffer[65];
 
     /* Validate Loader */
     if (!ExpIsLoaderValid(LoaderBlock))
@@ -1260,21 +1258,6 @@ ExpInitializeExecutive(IN ULONG Cpu,
         /* Fail */
         KeBugCheckEx(PHASE0_INITIALIZATION_FAILED, Status, 0, 0, 0);
     }
-
-    /* Add our version */
-    Status = RtlStringCbPrintfA(VersionBuffer,
-                                sizeof(VersionBuffer),
-                                "%u.%u",
-                                VER_PRODUCTMAJORVERSION,
-                                VER_PRODUCTMINORVERSION);
-    if (!NT_SUCCESS(Status))
-    {
-        /* Fail */
-        KeBugCheckEx(PHASE0_INITIALIZATION_FAILED, Status, 0, 0, 0);
-    }
-
-    /* Build the final version string */
-    RtlCreateUnicodeStringFromAsciiz(&CmVersionString, VersionBuffer);
 
     /* Check if the user wants a kernel stack trace database */
     if (NtGlobalFlag & FLG_KERNEL_STACK_TRACE_DB)
