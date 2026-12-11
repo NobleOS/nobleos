@@ -457,11 +457,36 @@ endif()
          OUTPUT ${REACTOS_BINARY_DIR}/boot/bootcd.$<CONFIG>.lst
          INPUT ${REACTOS_BINARY_DIR}/boot/bootcd.cmake.lst)
 
-    # Write the BootCDRegTest file list
+    # Write the BootCDRegTest file list.  The test CD boots the same live
+    # image as the boot CD, so it carries the LiveImage tree as well.  Its
+    # live hives come from TESTCD_HIVE_FILE_LIST instead: they hold the
+    # test-only startup data that must not be on the boot CD.
     get_property(_filelist GLOBAL PROPERTY TESTCD_FILE_LIST)
     string(REPLACE ";" "\n" _filelist "${_filelist}")
     file(APPEND ${REACTOS_BINARY_DIR}/boot/testcd.cmake.lst "${_filelist}")
     unset(_filelist)
+
+    # Read the file rather than the property: it also holds the profile
+    # directories and reactos/TEMP that boot_images.cmake appends directly.
+    file(READ ${REACTOS_BINARY_DIR}/boot/livecd.cmake.lst _livecd_list)
+    string(REPLACE "\n" ";" _livecd_filelist "${_livecd_list}")
+    get_property(_testcd_hive_filelist GLOBAL PROPERTY TESTCD_HIVE_FILE_LIST)
+    set(_testcd_live_filelist "")
+    foreach(_entry ${_livecd_filelist})
+        if(NOT _entry MATCHES "=")
+            continue()
+        endif()
+        if(_entry MATCHES "^reactos/system32/config/(system|software|default|sam|security)=")
+            continue()
+        endif()
+        string(APPEND _testcd_live_filelist "${_entry}\n")
+    endforeach()
+    foreach(_entry ${_testcd_hive_filelist})
+        string(APPEND _testcd_live_filelist "${_entry}\n")
+    endforeach()
+    file(APPEND ${REACTOS_BINARY_DIR}/boot/testcd.cmake.lst
+         "\n${_testcd_live_filelist}")
+    unset(_testcd_live_filelist)
     file(GENERATE
          OUTPUT ${REACTOS_BINARY_DIR}/boot/testcd.$<CONFIG>.lst
          INPUT ${REACTOS_BINARY_DIR}/boot/testcd.cmake.lst)
@@ -767,6 +792,15 @@ function(add_registry_inf)
     endforeach()
 endfunction()
 
+function(add_testcd_registry_inf)
+    # Add to the inf files used only for the TestCD's live hives, so test
+    # startup data stays off the boot CD's image.
+    foreach(_file ${ARGN})
+        set(_source_file "${CMAKE_CURRENT_SOURCE_DIR}/${_file}")
+        set_property(GLOBAL APPEND PROPERTY TESTCD_REGISTRY_INF_LIST ${_source_file})
+    endforeach()
+endfunction()
+
 function(create_registry_hives)
 
     # Shortcut to the registry.inf file
@@ -852,6 +886,37 @@ function(create_registry_hives)
         TARGET livecd_hives
         DESTINATION reactos/system32/config
         FOR livecd)
+
+    # TestCD live hives: the LiveImage hives plus the TestCD-only data (the
+    # Run value that starts the shard launcher from the test disk).  They are
+    # built separately so the boot CD's image stays free of test data.
+    get_property(_testcd_inf_files GLOBAL PROPERTY TESTCD_REGISTRY_INF_LIST)
+    if(_testcd_inf_files)
+        set(_testcd_hive_dir "${CMAKE_BINARY_DIR}/boot/bootdata/testcd")
+        set(_testcd_hive_deps ${_livecd_inf_files} ${_testcd_inf_files})
+        add_custom_command(
+            OUTPUT ${_testcd_hive_dir}/system
+                   ${_testcd_hive_dir}/software
+                   ${_testcd_hive_dir}/default
+                   ${_testcd_hive_dir}/sam
+                   ${_testcd_hive_dir}/security
+            COMMAND ${CMAKE_COMMAND} -E make_directory ${_testcd_hive_dir}
+            COMMAND native-mkhive -h:SYSTEM,SOFTWARE,DEFAULT,SAM,SECURITY
+                    -d:${_testcd_hive_dir} ${_testcd_hive_deps}
+            DEPENDS native-mkhive ${_testcd_hive_deps})
+
+        add_custom_target(testcd_hives
+            DEPENDS ${_testcd_hive_dir}/system
+                    ${_testcd_hive_dir}/software
+                    ${_testcd_hive_dir}/default
+                    ${_testcd_hive_dir}/sam
+                    ${_testcd_hive_dir}/security)
+
+        foreach(_hive system software default sam security)
+            set_property(GLOBAL APPEND PROPERTY TESTCD_HIVE_FILE_LIST
+                "reactos/system32/config/${_hive}=${_testcd_hive_dir}/${_hive}")
+        endforeach()
+    endif()
 
     # BCD hive (for EFI-compatible platforms)
     add_custom_command(
