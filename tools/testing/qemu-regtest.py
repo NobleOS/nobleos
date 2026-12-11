@@ -2,30 +2,33 @@
 #
 # PROJECT:     NobleOS
 # LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
-# PURPOSE:     Run the rosautotest suite in QEMU and emit JUnit XML
+# PURPOSE:     Run the rosautotest suite from the live CD and emit JUnit XML
 # COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
 #
-"""Unattended-install the regtest boot CD, run rosautotest and report results.
+"""Boot the live regression-test CD and run rosautotest from a test disk.
 
-The harness performs three phases, restarting the VM from its disk as needed:
+Each run attaches the testcd ISO, which is read-only and shared by every
+shard, and one raw FAT test disk. The CD's Run value starts
+``nobleos-shard.cmd`` from the test disk; the launcher copies the test
+binaries off the live image, applies the shard's skip list and starts
+rosautotest with its journal on the test disk.
 
-1. install: boot the ISO, let the unattended first-stage setup copy the files
-   and reboot;
-2. first boot: boot the disk until the GUI setup stage has finished and
-   rosautotest starts;
-3. tests: keep booting the disk while rosautotest runs. A guest bugcheck, a
-   hang or a test that runs longer than --test-timeout restarts the VM;
-   rosautotest resumes from its journal and skips the test that was cut off.
+A guest bugcheck, a hang or a test that runs longer than --test-timeout
+restarts the VM from the same ISO and test disk. The live registry starts
+fresh on every boot, so rosautotest resumes from the journal on the disk and
+skips the test that was cut off.
 
 The serial output is parsed by rosautotest-junit.py into junit.xml.
 """
 
 import argparse
+import errno
 import importlib.util
 import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -68,40 +71,37 @@ junit = _load_junit_module()
 
 DEFAULT_TIMEOUT = 6 * 60 * 60
 DEFAULT_MAX_RESTARTS = 50
-DEFAULT_INSTALL_TIMEOUT = 30 * 60
 DEFAULT_BOOT_TIMEOUT = 20 * 60
 DEFAULT_HANG_TIMEOUT = 10 * 60
 DEFAULT_TEST_TIMEOUT = 20 * 60
-DEFAULT_POWERDOWN_TIMEOUT = 3 * 60
-DISK_SIZE = "8G"
-MAX_SETUP_BOOTS = 4
+# Consecutive boots before rosautotest starts that crash or hang without
+# making progress.
+MAX_START_BOOTS = 4
 # Consecutive test-phase boots that crash or hang before rosautotest resumes.
-# Such a boot makes no progress (a corrupt registry hive after a hard reset,
-# for example, bugchecks every boot), so restarting it again is pointless.
+# Such a boot makes no progress (a corrupt journal, for example), so
+# restarting it again is pointless.
 MAX_FAILED_BOOTS = 3
 
+# The test disk is a raw image with an MBR and one FAT32 partition. The
+# filesystem must live in a partition: ReactOS does not assign a drive letter
+# to a bare filesystem on a fixed disk. 2 GiB holds the copied binaries, the
+# work folder and the journal; the live image has no paging file, so the
+# guest memory (--memory) is what the tests get.
+DEFAULT_TEST_DISK_SIZE = 2 * 1024 * 1024 * 1024
+TEST_DISK_PARTITION_LBA = 2048
+FAT32_LBA_TYPE = 0x0C
+
 CHECKPOINT = "SYSREG_CHECKPOINT:THIRDBOOT_COMPLETE"
-# rosautotest prints CHECKPOINT after every invocation, so a subset run needs
-# its own marker for "all selectors have finished".
+# The launcher prints this after running the module:test selectors of a
+# subset, which do not use the journal.
 SUBSET_CHECKPOINT = "SYSREG_CHECKPOINT:SUBSET_COMPLETE"
 ROSAUTOTEST_STARTED = "[ROSAUTOTEST] System uptime "
 ROSAUTOTEST_FAILURE = "SYSREG_ROSAUTOTEST_FAILURE"
 CRASH_MARKERS = ("*** Fatal System Error",)
 
-# Print by nobleos-shard.cmd once the install run has written test-files.txt
-# and stopped before any test binary is started.
-INSTALL_CHECKPOINT = "NOBLEOS_INSTALL_READY"
+SHARD_DIR = "nobleos-shard"
 SHARD_SCRIPT = os.path.join(_HERE, "guest", "nobleos-shard.cmd")
 DEFAULT_MODULE_DURATIONS = os.path.join(_HERE, "module-durations.json")
-# Directory and layout of the small FAT image the harness attaches as a
-# second disk.  It carries the guest launcher during install and the shard's
-# skip list during a shard run.  It needs an MBR partition table: ReactOS
-# does not assign a drive letter to a bare FAT filesystem on a fixed disk.
-EXCHANGE_DIR = "nobleos-shard"
-EXCHANGE_PARTITION_LBA = 2048
-EXCHANGE_PARTITION_SIZE = 16 * 1024 * 1024
-EXCHANGE_SIZE = EXCHANGE_PARTITION_LBA * 512 + EXCHANGE_PARTITION_SIZE
-MBR_FAT16_TYPE = 0x06
 
 SELECTOR_RE = re.compile(r"^[A-Za-z0-9_.:-]+$")
 # rosautotest prints this when it starts a test; the module and test name are
@@ -195,18 +195,16 @@ def _run_tool(args):
             "%s failed: %s" % (args[0], e.stderr.decode("utf-8", "replace")))
 
 
-def exchange_mbr():
-    """Return a one-partition MBR for the FAT16 exchange filesystem."""
-    import struct
-
-    sectors = EXCHANGE_PARTITION_SIZE // 512
+def test_disk_mbr(partition_size):
+    """Return a one-partition MBR for the FAT32 test disk."""
+    sectors = partition_size // 512
     entry = struct.pack(
         "<B3sB3sII",
         0x80,          # bootable
         b"\xfe\xff\xff",  # CHS start: LBA-only marker
-        MBR_FAT16_TYPE,
+        FAT32_LBA_TYPE,
         b"\xfe\xff\xff",  # CHS end: LBA-only marker
-        EXCHANGE_PARTITION_LBA,
+        TEST_DISK_PARTITION_LBA,
         sectors,
     )
     mbr = bytearray(512)
@@ -215,33 +213,77 @@ def exchange_mbr():
     return bytes(mbr)
 
 
-def make_exchange_image(path, skip_list=None):
-    """Create the FAT image attached as the guest's second disk.
+def _copy_data_extents(src, dst, offset, size):
+    """Copy only the allocated ranges of `src` into `dst` at `offset`.
 
-    The filesystem lives in partition 1 so ReactOS assigns it a drive letter.
-    It always carries the launcher; a shard run also carries skip.txt listing
-    the test binaries that belong to the other shards.
+    The formatted FAT filesystem is mostly holes: its FAT tables and the
+    files are a small fraction of the 2 GiB.  Writing the holes out would
+    make every test disk cost 2 GiB of host I/O, so copy the data extents
+    only and leave the destination zero-filled (sparse) elsewhere.  Fall
+    back to a plain copy on filesystems without SEEK_DATA/SEEK_HOLE.
+    """
+    src_fd = src.fileno()
+    pos = 0
+    while pos < size:
+        try:
+            data = os.lseek(src_fd, pos, os.SEEK_DATA)
+        except OSError as e:
+            if e.errno in (errno.ENXIO,):
+                return
+            src.seek(0)
+            dst.seek(offset)
+            while True:
+                chunk = src.read(1024 * 1024)
+                if not chunk:
+                    return
+                dst.write(chunk)
+            return
+        hole = os.lseek(src_fd, data, os.SEEK_HOLE)
+        hole = min(hole, size)
+        src.seek(data)
+        dst.seek(offset + data)
+        remaining = hole - data
+        while remaining > 0:
+            chunk = src.read(min(remaining, 1024 * 1024))
+            if not chunk:
+                return
+            dst.write(chunk)
+            remaining -= len(chunk)
+        pos = hole
+
+
+def make_test_disk(path, skip_list=None, selectors=None,
+                   size=DEFAULT_TEST_DISK_SIZE):
+    """Create the writable FAT test disk attached to the guest.
+
+    It always carries the launcher in ``\\nobleos-shard``.  A shard run adds
+    ``skip.txt`` with the test binaries that belong to the other shards; a
+    subset run adds ``subset.txt`` with the selectors the launcher reads.
+    The ``\\work`` and ``\\rosautotest`` folders are created here so the
+    launcher can use them without needing write access elsewhere.
     """
     for tool in ("mkfs.vfat", "mmd", "mcopy"):
         if shutil.which(tool) is None:
             raise RuntimeError("required host tool not found: %s" % tool)
 
-    fd, partition = tempfile.mkstemp(prefix="nobleos-shard-", suffix=".fat")
+    partition_size = size - TEST_DISK_PARTITION_LBA * 512
+    fd, partition = tempfile.mkstemp(prefix="nobleos-testdisk-", suffix=".fat")
     os.close(fd)
     try:
         with open(partition, "wb") as f:
-            f.truncate(EXCHANGE_PARTITION_SIZE)
-        _run_tool(["mkfs.vfat", "-n", "NOBLEOS", partition])
-        _run_tool(["mmd", "-i", partition, "::/" + EXCHANGE_DIR])
+            f.truncate(partition_size)
+        _run_tool(["mkfs.vfat", "-F", "32", "-n", "NOBLEOS", partition])
+        for directory in (SHARD_DIR, "work", "rosautotest"):
+            _run_tool(["mmd", "-i", partition, "::/" + directory])
 
         def copy_text(guest_name, text):
-            fd, tmp = tempfile.mkstemp(prefix="nobleos-shard-", suffix=".txt")
+            fd, tmp = tempfile.mkstemp(prefix="nobleos-testdisk-", suffix=".txt")
             try:
                 with os.fdopen(fd, "w", encoding="utf-8",
                                newline="\r\n") as f:
                     f.write(text)
                 _run_tool(["mcopy", "-o", "-i", partition, tmp,
-                           "::/%s/%s" % (EXCHANGE_DIR, guest_name)])
+                           "::/%s/%s" % (SHARD_DIR, guest_name)])
             finally:
                 os.unlink(tmp)
 
@@ -249,59 +291,50 @@ def make_exchange_image(path, skip_list=None):
             copy_text("shard.cmd", f.read())
         if skip_list is not None:
             copy_text("skip.txt", "".join(name + "\n" for name in skip_list))
+        if selectors is not None:
+            copy_text("subset.txt", "".join(s + "\n" for s in selectors))
 
         with open(path, "wb") as f:
-            f.truncate(EXCHANGE_SIZE)
+            f.truncate(size)
             f.seek(0)
-            f.write(exchange_mbr())
-            f.seek(EXCHANGE_PARTITION_LBA * 512)
+            f.write(test_disk_mbr(partition_size))
             with open(partition, "rb") as src:
-                shutil.copyfileobj(src, f, 1024 * 1024)
+                _copy_data_extents(src, f, TEST_DISK_PARTITION_LBA * 512,
+                                   partition_size)
     finally:
         os.unlink(partition)
 
 
-def read_exchange_file(path, guest_name):
-    """Read a text file from the FAT partition of the exchange image."""
+def read_test_disk_file(path, guest_name):
+    """Read a text file from the FAT partition of the test disk."""
     result = subprocess.run(
-        ["mtype", "-i", "%s@@%d" % (path, EXCHANGE_PARTITION_LBA * 512),
-         "::/%s/%s" % (EXCHANGE_DIR, guest_name)],
+        ["mtype", "-i", "%s@@%d" % (path, TEST_DISK_PARTITION_LBA * 512),
+         "::/%s/%s" % (SHARD_DIR, guest_name)],
         check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     return result.stdout.decode("utf-8", "replace")
 
 
-def install_unattend_text(text):
-    """Replace [GuiRunOnce] so setup copies the launcher and runs it install.
+def list_iso_test_files(iso):
+    """Return the test binary names under /reactos/bin on the live image.
 
-    The copy scans the drives because the FAT exchange image has no fixed
-    letter.  Both commands go through cmd.exe; like the stock regtest.cmd
-    line, their %SystemRoot% references are expanded by cmd, not by setup.
+    The test binaries come from the build (add_rostests_file puts them on the
+    live image), so the harness needs no install run or guest-side list.
     """
-    find = "for %d in (D E F G H I J K L M N O P Q R S T U V W X Y Z)"
-    commands = [
-        '%SystemRoot%\\system32\\cmd.exe /c "' + find +
-        ' do @if exist %d:\\nobleos-shard\\shard.cmd copy /y '
-        '%d:\\nobleos-shard\\shard.cmd '
-        '%SystemRoot%\\bin\\nobleos-shard.cmd >nul"',
-        '%SystemRoot%\\system32\\cmd.exe /c '
-        '"%SystemRoot%\\bin\\nobleos-shard.cmd install"',
-    ]
-    return _replace_gui_run_once(text, commands)
-
-
-def _replace_gui_run_once(text, commands):
-    """Replace [GuiRunOnce] with one entry per command.
-
-    Explorer enumerates RunOnce values from the highest index down and
-    deletes each value before running it, so the lines are written in reverse
-    order: the first command runs first, and a reboot leaves the remaining
-    commands for the next boot.
-    """
-    section = "[GuiRunOnce]\n" + "\n".join(reversed(commands)) + "\n"
-    pattern = re.compile(r"(?ms)^\[GuiRunOnce\][^\n]*\n.*?(?=^\[|\Z)")
-    if pattern.search(text):
-        return pattern.sub(lambda _match: section, text, count=1)
-    return text.rstrip("\n") + "\n\n" + section
+    if shutil.which("xorriso") is None:
+        raise RuntimeError("required host tool not found: xorriso")
+    result = subprocess.run(
+        ["xorriso", "-indev", iso, "-find", "/reactos/bin",
+         "-maxdepth", "1", "-exec", "echo"],
+        check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        text=True,
+    ).stdout
+    names = set()
+    for line in result.splitlines():
+        path = line.strip().strip("'")
+        name = os.path.basename(path)
+        if name.lower().endswith("test.exe") and is_test_binary(name):
+            names.add(name)
+    return sorted(names)
 
 
 class SerialTail:
@@ -386,18 +419,13 @@ def _terminal_reason(found, checkpoint):
 
 def watch_run(cmd, out_dir, run_index, serial_path, deadline,
               hang_timeout=None, test_timeout=None, markers=(),
-              monitor_path=None, checkpoint=CHECKPOINT, powerdown_marker=None,
-              powerdown_timeout=DEFAULT_POWERDOWN_TIMEOUT):
+              monitor_path=None, checkpoint=CHECKPOINT):
     """Run QEMU until a terminal condition and return what happened.
 
     `test_timeout` bounds how long the current rosautotest test may run,
     counted from its "Running Wine Test" line; a test that keeps printing is
     cut off with reason "test_timeout" instead of running to the overall
     deadline.  Zero or None disables the limit.
-
-    When `powerdown_marker` appears in the serial output, ask the guest to
-    shut down through ACPI and wait for QEMU to exit, so the disk is left in
-    a clean state.
     """
     stderr_path = os.path.join(out_dir, "qemu-%02d.stderr.log" % run_index)
     if monitor_path is None:
@@ -460,11 +488,6 @@ def watch_run(cmd, out_dir, run_index, serial_path, deadline,
 
             time.sleep(0.25)
     finally:
-        if powerdown_marker is not None and found.get(powerdown_marker) is not None:
-            monitor.command("system_powerdown")
-            end = time.monotonic() + powerdown_timeout
-            while proc.poll() is None and time.monotonic() < end:
-                time.sleep(0.5)
         stop_qemu(proc, monitor)
         stderr_file.close()
         if os.path.exists(monitor_path):
@@ -504,89 +527,58 @@ def parse_selector(selector):
     return [selector]
 
 
-def subset_unattend_text(text, selectors):
-    """Replace [GuiRunOnce] with one entry per command to run the subset.
+def selector_is_module(selector):
+    """True when rosautotest treats the selector as a whole module.
 
-    rosautotest accepts only one module and one test per invocation, so each
-    selector is a separate command. Explorer enumerates RunOnce values from
-    the highest index down, and deletes each value before running it, so the
-    lines are written in reverse order: the first selector runs first, and a
-    crash leaves the remaining entries to run after the reboot. The final
-    dbgprint provides the same checkpoint the full run prints.
+    A selector ending in ``test`` is a test binary name (``kmtest`` or
+    ``kernel32_apitest``) to rosautotest, not a module prefix, so it needs
+    the argument passed to it.
     """
-    commands = [
-        '%SystemRoot%\\system32\\cmd.exe /c "move '
-        '%SystemRoot%\\bin\\redirtest1.dll '
-        '%SystemRoot%\\bin\\kernel32test_versioned.dll"',
-        '%SystemRoot%\\system32\\cmd.exe /c "move '
-        '%SystemRoot%\\bin\\testdata\\redirtest2.dll '
-        '%SystemRoot%\\bin\\testdata\\kernel32test_versioned.dll"',
-    ]
+    return ":" not in selector and not selector.lower().endswith("test")
+
+
+def selectors_use_journal(selectors):
+    """True when every selector names a whole module.
+
+    With only modules selected, the launcher hides the other modules' test
+    binaries and runs one journaled rosautotest pass, just like a shard.  A
+    module:test or test binary selector needs its own rosautotest
+    invocation, which cannot use the journal.
+    """
+    return all(selector_is_module(selector) for selector in selectors)
+
+
+def selector_matches_file(module, name):
+    """Return True if a rosautotest module selector finds this test binary."""
+    stem = os.path.basename(name)
+    if stem.lower().endswith(".exe"):
+        stem = stem[:-4]
+    if module.lower().endswith("test"):
+        return stem.lower() == module.lower()
+    return module_of_test_file(name) == module
+
+
+def selectors_skip_list(test_files, selectors):
+    """Return the test binaries to hide for a subset run.
+
+    rosautotest sees one directory, so every module that no selector names is
+    hidden.  A selector that names one test binary keeps the module it lives
+    in; rosautotest's argument then narrows the run to that binary or test.
+    """
+    keep = set()
     for selector in selectors:
-        args = parse_selector(selector)
-        # Match the environment regtest.cmd gives the full run: without
-        # WINETEST_PLATFORM=reactos, todo_wine checks count as failures, and
-        # some tests depend on running from %SystemRoot%\bin.
-        commands.append(
-            '%SystemRoot%\\system32\\cmd.exe /c "set WINETEST_DEBUG=0&&'
-            'set WINETEST_PLATFORM=reactos&&'
-            'cd /d %SystemRoot%\\bin&&'
-            '%SystemRoot%\\system32\\rosautotest.exe /n ' + " ".join(args)
-            + '"')
-    commands.append("%SystemRoot%\\system32\\dbgprint.exe " + SUBSET_CHECKPOINT)
-
-    return _replace_gui_run_once(text, commands)
+        module = selector.split(":", 1)[0]
+        matched = [name for name in test_files
+                   if selector_matches_file(module, name)]
+        if matched:
+            keep.update(module_of_test_file(name) for name in matched)
+        else:
+            keep.add(module)
+    return build_skip_list(test_files, keep)
 
 
-def find_iso_unattend_path(iso):
-    """Return the ISO path of the unattend.inf consumed by setup."""
-    found = subprocess.run(
-        ["xorriso", "-indev", iso, "-find", "/", "-name", "unattend.inf",
-         "-exec", "echo"],
-        check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-        text=True,
-    ).stdout
-    for line in found.splitlines():
-        path = line.strip().strip("'")
-        if path.endswith("/unattend.inf"):
-            return path
-    raise RuntimeError("no unattend.inf found on %s" % iso)
-
-
-def make_patched_iso(iso, out_dir, transform, basename):
-    """Copy the ISO with its unattend.inf passed through `transform`."""
-    iso_unattend_path = find_iso_unattend_path(iso)
-    extracted = os.path.join(out_dir, "unattend.inf")
-    if os.path.exists(extracted):
-        os.unlink(extracted)
-    subprocess.run(
-        ["xorriso", "-osirrox", "on", "-indev", iso,
-         "-extract", iso_unattend_path, extracted],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-    )
-    with open(extracted, "r", encoding="utf-8", errors="replace") as f:
-        text = f.read()
-    patched = os.path.join(out_dir, "unattend-%s.inf" % basename)
-    with open(patched, "w", encoding="utf-8") as f:
-        f.write(transform(text))
-
-    patched_iso = os.path.join(out_dir, "testcd-%s.iso" % basename)
-    subprocess.run(
-        ["xorriso", "-indev", iso, "-outdev", patched_iso,
-         "-overwrite", "on", "-boot_image", "any", "keep",
-         "-map", patched, iso_unattend_path,
-         "-return_with", "SORRY", "0",
-         "-commit", "-end"],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-    )
-    return patched_iso
-
-
-def make_subset_iso(iso, out_dir, selectors):
-    """Copy the ISO with [GuiRunOnce] replaced to run only the selectors."""
-    return make_patched_iso(
-        iso, out_dir, lambda text: subset_unattend_text(text, selectors),
-        "subset")
+def subset_checkpoint(selectors):
+    return CHECKPOINT if selectors_use_journal(selectors) else SUBSET_CHECKPOINT
 
 
 def module_totals(results):
@@ -626,23 +618,7 @@ def _check_common(args):
     return use_kvm
 
 
-def _setup_result(passed, seconds, reason):
-    return junit.TestResult(
-        module="setup", test="install",
-        status=junit.PASSED if passed else junit.ERROR,
-        seconds=round(seconds, 2),
-        message="" if passed else (reason or "install_did_not_finish"),
-    )
-
-
-def run_install(args):
-    """Phases 1 and 2 only: install, then stop before any test runs.
-
-    The patched unattended setup copies nobleos-shard.cmd from the exchange
-    disk and runs it; the script registers the Run key, writes the list of
-    test binaries back to the exchange disk and prints an install checkpoint.
-    The VM is then shut down through ACPI and the disk kept as the base image.
-    """
+def run_regtest(args):
     iso = os.path.abspath(args.iso)
     if not os.path.isfile(iso):
         print("ISO not found: %s" % iso, file=sys.stderr)
@@ -651,174 +627,14 @@ def run_install(args):
     if use_kvm is None:
         return 2
 
-    disk = os.path.abspath(args.disk)
-    out_dir = os.path.abspath(args.out) if args.out else disk + ".install"
-    os.makedirs(out_dir, exist_ok=True)
-    if os.path.exists(disk):
-        os.unlink(disk)
-    subprocess.run(
-        ["qemu-img", "create", "-f", "qcow2", disk, DISK_SIZE],
-        check=True, stdout=subprocess.DEVNULL,
-    )
-
-    exchange = os.path.join(out_dir, "exchange.img")
     try:
-        make_exchange_image(exchange)
-    except RuntimeError as e:
-        print("cannot create the exchange image: %s" % e, file=sys.stderr)
-        return 2
-
-    serial_path = os.path.join(out_dir, "serial.log")
-    if os.path.exists(serial_path):
-        os.unlink(serial_path)
-
-    try:
-        patched_iso = make_patched_iso(
-            iso, out_dir, install_unattend_text, "install")
-    except (OSError, subprocess.CalledProcessError, RuntimeError) as e:
-        print("cannot patch the ISO: %s" % e, file=sys.stderr)
-        return 2
-
-    start = time.monotonic()
-    overall_deadline = start + args.timeout
-    phases = {"install": 0.0, "first_boot": 0.0}
-    qemu_commands = []
-    boots = 0
-    setup_boots = 0
-    ready = False
-    failure = None
-    ovmf_vars = args.ovmf_vars
-
-    def make_command(boot, with_iso, serial_append, ovmf_vars, monitor_path):
-        return build_qemu_command(
-            iso_path=patched_iso if with_iso else None,
-            firmware=args.firmware,
-            out_dir=out_dir,
-            serial_log_path=serial_path,
-            monitor_sock_path=monitor_path,
-            smp=args.smp,
-            memory=args.memory,
-            ovmf_code=args.ovmf_code,
-            ovmf_vars=ovmf_vars,
-            use_kvm=use_kvm,
-            disk_path=disk,
-            extra_drives=[(exchange, "raw")],
-            boot=boot,
-            serial_append=serial_append,
-        )
-
-    # Phase 1: unattended install from the CD; setup reboots when done.
-    boots += 1
-    monitor_path, _ = choose_monitor_sock_path(out_dir)
-    cmd = make_command("d", True, False, ovmf_vars, monitor_path)
-    qemu_commands.append({"phase": "install", "command": cmd})
-    run = watch_run(
-        cmd, out_dir, boots, serial_path,
-        deadline=min(start + args.install_timeout, overall_deadline),
-        markers=(INSTALL_CHECKPOINT, ROSAUTOTEST_FAILURE) + CRASH_MARKERS,
-        monitor_path=monitor_path, checkpoint=INSTALL_CHECKPOINT,
-    )
-    phases["install"] = round(run["seconds"], 2)
-    print("install: %.0f s (%s)" % (phases["install"], run["reason"]),
-          file=sys.stderr, flush=True)
-    if run["reason"] != "exited":
-        failure = "install_" + run["reason"]
-    if args.firmware == "uefi":
-        ovmf_vars = os.path.join(out_dir, "OVMF_VARS_4M.fd")
-
-    # Phase 2: keep booting the disk until setup has run the launcher.  A
-    # reboot before that is a normal setup stage, not a failure.
-    while failure is None:
-        if time.monotonic() >= overall_deadline:
-            failure = "timeout"
-            break
-        boots += 1
-        monitor_path, _ = choose_monitor_sock_path(out_dir)
-        cmd = make_command("c", False, True, ovmf_vars, monitor_path)
-        qemu_commands.append({"phase": "first_boot", "command": cmd})
-        run = watch_run(
-            cmd, out_dir, boots, serial_path,
-            deadline=min(time.monotonic() + args.boot_timeout,
-                         overall_deadline),
-            markers=(INSTALL_CHECKPOINT, ROSAUTOTEST_FAILURE)
-            + CRASH_MARKERS,
-            monitor_path=monitor_path, checkpoint=INSTALL_CHECKPOINT,
-            powerdown_marker=INSTALL_CHECKPOINT,
-        )
-        phases["first_boot"] = round(
-            phases["first_boot"] + run["seconds"], 2)
-        print("boot %d: %.0f s (%s)" % (boots, run["seconds"], run["reason"]),
-              file=sys.stderr, flush=True)
-        if run["found"].get(INSTALL_CHECKPOINT) is not None:
-            ready = True
-            break
-        if run["reason"] in ("exited", "crash", "hang"):
-            setup_boots += 1
-            if setup_boots > MAX_SETUP_BOOTS:
-                failure = "setup_" + run["reason"]
-                break
-            continue
-        failure = "setup_" + run["reason"]
-        break
-
-    test_files = []
-    if failure is None:
-        try:
-            text = read_exchange_file(exchange, "test-files.txt")
-        except (OSError, subprocess.CalledProcessError) as e:
-            print("cannot read the test binary list: %s" % e, file=sys.stderr)
-            text = ""
-        test_files = sorted({line.strip() for line in text.splitlines()
-                             if line.strip() and is_test_binary(line)})
-        if not test_files:
-            failure = "test_files_missing"
-        else:
-            with open(os.path.join(out_dir, "test-files.txt"), "w",
-                      encoding="utf-8") as f:
-                f.write("".join(name + "\n" for name in test_files))
-
-    total_seconds = time.monotonic() - start
-    passed = failure is None and ready
-    reason = "checkpoint" if passed else (failure or "setup_did_not_finish")
-    results = [_setup_result(passed, total_seconds, reason)]
-    result = {
-        "pass": passed,
-        "reason": reason,
-        "seconds": round(total_seconds, 2),
-        "firmware": args.firmware,
-        "accel": args.accel,
-        "memory": args.memory,
-        "smp": args.smp,
-        "iso": iso,
-        "disk": disk,
-        "test_files": test_files,
-        "boots": boots,
-        "phases": phases,
-        "qemu_commands": qemu_commands,
-        "serial_log": serial_path,
-    }
-    if not passed:
-        result["last_lines"] = extract_last_lines(read_log_text(serial_path))
-    _write_outputs(out_dir, result, results)
-
-    print(json.dumps({key: result[key] for key in (
-        "pass", "reason", "seconds", "phases", "test_files")}))
-    return 0 if passed else 1
-
-
-def run_shard(args):
-    """Boot a copy-on-write overlay of the installed base disk for one shard."""
-    disk = os.path.abspath(args.disk)
-    if not os.path.isfile(disk):
-        print("Base disk not found: %s" % disk, file=sys.stderr)
-        return 1
-    try:
-        index, count = parse_shard(args.shard)
+        for selector in args.only:
+            parse_selector(selector)
     except ValueError as e:
         print(str(e), file=sys.stderr)
         return 2
-    use_kvm = _check_common(args)
-    if use_kvm is None:
+    if args.shard and args.only:
+        print("--shard and --only cannot be combined", file=sys.stderr)
         return 2
 
     out_dir = os.path.abspath(args.out)
@@ -834,57 +650,74 @@ def run_shard(args):
         if args.test_files:
             test_files = load_test_files(args.test_files)
         else:
-            test_files = load_module_files(args.module_durations)
-    except (OSError, ValueError, TypeError) as e:
-        print("cannot read the test binary list: %s" % e, file=sys.stderr)
+            test_files = list_iso_test_files(iso)
+    except (OSError, ValueError, TypeError, RuntimeError,
+            subprocess.CalledProcessError) as e:
+        print("cannot list the test binaries: %s" % e, file=sys.stderr)
         return 2
     if not test_files:
-        print("no test binaries: pass --test-files (or list files under "
-              "each module in %s)" % args.module_durations, file=sys.stderr)
+        print("no test binaries on %s (expected them under /reactos/bin)"
+              % iso, file=sys.stderr)
         return 2
+    with open(os.path.join(out_dir, "test-files.txt"), "w",
+              encoding="utf-8") as f:
+        f.write("".join(name + "\n" for name in test_files))
 
     modules = set(durations)
     modules.update(module_of_test_file(name) for name in test_files)
-    shard_modules = split_shards(modules, durations, count)[index]
-    skip_list = build_skip_list(test_files, shard_modules)
-    for name in skip_list:
-        if module_of_test_file(name) in set(shard_modules):
-            # build_skip_list cannot produce this; guard against a broken map.
-            print("internal error: shard file %s" % name, file=sys.stderr)
+
+    shard_info = None
+    skip_list = []
+    selectors = None
+    checkpoint = CHECKPOINT
+    if args.shard:
+        try:
+            index, count = parse_shard(args.shard)
+        except ValueError as e:
+            print(str(e), file=sys.stderr)
             return 2
+        shard_modules = split_shards(modules, durations, count)[index]
+        skip_list = build_skip_list(test_files, shard_modules)
+        shard_info = {
+            "index": index,
+            "count": count,
+            "modules": shard_modules,
+            "test_files": len(test_files),
+            "skipped_files": len(skip_list),
+        }
+        print("shard %d/%d: %d modules, hiding %d test binaries"
+              % (index, count, len(shard_modules), len(skip_list)),
+              file=sys.stderr, flush=True)
+    elif args.only:
+        selectors = list(args.only)
+        skip_list = selectors_skip_list(test_files, selectors)
+        checkpoint = subset_checkpoint(selectors)
+        print("subset: %d selector(s), hiding %d test binaries"
+              % (len(selectors), len(skip_list)),
+              file=sys.stderr, flush=True)
 
-    exchange = os.path.join(out_dir, "exchange.img")
+    test_disk = os.path.join(out_dir, "testdisk.img")
+    if os.path.exists(test_disk):
+        os.unlink(test_disk)
     try:
-        make_exchange_image(exchange, skip_list=skip_list)
+        make_test_disk(test_disk, skip_list=skip_list if (args.shard or args.only)
+                       else None, selectors=selectors)
     except RuntimeError as e:
-        print("cannot create the exchange image: %s" % e, file=sys.stderr)
+        print("cannot create the test disk: %s" % e, file=sys.stderr)
         return 2
-
-    overlay = os.path.join(out_dir, "disk.qcow2")
-    if os.path.exists(overlay):
-        os.unlink(overlay)
-    subprocess.run(
-        ["qemu-img", "create", "-f", "qcow2", "-b", disk, "-F", "qcow2",
-         overlay],
-        check=True, stdout=subprocess.DEVNULL,
-    )
 
     serial_path = os.path.join(out_dir, "serial.log")
     if os.path.exists(serial_path):
         os.unlink(serial_path)
 
-    print("shard %d/%d: %d modules, hiding %d test binaries"
-          % (index, count, len(shard_modules), len(skip_list)),
-          file=sys.stderr, flush=True)
-
     start = time.monotonic()
     overall_deadline = start + args.timeout
     restart_reasons = []
     qemu_commands = []
-    phases = {"install": 0.0, "first_boot": 0.0, "tests": 0.0}
+    phases = {"first_boot": 0.0, "tests": 0.0}
     tests_started_at = None
     tests_finished_at = None
-    setup_boots = 0
+    start_boots = 0
     boots = 0
     failed_boots = 0
     failure_reason = None
@@ -897,9 +730,9 @@ def run_shard(args):
     else:
         ovmf_vars = args.ovmf_vars
 
-    def make_command(boot, serial_append, ovmf_vars, monitor_path):
+    def make_command(serial_append, ovmf_vars, monitor_path):
         return build_qemu_command(
-            iso_path=None,
+            iso_path=iso,
             firmware=args.firmware,
             out_dir=out_dir,
             serial_log_path=serial_path,
@@ -909,9 +742,9 @@ def run_shard(args):
             ovmf_code=args.ovmf_code,
             ovmf_vars=ovmf_vars,
             use_kvm=use_kvm,
-            disk_path=overlay,
-            extra_drives=[(exchange, "raw")],
-            boot=boot,
+            disk_path=test_disk,
+            disk_format="raw",
+            boot="d",
             serial_append=serial_append,
         )
 
@@ -935,16 +768,16 @@ def run_shard(args):
         test_timeout = args.test_timeout
 
         monitor_path, _ = choose_monitor_sock_path(out_dir)
-        cmd = make_command("c", True, ovmf_vars, monitor_path)
+        cmd = make_command(True, ovmf_vars, monitor_path)
         qemu_commands.append({"phase": "tests" if in_tests else "first_boot",
                               "command": cmd})
         run = watch_run(
             cmd, out_dir, boots, serial_path,
             deadline=deadline, hang_timeout=hang_timeout,
             test_timeout=test_timeout,
-            markers=(CHECKPOINT, ROSAUTOTEST_FAILURE, ROSAUTOTEST_STARTED)
+            markers=(checkpoint, ROSAUTOTEST_FAILURE, ROSAUTOTEST_STARTED)
             + CRASH_MARKERS,
-            monitor_path=monitor_path, checkpoint=CHECKPOINT,
+            monitor_path=monitor_path, checkpoint=checkpoint,
         )
 
         started_marker = run["found"].get(ROSAUTOTEST_STARTED)
@@ -957,23 +790,28 @@ def run_shard(args):
                 tests_started_at = started_marker
                 print("rosautotest started", file=sys.stderr, flush=True)
             elif run["reason"] in ("crash", "hang", "test_timeout"):
-                restart_reasons.append("setup_" + run["reason"])
-                if len(restart_reasons) > args.max_restarts:
-                    failure_reason = "too_many_restarts"
+                restart_reasons.append("start_" + run["reason"])
+                start_boots += 1
+                if (start_boots > MAX_START_BOOTS
+                        or len(restart_reasons) > args.max_restarts):
+                    failure_reason = "tests_did_not_start"
                     break
                 continue
             elif run["reason"] != "exited":
-                failure_reason = "setup_" + run["reason"]
+                failure_reason = "start_" + run["reason"]
                 break
             else:
-                setup_boots += 1
-                if setup_boots > MAX_SETUP_BOOTS:
+                start_boots += 1
+                if (start_boots > MAX_START_BOOTS
+                        or len(restart_reasons) > args.max_restarts):
                     failure_reason = "tests_did_not_start"
                     break
                 phases["first_boot"] = round(
                     phases["first_boot"] + run["seconds"], 2)
                 continue
 
+        # rosautotest has started at some point. A boot that started it
+        # belongs partly to the "first boot" phase, up to the marker.
         if not in_tests:
             phases["first_boot"] = round(
                 phases["first_boot"] + (tests_started_at - run["started_at"]),
@@ -1019,10 +857,10 @@ def run_shard(args):
     reason = "checkpoint" if passed else (
         failure_reason or "tests_did_not_start")
     if not passed and tests_started_at is None:
-        # A failure before rosautotest starts is a setup result, not a test
+        # A failure before rosautotest starts is a start result, not a test
         # result: it must not look like a missing test in the merged report.
         results.append(junit.TestResult(
-            module="setup", test="shard-%d" % index, status=junit.ERROR,
+            module="start", test="run", status=junit.ERROR,
             seconds=round(total_seconds, 2), message=reason))
 
     result = {
@@ -1033,8 +871,8 @@ def run_shard(args):
         "accel": args.accel,
         "memory": args.memory,
         "smp": args.smp,
-        "disk": disk,
-        "overlay": overlay,
+        "iso": iso,
+        "test_disk": test_disk,
         "boots": boots,
         "restarts": len(restart_reasons),
         "restart_reasons": restart_reasons,
@@ -1043,15 +881,13 @@ def run_shard(args):
         "qemu_commands": qemu_commands,
         "totals": junit.summarize(results),
         "modules": module_totals(results),
-        "shard": {
-            "index": index,
-            "count": count,
-            "modules": shard_modules,
-            "test_files": len(test_files),
-            "skipped_files": len(skip_list),
-        },
         "serial_log": serial_path,
+        "test_files": test_files,
     }
+    if shard_info is not None:
+        result["shard"] = shard_info
+    if selectors is not None:
+        result["only"] = selectors
     if timed_out_test is not None:
         result["test"] = timed_out_test
     if not passed:
@@ -1059,249 +895,8 @@ def run_shard(args):
     _write_outputs(out_dir, result, results)
 
     print(json.dumps({key: result[key] for key in (
-        "pass", "reason", "seconds", "phases", "restarts", "totals",
-        "shard")}))
-    return 0 if passed else 1
-
-
-def run_regtest(args):
-    iso = os.path.abspath(args.iso)
-    if not os.path.isfile(iso):
-        print("ISO not found: %s" % iso, file=sys.stderr)
-        return 1
-    if args.firmware == "uefi":
-        for path in (args.ovmf_code, args.ovmf_vars):
-            if not os.path.isfile(path):
-                print("OVMF file not found: %s" % path, file=sys.stderr)
-                return 1
-
-    try:
-        for selector in args.only:
-            parse_selector(selector)
-    except ValueError as e:
-        print(str(e), file=sys.stderr)
-        return 2
-
-    use_kvm = args.accel == "kvm"
-    if use_kvm and not kvm_available():
-        print("KVM requested but /dev/kvm is not usable", file=sys.stderr)
-        return 2
-
-    out_dir = os.path.abspath(args.out)
-    os.makedirs(out_dir, exist_ok=True)
-
-    disk_path = os.path.join(out_dir, "disk.qcow2")
-    if os.path.exists(disk_path):
-        os.unlink(disk_path)
-    subprocess.run(
-        ["qemu-img", "create", "-f", "qcow2", disk_path, DISK_SIZE],
-        check=True, stdout=subprocess.DEVNULL,
-    )
-
-    serial_path = os.path.join(out_dir, "serial.log")
-    if os.path.exists(serial_path):
-        os.unlink(serial_path)
-
-    if args.only:
-        iso = make_subset_iso(iso, out_dir, args.only)
-
-    checkpoint = SUBSET_CHECKPOINT if args.only else CHECKPOINT
-    start = time.monotonic()
-    overall_deadline = start + args.timeout
-    restart_reasons = []
-    qemu_commands = []
-    phases = {"install": 0.0, "first_boot": 0.0, "tests": 0.0}
-    tests_started_at = None
-    tests_finished_at = None
-    setup_boots = 0
-    boots = 0
-    failed_boots = 0
-    failure_reason = None
-    timed_out_test = None
-
-    def make_command(boot, with_iso, serial_append, ovmf_vars, monitor_path):
-        return build_qemu_command(
-            iso_path=iso if with_iso else None,
-            firmware=args.firmware,
-            out_dir=out_dir,
-            serial_log_path=serial_path,
-            monitor_sock_path=monitor_path,
-            smp=args.smp,
-            memory=args.memory,
-            ovmf_code=args.ovmf_code,
-            ovmf_vars=ovmf_vars,
-            use_kvm=use_kvm,
-            disk_path=disk_path,
-            boot=boot,
-            serial_append=serial_append,
-        )
-
-    ovmf_vars = args.ovmf_vars
-
-    # Phase 1: unattended install from the CD.
-    boots += 1
-    monitor_path, _ = choose_monitor_sock_path(out_dir)
-    cmd = make_command("d", True, False, ovmf_vars, monitor_path)
-    qemu_commands.append({"phase": "install", "command": cmd})
-    run = watch_run(
-        cmd, out_dir, boots, serial_path,
-        deadline=min(start + args.install_timeout, overall_deadline),
-        markers=(checkpoint, ROSAUTOTEST_FAILURE) + CRASH_MARKERS,
-        monitor_path=monitor_path,
-        checkpoint=checkpoint,
-    )
-    phases["install"] = round(run["seconds"], 2)
-    print("install: %.0f s (%s)" % (phases["install"], run["reason"]),
-          file=sys.stderr, flush=True)
-    if run["reason"] != "exited":
-        failure_reason = "install_" + run["reason"]
-    if args.firmware == "uefi":
-        ovmf_vars = os.path.join(out_dir, "OVMF_VARS_4M.fd")
-
-    # Phases 2 and 3: boot the disk until rosautotest starts, then until the
-    # final checkpoint. Every boot from the disk appends to the same log.
-    while failure_reason is None:
-        if time.monotonic() >= overall_deadline:
-            failure_reason = "timeout"
-            break
-
-        boots += 1
-        in_tests = tests_started_at is not None
-        if in_tests:
-            deadline = overall_deadline
-            hang_timeout = args.hang_timeout
-        else:
-            deadline = min(time.monotonic() + args.boot_timeout, overall_deadline)
-            hang_timeout = None
-        # See run_shard: the start-line clock also covers the first test boot.
-        test_timeout = args.test_timeout
-
-        monitor_path, _ = choose_monitor_sock_path(out_dir)
-        cmd = make_command("c", False, True, ovmf_vars, monitor_path)
-        qemu_commands.append({"phase": "tests" if in_tests else "first_boot",
-                              "command": cmd})
-        run = watch_run(
-            cmd, out_dir, boots, serial_path,
-            deadline=deadline, hang_timeout=hang_timeout,
-            test_timeout=test_timeout,
-            markers=(checkpoint, ROSAUTOTEST_FAILURE, ROSAUTOTEST_STARTED)
-            + CRASH_MARKERS,
-            monitor_path=monitor_path,
-            checkpoint=checkpoint,
-        )
-
-        started_marker = run["found"].get(ROSAUTOTEST_STARTED)
-        if in_tests or started_marker is not None:
-            print("boot %d: %.0f s (%s)" % (boots, run["seconds"], run["reason"]),
-                  file=sys.stderr, flush=True)
-        if tests_started_at is None:
-            if started_marker is not None:
-                tests_started_at = started_marker
-                print("rosautotest started", file=sys.stderr, flush=True)
-            elif run["reason"] in ("crash", "hang", "test_timeout"):
-                restart_reasons.append("setup_" + run["reason"])
-                if len(restart_reasons) > args.max_restarts:
-                    failure_reason = "too_many_restarts"
-                    break
-                continue
-            elif run["reason"] != "exited":
-                failure_reason = "setup_" + run["reason"]
-                break
-            else:
-                setup_boots += 1
-                if setup_boots > MAX_SETUP_BOOTS:
-                    failure_reason = "tests_did_not_start"
-                    break
-                phases["first_boot"] = round(
-                    phases["first_boot"] + run["seconds"], 2)
-                continue
-
-        # rosautotest has started at some point. A boot that started it
-        # belongs partly to the "first boot" phase, up to the marker.
-        if not in_tests:
-            phases["first_boot"] = round(
-                phases["first_boot"] + (tests_started_at - run["started_at"]), 2)
-
-        if run["reason"] == "checkpoint":
-            tests_finished_at = run["started_at"] + run["seconds"]
-            break
-        if run["reason"] == "rosautotest_failure":
-            failure_reason = "rosautotest_failure"
-            break
-        if run["reason"] == "exited":
-            restart_reasons.append("reboot")
-        elif run["reason"] in ("crash", "hang", "test_timeout"):
-            if run["reason"] == "test_timeout":
-                timed_out_test = run["test"]
-                print("test timeout: %s after %.0f s"
-                      % (timed_out_test, run["test_seconds"]),
-                      file=sys.stderr, flush=True)
-            restart_reasons.append(restart_reason_entry(run))
-        else:
-            failure_reason = "tests_" + run["reason"]
-            break
-        if (in_tests and started_marker is None
-                and run["reason"] in ("crash", "hang")):
-            failed_boots += 1
-            if failed_boots >= MAX_FAILED_BOOTS:
-                failure_reason = "boot_loop"
-                break
-        else:
-            failed_boots = 0
-        if len(restart_reasons) > args.max_restarts:
-            failure_reason = "too_many_restarts"
-            break
-
-    if tests_started_at is not None:
-        end = tests_finished_at or time.monotonic()
-        phases["tests"] = round(end - tests_started_at, 2)
-
-    total_seconds = time.monotonic() - start
-    results = junit.parse_serial_file(serial_path)
-    junit_path = os.path.join(out_dir, "junit.xml")
-    if results:
-        junit.write_junit(results, junit_path)
-
-    passed = failure_reason is None and tests_started_at is not None
-    if passed:
-        reason = "checkpoint"
-    else:
-        reason = failure_reason or "tests_did_not_start"
-
-    result = {
-        "pass": passed,
-        "reason": reason,
-        "seconds": round(total_seconds, 2),
-        "firmware": args.firmware,
-        "accel": args.accel,
-        "memory": args.memory,
-        "smp": args.smp,
-        "iso": iso,
-        "only": args.only,
-        "disk": disk_path,
-        "boots": boots,
-        "restarts": len(restart_reasons),
-        "restart_reasons": restart_reasons,
-        "phases": phases,
-        "qemu_command": qemu_commands[-1]["command"] if qemu_commands else [],
-        "qemu_commands": qemu_commands,
-        "totals": junit.summarize(results),
-        "modules": module_totals(results),
-        "serial_log": serial_path,
-        "junit": junit_path if results else None,
-    }
-    if timed_out_test is not None:
-        result["test"] = timed_out_test
-    if not passed:
-        result["last_lines"] = extract_last_lines(read_log_text(serial_path))
-
-    result_path = os.path.join(out_dir, "result.json")
-    with open(result_path, "w", encoding="utf-8") as f:
-        json.dump(result, f, indent=2)
-        f.write("\n")
-
-    print(json.dumps({key: result[key] for key in (
-        "pass", "reason", "seconds", "phases", "restarts", "totals")}))
+        "pass", "reason", "seconds", "phases", "restarts", "totals", "shard")
+        if key in result}))
     return 0 if passed else 1
 
 
@@ -1333,118 +928,56 @@ def _add_common_args(parser):
 
 
 def parse_args(argv=None):
-    argv = list(sys.argv[1:] if argv is None else argv)
-    mode = "full"
-    if argv and argv[0] in ("install", "run"):
-        mode = argv.pop(0)
-
-    if mode == "install":
-        parser = argparse.ArgumentParser(
-            prog="qemu-regtest.py install",
-            description="Install the regression-test CD and stop before the "
-                        "tests run, leaving a reusable base disk.",
-        )
-        parser.add_argument("iso", help="Path to testcd.iso")
-        parser.add_argument("--disk", required=True,
-                            help="Base disk to create (qcow2)")
-        parser.add_argument("--out", default=None,
-                            help="Log directory (default: <disk>.install)")
-        parser.add_argument(
-            "--timeout", type=float, default=DEFAULT_TIMEOUT,
-            help="Overall timeout in seconds (default: %d)" % DEFAULT_TIMEOUT)
-        parser.add_argument(
-            "--install-timeout", type=float, default=DEFAULT_INSTALL_TIMEOUT,
-            help="Timeout for the install phase in seconds (default: %d)"
-                 % DEFAULT_INSTALL_TIMEOUT)
-        parser.add_argument(
-            "--boot-timeout", type=float, default=DEFAULT_BOOT_TIMEOUT,
-            help="Timeout for a setup boot in seconds (default: %d)"
-                 % DEFAULT_BOOT_TIMEOUT)
-    elif mode == "run":
-        parser = argparse.ArgumentParser(
-            prog="qemu-regtest.py run",
-            description="Boot a copy-on-write overlay of an installed base "
-                        "disk and run one shard of the regression suite.",
-        )
-        parser.add_argument("--disk", required=True,
-                            help="Installed base disk (qcow2)")
-        parser.add_argument("--shard", required=True, metavar="K/N",
-                            help="Shard index (0-based) and shard count")
-        parser.add_argument("--out", required=True,
-                            help="Output directory for the overlay, serial.log, "
-                                 "result.json and junit.xml")
-        parser.add_argument(
-            "--test-files", default=None,
-            help="test-files.txt written by the install run; the binaries "
-                 "are split into shards (falls back to the files listed in "
-                 "--module-durations)")
-        parser.add_argument(
-            "--module-durations", default=DEFAULT_MODULE_DURATIONS,
-            help="Per-module duration JSON (default: %s)"
-                 % DEFAULT_MODULE_DURATIONS)
-        parser.add_argument(
-            "--max-restarts", type=int, default=DEFAULT_MAX_RESTARTS,
-            help="Restarts allowed after a guest crash or hang (default: %d)"
-                 % DEFAULT_MAX_RESTARTS)
-        parser.add_argument(
-            "--timeout", type=float, default=DEFAULT_TIMEOUT,
-            help="Overall timeout in seconds (default: %d)" % DEFAULT_TIMEOUT)
-        parser.add_argument(
-            "--boot-timeout", type=float, default=DEFAULT_BOOT_TIMEOUT,
-            help="Timeout for a boot before rosautotest starts (default: %d)"
-                 % DEFAULT_BOOT_TIMEOUT)
-        parser.add_argument(
-            "--hang-timeout", type=float, default=DEFAULT_HANG_TIMEOUT,
-            help="Silence before a running test VM is considered hung "
-                 "(default: %d)" % DEFAULT_HANG_TIMEOUT)
-        parser.add_argument(
-            "--test-timeout", type=float, default=DEFAULT_TEST_TIMEOUT,
-            help="Longest a single test may run, counted from its start line "
-                 "(default: %d; 0 disables the limit)" % DEFAULT_TEST_TIMEOUT)
-    else:
-        parser = argparse.ArgumentParser(
-            description="Run the rosautotest regression suite in QEMU.  The "
-                        "legacy single-run form does install, first boot and "
-                        "tests in one run; 'install' and 'run' split those "
-                        "into a reusable base disk and shards.",
-        )
-        parser.add_argument("iso", help="Path to testcd.iso")
-        parser.add_argument(
-            "--out", required=True,
-            help="Output directory for the disk, serial.log, result.json and "
-                 "junit.xml",
-        )
-        parser.add_argument(
-            "--only", action="append", default=[], metavar="MODULE[:TEST]",
-            help="Run only this module (all its tests) or one test; repeatable",
-        )
-        parser.add_argument(
-            "--max-restarts", type=int, default=DEFAULT_MAX_RESTARTS,
-            help="Restarts allowed after a guest crash or hang (default: %d)"
-                 % DEFAULT_MAX_RESTARTS)
-        parser.add_argument(
-            "--timeout", type=float, default=DEFAULT_TIMEOUT,
-            help="Overall timeout in seconds (default: %d)" % DEFAULT_TIMEOUT)
-        parser.add_argument(
-            "--install-timeout", type=float, default=DEFAULT_INSTALL_TIMEOUT,
-            help="Timeout for the install phase in seconds (default: %d)"
-                 % DEFAULT_INSTALL_TIMEOUT)
-        parser.add_argument(
-            "--boot-timeout", type=float, default=DEFAULT_BOOT_TIMEOUT,
-            help="Timeout for a boot before rosautotest starts (default: %d)"
-                 % DEFAULT_BOOT_TIMEOUT)
-        parser.add_argument(
-            "--hang-timeout", type=float, default=DEFAULT_HANG_TIMEOUT,
-            help="Silence before a running test VM is considered hung "
-                 "(default: %d)" % DEFAULT_HANG_TIMEOUT)
-        parser.add_argument(
-            "--test-timeout", type=float, default=DEFAULT_TEST_TIMEOUT,
-            help="Longest a single test may run, counted from its start line "
-                 "(default: %d; 0 disables the limit)" % DEFAULT_TEST_TIMEOUT)
+    parser = argparse.ArgumentParser(
+        description="Boot the live regression-test CD with a writable test "
+                    "disk and run rosautotest in QEMU.",
+    )
+    parser.add_argument("iso", help="Path to testcd.iso")
+    parser.add_argument(
+        "--out", required=True,
+        help="Output directory for the test disk, serial.log, result.json "
+             "and junit.xml",
+    )
+    parser.add_argument(
+        "--shard", default=None, metavar="K/N",
+        help="Run one shard of the suite (0-based index and shard count); "
+             "the other shards' test binaries are hidden",
+    )
+    parser.add_argument(
+        "--only", action="append", default=[], metavar="MODULE[:TEST]",
+        help="Run only this module (all its tests) or one test; repeatable",
+    )
+    parser.add_argument(
+        "--test-files", default=None,
+        help="test-files.txt to split into shards (default: list the test "
+             "binaries under /reactos/bin on the ISO)",
+    )
+    parser.add_argument(
+        "--module-durations", default=DEFAULT_MODULE_DURATIONS,
+        help="Per-module duration JSON (default: %s)"
+             % DEFAULT_MODULE_DURATIONS)
+    parser.add_argument(
+        "--max-restarts", type=int, default=DEFAULT_MAX_RESTARTS,
+        help="Restarts allowed after a guest crash or hang (default: %d)"
+             % DEFAULT_MAX_RESTARTS)
+    parser.add_argument(
+        "--timeout", type=float, default=DEFAULT_TIMEOUT,
+        help="Overall timeout in seconds (default: %d)" % DEFAULT_TIMEOUT)
+    parser.add_argument(
+        "--boot-timeout", type=float, default=DEFAULT_BOOT_TIMEOUT,
+        help="Timeout for a boot before rosautotest starts (default: %d)"
+             % DEFAULT_BOOT_TIMEOUT)
+    parser.add_argument(
+        "--hang-timeout", type=float, default=DEFAULT_HANG_TIMEOUT,
+        help="Silence before a running test VM is considered hung "
+             "(default: %d)" % DEFAULT_HANG_TIMEOUT)
+    parser.add_argument(
+        "--test-timeout", type=float, default=DEFAULT_TEST_TIMEOUT,
+        help="Longest a single test may run, counted from its start line "
+             "(default: %d; 0 disables the limit)" % DEFAULT_TEST_TIMEOUT)
 
     _add_common_args(parser)
     args = parser.parse_args(argv)
-    args.mode = mode
     if args.accel is None:
         args.accel = "kvm" if kvm_available() else "tcg"
     return args
@@ -1452,10 +985,6 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
-    if args.mode == "install":
-        return run_install(args)
-    if args.mode == "run":
-        return run_shard(args)
     return run_regtest(args)
 
 

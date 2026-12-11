@@ -7,16 +7,16 @@
 #
 """Merge the per-shard outputs of qemu-regtest.py into one report.
 
-Each input directory holds what one `qemu-regtest.py install` or
-`qemu-regtest.py run ... --shard K/N` invocation wrote: ``result.json`` and,
-when any test or setup result exists, ``junit.xml``.  The merged report is
+Each input directory holds what one `qemu-regtest.py ISO ... --shard K/N`
+invocation wrote: ``result.json`` and, when any test or start result exists,
+``junit.xml``.  The merged report is
 written to OUT_DIR as ``junit.xml`` (all test cases, totals summed) and
 ``result.json`` (``pass`` only when every input passed), so
 ``check-known-failures.py`` can run once on the whole result unchanged.
 
 With ``--expected-modules`` (the checked-in ``module-durations.json``), the
-merge also fails when a module that the base disk is expected to run has no
-test case in any shard, which catches a shard that silently did not run.
+merge also fails when a module that the ISO is expected to run has no test
+case in any shard, which catches a shard that silently did not run.
 
 Usage:
     merge-regtest.py OUT_DIR DIR [DIR...] [--expected-modules file.json]
@@ -89,9 +89,9 @@ def merge(input_dirs, expected_modules=None, installed_modules=None):
     """Merge result.json/junit.xml from each input directory.
 
     With both `expected_modules` and `installed_modules`, only modules that
-    have a test binary on the installed disk are required: a module that
-    disappeared from the build is not reported missing, while a module whose
-    binary exists but whose results vanished is.
+    have a test binary on the ISO are required: a module that disappeared
+    from the build is not reported missing, while a module whose binary exists
+    but whose results vanished is.
     """
     results = []
     roots = []
@@ -199,8 +199,8 @@ def parse_args(argv=None):
                         help="JSON with a modules mapping; a module without "
                              "a test case fails the merge")
     parser.add_argument("--installed-test-files", default=None,
-                        help="test-files.txt from the install run; only "
-                             "modules with an installed binary are required")
+                        help="test-files.txt listed from the ISO; only "
+                             "modules with a test binary are required")
     return parser.parse_args(argv)
 
 

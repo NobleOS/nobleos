@@ -63,6 +63,7 @@ def build_qemu_command(
     ovmf_vars=DEFAULT_OVMF_VARS,
     use_kvm=None,
     disk_path=None,
+    disk_format="qcow2",
     extra_drives=None,
     boot=None,
     serial_append=False,
@@ -71,12 +72,13 @@ def build_qemu_command(
 ):
     """Build a qemu-system-x86_64 command line for BIOS or UEFI boot.
 
-    `iso_path` may be None when booting an installed disk only. `boot` selects
-    the BIOS boot order (for example "c" or "d"); the default preserves the
-    original CD-first behaviour. `serial_append` keeps the existing serial log
-    instead of truncating it, which lets a harness restart the VM while
-    collecting one continuous log. `extra_drives` is a list of
-    ``(path, format)`` pairs attached after the primary disk.
+    `iso_path` may be None when booting a disk only. `boot` selects the BIOS
+    boot order (for example "c" or "d"); the default preserves the original
+    CD-first behaviour. `serial_append` keeps the existing serial log instead
+    of truncating it, which lets a harness restart the VM while collecting
+    one continuous log. `extra_drives` is a list of ``(path, format)`` pairs
+    attached after the primary disk; `disk_format` is the primary disk's
+    format (qcow2 for an installed system, raw for a test disk).
     """
     if use_kvm is None:
         use_kvm = kvm_available()
@@ -106,7 +108,8 @@ def build_qemu_command(
     cmd.extend(["-m", str(memory), "-smp", str(smp)])
 
     if disk_path is not None:
-        cmd.extend(["-drive", f"file={disk_path},format=qcow2,if=ide,index=0"])
+        cmd.extend([
+            "-drive", f"file={disk_path},format={disk_format},if=ide,index=0"])
     for index, (path, fmt) in enumerate(extra_drives or (), start=1):
         cmd.extend(["-drive", f"file={path},format={fmt},if=ide,index={index}"])
     if iso_path is not None:
