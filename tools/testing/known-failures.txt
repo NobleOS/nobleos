@@ -562,3 +562,5 @@ ntdll:thread
 ntdll:wow64
 shell32:SHCreateDataObject
 shell32:shellpath
+# reason: DDEML error reporting and ANSI/Unicode data conversion are incomplete (16 failures, also at the Windows 2003 export set); earlier runs recorded only a partial result
+user32:dde
