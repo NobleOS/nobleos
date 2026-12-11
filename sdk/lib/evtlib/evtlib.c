@@ -308,6 +308,14 @@ ElfpInitNewFile(
     EVENTLOGEOF EofRec;
     ULONG InitialSize;
 
+    /*
+     * The log is empty again: drop the record-to-offset cache built from
+     * the previous contents. Keeping it would resolve record numbers that
+     * are reused after a clear to offsets of the old records, which may
+     * now point into stale data or past the shortened file.
+     */
+    LogFile->OffsetInfoNext = 0;
+
     /* Initialize the event log header */
     RtlZeroMemory(&LogFile->Header, sizeof(EVENTLOGHEADER));
 
