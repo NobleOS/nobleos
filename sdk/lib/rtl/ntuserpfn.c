@@ -18,7 +18,14 @@ typedef struct _NTUSER_PFN
     PVOID WorkerProcs[RTLP_NUMBER_OF_NTUSER_WORKERPROCS];
 } NTUSER_PFN, *PNTUSER_PFN;
 
-const NTUSER_PFN RtlpNtUserPfns = { 0 };
+/* The dispatch thunks in ntuserdisp.s jump through this table. It lives in a
+ * section of its own, so it has a page of its own: RtlInitializeNtUserPfn
+ * fills it once and then makes that page read-only. The object must not be
+ * const, and its section must be writable at compile time: the compiler
+ * treats a const object, or one in a read-only section, as constant and
+ * drops the stores that fill it. */
+#pragma section(".ntupfn", read, write)
+__declspec(allocate(".ntupfn")) NTUSER_PFN RtlpNtUserPfns = { 0 };
 
 extern const NTUSER_PFN NtDllUserStubs;
 
@@ -53,28 +60,17 @@ RtlInitializeNtUserPfn(
         return STATUS_INVALID_PARAMETER;
     }
 
-    /* Change page protection, so we can set up the PFNs */
-    BaseAddress = (PVOID)&RtlpNtUserPfns;
+    RtlCopyMemory(RtlpNtUserPfns.WndProcsA, WndProcsA, SizeOfWndProcsA);
+    RtlCopyMemory(RtlpNtUserPfns.WndProcsW, WndProcsW, SizeOfWndProcsW);
+    RtlCopyMemory(RtlpNtUserPfns.WorkerProcs, WorkerProcs, SizeOfWorkerProcs);
+
+    /* The table holds code pointers: keep it read-only from now on */
+    BaseAddress = &RtlpNtUserPfns;
     RegionSize = sizeof(RtlpNtUserPfns);
     Status = NtProtectVirtualMemory(NtCurrentProcess(),
                                     &BaseAddress,
                                     &RegionSize,
-                                    PAGE_READWRITE,
-                                    &OldProtect);
-    if (!NT_SUCCESS(Status))
-    {
-        return Status;
-    }
-
-    RtlCopyMemory((PVOID)RtlpNtUserPfns.WndProcsA, WndProcsA, SizeOfWndProcsA);
-    RtlCopyMemory((PVOID)RtlpNtUserPfns.WndProcsW, WndProcsW, SizeOfWndProcsW);
-    RtlCopyMemory((PVOID)RtlpNtUserPfns.WorkerProcs, WorkerProcs, SizeOfWorkerProcs);
-
-    /* Restore original page protection */
-    Status = NtProtectVirtualMemory(NtCurrentProcess(),
-                                    &BaseAddress,
-                                    &RegionSize,
-                                    OldProtect,
+                                    PAGE_READONLY,
                                     &OldProtect);
     if (!NT_SUCCESS(Status))
     {
