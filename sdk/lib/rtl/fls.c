@@ -210,8 +210,8 @@ RtlFlsFree(
 
     /* Protect with SEH to guard against a broken callback.
        Note: Vista doesn't do that and will leak the FLS lock!
-       Windows 10 protects the lock and still manages to clear the values as well.
-       We replicate Windows 10 behavior. */
+       Windows 10 releases the lock and leaves the remaining values and the
+       callback in place. We replicate Windows 10 behavior. */
     _SEH2_VOLATILE PLIST_ENTRY listEntry;
     _SEH2_TRY
     {
@@ -240,23 +240,9 @@ RtlFlsFree(
     }
     _SEH2_FINALLY
     {
-        /* Check if we got an exception */
-        if (_SEH2_AbnormalTermination())
-        {
-            /* We need to finish clearing the values */
-            for (/* the current entry */;
-                 listEntry != &peb->FlsListHead;
-                 listEntry = listEntry->Flink)
-            {
-                /* Get the thread FLS data structure and clear the value */
-                PRTL_FLS_DATA flsData = CONTAINING_RECORD(listEntry, RTL_FLS_DATA, ListEntry);
-                flsData->Data[FlsIndex] = NULL;
-            }
-
-            /* Clear the callback */
-            callbackArray[FlsIndex].Callback = NULL;
-        }
-
+        /* If a callback raised, Windows 10 stops clearing and only releases
+         * the lock: the remaining values and the callback stay registered.
+         * Do not finish the cleanup here. */
         RtlpReleaseFlsLock();
     }
     _SEH2_END;
