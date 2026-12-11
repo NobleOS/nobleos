@@ -45,7 +45,14 @@ static HRESULT AssocCreateElementOnKeyInternal(_In_ REFCLSID rclsid, _In_ HKEY h
                                                _In_ REFIID riid, _Outptr_ PVOID *ppv, _In_ BYTE Major)
 {
     CComPtr<IUnknown> pQSO;
-    REFIID riidQS = Major > 5 ? IID_IQuerySource : IID_IQuerySourceOld;
+    REFIID riidQS = IID_IQuerySourceOld;
+#if SHELL32_CAssocElement_Version >= _WIN32_WINNT_VISTA
+    /* The association elements use the interface they were built for */
+    if (Major > 5)
+        riidQS = IID_IQuerySource;
+#else
+    UNREFERENCED_PARAMETER(Major);
+#endif
     HRESULT hr = QuerySourceCreateFromKey(hKey, pszSubKey, false, riidQS, (void**)&pQSO);
     if (FAILED(hr))
         return hr;
