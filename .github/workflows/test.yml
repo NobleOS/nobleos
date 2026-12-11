@@ -8,20 +8,19 @@
 # QEMU.  A hosted runner has no /dev/kvm, so the guest runs under TCG
 # (-cpu max).
 #
-# One install job boots the ISO once and keeps the installed disk, stopping
-# before rosautotest starts.  Four shard jobs boot copy-on-write overlays of
-# that disk in parallel, each running a deterministic slice of the modules;
-# a guest bugcheck, a silent hang or a test that runs past its 1200 s limit
-# restarts the VM and rosautotest resumes from its journal.
+# Four shard jobs boot the read-only live CD in parallel, each with its own
+# writable FAT test disk holding the launcher, the shard's skip list, the
+# work folder and the rosautotest journal.  Each shard runs a deterministic
+# slice of the modules; a guest bugcheck, a silent hang or a test that runs
+# past its 1200 s limit restarts the VM with the same ISO and test disk, and
+# rosautotest resumes from the journal.  Nothing installs.
 # The final job merges the shard reports and compares the result with
 # tools/testing/known-failures.txt, failing on any unlisted test that did not
 # pass.  Keeping the merge and the gate in the job named
 # "Regression tests (Debug, bios)" keeps the required check name unchanged.
 #
-# The unattended setup occasionally ends at the desktop without a user logon.
-# The install job retries once; a shard retries once when its tests never
-# started.  The failed attempt's result and serial log are kept with the
-# artifacts.
+# A shard retries once when its tests never started; the failed attempt's
+# result and serial log are kept with the artifacts.
 #
 # The container is started with `docker run` rather than a job `container:`
 # so the host can free disk space first and so the container user matches the
@@ -152,139 +151,9 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  install:
-    name: Install the base disk
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - name: Check out the tree
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download the regression-test CD
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: regtest-iso
-          path: iso
-
-      # The base disk is a few GB; unlike the build job this job does not
-      # need the heavy space cleanup.
-      - name: Check disk space
-        run: df -h /
-
-      # qemu-regtest.py patches unattend.inf in a copy of the ISO (xorriso)
-      # and builds the FAT exchange image the guest launcher reads (mtools,
-      # dosfstools), then runs QEMU from the runner.
-      - name: Install QEMU and the image tools
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            qemu-system-x86 qemu-utils ovmf xz-utils xorriso mtools dosfstools
-          qemu-img --version | head -n 1
-          qemu-system-x86_64 --version | head -n 1
-
-      - name: Install once and stop before the tests
-        id: install
-        run: |
-          set -euo pipefail
-          start=$(date +%s)
-          rc=0
-          attempt=1
-          max_attempts=2
-          first=1
-          # The unattended setup can end at the desktop without a user logon,
-          # so the RunOnce entry that copies the launcher never runs.  Retry
-          # once and keep the failed attempt's evidence.
-          while :; do
-            if [ "${first}" -eq 1 ]; then
-              rm -rf base
-              first=0
-            fi
-            mkdir -p base
-            rc=0
-            # The runner has no /dev/kvm, so run under TCG explicitly.
-            python3 tools/testing/qemu-regtest.py install \
-              iso/testcd.iso \
-              --disk base/disk.qcow2 --out base \
-              --firmware bios --accel tcg --timeout 3600 || rc=$?
-            if [ "${rc}" -eq 0 ]; then
-              break
-            fi
-            if [ "${attempt}" -ge "${max_attempts}" ]; then
-              break
-            fi
-            mkdir -p "base/attempt-${attempt}"
-            mv base/result.json "base/attempt-${attempt}/result.json" \
-              2>/dev/null || true
-            if [ -f base/serial.log ]; then
-              xz -T0 -c base/serial.log \
-                > "base/attempt-${attempt}/serial.log.xz"
-              rm -f base/serial.log
-            fi
-            rm -f base/junit.xml base/test-files.txt base/disk.qcow2
-            echo "::warning::install attempt ${attempt} failed; retrying"
-            attempt=$((attempt + 1))
-          done
-          seconds=$(( $(date +%s) - start ))
-          echo "Install time: ${seconds} s (${attempt} attempt(s))" \
-            >> "${GITHUB_STEP_SUMMARY}"
-          # qcow2 compressed clusters keep the base disk small enough to move
-          # between jobs; shard overlays read it as a normal backing file.
-          if [ -f base/disk.qcow2 ]; then
-            qemu-img convert -O qcow2 -c base/disk.qcow2 \
-              base/disk-compressed.qcow2
-            mv base/disk-compressed.qcow2 base/disk.qcow2
-            ls -lh base/disk.qcow2
-          fi
-          if [ -f base/serial.log ]; then
-            xz -T0 -f base/serial.log
-          fi
-          if [ -f base/result.json ]; then
-            python3 - base/result.json "${GITHUB_STEP_SUMMARY}" <<'PY'
-          import json
-          import sys
-
-          with open(sys.argv[1], encoding="utf-8") as result_file:
-              result = json.load(result_file)
-          phases = result.get("phases", {})
-          summary = [
-              "",
-              "| Phase | Seconds |",
-              "| --- | ---: |",
-              "| install | %s |" % phases.get("install"),
-              "| first boot | %s |" % phases.get("first_boot"),
-              "| **total** | **%s** |" % result.get("seconds"),
-              "",
-              "Test binaries: %s" % len(result.get("test_files") or []),
-              "Acceleration: %s" % result.get("accel"),
-              "",
-          ]
-          with open(sys.argv[2], "a", encoding="utf-8") as summary_file:
-              summary_file.write("\n".join(summary) + "\n")
-          print("\n".join(summary))
-          PY
-          fi
-          exit "${rc}"
-
-      - name: Upload the base disk
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: regtest-base
-          path: |
-            base/disk.qcow2
-            base/test-files.txt
-            base/result.json
-            base/junit.xml
-            base/serial.log.xz
-            base/attempt-*/
-          retention-days: 7
-          if-no-files-found: warn
-
   shards:
     name: Shard ${{ matrix.shard }} of 4
-    needs: install
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -295,22 +164,24 @@ jobs:
       - name: Check out the tree
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Download the base disk
+      - name: Download the regression-test CD
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: regtest-base
-          path: base
+          name: regtest-iso
+          path: iso
 
       - name: Check disk space
         run: df -h /
 
+      # The harness lists the test binaries from the live ISO (xorriso) and
+      # builds the FAT test disk the guest launcher reads (mtools,
+      # dosfstools); QEMU runs from the runner.
       - name: Install QEMU and the image tools
         run: |
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            qemu-system-x86 qemu-utils ovmf xz-utils mtools dosfstools
-          qemu-img --version | head -n 1
+            qemu-system-x86 qemu-utils ovmf xz-utils xorriso mtools dosfstools
           qemu-system-x86_64 --version | head -n 1
 
       - name: Run the shard
@@ -324,7 +195,7 @@ jobs:
           max_attempts=2
           first=1
           # A run that never started rosautotest did not exercise the suite.
-          # The overlay is thrown away and the untouched base disk retried.
+          # Its test disk is thrown away and the boot retried.
           tests_started() {
             [ -f "${out}/result.json" ] || return 1
             python3 -c 'import json, sys
@@ -339,10 +210,8 @@ jobs:
             fi
             mkdir -p "${out}"
             rc=0
-            python3 tools/testing/qemu-regtest.py run \
-              --disk base/disk.qcow2 \
+            python3 tools/testing/qemu-regtest.py iso/testcd.iso \
               --shard "${{ matrix.shard }}/4" \
-              --test-files base/test-files.txt \
               --out "${out}" \
               --firmware bios --accel tcg --timeout 7200 || rc=$?
             if [ "${rc}" -eq 0 ] || tests_started; then
@@ -359,7 +228,7 @@ jobs:
                 > "${out}/attempt-${attempt}/serial.log.xz"
               rm -f "${out}/serial.log"
             fi
-            rm -f "${out}/junit.xml" "${out}/disk.qcow2"
+            rm -f "${out}/junit.xml" "${out}/testdisk.img"
             echo "::warning::shard attempt ${attempt} did not start the tests; retrying"
             attempt=$((attempt + 1))
           done
@@ -379,6 +248,7 @@ jobs:
           path: |
             shard/result.json
             shard/junit.xml
+            shard/test-files.txt
             shard/serial.log.xz
             shard/attempt-*/
           retention-days: 7
@@ -387,7 +257,7 @@ jobs:
   gate:
     # Keep the required-check name of the old single-run job.
     name: Regression tests (Debug, bios)
-    needs: [install, shards]
+    needs: shards
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -395,16 +265,8 @@ jobs:
       - name: Check out the tree
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # A failed install or shard leaves fewer artifacts; the merge below
-      # reports that instead of hiding it, so a missing artifact is not fatal
-      # here.
-      - name: Download the base disk result
-        continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: regtest-base
-          path: artifacts/base
-
+      # A failed shard leaves fewer artifacts; the merge below reports that
+      # instead of hiding it, so a missing artifact is not fatal here.
       - name: Download the shard results
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -420,9 +282,6 @@ jobs:
           rm -rf merged
           mkdir -p merged
           dirs=()
-          if [ -f artifacts/base/result.json ]; then
-            dirs+=("artifacts/base")
-          fi
           if [ -d artifacts/shards ]; then
             for dir in artifacts/shards/*/; do
               if [ -f "${dir}result.json" ]; then
@@ -437,13 +296,18 @@ jobs:
           with open("merged/result.json", "w", encoding="utf-8") as f:
               json.dump({"pass": False, "reason": "no_results"}, f)
           PY
-            echo "::error::no install or shard results to merge"
+            echo "::error::no shard results to merge"
             exit 1
           fi
+          # The test binaries come from the shared ISO, so any shard's list
+          # describes what the suite was expected to run.
           extra=()
-          if [ -f artifacts/base/test-files.txt ]; then
-            extra+=(--installed-test-files artifacts/base/test-files.txt)
-          fi
+          for files in artifacts/shards/*/test-files.txt; do
+            if [ -f "${files}" ]; then
+              extra+=(--installed-test-files "${files}")
+              break
+            fi
+          done
           python3 tools/testing/merge-regtest.py merged "${dirs[@]}" \
             --expected-modules tools/testing/module-durations.json \
             "${extra[@]}"
