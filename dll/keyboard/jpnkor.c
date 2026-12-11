@@ -23,7 +23,6 @@
 #define KBD_SUBTYPE_ENGLISH_101  0
 #define KBD_SUBTYPE_JAPANESE_106 2
 #define KBD_SUBTYPE_KOREAN_103   6
-#define KBD_SUBTYPE_JAPANESE_NEC 0x0D02
 
 typedef struct tagCLIENTKEYBOARDTYPE
 {
@@ -280,7 +279,6 @@ static const DEFAULT_INFO s_Defaults[] =
 #ifdef KBD_JAPANESE /* kbdjpn.dll */
     { L"kbd101.dll",  KBD_TYPE_IBM_ENHANCED, KBD_SUBTYPE_ENGLISH_101 },
     { L"kbd106.dll",  KBD_TYPE_JAPANESE,     KBD_SUBTYPE_JAPANESE_106 },
-    { L"kbdnec.dll",  KBD_TYPE_JAPANESE,     KBD_SUBTYPE_JAPANESE_NEC },
 #elif defined(KBD_KOREAN) /* kbdkor.dll */
     { L"kbd101a.dll", KBD_TYPE_IBM_ENHANCED, KBD_SUBTYPE_ENGLISH_101 },
     { L"kbd103.dll",  KBD_TYPE_KOREAN,       KBD_SUBTYPE_KOREAN_103 },

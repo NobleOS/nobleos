@@ -18,7 +18,7 @@ static void testLayout(
     HMODULE hModule;
     PFN_KBDLAYERDESCRIPTOR pfnKbdLayerDescriptor;
     PKBDTABLES pKbdTbl;
-    USHORT i, uTableSize;
+    USHORT i;
 
     trace("Testing '%ls'...\n", szFileName);
 
@@ -49,13 +49,8 @@ static void testLayout(
         goto Cleanup;
     }
 
-    if (wcscmp(szFileName, L"kbdnec.dll") == 0)
-        uTableSize = 128; /* Only NEC PC-9800 Japanese keyboard layout has 128 entries. */
-    else
-        uTableSize = 127;
-
     /* Validate number of entries in pusVSCtoVK array. */
-    ok(pKbdTbl->bMaxVSCtoVK == uTableSize, "pKbdTbl->bMaxVSCtoVK = %u\n", pKbdTbl->bMaxVSCtoVK);
+    ok(pKbdTbl->bMaxVSCtoVK == 127, "pKbdTbl->bMaxVSCtoVK = %u\n", pKbdTbl->bMaxVSCtoVK);
 
     for (i = 0; i < pKbdTbl->bMaxVSCtoVK; ++i)
     {
