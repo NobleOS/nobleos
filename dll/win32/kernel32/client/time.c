@@ -136,13 +136,43 @@ GetSystemTimeAsFileTime(OUT PFILETIME lpFileTime)
 }
 
 /*
- * @unimplemented
+ * @implemented
  */
 VOID
 WINAPI
 GetSystemTimePreciseAsFileTime(OUT PFILETIME lpFileTime)
 {
-    STUB;
+    static LONGLONG QpcBase;
+    static BOOLEAN Calibrated = FALSE;
+    LARGE_INTEGER SystemTime, InterruptTime, Counter, Frequency;
+    LONGLONG QpcTime;
+
+    /* Read the performance counter and its frequency */
+    QueryPerformanceFrequency(&Frequency);
+    QueryPerformanceCounter(&Counter);
+
+    /* Convert the counter to 100ns units */
+    QpcTime = (Counter.QuadPart / Frequency.QuadPart) * 10000000LL;
+    QpcTime += ((Counter.QuadPart % Frequency.QuadPart) * 10000000LL) /
+               Frequency.QuadPart;
+
+    /* The counter and the interrupt time both count the time since boot.
+     * Once, pair the two to learn the constant offset between them. */
+    if (!Calibrated)
+    {
+        InterruptTime = KiReadSystemTime(&SharedUserData->InterruptTime);
+        QpcBase = QpcTime - InterruptTime.QuadPart;
+        Calibrated = TRUE;
+    }
+
+    /* Combine the interpolated uptime with the wall clock/uptime bias. The
+     * bias is read on every call, so a system time adjustment is picked up. */
+    InterruptTime = KiReadSystemTime(&SharedUserData->InterruptTime);
+    SystemTime = KiReadSystemTime(&SharedUserData->SystemTime);
+    SystemTime.QuadPart += (QpcTime - QpcBase) - InterruptTime.QuadPart;
+
+    lpFileTime->dwLowDateTime = SystemTime.LowPart;
+    lpFileTime->dwHighDateTime = SystemTime.HighPart;
 }
 
 /*
