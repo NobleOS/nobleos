@@ -21,6 +21,7 @@ static BOOL (WINAPI *pRtlIsCriticalSectionLockedByThread)(RTL_CRITICAL_SECTION *
 
 #define NtCurrentPeb() (NtCurrentTeb()->ProcessEnvironmentBlock)
 #define WINVER_2003    0x0502
+#define WINVER_VISTA   0x0600
 
 static DWORD g_WinVersion = 0;
 PVOID g_FlsData1 = NULL;
@@ -136,9 +137,6 @@ static VOID init_funcs(void)
 
 START_TEST(FLS)
 {
-#ifndef __REACTOS__
-    RTL_OSVERSIONINFOW rtlinfo = { sizeof(rtlinfo) };
-#endif
     DWORD dwIndex1, dwIndex2, dwIndex3, dwErr;
     BOOL bRet;
 
@@ -154,16 +152,6 @@ START_TEST(FLS)
         return;
     }
 
-#ifdef __REACTOS__
-    /* The internal PEB layout follows the export set the DLL is built for.
-     * RtlGetVersion still reports NT 5.2, which does not match the layout
-     * selected by DLL_EXPORT_VERSION. */
-    g_WinVersion = DLL_EXPORT_VERSION;
-#else
-    RtlGetVersion(&rtlinfo);
-    g_WinVersion = (rtlinfo.dwMajorVersion << 8) | rtlinfo.dwMinorVersion;
-#endif
-
     dwIndex1 = pFlsAlloc(FlsCallback1);
     ok(dwIndex1 != FLS_OUT_OF_INDEXES, "Unable to allocate FLS index\n");
     dwIndex2 = pFlsAlloc(FlsCallback2);
@@ -178,6 +166,28 @@ START_TEST(FLS)
     {
         skip("Unable to continue test\n");
         return;
+    }
+
+    /* The PEB layout depends on the FLS implementation, which is chosen when
+     * the DLL is built and can be newer than the version RtlGetVersion
+     * reports. Detect it from what FlsAlloc stored: the NT5 layout keeps the
+     * callback pointer itself, the Vista+ layout keeps an FLS_CALLBACK_INFO
+     * whose second field is unused for these callbacks. */
+    {
+        PFLS_CALLBACK_INFO FlsCallback = (PFLS_CALLBACK_INFO)NtCurrentPeb()->FlsCallback;
+
+        if (FlsCallback &&
+            FlsCallback[dwIndex1].lpCallback == FlsCallback1 &&
+            FlsCallback[dwIndex1].Unknown == NULL &&
+            FlsCallback[dwIndex2].lpCallback == FlsCallback2 &&
+            FlsCallback[dwIndex2].Unknown == NULL)
+        {
+            g_WinVersion = WINVER_VISTA;
+        }
+        else
+        {
+            g_WinVersion = WINVER_2003;
+        }
     }
 
     ok_fls(dwIndex1, g_FlsData1, &FlsCallback1);
