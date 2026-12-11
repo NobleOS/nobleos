@@ -2969,6 +2969,20 @@ QSI_DEF(SystemProcessorBrandString)
     return STATUS_SUCCESS;
 }
 
+/* Class 90 - Boot environment information */
+QSI_DEF(SystemBootEnvironmentInformation)
+{
+    PEX_BOOT_ENVIRONMENT_INFORMATION BootInfo = Buffer;
+
+    *ReqSize = sizeof(*BootInfo);
+    if (Size < *ReqSize)
+        return STATUS_INFO_LENGTH_MISMATCH;
+
+    RtlCopyMemory(BootInfo, &ExpBootEnvironment, sizeof(*BootInfo));
+
+    return STATUS_SUCCESS;
+}
+
 /* Query/Set Calls Table */
 typedef
 struct _QSSI_CALLS
@@ -3068,6 +3082,7 @@ CallQS[] =
     SI_XX(SystemWow64SharedInformationObsolete), /* FIXME: not implemented */
     SI_XX(SystemRegisterFirmwareTableInformationHandler), /* FIXME: not implemented */
     SI_QX(SystemFirmwareTableInformation),
+    SI_QX(SystemBootEnvironmentInformation),
 
     // Vista and later
     SI_QX(SystemModuleInformationEx),

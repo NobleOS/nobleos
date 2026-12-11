@@ -97,6 +97,9 @@ PVOID ExpNlsSectionPointer;
 BOOLEAN ExCmosClockIsSane = TRUE;
 BOOLEAN ExpRealTimeIsUniversal;
 
+/* Boot environment, captured before the loader block is freed */
+EX_BOOT_ENVIRONMENT_INFORMATION ExpBootEnvironment;
+
 /* FUNCTIONS ****************************************************************/
 
 CODE_SEG("INIT")
@@ -1997,7 +2000,15 @@ Phase1InitializationDiscard(IN PVOID Context)
     /* Initialize the Process Manager at Phase 1 */
     if (!PsInitSystem(LoaderBlock)) KeBugCheck(PROCESS1_INITIALIZATION_FAILED);
 
-    /* Make sure nobody touches the loader block again */
+    /* Save the boot environment, then make sure nobody touches the loader
+     * block again */
+    if (LoaderBlock->Extension != NULL)
+    {
+        ExpBootEnvironment.BootIdentifier = LoaderBlock->Extension->BootIdentifier;
+        ExpBootEnvironment.FirmwareType = LoaderBlock->Extension->BootViaEFI ?
+                                          EX_FIRMWARE_TYPE_UEFI :
+                                          EX_FIRMWARE_TYPE_BIOS;
+    }
     if (LoaderBlock == KeLoaderBlock) KeLoaderBlock = NULL;
     MmFreeLoaderBlock(LoaderBlock);
     LoaderBlock = Context = NULL;

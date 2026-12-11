@@ -28,6 +28,19 @@ extern ULONG NtGlobalFlag;
 extern UNICODE_STRING NtSystemRoot;
 extern ULONG ExpInitializationPhase;
 extern ULONG ExpAltTimeZoneBias;
+
+/* Boot environment, captured before the loader block is freed */
+#define EX_FIRMWARE_TYPE_UNKNOWN 0
+#define EX_FIRMWARE_TYPE_BIOS    1
+#define EX_FIRMWARE_TYPE_UEFI    2
+
+typedef struct _EX_BOOT_ENVIRONMENT_INFORMATION
+{
+    GUID BootIdentifier;
+    ULONG FirmwareType;
+} EX_BOOT_ENVIRONMENT_INFORMATION, *PEX_BOOT_ENVIRONMENT_INFORMATION;
+
+extern EX_BOOT_ENVIRONMENT_INFORMATION ExpBootEnvironment;
 extern LIST_ENTRY ExSystemLookasideListHead;
 extern PCALLBACK_OBJECT PowerStateCallback;
 extern LIST_ENTRY ExPoolLookasideListHead;
