@@ -15,13 +15,11 @@ static VOID TEST_StrRStrA(VOID)
 {
     PCSTR psz, pch;
     PSTR ret;
-#ifdef __REACTOS__
-    /* The ordinal follows the export set (389 for 2k3, 449 for Vista+),
-     * while the reported version stays NT 5.2. Look it up by name. */
+    /* The ordinal depends on the export set (389 for 2k3, 449 for Vista+),
+     * so try the name first and fall back to the ordinal. */
     FN_StrRStrA StrRStrA = (FN_StrRStrA)GetProcAddress(GetModuleHandleW(L"shell32"), "StrRStrA");
-#else
-    FN_StrRStrA StrRStrA = (FN_StrRStrA)GetProcAddress(GetModuleHandleW(L"shell32"), MAKEINTRESOURCEA(389));
-#endif
+    if (!StrRStrA)
+        StrRStrA = (FN_StrRStrA)GetProcAddress(GetModuleHandleW(L"shell32"), MAKEINTRESOURCEA(389));
 
     if (!StrRStrA)
     {
@@ -52,11 +50,11 @@ static VOID TEST_StrRStrW(VOID)
 {
     PCWSTR psz, pch;
     PWSTR ret;
-#ifdef __REACTOS__
+    /* The ordinal depends on the export set (392 for 2k3, 452 for Vista+),
+     * so try the name first and fall back to the ordinal. */
     FN_StrRStrW StrRStrW = (FN_StrRStrW)GetProcAddress(GetModuleHandleW(L"shell32"), "StrRStrW");
-#else
-    FN_StrRStrW StrRStrW = (FN_StrRStrW)GetProcAddress(GetModuleHandleW(L"shell32"), MAKEINTRESOURCEA(392));
-#endif
+    if (!StrRStrW)
+        StrRStrW = (FN_StrRStrW)GetProcAddress(GetModuleHandleW(L"shell32"), MAKEINTRESOURCEA(392));
 
     if (!StrRStrW)
     {
