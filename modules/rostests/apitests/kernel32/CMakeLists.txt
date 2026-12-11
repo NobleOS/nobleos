@@ -49,6 +49,7 @@ list(APPEND SOURCE
     TerminateProcess.c
     TunnelCache.c
     UEFIFirmware.c
+    Version.c
     WideCharToMultiByte.c
     WriteFile.c
 )
@@ -68,6 +69,14 @@ add_importlibs(kernel32_apitest netapi32 msvcrt kernel32 ntdll)
 add_dependencies(kernel32_apitest FormatMessage)
 add_pch(kernel32_apitest precomp.h "${PCH_SKIP_SOURCE}")
 add_rostests_file(TARGET kernel32_apitest)
+
+# Started by the Version test; it carries a Windows 10 application manifest
+add_executable(version_manifest
+    version_manifest.c
+    version_manifest.rc)
+set_module_type(version_manifest win32cui)
+add_importlibs(version_manifest msvcrt kernel32)
+add_rostests_file(TARGET version_manifest SUBDIR testdata)
 
 list(APPEND MANIFEST_FILES
     classtest.manifest
