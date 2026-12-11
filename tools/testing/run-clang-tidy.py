@@ -65,6 +65,21 @@ def winesync_paths():
     return paths
 
 
+def winesync_excludes(path):
+    """Exclude pathspecs for one WINESYNC.txt entry.
+
+    Entries name a folder or a file, and some file entries omit the
+    extension ("cursoricon" for cursoricon.c) or list two ("scanf.c/h").
+    """
+    pair = re.fullmatch(r"(.+)\.(\w+)/(\w+)", path)
+    if pair:
+        stem = pair.group(1)
+        return [f":(exclude){stem}.{pair.group(2)}", f":(exclude){stem}.{pair.group(3)}"]
+    if "." not in path.rpartition("/")[2]:
+        return [":(exclude)" + path, ":(exclude,glob)" + path + ".*"]
+    return [":(exclude)" + path]
+
+
 def third_party_paths():
     """Return the paths of imported projects in media/doc/3rd Party Files.txt."""
     path = os.path.join(ROOT, "media", "doc", "3rd Party Files.txt")
@@ -82,7 +97,8 @@ def pathspec():
     """The diff pathspec: C and C++ files outside Wine and third-party code."""
     specs = list(PATH_FILTER)
     specs += [f":(exclude){prefix}" for prefix in EXCLUDED_PREFIXES]
-    specs += [":(exclude)" + path for path in winesync_paths()]
+    for path in winesync_paths():
+        specs += winesync_excludes(path)
     specs += [":(exclude,glob)" + path if "*" in path else ":(exclude)" + path
               for path in third_party_paths()]
     specs.append(":(exclude)**/wine/**")
@@ -115,17 +131,38 @@ def filter_database(build_dir, out_dir):
     target = os.path.join(out_dir, "compile_commands.json")
     with open(target, "w", encoding="utf-8") as stream:
         json.dump(filtered, stream)
-    return out_dir
+    return out_dir, filtered
 
 
-def tidy_diff_binary():
-    """Return LLVM's clang-tidy-diff.py if the toolchain ships it."""
-    tidy = shutil.which("clang-tidy")
-    if not tidy:
+PCH_RE = re.compile(r"(?:^|\s)/Fp(\S+)")
+
+
+def checkable_sources(database):
+    """Return the repository-relative sources clang-tidy can compile.
+
+    A file that is not in the database (a header, or a source of a target
+    the configuration does not build) would be parsed with a guessed command
+    and fail with compiler errors that have nothing to do with the change.
+    A source whose target uses a precompiled header the build did not produce
+    fails the same way, so it is skipped too.
+    """
+    sources = set()
+    for entry in database:
+        command = entry.get("command", "")
+        if "/Yu" in command:
+            match = PCH_RE.search(command)
+            if match and not os.path.isfile(match.group(1)):
+                continue
+        path = os.path.normpath(os.path.join(entry.get("directory", ""), entry["file"]))
+        rel = os.path.relpath(path, ROOT)
+        if not rel.startswith(".."):
+            sources.add(rel.replace(os.sep, "/"))
+    return sources
+
+
+def require_clang_tidy():
+    if not shutil.which("clang-tidy"):
         sys.exit("clang-tidy is not in PATH; run inside the toolchain container")
-    candidate = os.path.normpath(os.path.join(
-        os.path.dirname(tidy), "..", "share", "clang", "clang-tidy-diff.py"))
-    return candidate if os.path.isfile(candidate) else None
 
 
 DIFF_FILE_RE = re.compile(r'^\+\+\+ "?b/(.*?)"?(?:\t.*)?$')
@@ -150,24 +187,31 @@ def changed_lines(diff):
     return lines
 
 
-def run_builtin(diff, database_dir, jobs):
-    """Run clang-tidy with -line-filter, like clang-tidy-diff does.
+def run_tidy(diff, database_dir, sources, jobs):
+    """Run clang-tidy with -line-filter on the changed sources.
 
-    The pinned toolchain image prunes share/, so LLVM's clang-tidy-diff.py is
-    not available there; this keeps the same changed-lines behaviour.
+    Changed headers are not parsed on their own: their changed lines are in
+    the line filter, so findings in them are reported when a changed source
+    includes them.
     """
     lines = changed_lines(diff)
-    if not lines:
-        print("No relevant changes found.")
+    tasks = sorted(name for name in lines if name in sources)
+    skipped = sorted(name for name in lines if name not in sources)
+    for name in skipped:
+        print(f"skipped (not a source in the Debug build): {name}")
+    if not tasks:
+        print("No changed sources to check.")
         return 0
-    tasks = []
-    for name, ranges in lines.items():
-        line_filter = json.dumps([{"name": name, "lines": ranges}], separators=(",", ":"))
-        tasks.append(["clang-tidy", "-p", database_dir, "-line-filter=" + line_filter, name])
+    line_filter = json.dumps([{"name": name, "lines": ranges}
+                              for name, ranges in sorted(lines.items())],
+                             separators=(",", ":"))
     failed = False
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
-        futures = {pool.submit(subprocess.run, task, capture_output=True, text=True): task
-                   for task in tasks}
+        futures = [pool.submit(subprocess.run,
+                               ["clang-tidy", "-p", database_dir,
+                                "-line-filter=" + line_filter, name],
+                               cwd=ROOT, capture_output=True, text=True)
+                   for name in tasks]
         for future in concurrent.futures.as_completed(futures):
             result = future.result()
             sys.stdout.write(result.stdout)
@@ -205,7 +249,8 @@ def main():
                         help="parallel clang-tidy instances")
     args = parser.parse_args()
 
-    database_dir = filter_database(os.path.abspath(args.build_dir), DEFAULT_DB_DIR)
+    require_clang_tidy()
+    database_dir, database = filter_database(os.path.abspath(args.build_dir), DEFAULT_DB_DIR)
     diff = git("diff", "--no-color", "--no-ext-diff", "--unified=0", *diff_range(args.base),
                "--", *pathspec())
     if not diff.stdout.strip():
@@ -213,14 +258,7 @@ def main():
         return 0
 
     print("Running clang-tidy on the changed C and C++ lines...")
-    tidy_diff = tidy_diff_binary()
-    if tidy_diff is not None:
-        command = [sys.executable, tidy_diff, "-p1", "-path", database_dir,
-                   "-j", str(args.jobs)]
-        result = subprocess.run(command, cwd=ROOT, input=diff.stdout, text=True)
-        return result.returncode
-    return run_builtin(diff.stdout, database_dir, args.jobs)
-
+    return run_tidy(diff.stdout, database_dir, checkable_sources(database), args.jobs)
 
 if __name__ == "__main__":
     sys.exit(main())
