@@ -23,12 +23,23 @@ CJournaledTestList::CJournaledTestList(CTest* Test)
 
     m_hJournal = INVALID_HANDLE_VALUE;
 
-    /* Build the path to the journal file */
-    if(SHGetFolderPathW(NULL, CSIDL_APPDATA, NULL, SHGFP_TYPE_CURRENT, JournalFile) != S_OK)
-        FATAL("SHGetFolderPathW failed\n");
+    /* Build the path to the journal file.  On the live image the profile
+       folder is read-only and not kept across reboots, so the caller can
+       name a folder on a writable disk instead with /j. */
+    if(!Configuration.GetJournalFolder().empty())
+    {
+        m_JournalFile = Configuration.GetJournalFolder();
+        if(m_JournalFile[m_JournalFile.size() - 1] != L'\\')
+            m_JournalFile += L'\\';
+    }
+    else
+    {
+        if(SHGetFolderPathW(NULL, CSIDL_APPDATA, NULL, SHGFP_TYPE_CURRENT, JournalFile) != S_OK)
+            FATAL("SHGetFolderPathW failed\n");
 
-    m_JournalFile = JournalFile;
-    m_JournalFile += L"\\rosautotest\\";
+        m_JournalFile = JournalFile;
+        m_JournalFile += L"\\rosautotest\\";
+    }
 
     /* Create the directory if necessary */
     if(GetFileAttributesW(m_JournalFile.c_str()) == INVALID_FILE_ATTRIBUTES)

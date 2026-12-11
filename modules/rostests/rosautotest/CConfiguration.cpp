@@ -68,6 +68,16 @@ CConfiguration::ParseParameters(int argc, wchar_t* argv[])
                     m_Comment = UnicodeToAscii(argv[i]);
                     break;
 
+                case 'j':
+                    ++i;
+                    if (i >= argc)
+                    {
+                        throw CInvalidParameterException();
+                    }
+
+                    m_JournalFolder = argv[i];
+                    break;
+
                 case 'n':
                     m_PrintToConsole = false;
                     break;
