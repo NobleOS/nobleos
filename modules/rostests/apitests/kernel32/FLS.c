@@ -136,7 +136,9 @@ static VOID init_funcs(void)
 
 START_TEST(FLS)
 {
+#ifndef __REACTOS__
     RTL_OSVERSIONINFOW rtlinfo = { sizeof(rtlinfo) };
+#endif
     DWORD dwIndex1, dwIndex2, dwIndex3, dwErr;
     BOOL bRet;
 
@@ -152,8 +154,15 @@ START_TEST(FLS)
         return;
     }
 
+#ifdef __REACTOS__
+    /* The internal PEB layout follows the export set the DLL is built for.
+     * RtlGetVersion still reports NT 5.2, which does not match the layout
+     * selected by DLL_EXPORT_VERSION. */
+    g_WinVersion = DLL_EXPORT_VERSION;
+#else
     RtlGetVersion(&rtlinfo);
     g_WinVersion = (rtlinfo.dwMajorVersion << 8) | rtlinfo.dwMinorVersion;
+#endif
 
     dwIndex1 = pFlsAlloc(FlsCallback1);
     ok(dwIndex1 != FLS_OUT_OF_INDEXES, "Unable to allocate FLS index\n");
