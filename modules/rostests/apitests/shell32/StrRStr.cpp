@@ -15,7 +15,13 @@ static VOID TEST_StrRStrA(VOID)
 {
     PCSTR psz, pch;
     PSTR ret;
+#ifdef __REACTOS__
+    /* The ordinal follows the export set (389 for 2k3, 449 for Vista+),
+     * while the reported version stays NT 5.2. Look it up by name. */
+    FN_StrRStrA StrRStrA = (FN_StrRStrA)GetProcAddress(GetModuleHandleW(L"shell32"), "StrRStrA");
+#else
     FN_StrRStrA StrRStrA = (FN_StrRStrA)GetProcAddress(GetModuleHandleW(L"shell32"), MAKEINTRESOURCEA(389));
+#endif
 
     if (!StrRStrA)
     {
@@ -46,7 +52,11 @@ static VOID TEST_StrRStrW(VOID)
 {
     PCWSTR psz, pch;
     PWSTR ret;
+#ifdef __REACTOS__
+    FN_StrRStrW StrRStrW = (FN_StrRStrW)GetProcAddress(GetModuleHandleW(L"shell32"), "StrRStrW");
+#else
     FN_StrRStrW StrRStrW = (FN_StrRStrW)GetProcAddress(GetModuleHandleW(L"shell32"), MAKEINTRESOURCEA(392));
+#endif
 
     if (!StrRStrW)
     {
