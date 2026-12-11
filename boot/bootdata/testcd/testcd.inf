@@ -1,0 +1,9 @@
+[Version]
+Signature = "$Windows NT$"
+
+[AddReg]
+; Start the regression-test launcher from the writable test disk, if one is
+; attached to the live system.  The launcher looks for
+; \nobleos-shard\shard.cmd, so this does nothing without a test disk.
+; X: is the live CD in MiniNT mode; cmd.exe scans the other drive letters.
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","nobleos-shard",0x00000000,"X:\reactos\system32\cmd.exe /c for %d in (C D E F G H I J K L M N O P Q R S T U V W X Y Z) do @if exist %d:\nobleos-shard\shard.cmd call %d:\nobleos-shard\shard.cmd"

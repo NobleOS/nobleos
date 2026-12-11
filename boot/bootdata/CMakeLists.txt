@@ -23,6 +23,10 @@ add_registry_inf(
 # Profile-specific shell and core shell startup hook
 nobleos_add_profile_registry_inf()
 
+# TestCD-only live hive data: the Run value that starts the shard launcher
+# from the test disk.  It must not appear on the boot CD's live image.
+add_testcd_registry_inf(testcd/testcd.inf)
+
 if(NOBLEOS_PROFILE STREQUAL "core")
     add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/nobleos-core-startup.cmd
                 DESTINATION reactos/system32 FOR all)

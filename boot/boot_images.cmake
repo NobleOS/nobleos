@@ -173,7 +173,7 @@ add_custom_target(testcd
         ${ISO_COMMON_OPTIONS} ${ISO_BOOT_OPTIONS_TESTCD} ${ISO_BOOT_FILES_OPTIONS} ${ISO_LAYOUT_OPTIONS}
         -path-list ${CMAKE_CURRENT_BINARY_DIR}/testcd.$<CONFIG>.lst
     ${ISO_HYBRID_TESTCD}
-    DEPENDS ${ISO_HYBRID_DEPENDS} native-mkisofs
+    DEPENDS ${ISO_HYBRID_DEPENDS} native-mkisofs livecd testcd_hives
     VERBATIM)
 
 ## LiveImage -- Constitutes a small RAMDISK ISO, and is also merged with the BootCD

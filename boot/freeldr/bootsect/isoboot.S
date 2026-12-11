@@ -114,6 +114,13 @@ relocated:
     // Make sure the keyboard buffer is empty
     call pollchar_and_empty
 
+#ifdef ROS_REGTEST
+    // The regression-test CD is a live image.  A disk with a valid MBR is the
+    // writable test disk, not an installed system, so always continue with
+    // FreeLoader from the CD instead of chainloading the disk.
+    jmp .boot_freeldr
+#endif
+
     // If we're booting in hybrid mode and our boot drive is the first HDD (drive 80h),
     // we have no other option than booting into FREELDR.
     cmp word ptr ds:[GetlinsecPtr], offset getlinsec_ebios
