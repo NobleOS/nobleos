@@ -278,6 +278,36 @@ class WatchRunTest(unittest.TestCase):
             [(r.key, r.status) for r in results],
             [(("urlmon", "protocol"), regtest.junit.ERROR)])
 
+    def test_start_marker_lifts_the_boot_deadline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            serial = os.path.join(tmp, "serial.log")
+            open(serial, "w").close()
+
+            def writer():
+                time.sleep(0.2)
+                self._write(serial, regtest.ROSAUTOTEST_STARTED + "1\n")
+                for _ in range(10):
+                    time.sleep(0.1)
+                    self._write(serial, "still testing\n")
+                self._write(serial, regtest.CHECKPOINT + "\n")
+
+            thread = threading.Thread(target=writer)
+            thread.start()
+            try:
+                now = time.monotonic()
+                run = self._watch(
+                    serial, deadline=now + 0.6,
+                    markers=(regtest.CHECKPOINT, regtest.ROSAUTOTEST_STARTED),
+                    checkpoint=regtest.CHECKPOINT,
+                    started_marker=regtest.ROSAUTOTEST_STARTED,
+                    started_deadline=now + 5.0, started_hang_timeout=60.0)
+            finally:
+                thread.join()
+
+        # The boot deadline (0.6 s) passed while the tests ran; the run must
+        # continue to the checkpoint under the overall deadline.
+        self.assertEqual(run["reason"], "checkpoint")
+
     def test_no_timeout_when_the_test_changes_in_time(self):
         with tempfile.TemporaryDirectory() as tmp:
             serial = os.path.join(tmp, "serial.log")
