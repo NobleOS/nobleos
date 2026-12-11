@@ -32,8 +32,6 @@ class QemuBootClassifierTest(unittest.TestCase):
     def test_pass_on_desktop_marker(self):
         log = "\n".join([
             "(ntoskrnl/kd64/kdinit.c:95) ReactOS 0.4.17-amd64-dev",
-            "userinit: LiveCD locale page ready",
-            "userinit: LiveCD start page ready",
             f"explorer.cpp:241: {qemu_boot.DEFAULT_DESKTOP_MARKER}",
         ]) + "\n"
         passed, reason = qemu_boot.classify_log(log)
@@ -136,53 +134,39 @@ class SilentFallbackTrackerTest(unittest.TestCase):
         spec.loader.exec_module(mod)
         cls.qb = mod
 
-    def test_empty_serial_waits_initial_delay_then_repeats(self):
-        tracker = self.qb.SilentFallbackTracker(
-            initial_delay=20.0, idle_delay=4.0, key_interval=5.0, probe_interval=2.0
+    def _tracker(self):
+        return self.qb.SilentFallbackTracker(
+            initial_delay=20.0, idle_delay=4.0, probe_interval=2.0
         )
+
+    def test_empty_serial_waits_initial_delay_then_probes(self):
+        tracker = self._tracker()
         tracker.note_serial("", 10.0)
         self.assertFalse(tracker.due_probe(19.5))
-        self.assertFalse(tracker.due_keystroke(19.5))
 
         tracker.note_serial("", 20.0)
         self.assertTrue(tracker.due_probe(20.0))
-        self.assertTrue(tracker.due_keystroke(20.0))
 
-        tracker.record_keystroke(20.0)
+        tracker.record_probe(20.0)
         self.assertFalse(tracker.due_probe(21.5))
         self.assertTrue(tracker.due_probe(22.0))
-        self.assertFalse(tracker.due_keystroke(24.9))
-        self.assertTrue(tracker.due_keystroke(25.0))
 
-    def test_non_dbg_serial_fires_once_wizard_idles(self):
-        tracker = self.qb.SilentFallbackTracker(
-            initial_delay=20.0, idle_delay=4.0, key_interval=5.0, probe_interval=2.0
-        )
+    def test_probe_backs_off_while_serial_output_continues(self):
+        tracker = self._tracker()
         tracker.note_serial("err:(comctl32) line1\n", 18.0)
-        self.assertFalse(tracker.due_keystroke(21.5))
-        self.assertTrue(tracker.due_keystroke(22.0))
+        self.assertFalse(tracker.due_probe(21.5))
+        self.assertTrue(tracker.due_probe(22.0))
 
-        tracker.record_keystroke(22.0)
-        # Even if late err: output prints on serial, probe and second key still fire on schedule.
+        tracker.record_probe(22.0)
         tracker.note_serial("err:(comctl32) line1\nerr:(explorer) line2\n", 23.0)
-        self.assertTrue(tracker.due_probe(24.0))
-        self.assertTrue(tracker.due_keystroke(27.0))
+        self.assertFalse(tracker.due_probe(26.5))
+        self.assertTrue(tracker.due_probe(27.0))
 
-    def test_streaming_or_serial_markers_disable_fallback(self):
-        tracker = self.qb.SilentFallbackTracker(
-            initial_delay=20.0, idle_delay=4.0, key_interval=5.0, probe_interval=2.0
-        )
-        tracker.note_serial("line1\n", 19.0)
-        tracker.note_serial("line1\nline2\n", 21.0)
-        self.assertFalse(tracker.due_keystroke(22.0))
-
-        tracker.note_serial(
-            "line1\nline2\nuserinit: LiveCD locale page ready\n",
-            22.0,
-            has_serial_markers=True,
-        )
-        self.assertFalse(tracker.due_probe(30.0))
-        self.assertFalse(tracker.due_keystroke(30.0))
+    def test_continuous_serial_output_never_probes(self):
+        tracker = self._tracker()
+        for second in range(19, 42, 2):
+            tracker.note_serial("line\n" * second, second)
+            self.assertFalse(tracker.due_probe(second + 1.0))
 
 
 class DesktopScreenshotDetectionTest(unittest.TestCase):

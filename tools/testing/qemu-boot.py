@@ -56,7 +56,6 @@ def _warn_no_pillow():
 
 DEFAULT_TIMEOUT = 600
 SCREENSHOT_INTERVAL = 30.0
-WIZARD_KEY_DELAY = 1.5
 POST_DESKTOP_DELAY = 2.0
 DEFAULT_DESKTOP_MARKER = "Explorer desktop ready"
 CORE_SHELL_MARKER = "NobleOS_core_shell_ready"
@@ -85,17 +84,11 @@ DEFAULT_DESKTOP_REFERENCE = os.path.join(
 )
 DESKTOP_REF_MATCH_THRESHOLD = 0.95
 DESKTOP_PIXEL_TOLERANCE = 16
-# Temporary Phase 1 fallback for non-DBG builds (silent wizard/desktop serial);
+# Temporary Phase 1 fallback for non-DBG builds (silent desktop serial);
 # Phase 2 replaces this with an in-OS startup test printing to serial.
-SILENT_WIZARD_INITIAL_DELAY = 20.0
-SILENT_WIZARD_IDLE_DELAY = 4.0
-SILENT_WIZARD_KEY_INTERVAL = 5.0
-SILENT_WIZARD_PROBE_INTERVAL = 2.0
-
-WIZARD_PROMPT_KEYS = (
-    ("userinit: LiveCD locale page ready", "sendkey ret"),
-    ("userinit: LiveCD start page ready", "sendkey ret"),
-)
+SILENT_PROBE_INITIAL_DELAY = 20.0
+SILENT_PROBE_IDLE_DELAY = 4.0
+SILENT_PROBE_INTERVAL = 2.0
 
 FAILURE_MARKERS = (
     ("*** Fatal System Error", "fatal_system_error"),
@@ -308,9 +301,6 @@ def run_core_live_boot_test(args):
     monitor = QemuMonitor(monitor_path)
     monitor.connect(timeout=10.0)
     start_time = time.monotonic()
-    tracker = SilentFallbackTracker(initial_delay=args.silent_delay)
-    prompt_seen_at = {}
-    prompt_sent = set()
     passed = False
     reason = "timeout"
     last_text = ""
@@ -335,21 +325,6 @@ def run_core_live_boot_test(args):
                 passed = True
                 reason = "core_shell_reached"
                 break
-
-            for prompt_marker, monitor_cmd in WIZARD_PROMPT_KEYS:
-                if prompt_marker not in prompt_sent and prompt_marker in complete_text:
-                    if prompt_marker not in prompt_seen_at:
-                        prompt_seen_at[prompt_marker] = elapsed
-                    if elapsed - prompt_seen_at[prompt_marker] >= WIZARD_KEY_DELAY:
-                        if monitor.command(monitor_cmd):
-                            prompt_sent.add(prompt_marker)
-
-            tracker.note_serial(
-                complete_text, elapsed,
-                has_serial_markers=bool(prompt_seen_at))
-            if not prompt_seen_at and tracker.due_keystroke(elapsed):
-                if monitor.command("sendkey ret"):
-                    tracker.record_keystroke(elapsed)
 
             exit_code = proc.poll()
             if exit_code is not None:
@@ -435,29 +410,27 @@ def is_desktop_screenshot(
 
 
 class SilentFallbackTracker:
-    """Schedule timer-driven wizard Enter keystrokes and desktop probes when
-    DBG serial markers are absent (Phase 1 non-DBG workaround)."""
+    """Schedule desktop screenshot probes when DBG serial markers are absent.
+
+    Non-DBG builds compile out the desktop serial marker, so the only sign
+    that Explorer has started is the screen itself. Once the boot has stopped
+    writing to serial for long enough, probe the screen at a fixed interval.
+    """
 
     def __init__(
         self,
-        initial_delay=SILENT_WIZARD_INITIAL_DELAY,
-        idle_delay=SILENT_WIZARD_IDLE_DELAY,
-        key_interval=SILENT_WIZARD_KEY_INTERVAL,
-        probe_interval=SILENT_WIZARD_PROBE_INTERVAL,
+        initial_delay=SILENT_PROBE_INITIAL_DELAY,
+        idle_delay=SILENT_PROBE_IDLE_DELAY,
+        probe_interval=SILENT_PROBE_INTERVAL,
     ):
         self.initial_delay = initial_delay
         self.idle_delay = idle_delay
-        self.key_interval = key_interval
         self.probe_interval = probe_interval
         self._last_serial_len = 0
         self._last_serial_change_at = 0.0
-        self._last_key_at = None
         self._next_probe_at = None
-        self._serial_markers_seen = False
 
-    def note_serial(self, complete_text, elapsed, has_serial_markers=False):
-        if has_serial_markers:
-            self._serial_markers_seen = True
+    def note_serial(self, complete_text, elapsed):
         cur_len = len(complete_text)
         if cur_len != self._last_serial_len:
             self._last_serial_len = cur_len
@@ -465,28 +438,14 @@ class SilentFallbackTracker:
 
     def is_silent(self, elapsed):
         return (
-            not self._serial_markers_seen
-            and elapsed >= self.initial_delay
+            elapsed >= self.initial_delay
             and (elapsed - self._last_serial_change_at) >= self.idle_delay
         )
 
     def due_probe(self, elapsed):
-        if self._serial_markers_seen:
-            return False
-        if self._last_key_at is None and not self.is_silent(elapsed):
+        if not self.is_silent(elapsed):
             return False
         return self._next_probe_at is None or elapsed >= self._next_probe_at
-
-    def due_keystroke(self, elapsed):
-        if self._serial_markers_seen:
-            return False
-        if self._last_key_at is None:
-            return self.is_silent(elapsed)
-        return (elapsed - self._last_key_at) >= self.key_interval
-
-    def record_keystroke(self, elapsed):
-        self._last_key_at = elapsed
-        self._next_probe_at = elapsed + self.probe_interval
 
     def record_probe(self, elapsed):
         self._next_probe_at = elapsed + self.probe_interval
@@ -575,8 +534,6 @@ def run_boot_test(args):
     shot_index = 0
     passed = False
     reason = "timeout"
-    prompt_seen_at = {}
-    prompt_sent = set()
     desktop_seen_at = None
     desktop_reason = "desktop_reached"
     silent_tracker = SilentFallbackTracker(initial_delay=args.silent_delay)
@@ -611,21 +568,9 @@ def run_boot_test(args):
                     monitor.screendump(os.path.join(out_dir, "screenshot_final.ppm"))
                     break
 
-            for prompt_marker, monitor_cmd in WIZARD_PROMPT_KEYS:
-                if prompt_marker not in prompt_sent and prompt_marker in complete_text:
-                    if prompt_marker not in prompt_seen_at:
-                        prompt_seen_at[prompt_marker] = elapsed
-                    if elapsed - prompt_seen_at[prompt_marker] >= WIZARD_KEY_DELAY:
-                        if monitor.command(monitor_cmd):
-                            prompt_sent.add(prompt_marker)
-
-            silent_tracker.note_serial(
-                complete_text,
-                elapsed,
-                has_serial_markers=bool(prompt_seen_at or status is not None),
-            )
-            if desktop_seen_at is None and status is None and not prompt_seen_at:
-                if silent_tracker.due_probe(elapsed) or silent_tracker.due_keystroke(elapsed):
+            silent_tracker.note_serial(complete_text, elapsed)
+            if desktop_seen_at is None and status is None:
+                if silent_tracker.due_probe(elapsed):
                     probe_shot_path = monitor.screendump(
                         os.path.join(out_dir, "screenshot_probe.ppm")
                     )
@@ -636,9 +581,6 @@ def run_boot_test(args):
                         desktop_reason = "desktop_reached_screenshot"
                     else:
                         silent_tracker.record_probe(elapsed)
-                        if silent_tracker.due_keystroke(elapsed):
-                            if monitor.command("sendkey ret"):
-                                silent_tracker.record_keystroke(elapsed)
 
             if elapsed >= next_shot_at and proc.poll() is None:
                 shot_index += 1
@@ -935,9 +877,9 @@ def parse_args(argv=None):
         "--profile",
         choices=("core", "desktop"),
         default="desktop",
-        help="Build profile of the ISO: core installs to a disk and waits for "
-             "the core shell marker; desktop keeps the Explorer detection "
-             "(default: desktop)",
+        help="Build profile of the ISO: core waits for the core shell marker "
+             "(installs on BIOS, boots the live image on UEFI); desktop keeps "
+             "the Explorer detection (default: desktop)",
     )
     parser.add_argument("iso", help="Path to the ISO image (e.g. bootcd.iso)")
     parser.add_argument(
@@ -998,8 +940,8 @@ def parse_args(argv=None):
     parser.add_argument(
         "--silent-delay",
         type=float,
-        default=SILENT_WIZARD_INITIAL_DELAY,
-        help=f"Delay in seconds before timer-driven wizard keystrokes when serial markers are absent (default: {SILENT_WIZARD_INITIAL_DELAY})",
+        default=SILENT_PROBE_INITIAL_DELAY,
+        help=f"Delay in seconds before screenshot probes when serial markers are absent (default: {SILENT_PROBE_INITIAL_DELAY})",
     )
     return parser.parse_args(argv)
 
