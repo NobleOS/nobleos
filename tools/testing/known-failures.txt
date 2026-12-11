@@ -551,3 +551,14 @@ comdlg32:fontdlg
 winmm:capture
 # reason (core): win32k bug that shows only without a taskbar: minimizing a top-level window takes the unfinished "Min off screen" path (ntuser/winpos.c)
 user32:CloseWindow
+# reason: run for the first time with the Windows 10 export set; the newer API is missing or incomplete
+gdi32:driver
+msvcrt:crtdata
+ncrypt:ncrypt
+ntdll:NtGetCurrentProcessorNumberEx
+ntdll:RtlGetProductInfo
+ntdll:RtlRetrieveNtUserPfn
+ntdll:thread
+ntdll:wow64
+shell32:SHCreateDataObject
+shell32:shellpath
