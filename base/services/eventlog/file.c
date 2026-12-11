@@ -13,6 +13,7 @@
 #include "eventlog.h"
 #include <ndk/iofuncs.h>
 #include <ndk/kefuncs.h>
+#include <pseh/pseh2.h>
 
 #define NDEBUG
 #include <debug.h>
@@ -467,11 +468,13 @@ NTSTATUS
 LogfClearFile(PLOGFILE LogFile,
               PUNICODE_STRING BackupFileName)
 {
-    NTSTATUS Status;
+    NTSTATUS Status = STATUS_SUCCESS;
 
     /* Lock the log file exclusive */
     RtlAcquireResourceExclusive(&LogFile->Lock, TRUE);
 
+    _SEH2_TRY
+    {
     if (BackupFileName->Length > 0)
     {
         /* Write a backup file */
@@ -490,8 +493,15 @@ LogfClearFile(PLOGFILE LogFile,
     }
 
 Quit:
-    /* Unlock the log file */
-    RtlReleaseResource(&LogFile->Lock);
+    ;
+    }
+    _SEH2_FINALLY
+    {
+        /* Always drop the lock, even when an exception leaves the call */
+        RtlReleaseResource(&LogFile->Lock);
+    }
+    _SEH2_END;
+
     return Status;
 }
 
@@ -499,16 +509,21 @@ NTSTATUS
 LogfBackupFile(PLOGFILE LogFile,
                PUNICODE_STRING BackupFileName)
 {
-    NTSTATUS Status;
+    NTSTATUS Status = STATUS_SUCCESS;
     LOGFILE BackupLogFile;
     OBJECT_ATTRIBUTES ObjectAttributes;
     IO_STATUS_BLOCK IoStatusBlock;
 
     DPRINT("LogfBackupFile(%p, %wZ)\n", LogFile, BackupFileName);
 
+    /* NtCreateFile only sets the handle on success */
+    BackupLogFile.FileHandle = NULL;
+
     /* Lock the log file shared */
     RtlAcquireResourceShared(&LogFile->Lock, TRUE);
 
+    _SEH2_TRY
+    {
     InitializeObjectAttributes(&ObjectAttributes,
                                BackupFileName,
                                OBJ_CASE_INSENSITIVE,
@@ -539,9 +554,13 @@ Quit:
     /* Close the backup file */
     if (BackupLogFile.FileHandle != NULL)
         NtClose(BackupLogFile.FileHandle);
-
-    /* Unlock the log file */
-    RtlReleaseResource(&LogFile->Lock);
+    }
+    _SEH2_FINALLY
+    {
+        /* Always drop the lock, even when an exception leaves the call */
+        RtlReleaseResource(&LogFile->Lock);
+    }
+    _SEH2_END;
 
     return Status;
 }
@@ -727,7 +746,7 @@ LogfReadEvents(PLOGFILE LogFile,
                PULONG   BytesNeeded,
                BOOLEAN  Ansi)
 {
-    NTSTATUS Status;
+    NTSTATUS Status = STATUS_SUCCESS;
     ULONG RecNum;
     SIZE_T ReadLength, NeededSize;
     ULONG BufferUsage;
@@ -758,6 +777,8 @@ LogfReadEvents(PLOGFILE LogFile,
     /* Lock the log file shared */
     RtlAcquireResourceShared(&LogFile->Lock, TRUE);
 
+    _SEH2_TRY
+    {
     /*
      * In sequential read mode, a record number of ELF_INVALID_RECORD_NUMBER
      * means that no read has been done on this handle yet and we need to
@@ -851,15 +872,19 @@ LogfReadEvents(PLOGFILE LogFile,
     Status = STATUS_SUCCESS;
 
 Quit:
-    /* Unlock the log file */
-    RtlReleaseResource(&LogFile->Lock);
-
     /*
      * STATUS_BUFFER_TOO_SMALL is how a caller asks for the size of the
      * record that did not fit; it is not a failure of the read itself.
      */
     if (!NT_SUCCESS(Status) && (Status != STATUS_BUFFER_TOO_SMALL))
         DPRINT1("LogfReadEvents failed (Status 0x%08lx)\n", Status);
+    }
+    _SEH2_FINALLY
+    {
+        /* Always drop the lock, even when an exception leaves the call */
+        RtlReleaseResource(&LogFile->Lock);
+    }
+    _SEH2_END;
 
     return Status;
 }
@@ -869,7 +894,7 @@ LogfWriteRecord(PLOGFILE LogFile,
                 PEVENTLOGRECORD Record,
                 SIZE_T BufSize)
 {
-    NTSTATUS Status;
+    NTSTATUS Status = STATUS_SUCCESS;
     LARGE_INTEGER SystemTime;
 
     // ASSERT(sizeof(*Record) == sizeof(RecBuf));
@@ -880,6 +905,8 @@ LogfWriteRecord(PLOGFILE LogFile,
     /* Lock the log file exclusive */
     RtlAcquireResourceExclusive(&LogFile->Lock, TRUE);
 
+    _SEH2_TRY
+    {
     /*
      * Retrieve the record written time now, that will also be compared
      * with the existing events timestamps in case the log is wrapping.
@@ -894,9 +921,13 @@ LogfWriteRecord(PLOGFILE LogFile,
         // TODO!
         DPRINT1("Log file `%S' is full!\n", LogFile->LogName);
     }
-
-    /* Unlock the log file */
-    RtlReleaseResource(&LogFile->Lock);
+    }
+    _SEH2_FINALLY
+    {
+        /* Always drop the lock, even when an exception leaves the call */
+        RtlReleaseResource(&LogFile->Lock);
+    }
+    _SEH2_END;
 
     return Status;
 }
