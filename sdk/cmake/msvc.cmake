@@ -81,6 +81,16 @@ endif()
 
 add_compile_options(/FS)
 
+# memcpy must behave like memmove: code relies on RtlCopyMemory with
+# overlapping buffers, as on Windows. The intrinsics header maps memcpy to
+# memmove, but Clang's builtin memcpy would bypass that and expand
+# constant-size copies inline as forward copies. Without the builtin, the
+# header's memmove is used where the call is inlined, and the CRT memcpy,
+# which handles overlap, everywhere else.
+if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:/clang:-fno-builtin-memcpy>)
+endif()
+
 # For Ninja builds with MSVC, serialize link operations to avoid PDB contention
 if(CMAKE_GENERATOR STREQUAL "Ninja" AND CMAKE_C_COMPILER_ID STREQUAL "MSVC")
     set_property(GLOBAL APPEND PROPERTY JOB_POOLS link_pool=1)
