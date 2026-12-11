@@ -419,13 +419,18 @@ def _terminal_reason(found, checkpoint):
 
 def watch_run(cmd, out_dir, run_index, serial_path, deadline,
               hang_timeout=None, test_timeout=None, markers=(),
-              monitor_path=None, checkpoint=CHECKPOINT):
+              monitor_path=None, checkpoint=CHECKPOINT, started_marker=None,
+              started_deadline=None, started_hang_timeout=None):
     """Run QEMU until a terminal condition and return what happened.
 
     `test_timeout` bounds how long the current rosautotest test may run,
     counted from its "Running Wine Test" line; a test that keeps printing is
     cut off with reason "test_timeout" instead of running to the overall
     deadline.  Zero or None disables the limit.
+
+    When `started_marker` appears in the serial output, the run switches to
+    `started_deadline` and `started_hang_timeout`: the boot that starts the
+    tests is bounded by the boot timeout only until the tests begin.
     """
     stderr_path = os.path.join(out_dir, "qemu-%02d.stderr.log" % run_index)
     if monitor_path is None:
@@ -454,6 +459,12 @@ def watch_run(cmd, out_dir, run_index, serial_path, deadline,
                 for marker in markers:
                     if found[marker] is None and marker in chunk:
                         found[marker] = now
+
+            if (started_marker is not None and started_deadline is not None
+                    and found.get(started_marker) is not None):
+                deadline = started_deadline
+                hang_timeout = started_hang_timeout
+                started_deadline = None
 
             reason = _terminal_reason(found, checkpoint)
             if reason is not None:
@@ -778,6 +789,9 @@ def run_regtest(args):
             markers=(checkpoint, ROSAUTOTEST_FAILURE, ROSAUTOTEST_STARTED)
             + CRASH_MARKERS,
             monitor_path=monitor_path, checkpoint=checkpoint,
+            started_marker=None if in_tests else ROSAUTOTEST_STARTED,
+            started_deadline=None if in_tests else overall_deadline,
+            started_hang_timeout=None if in_tests else args.hang_timeout,
         )
 
         started_marker = run["found"].get(ROSAUTOTEST_STARTED)
