@@ -1188,7 +1188,7 @@ LoadAndBootWindows(
     ULONG FileNameLength;
     BOOLEAN Success;
     USHORT OperatingSystemVersion;
-    PLOADER_PARAMETER_BLOCK LoaderBlock;
+    PLOADER_PARAMETER_BLOCK LoaderBlock = NULL;
     CHAR BootPath[MAX_PATH];
     CHAR FilePath[MAX_PATH];
     CHAR BootOptions[MAX_OPTIONS_LENGTH+1];
@@ -1337,6 +1337,8 @@ LoadAndBootWindows(
 
     /* Allocate and minimally-initialize the Loader Parameter Block */
     AllocateAndInitLPB(OperatingSystemVersion, &LoaderBlock);
+    if (LoaderBlock == NULL)
+        return ENOMEM;
 
     /* Load the system hive */
     UiUpdateProgressBar(15, "Loading system hive...");
