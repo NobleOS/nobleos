@@ -140,7 +140,7 @@ KiDispatchExceptionToUser(
         UserStack->MachineFrame.Rsp = Context->Rsp;
         UserStack->MachineFrame.SegSs = Context->SegSs;
     }
-    __except((LocalExceptRecord = *GetExceptionInformation()->ExceptionRecord),
+    __except((LocalExceptRecord = *(GetExceptionInformation())->ExceptionRecord),
                  EXCEPTION_EXECUTE_HANDLER)
     {
         // FIXME: handle stack overflow

@@ -640,7 +640,7 @@ NtUserGetMouseMovePointsEx(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(GetExceptionCode());
-        return (DWORD-1);
+        return (DWORD)-1;
     }
     
 

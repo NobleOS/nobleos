@@ -2628,7 +2628,7 @@ ProbeAndCaptureLargeString(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail */
-        return GetExceptionCode(;)
+        return GetExceptionCode();
     }
     
 
@@ -2651,7 +2651,7 @@ ProbeAndCaptureLargeString(
         {
             /* Cleanup and fail */
             ExFreePoolWithTag(pvBuffer, TAG_STRING);
-            return GetExceptionCode(;)
+            return GetExceptionCode();
         }
         
     }
