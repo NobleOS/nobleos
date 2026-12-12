@@ -598,3 +598,5 @@ qmgr:job
 ntdll:NtQueryVolumeInformationFile
 setupapi:query
 shlwapi:PathFindOnPath
+# reason: the test process crashes in oleacc_winetest.exe after a child summary (also on the installed system); recorded as a 1-check pass before partial results became errors
+oleacc:main
