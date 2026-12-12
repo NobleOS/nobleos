@@ -97,6 +97,27 @@ SamIConnect(IN PSAMPR_SERVER_NAME ServerName,
 }
 
 
+static
+BOOLEAN
+SampIsSamInstalled(VOID)
+{
+    HANDLE KeyHandle;
+    NTSTATUS Status;
+
+    /* The account domain is created together with the rest of the SAM */
+    Status = SampRegOpenKey(NULL,
+                            L"\\Registry\\Machine\\SAM\\SAM\\Domains\\Account",
+                            KEY_READ,
+                            &KeyHandle);
+    if (!NT_SUCCESS(Status))
+        return FALSE;
+
+    SampRegCloseKey(&KeyHandle);
+
+    return TRUE;
+}
+
+
 NTSTATUS
 NTAPI
 SamIInitialize(VOID)
@@ -113,7 +134,12 @@ SamIInitialize(VOID)
     if (!NT_SUCCESS(Status))
         return Status;
 
-    if (SampIsSetupRunning())
+    /*
+     * Create the SAM database when it is missing, whether or not setup
+     * is running.  On a live image the hives are volatile, so this runs
+     * on every boot; on a persistent hive it runs once.
+     */
+    if (!SampIsSamInstalled())
     {
         Status = SampInitializeRegistry();
         if (!NT_SUCCESS(Status))
