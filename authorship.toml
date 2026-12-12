@@ -25,8 +25,6 @@ excluded = [
     "base/applications/regedit/regproc.c",
     "base/ctf/msctf/**",
     "base/services/rpcss/**",
-    "base/setup/reactos/treelist.c",
-    "base/setup/reactos/treelist.h",
     "base/system/expand/**",
     "base/system/msiexec/**",
     "dll/3rdparty/libjpeg/**",
