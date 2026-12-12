@@ -83,7 +83,10 @@ FindAcpiBios(VOID)
     UINTN i;
     RSDP_DESCRIPTOR* rsdp = NULL;
     EFI_GUID acpi2_guid = EFI_ACPI_20_TABLE_GUID;
+    EFI_GUID acpi1_guid = ACPI_10_TABLE_GUID;
 
+    /* Prefer the ACPI 2.0+ configuration table; older firmware only
+     * publishes the ACPI 1.0 table. */
     for (i = 0; i < GlobalSystemTable->NumberOfTableEntries; i++)
     {
         if (!memcmp(&GlobalSystemTable->ConfigurationTable[i].VendorGuid,
@@ -91,6 +94,19 @@ FindAcpiBios(VOID)
         {
             rsdp = (RSDP_DESCRIPTOR*)GlobalSystemTable->ConfigurationTable[i].VendorTable;
             break;
+        }
+    }
+
+    if (rsdp == NULL)
+    {
+        for (i = 0; i < GlobalSystemTable->NumberOfTableEntries; i++)
+        {
+            if (!memcmp(&GlobalSystemTable->ConfigurationTable[i].VendorGuid,
+                        &acpi1_guid, sizeof(acpi1_guid)))
+            {
+                rsdp = (RSDP_DESCRIPTOR*)GlobalSystemTable->ConfigurationTable[i].VendorTable;
+                break;
+            }
         }
     }
 
