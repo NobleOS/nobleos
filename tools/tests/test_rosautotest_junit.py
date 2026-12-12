@@ -194,6 +194,143 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(results[0].message, "no completion line (crashed or hung)")
         self.assertEqual(results[0].failures, 2)
 
+    def test_child_summaries_without_completion(self):
+        # The user32:dde shape: a child prints summaries, the parent crashes
+        # and the guest reboots, so only the child summaries remain.
+        log = "\n".join([
+            running("user32", "dde"),
+            "dde.c:1789: Test failed: Expected DMLERR_INVALIDPARAMETER, got 0",
+            summary("dde", 22, 0, 0, 0),
+            "dde.c:2547: Test failed: Wrong size 4 expected 10",
+            summary("dde", 22, 0, 0, 0),
+            "[ROSAUTOTEST] System uptime 95.00 seconds",
+            "Loading journal file...",
+            running("user32", "dialog"),
+            summary("dialog", 7, 0, 0, 0),
+            completed("dialog", 0.10),
+        ]) + "\n"
+        results = junit.parse_serial_log(log)
+        self.assertEqual([r.status for r in results], [junit.ERROR, junit.PASSED])
+        crashed = results[0]
+        self.assertEqual(crashed.message, "no completion line (crashed or hung)")
+        self.assertEqual(crashed.executed, 22)
+        self.assertEqual(crashed.failures, 0)
+        self.assertIn("dde.c:2547", crashed.detail)
+
+    def test_complete_run_with_child_summaries(self):
+        # A complete parent summary is the last one before the completion
+        # line; the child summaries must not replace it.
+        log = "\n".join([
+            running("user32", "dde"),
+            summary("dde", 82, 0, 1, 0),
+            "dde.c:284: Test failed: client failed with 1 error(s)",
+            summary("dde", 101, 0, 4, 0),
+            summary("dde", 22, 0, 0, 0),
+            summary("dde", 981, 0, 16, 0),
+            completed("dde", 0.64),
+        ]) + "\n"
+        results = junit.parse_serial_log(log)
+        self.assertEqual(len(results), 1)
+        result = results[0]
+        self.assertEqual(result.status, junit.FAILED)
+        self.assertEqual(result.message, "16 failures")
+        self.assertEqual(result.executed, 981)
+        self.assertEqual(result.failures, 16)
+        self.assertAlmostEqual(result.seconds, 0.64)
+
+    def test_child_summary_then_crash_with_completion(self):
+        # The real user32:dde crash: the parent process dies, rosautotest
+        # still prints its completion line because the test process exited,
+        # and the last summary is a child's.
+        log = "\n".join([
+            running("user32", "dde"),
+            summary("dde", 82, 0, 1, 0),
+            summary("dde", 101, 0, 4, 0),
+            summary("dde", 22, 0, 0, 0),
+            summary("dde", 22, 0, 0, 0),
+            "dde.c:1740: Test failed: wrong dde error 0",
+            "dde.c:1740: Test failed: wrong dde error 0",
+            "KdSendPacket: Got exception 0xc0000005 @ 0x000007FFAC03CA77",
+            "Unhandled exception",
+            "Address:",
+            "<user32.dll:3ca77> (C:\\Windows\\system32\\user32.dll@ac000000)",
+            completed("dde", 1.47),
+            running("user32", "dialog"),
+            summary("dialog", 7, 0, 0, 0),
+            completed("dialog", 0.10),
+        ]) + "\n"
+        results = junit.parse_serial_log(log)
+        self.assertEqual([r.status for r in results], [junit.ERROR, junit.PASSED])
+        crashed = results[0]
+        self.assertEqual(crashed.message, "crash after summary")
+        self.assertEqual(crashed.executed, 22)
+        self.assertEqual(crashed.failures, 0)
+        self.assertAlmostEqual(crashed.seconds, 1.47)
+
+    def test_checks_after_summary_with_completion(self):
+        # Check output after the last summary means another process was
+        # still running; the summary came from a child.
+        log = "\n".join([
+            running("shlwapi", "ordinal"),
+            summary("ordinal", 11, 0, 0, 0),
+            "ordinal.c:2663: Test failed: SHGetDesktopFolder failed",
+            completed("ordinal", 0.11),
+        ]) + "\n"
+        results = junit.parse_serial_log(log)
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].status, junit.ERROR)
+        self.assertEqual(results[0].message, "test continued after its summary")
+        self.assertEqual(results[0].executed, 11)
+
+    def test_teardown_output_after_summary_stays_passed(self):
+        # A normally exiting test can print teardown diagnostics after its
+        # summary; those are not checks and must not turn it into an error.
+        log = "\n".join([
+            running("comctl32", "button"),
+            summary("button", 2000, 2, 0, 0),
+            "(win32ss\\user\\ntuser\\nonclient.c:1198) err: Wnd is active "
+            "and not set active!",
+            completed("button", 0.06),
+        ]) + "\n"
+        results = junit.parse_serial_log(log)
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].status, junit.PASSED)
+        self.assertEqual(results[0].executed, 2000)
+
+    def test_cut_by_test_timeout(self):
+        # qemu-regtest.py kills the VM when --test-timeout expires, so the
+        # log ends after the last child summary with no completion line.
+        log = "\n".join([
+            running("user32", "dde"),
+            summary("dde", 22, 0, 0, 0),
+        ]) + "\n"
+        results = junit.parse_serial_log(log)
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].status, junit.ERROR)
+        self.assertEqual(results[0].message, "no completion line (crashed or hung)")
+        self.assertEqual(results[0].executed, 22)
+
+    def test_activity_timeout_after_child_summary(self):
+        # rosautotest prints "Timeout while waiting for the test process" and
+        # then its completion line. The test did not complete, so the child
+        # summary must not make it a pass.
+        log = "\n".join([
+            running("rpcrt4", "server"),
+            summary("server", 164, 1, 0, 0),
+            summary("server", 12, 0, 0, 0),
+            "server: child process wait failed",
+            "Timeout while waiting for the test process",
+            completed("server", 206.72),
+        ]) + "\n"
+        results = junit.parse_serial_log(log)
+        self.assertEqual(len(results), 1)
+        result = results[0]
+        self.assertEqual(result.status, junit.ERROR)
+        self.assertEqual(result.message, "timeout")
+        self.assertEqual(result.executed, 12)
+        self.assertAlmostEqual(result.seconds, 206.72)
+        self.assertIn("Timeout while waiting", result.detail)
+
     def test_repeated_attempts_collapse(self):
         log = "\n".join([
             running("kernel32", "heap"),

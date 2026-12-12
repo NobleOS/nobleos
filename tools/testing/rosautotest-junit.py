@@ -15,10 +15,13 @@ DbgPrint, so the serial log contains:
     actctx: 42 tests executed (0 marked as todo, 1 failure), 2 skipped.
     Test actctx completed in 0.12 seconds.
 
-A test that crashes the guest gets no summary line; the run resumes from the
-journal after a reboot and the next test follows. A test that stops producing
-output is killed by rosautotest, which prints "Timeout while waiting for the
-test process". Both are reported as JUnit <error>.
+A test that spawns child processes prints one summary per child and one for
+the parent at the end, all with the test's name. When the parent dies (a
+crash, a reboot or rosautotest's test timeout) rosautotest still prints the
+completion line, and the last summary may be a child's. A test with no
+completion line, with a timeout marker, or with check output after its last
+summary did not complete and is reported as JUnit <error>; the counts from
+the last summary are kept.
 """
 
 import argparse
@@ -44,8 +47,22 @@ CRASH_MARKERS = (
     "Assertion failed",
 )
 TIMEOUT_MARKER = "Timeout while waiting for the test process"
+# A Wine check line, for example "dde.c:1789: Test failed: ...". The test's
+# summary is the last thing a normally exiting test process prints, so check
+# output after the last summary means another process was still running.
+CHECK_RE = re.compile(r"^[^\s()]+:\d+: ")
 
 DETAIL_LINES = 20
+
+
+def _has_crash_marker(text):
+    """True when the text contains a marker the guest prints on a crash.
+
+    The KDBG dump spells it "Unhandled exception", so compare without case.
+    """
+    lowered = text.lower()
+    return any(marker.lower() in lowered for marker in CRASH_MARKERS)
+
 
 PASSED = "passed"
 FAILED = "failed"
@@ -89,6 +106,8 @@ class _Block:
     test: str
     lines: list = field(default_factory=list)
     summary_seen: bool = False
+    timeout_seen: bool = False
+    after_summary: bool = False
     result: TestResult = None
 
 
@@ -96,36 +115,41 @@ def _blank_result(module, test):
     return TestResult(module=module, test=test)
 
 
-def _finish_block(block):
-    """Turn a block that ended without its completion line into a TestResult.
+def _finish_block(block, completed=False):
+    """Turn a block that did not complete into an error TestResult.
 
     rosautotest prints "Test <name> completed in ..." after every test, so a
     block without it was cut short: the guest crashed or the test hung. A
     summary seen earlier in the block doesn't change that. It may come from
     a child process, or the crash may have happened after the summary.
+
+    rosautotest also prints the completion line after it kills a test whose
+    process stopped responding, and after the test process itself crashes.
+    So a completion line is not proof of a complete test either: a timeout,
+    or check output after the last summary, means the summary came from a
+    child process and the parent never printed its own. The counts from the
+    last summary are kept.
     """
+    text = "\n".join(block.lines)
+    detail = "\n".join(block.lines[-DETAIL_LINES:])
+
     if block.summary_seen:
         result = block.result
-        text = "\n".join(block.lines)
-        result.status = ERROR
-        if any(marker in text for marker in CRASH_MARKERS):
-            result.message = "crash after summary"
-        else:
-            result.message = "no completion line (crashed or hung)"
-        result.detail = "\n".join(block.lines[-DETAIL_LINES:])
-        return result
+    else:
+        result = _blank_result(block.module, block.test)
 
-    detail = "\n".join(block.lines[-DETAIL_LINES:])
-    text = "\n".join(block.lines)
-    result = _blank_result(block.module, block.test)
     result.status = ERROR
-    if TIMEOUT_MARKER in text:
+    result.detail = detail
+    if block.timeout_seen:
         result.message = "timeout"
-    elif any(marker in text for marker in CRASH_MARKERS):
-        result.message = "crash"
+    elif _has_crash_marker(text):
+        result.message = ("crash after summary" if block.summary_seen
+                          else "crash")
+    elif block.summary_seen:
+        result.message = ("test continued after its summary" if completed
+                          else "no completion line (crashed or hung)")
     else:
         result.message = "no result (crashed or hung)"
-    result.detail = detail
     return result
 
 
@@ -154,6 +178,8 @@ def parse_serial_log(text):
             continue
 
         block.lines.append(line)
+        if TIMEOUT_MARKER in line:
+            block.timeout_seen = True
 
         summary = SUMMARY_RE.match(line)
         if summary and summary.group("name") == block.test:
@@ -171,17 +197,25 @@ def parse_serial_log(text):
                 result.detail = "\n".join(block.lines[-DETAIL_LINES:])
             block.summary_seen = True
             block.result = result
+            block.after_summary = False
             continue
+
+        if block.summary_seen and (
+                CHECK_RE.match(line)
+                or _has_crash_marker(line)):
+            block.after_summary = True
 
         completed = COMPLETED_RE.match(line)
         if completed and completed.group("test") == block.test:
-            if block.summary_seen:
-                block.result.seconds = float(completed.group("seconds"))
-                results.append(block.result)
-            else:
-                result = _finish_block(block)
-                result.seconds = float(completed.group("seconds"))
+            seconds = float(completed.group("seconds"))
+            if (block.timeout_seen or block.after_summary
+                    or not block.summary_seen):
+                result = _finish_block(block, completed=True)
+                result.seconds = seconds
                 results.append(result)
+            else:
+                block.result.seconds = seconds
+                results.append(block.result)
             block = None
 
     if block is not None:
