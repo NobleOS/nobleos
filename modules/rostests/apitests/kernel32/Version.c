@@ -104,6 +104,8 @@ START_TEST(Version)
     DWORD Length;
     BOOL Ret;
 
+    ok(0, "Deliberate failure: checks that the regression gate blocks a pull request\n");
+
     /* RtlGetVersion always reports the real version of the system */
     ZeroMemory(&RtlVersion, sizeof(RtlVersion));
     RtlVersion.dwOSVersionInfoSize = sizeof(RtlVersion);
