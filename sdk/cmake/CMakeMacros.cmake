@@ -630,21 +630,6 @@ function(create_registry_hives)
                 DESTINATION reactos
                 NO_CAB FOR bootcd testcd)
 
-    # BootCD setup system hive
-    add_custom_command(
-        OUTPUT ${CMAKE_BINARY_DIR}/boot/bootdata/SETUPREG.HIV
-        COMMAND native-mkhive -h:SETUPREG -u -d:${CMAKE_BINARY_DIR}/boot/bootdata ${_registry_inf} ${CMAKE_SOURCE_DIR}/boot/bootdata/setupreg.inf
-        DEPENDS native-mkhive ${_registry_inf})
-
-    add_custom_target(bootcd_hives
-        DEPENDS ${CMAKE_BINARY_DIR}/boot/bootdata/SETUPREG.HIV)
-
-    add_cd_file(
-        FILE ${CMAKE_BINARY_DIR}/boot/bootdata/SETUPREG.HIV
-        TARGET bootcd_hives
-        DESTINATION reactos
-        NO_CAB FOR bootcd testcd)
-
     # LiveCD hives
     list(APPEND _livecd_inf_files
         ${_registry_inf}

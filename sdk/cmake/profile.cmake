@@ -168,7 +168,7 @@ function(nobleos_desktop_subdirectory _dir)
 endfunction()
 
 # Names of the binaries built by desktop directories. They are used to drop
-# static INF entries (hive, setup, shortcut and txtsetup entries) that name a
+# static INF entries (hive and shortcut entries) that name a
 # desktop-only binary when the core profile is built. The list is derived from
 # the directories above so it cannot drift from the build.
 set(NOBLEOS_DESKTOP_BINARIES "")

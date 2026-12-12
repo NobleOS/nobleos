@@ -1,11 +1,4 @@
 
-# Setup settings file
-nobleos_profile_inf("${CMAKE_CURRENT_SOURCE_DIR}/txtsetup.sif"
-    "${CMAKE_CURRENT_BINARY_DIR}/txtsetup.sif_profile.inf"
-    txtsetup_filter _txtsetup_sif)
-add_cd_file(FILE "${_txtsetup_sif}" TARGET txtsetup_filter
-            DESTINATION reactos NAME_ON_CD txtsetup.sif NO_CAB FOR bootcd testcd)
-
 add_custom_target(converted_caroots_inf DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/caroots.inf)
 utf16le_convert(${CMAKE_CURRENT_SOURCE_DIR}/caroots.inf ${CMAKE_CURRENT_BINARY_DIR}/caroots.inf)
 add_cd_file(TARGET converted_caroots_inf FILE ${CMAKE_CURRENT_BINARY_DIR}/caroots.inf DESTINATION reactos NO_CAB FOR bootcd testcd)
@@ -43,11 +36,6 @@ add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/readme.txt DESTINATION reactos FOR 
 # freeldr.ini
 add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/bootcd.ini DESTINATION root NO_CAB NAME_ON_CD freeldr.ini FOR bootcd)
 add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/testcd.ini DESTINATION root NO_CAB NAME_ON_CD freeldr.ini FOR testcd)
-
-# Unattend
-add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/bootcd/unattend.inf DESTINATION reactos NO_CAB FOR bootcd)
-add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/testcd/unattend.inf DESTINATION reactos NO_CAB FOR testcd)
-add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/livecd/unattend.inf DESTINATION reactos NO_CAB FOR livecd)
 
 # LiveImage shortcuts
 add_custom_target(livecd_links)
