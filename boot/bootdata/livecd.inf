@@ -40,10 +40,6 @@ HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","Hostname",0x00000000,
 HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","NV Hostname",0x00000000,"NOBLEOS"
 HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","Domain",0x00000000,""
 HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","NV Domain",0x00000000,""
-; setup -mini installs the TCP/IP component, whose INF writes
-; Hostname="ROSHost" after the hives are loaded. Put the name back after that
-; install, before the shell processes the Run values (RunOnce is synchronous).
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce","nobleos-hostname",0x00000000,"X:\reactos\system32\reg.exe add ""HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters"" /v Hostname /t REG_SZ /d NOBLEOS /f"
 
 ; User Profile List
 HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList",,0x00000012
@@ -372,8 +368,6 @@ HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Adapters",,0x00000010
 HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces",,0x00000010
 HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\PersistentRoutes",,0x00000010
 HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","DataBasePath",0x00020000,"%SystemRoot%\System32\drivers\etc"
-HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","Domain",0x00000000,""
-HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","Hostname",0x00000000,"ROSHost"
 HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","NameServer",0x00000000,""
 HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","ForwardBroadcasts",0x00010001,0x00000000
 HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","IPEnableRouter",0x00010001,0x00000000
