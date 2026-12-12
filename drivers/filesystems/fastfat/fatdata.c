@@ -434,7 +434,7 @@ Return Value:
             ExceptionCode = FatFsdPostRequest( IrpContext, Irp );
         }
 
-    } __except( FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() ) ) {
+    } __except( FatExceptionFilter( IrpContext, GetExceptionInformation() ) ) {
 
         ExceptionCode = IrpContext->ExceptionStatus;
         IrpContext->ExceptionStatus = 0;
@@ -714,7 +714,7 @@ Return Value:
                     FatMarkVolume( IrpContext, Vcb, TransitionState );
                 }
             }
-            __except( FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() ) ) {
+            __except( FatExceptionFilter( IrpContext, GetExceptionInformation() ) ) {
 
                 NOTHING;
             } 

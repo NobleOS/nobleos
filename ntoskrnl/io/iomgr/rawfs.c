@@ -438,7 +438,7 @@ RawMountVolume(IN PIO_STACK_LOCATION IoStackLocation)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

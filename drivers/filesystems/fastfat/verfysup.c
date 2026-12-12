@@ -613,7 +613,7 @@ Return Value:
                 }
             }
 
-        } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+        } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
               NOTHING;
@@ -630,7 +630,7 @@ Return Value:
 
         FatUnpinRepinnedBcbs( &IrpContext );
 
-    } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+    } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
           NOTHING;
@@ -1160,7 +1160,7 @@ Return Value:
 
         FatMarkVolume( &IrpContext, Vcb, VolumeDirtyWithSurfaceTest );
 
-    } __except(FatExceptionFilter( &IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( &IrpContext, GetExceptionInformation() )) {
 
         NOTHING;
     } 
@@ -1990,7 +1990,7 @@ Return Value:
         }
 
     }
-    __except (FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    __except (FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the verify or raised
@@ -1998,7 +1998,7 @@ Return Value:
         //  the error status that we get back from the execption code.
         //
 
-        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
     } 
 
     return Status;

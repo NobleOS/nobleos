@@ -272,7 +272,7 @@ NtCancelTimer(IN HANDLE TimerHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -399,7 +399,7 @@ NtCreateTimer(OUT PHANDLE TimerHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -480,7 +480,7 @@ NtOpenTimer(OUT PHANDLE TimerHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -566,7 +566,7 @@ NtQueryTimer(IN HANDLE TimerHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -616,7 +616,7 @@ NtSetTimer(IN HANDLE TimerHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }

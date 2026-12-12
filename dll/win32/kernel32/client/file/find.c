@@ -552,7 +552,7 @@ FindClose(HANDLE hFindFile)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        BaseSetLastNTError(_SEH2_GetExceptionCode());
+        BaseSetLastNTError(GetExceptionCode());
         return FALSE;
     }
     

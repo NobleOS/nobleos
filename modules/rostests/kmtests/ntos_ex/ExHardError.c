@@ -41,7 +41,7 @@ SetParameters(
                                   ResponseOption,                       \
                                   &Response);                           \
     } __except(EXCEPTION_EXECUTE_HANDLER) {                         \
-        Status = _SEH2_GetExceptionCode();                              \
+        Status = GetExceptionCode();                              \
     }                                                         \
     ok_eq_hex(Status, ExpectedStatus);                                  \
     ok_eq_ulong(Response, (ULONG)ExpectedResponse);                     \
@@ -57,7 +57,7 @@ SetParameters(
                                             String,                     \
                                             Thread);                    \
     } __except(EXCEPTION_EXECUTE_HANDLER) {                         \
-        Status = _SEH2_GetExceptionCode();                              \
+        Status = GetExceptionCode();                              \
     }                                                         \
     ok_eq_hex(Status, ExpectedStatus);                                  \
     ok_eq_bool(Ret, ExpectedRet);                                       \

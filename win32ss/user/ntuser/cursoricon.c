@@ -480,7 +480,7 @@ NtUserGetIconInfo(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -519,7 +519,7 @@ NtUserGetIconInfo(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -559,7 +559,7 @@ NtUserGetIconInfo(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -623,7 +623,7 @@ NtUserGetIconSize(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -683,7 +683,7 @@ NtUserGetCursorInfo(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
     if (!NT_SUCCESS(Status))
@@ -882,7 +882,7 @@ NtUserFindExistingCursorIcon(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1603,7 +1603,7 @@ NtUserSetCursorIconData(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         goto Exit;
     }
     
@@ -2176,7 +2176,7 @@ NtUserGetCursorFrameInfo(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

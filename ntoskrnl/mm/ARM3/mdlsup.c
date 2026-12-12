@@ -1067,7 +1067,7 @@ MmProbeAndLockPages(IN PMDL Mdl,
         //
         // Oops :(
         //
-        ProbeStatus = _SEH2_GetExceptionCode();
+        ProbeStatus = GetExceptionCode();
     }
     
 

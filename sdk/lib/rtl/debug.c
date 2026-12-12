@@ -94,7 +94,7 @@ vDbgPrintExWithPrefixInternal(IN PCCH Prefix,
         /* In user-mode, clear the InDbgPrint Flag */
         RtlpClearInDbgPrint();
         /* Fail */
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

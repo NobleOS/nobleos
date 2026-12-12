@@ -136,7 +136,7 @@ START_TEST(StackOverflow)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
     ok_ntstatus(Status, STATUS_SUCCESS);
@@ -148,7 +148,7 @@ START_TEST(StackOverflow)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         trace("Exception after %d iteration.\n", iteration);
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -177,7 +177,7 @@ START_TEST(StackOverflow)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
     ok_ntstatus(Status, STATUS_SUCCESS);
@@ -193,7 +193,7 @@ START_TEST(StackOverflow)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         trace("Exception after %d iteration.\n", iteration);
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
     ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);

@@ -110,7 +110,7 @@ NtGdiDescribePixelFormat(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
         }
         
     }

@@ -484,7 +484,7 @@ SeCaptureLuidAndAttributesArray(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -520,7 +520,7 @@ SeCaptureLuidAndAttributesArray(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -915,7 +915,7 @@ NtPrivilegeCheck(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -980,7 +980,7 @@ NtPrivilegeCheck(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

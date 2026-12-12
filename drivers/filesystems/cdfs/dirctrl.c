@@ -727,7 +727,7 @@ Return Value:
                   //
 
                   Information = 0;
-                  try_leave( Status = _SEH2_GetExceptionCode());
+                  try_leave( Status = GetExceptionCode());
             } 
         }
 

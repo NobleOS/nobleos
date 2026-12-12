@@ -25,7 +25,7 @@ START_TEST(GuardedMemory)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_ACCESS_VIOLATION);
 
@@ -43,7 +43,7 @@ START_TEST(GuardedMemory)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
 
@@ -55,7 +55,7 @@ START_TEST(GuardedMemory)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_ACCESS_VIOLATION);
 

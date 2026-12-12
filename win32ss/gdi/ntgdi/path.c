@@ -2764,7 +2764,7 @@ NtGdiGetMiterLimit(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         bResult = FALSE;
     }
     
@@ -2793,7 +2793,7 @@ NtGdiGetPath(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return -1;
     }
     
@@ -2847,7 +2847,7 @@ NtGdiGetPath(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
         }
         
     }
@@ -2973,7 +2973,7 @@ NtGdiSetMiterLimit(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
             bResult = FALSE;
         }
         

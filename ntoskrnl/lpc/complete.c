@@ -116,7 +116,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* There was an exception, return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -222,7 +222,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         goto Cleanup;
     }
     
@@ -360,7 +360,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
         /* Cleanup and return the exception code */
         ObCloseHandle(Handle, PreviousMode);
         ObDereferenceObject(ServerPort);
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         goto Cleanup;
     }
     

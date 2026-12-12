@@ -685,7 +685,7 @@ MmCreatePeb(IN PEPROCESS Process,
         // Fail
         //
         KeDetachProcess();
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -897,7 +897,7 @@ MmCreateTeb(IN PEPROCESS Process,
         //
         // Get error code
         //
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

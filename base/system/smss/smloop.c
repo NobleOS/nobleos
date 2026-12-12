@@ -535,7 +535,7 @@ SmpApiLoop(
                                                                       ClientContext,
                                                                       SmApiPort);
                     }
-                    __except(SmpUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+                    __except(SmpUnhandledExceptionFilter(GetExceptionInformation()))
                     {
                         ReplyMsg = NULL;
                         break;

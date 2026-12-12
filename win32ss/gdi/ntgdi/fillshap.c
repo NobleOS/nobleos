@@ -445,7 +445,7 @@ NtGdiPolyPolyDraw( IN HDC hDC,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -490,7 +490,7 @@ NtGdiPolyPolyDraw( IN HDC hDC,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1142,7 +1142,7 @@ NtGdiGradientFill(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(SafeVertex, TAG_SHAPE);
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return FALSE;
     }
     

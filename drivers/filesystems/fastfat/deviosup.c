@@ -2671,7 +2671,7 @@ Return Value:
                 FatFsdPostRequest( IrpContext, Irp );
                 Status = STATUS_MORE_PROCESSING_REQUIRED;
 
-            } __except( FatExceptionFilter(NULL, _SEH2_GetExceptionInformation()) ) {
+            } __except( FatExceptionFilter(NULL, GetExceptionInformation()) ) {
 
                 //
                 // If we failed to post the IRP, we just have to return the failure
@@ -3252,7 +3252,7 @@ Return Value:
             FatFsdPostRequest( IrpContext, Irp );
             Status = STATUS_MORE_PROCESSING_REQUIRED;
 
-        } __except( FatExceptionFilter(NULL, _SEH2_GetExceptionInformation()) ) {
+        } __except( FatExceptionFilter(NULL, GetExceptionInformation()) ) {
 
             //
             // If we failed to post the IRP, we just have to return the failure
@@ -3339,7 +3339,7 @@ Return Value:
 
             NTSTATUS Status;
 
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
 
             IoFreeMdl( Mdl );
             Irp->MdlAddress = NULL;
@@ -3481,7 +3481,7 @@ Return Value:
 
               NTSTATUS Status;
 
-              Status = _SEH2_GetExceptionCode();
+              Status = GetExceptionCode();
               FatRaiseStatus( IrpContext,
                               FsRtlIsNtstatusExpected(Status) ? Status : STATUS_INVALID_USER_BUFFER );
         } 

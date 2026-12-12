@@ -859,7 +859,7 @@ BuildMessage:
     {
         /* An exception occurred, use a default string with the original parameters */
         DPRINT1("Exception 0x%08lx occurred while building hard-error message, fall back to default message.\n",
-                _SEH2_GetExceptionCode());
+                GetExceptionCode());
 
         RtlStringCbPrintfW(TextStringU->Buffer,
                            TextStringU->MaximumLength,

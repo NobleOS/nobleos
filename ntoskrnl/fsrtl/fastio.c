@@ -232,7 +232,7 @@ FsRtlCopyRead(IN PFILE_OBJECT FileObject,
             FileObject->CurrentByteOffset.QuadPart = FileOffset->QuadPart + IoStatus->Information;
         }
     }
-    __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+    __except(FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                  EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
     {
         Result = FALSE;
@@ -473,7 +473,7 @@ FsRtlCopyWrite(IN PFILE_OBJECT FileObject,
             /* Call the cache manager */
             CcFastCopyWrite(FileObject, Offset.LowPart, Length, Buffer);
         }
-        __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+        __except(FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                                              EXCEPTION_EXECUTE_HANDLER :
                                              EXCEPTION_CONTINUE_SEARCH)
         {
@@ -713,7 +713,7 @@ FsRtlCopyWrite(IN PFILE_OBJECT FileObject,
                     Result = CcCopyWrite(FileObject, &Offset, Length, Wait, Buffer);
                 }
             }
-            __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+            __except(FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                                                  EXCEPTION_EXECUTE_HANDLER :
                                                  EXCEPTION_CONTINUE_SEARCH)
             {
@@ -1124,7 +1124,7 @@ FsRtlMdlReadDev(IN PFILE_OBJECT FileObject,
         CcMdlRead(FileObject, FileOffset, Length, MdlChain, IoStatus);
         FileObject->Flags |= FO_FILE_FAST_IO_READ;
     }
-    __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+    __except(FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                                          EXCEPTION_EXECUTE_HANDLER :
                                          EXCEPTION_CONTINUE_SEARCH)
     {
@@ -1468,7 +1468,7 @@ FsRtlPrepareMdlWriteDev(IN PFILE_OBJECT FileObject,
             }
 
         }
-        __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+        __except(FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                                              EXCEPTION_EXECUTE_HANDLER :
                                              EXCEPTION_CONTINUE_SEARCH)
         {

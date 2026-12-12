@@ -512,7 +512,7 @@ CallNotificationDll(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("WL: Exception 0x%08lx hit by notification DLL %ws while executing %s notify function\n",
-            _SEH2_GetExceptionCode(), NotificationDll->pszDllName, FuncNames[Type]);
+            GetExceptionCode(), NotificationDll->pszDllName, FuncNames[Type]);
     }
     
 

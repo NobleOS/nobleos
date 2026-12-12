@@ -280,7 +280,7 @@ KbdBuildImage(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        ERR("Exception in KbdBuildImage! Status: 0x%lx\n", _SEH2_GetExceptionCode());
+        ERR("Exception in KbdBuildImage! Status: 0x%lx\n", GetExceptionCode());
     }
     
 
@@ -1056,7 +1056,7 @@ UserLoadKbdDll(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        ERR("Exception in UserLoadKbdDll! Status: 0x%lx\n", _SEH2_GetExceptionCode());
+        ERR("Exception in UserLoadKbdDll! Status: 0x%lx\n", GetExceptionCode());
         KbdUnloadImage(hModule);
         return FALSE;
     }
@@ -1928,7 +1928,7 @@ NtUserGetKeyboardLayoutList(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         goto Quit;
     }
     
@@ -1941,7 +1941,7 @@ NtUserGetKeyboardLayoutList(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         goto Quit;
     }
     
@@ -2007,7 +2007,7 @@ NtUserGetKeyboardLayoutName(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
     }
     
 
@@ -2067,7 +2067,7 @@ NtUserLoadKeyboardLayoutEx(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return NULL;
     }
     

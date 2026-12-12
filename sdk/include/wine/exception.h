@@ -59,20 +59,20 @@ typedef struct _WINE_EXCEPTION_REGISTRATION_RECORD
 #endif
 
 #define __TRY __try {
-#define __EXCEPT(func) } __except(func(_SEH2_GetExceptionInformation())) {
+#define __EXCEPT(func) } __except(func(GetExceptionInformation())) {
 #define __EXCEPT_CTX(func, ctx) } __except((func)(GetExceptionInformation(), ctx)) {
-#define __EXCEPT_PAGE_FAULT } __except(_SEH2_GetExceptionCode() == STATUS_ACCESS_VIOLATION) {
+#define __EXCEPT_PAGE_FAULT } __except(GetExceptionCode() == STATUS_ACCESS_VIOLATION) {
 #define __EXCEPT_ALL } __except(1) {
 #define __ENDTRY } 
 #define __FINALLY(func) } __finally { func(!_SEH2_AbnormalTermination()); } {
 #define __FINALLY_CTX(func, ctx) } __finally { func(!_SEH2_AbnormalTermination(), ctx); }; 
 
 #ifndef GetExceptionCode
-#define GetExceptionCode() _SEH2_GetExceptionCode()
+#define GetExceptionCode() GetExceptionCode()
 #endif
 
 #ifndef GetExceptionInformation
-#define GetExceptionInformation() _SEH2_GetExceptionInformation()
+#define GetExceptionInformation() GetExceptionInformation()
 #endif
 
 #ifndef AbnormalTermination

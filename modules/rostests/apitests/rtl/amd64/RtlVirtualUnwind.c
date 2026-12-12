@@ -526,7 +526,7 @@ static VOID Test_SpareCode(VOID)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         skip("UWOP_SPARE_CODE triggered exception 0x%08lx (debug build ASSERT)\n",
-             _SEH2_GetExceptionCode());
+             GetExceptionCode());
     }
     
 }

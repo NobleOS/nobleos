@@ -213,7 +213,7 @@ NtReplyPort(IN HANDLE PortHandle,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -304,7 +304,7 @@ NtReplyPort(IN HANDLE PortHandle,
         LpcpFreeToPortZone(Message, LPCP_LOCK_HELD | LPCP_LOCK_RELEASE);
         ObDereferenceObject(WakeupThread);
         ObDereferenceObject(Port);
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -404,7 +404,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -550,7 +550,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
             if (ConnectionPort) ObDereferenceObject(ConnectionPort);
             ObDereferenceObject(WakeupThread);
             ObDereferenceObject(Port);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
 
@@ -708,7 +708,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -798,7 +798,7 @@ LpcpCopyRequestData(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }

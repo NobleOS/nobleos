@@ -200,7 +200,7 @@ UserLoadImage(PCWSTR pwszName)
 	}
 	__except(EXCEPTION_EXECUTE_HANDLER)
 	{
-		Status = _SEH2_GetExceptionCode();
+		Status = GetExceptionCode();
 	}
 	
 

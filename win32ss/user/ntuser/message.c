@@ -266,7 +266,7 @@ MsgMemorySize(PMSGMEMORY MsgMemoryEntry, WPARAM wParam, LPARAM lParam)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        ERR("Exception caught in MsgMemorySize()! Status: 0x%x\n", _SEH2_GetExceptionCode());
+        ERR("Exception caught in MsgMemorySize()! Status: 0x%x\n", GetExceptionCode());
         Size = 0;
     }
     
@@ -2373,7 +2373,7 @@ NtUserGetMessage(PMSG pMsg,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
             Ret = FALSE;
         }
         
@@ -2418,7 +2418,7 @@ NtUserPeekMessage( PMSG pMsg,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
             Ret = FALSE;
         }
         
@@ -2475,7 +2475,7 @@ NtUserDispatchMessage(PMSG UnsafeMsgInfo)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return FALSE;
     }
     
@@ -2502,7 +2502,7 @@ NtUserTranslateMessage(LPMSG lpMsg, UINT flags)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return FALSE;
     }
     

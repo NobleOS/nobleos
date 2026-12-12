@@ -878,7 +878,7 @@ MiDoMappedCopy(IN PEPROCESS SourceProcess,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -938,7 +938,7 @@ MiDoMappedCopy(IN PEPROCESS SourceProcess,
             //
             RtlCopyMemory(CurrentTargetAddress, MdlAddress, CurrentSize);
         }
-        __except(MiGetExceptionInfo(_SEH2_GetExceptionInformation(),
+        __except(MiGetExceptionInfo(GetExceptionInformation(),
                                         &HaveBadAddress,
                                         &BadAddress))
         {
@@ -951,7 +951,7 @@ MiDoMappedCopy(IN PEPROCESS SourceProcess,
                 //
                 // Exit
                 //
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             else
             {
@@ -1117,7 +1117,7 @@ MiDoPoolCopy(IN PEPROCESS SourceProcess,
             //
             RtlCopyMemory(PoolAddress, CurrentAddress, CurrentSize);
         }
-        __except(MiGetExceptionInfo(_SEH2_GetExceptionInformation(),
+        __except(MiGetExceptionInfo(GetExceptionInformation(),
                                         &HaveBadAddress,
                                         &BadAddress))
         {
@@ -1131,7 +1131,7 @@ MiDoPoolCopy(IN PEPROCESS SourceProcess,
                 //
                 // Exit
                 //
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             else
             {
@@ -1193,7 +1193,7 @@ MiDoPoolCopy(IN PEPROCESS SourceProcess,
             //
             RtlCopyMemory(CurrentTargetAddress, PoolAddress, CurrentSize);
         }
-        __except(MiGetExceptionInfo(_SEH2_GetExceptionInformation(),
+        __except(MiGetExceptionInfo(GetExceptionInformation(),
                                         &HaveBadAddress,
                                         &BadAddress))
         {
@@ -1206,7 +1206,7 @@ MiDoPoolCopy(IN PEPROCESS SourceProcess,
                 //
                 // Exit
                 //
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             else
             {
@@ -1719,7 +1719,7 @@ MiQueryMemoryBasicInformation(IN HANDLE ProcessHandle,
             }
              __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -1877,7 +1877,7 @@ MiQueryMemoryBasicInformation(IN HANDLE ProcessHandle,
             }
              __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -1979,7 +1979,7 @@ MiQueryMemoryBasicInformation(IN HANDLE ProcessHandle,
         }
          __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -2824,7 +2824,7 @@ NtReadVirtualMemory(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -2938,7 +2938,7 @@ NtWriteVirtualMemory(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -3138,7 +3138,7 @@ NtProtectVirtualMemory(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -3394,7 +3394,7 @@ MiLockVirtualMemory(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         goto Cleanup;
     }
     
@@ -3550,7 +3550,7 @@ NtLockVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Get exception code
         //
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -3649,7 +3649,7 @@ NtLockVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Get exception code
         //
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -3886,7 +3886,7 @@ NtUnlockVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Get exception code
         //
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -3985,7 +3985,7 @@ NtUnlockVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Get exception code
         //
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -4038,7 +4038,7 @@ NtFlushVirtualMemory(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -4199,7 +4199,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -4275,7 +4275,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
         //
         // Get exception code
         //
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -4400,7 +4400,7 @@ NtQueryVirtualMemory(IN HANDLE ProcessHandle,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -4585,7 +4585,7 @@ NtAllocateVirtualMemory(IN HANDLE ProcessHandle,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -5172,7 +5172,7 @@ FailPathNoLock:
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -5243,7 +5243,7 @@ NtFreeVirtualMemory(IN HANDLE ProcessHandle,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

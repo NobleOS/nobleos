@@ -124,8 +124,8 @@ typedef int RPC_STATUS;
     #define RpcTryFinally __try
     #define RpcFinally __finally
     #define RpcEndFinally 
-    #define RpcExceptionCode() _SEH2_GetExceptionCode()
-    #define RpcAbnormalTermination() (_SEH2_GetExceptionCode() != 0)
+    #define RpcExceptionCode() GetExceptionCode()
+    #define RpcAbnormalTermination() (GetExceptionCode() != 0)
 #endif
 
 #if defined(__RPC_WIN64__)

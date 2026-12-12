@@ -932,7 +932,7 @@ Return Value:
                              Dirent->ExtendedAttributes,
                              &FcbOrDcb->ShortName.Name.Oem );
 
-            } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+            } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
                 //
                 //  We catch all exceptions that Fat catches, but don't do
@@ -2583,7 +2583,7 @@ Return Value:
 
         FatSetFileSizeInDirent( IrpContext, Fcb, AlternativeFileSize );
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         NOTHING;
     } 
@@ -2855,7 +2855,7 @@ Return Value:
                                     TRUE );
                 }
 
-            } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+            } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                       EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                   FatResetExceptionState( IrpContext );
@@ -3671,7 +3671,7 @@ Return Value:
 
             FatUnpinRepinnedBcbs( IrpContext );
 
-        } __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+        } __except(FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                  EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH) {
 
               InvalidateFcbs = TRUE;
@@ -3717,7 +3717,7 @@ Return Value:
                                               &TmpBcb,
                                               (PVBO)&TmpOffset );
 
-                } __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+                } __except(FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                          EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH) {
 
                       InvalidateFcbs = TRUE;

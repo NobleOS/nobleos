@@ -731,7 +731,7 @@ NTSTATUS marshal_nfs41_open(
             }
         }
     } __except (EXCEPTION_EXECUTE_HANDLER) {
-        print_error("Call to MmMapLocked failed due to exception 0x%x\n", _SEH2_GetExceptionCode());
+        print_error("Call to MmMapLocked failed due to exception 0x%x\n", GetExceptionCode());
         status = STATUS_ACCESS_DENIED;
         goto out;
     } 
@@ -792,7 +792,7 @@ NTSTATUS marshal_nfs41_rw(
         }
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         NTSTATUS code;
-        code = _SEH2_GetExceptionCode();
+        code = GetExceptionCode();
         print_error("Call to MmMapLocked failed due to exception 0x%x\n", code);
         status = STATUS_ACCESS_DENIED;
         goto out;
@@ -978,7 +978,7 @@ NTSTATUS marshal_nfs41_dirquery(
         }
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         NTSTATUS code;
-        code = _SEH2_GetExceptionCode();
+        code = GetExceptionCode();
         print_error("Call to MmMapLocked failed due to exception 0x%x\n", code);
         status = STATUS_ACCESS_DENIED;
         goto out;
@@ -1645,7 +1645,7 @@ NTSTATUS unmarshal_nfs41_rw(
         MmUnmapLockedPages(cur->buf, cur->u.ReadWrite.MdlAddress);
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         NTSTATUS code;
-        code = _SEH2_GetExceptionCode();
+        code = GetExceptionCode();
         print_error("Call to MmUnmapLockedPages failed due to"
             " exception 0x%0x\n", code);
         status = STATUS_ACCESS_DENIED;
@@ -1664,7 +1664,7 @@ NTSTATUS unmarshal_nfs41_open(
         if (cur->u.Open.EaBuffer)
             MmUnmapLockedPages(cur->u.Open.EaBuffer, cur->u.Open.EaMdl);
     } __except (EXCEPTION_EXECUTE_HANDLER) {
-        print_error("MmUnmapLockedPages thrown exception=0x%0x\n", _SEH2_GetExceptionCode());
+        print_error("MmUnmapLockedPages thrown exception=0x%0x\n", GetExceptionCode());
         status = cur->status = STATUS_ACCESS_DENIED;
         goto out;
     } 
@@ -1727,7 +1727,7 @@ NTSTATUS unmarshal_nfs41_dirquery(
         MmUnmapLockedPages(cur->u.QueryFile.mdl_buf, cur->u.QueryFile.mdl);
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         NTSTATUS code;
-        code = _SEH2_GetExceptionCode();
+        code = GetExceptionCode();
         print_error("MmUnmapLockedPages thrown exception=0x%0x\n", code);
         status = STATUS_ACCESS_DENIED;
     } 

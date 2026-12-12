@@ -112,7 +112,7 @@ UcxLockTransferBuffer(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        DPRINT1("Locking the buffer of URB %p failed 0x%lx\n", Urb, _SEH2_GetExceptionCode());
+        DPRINT1("Locking the buffer of URB %p failed 0x%lx\n", Urb, GetExceptionCode());
         IoFreeMdl(Mdl);
         Mdl = NULL;
     }

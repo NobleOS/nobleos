@@ -126,7 +126,7 @@ NtCreateEvent(OUT PHANDLE EventHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -173,7 +173,7 @@ NtCreateEvent(OUT PHANDLE EventHandle,
     __except(ExSystemExceptionFilter())
     {
         /* Get the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -209,7 +209,7 @@ NtOpenEvent(OUT PHANDLE EventHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -235,7 +235,7 @@ NtOpenEvent(OUT PHANDLE EventHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -271,7 +271,7 @@ NtPulseEvent(IN HANDLE EventHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -303,7 +303,7 @@ NtPulseEvent(IN HANDLE EventHandle,
             __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -374,7 +374,7 @@ NtQueryEvent(IN HANDLE EventHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -413,7 +413,7 @@ NtResetEvent(IN HANDLE EventHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -445,7 +445,7 @@ NtResetEvent(IN HANDLE EventHandle,
             __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -482,7 +482,7 @@ NtSetEvent(IN HANDLE EventHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -511,7 +511,7 @@ NtSetEvent(IN HANDLE EventHandle,
             }
             __except(ExSystemExceptionFilter())
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }

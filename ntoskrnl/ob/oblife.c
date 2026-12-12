@@ -439,7 +439,7 @@ ObpCaptureObjectName(IN OUT PUNICODE_STRING CapturedName,
     __except(ExSystemExceptionFilter())
     {
         /* Handle exception and free the string buffer */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         if (StringBuffer)
         {
             ObpFreeObjectNameBuffer(CapturedName);
@@ -565,7 +565,7 @@ ObpCaptureObjectCreateInformation(IN POBJECT_ATTRIBUTES ObjectAttributes,
     {
         /* Cleanup and return the exception code */
         ObpReleaseObjectCreateInformation(ObjectCreateInfo);
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -1024,7 +1024,7 @@ ObQueryTypeInfo(
     __except(ExSystemExceptionFilter())
     {
         /* Otherwise, get the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1607,7 +1607,7 @@ NtQueryObject(IN HANDLE ObjectHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -1795,7 +1795,7 @@ NtQueryObject(IN HANDLE ObjectHandle,
     __except(ExSystemExceptionFilter())
     {
         /* Otherwise, get the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1888,7 +1888,7 @@ NtSetInformationObject(
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Return the exception code */
-                    return _SEH2_GetExceptionCode();
+                    return GetExceptionCode();
                 }
                 
             }

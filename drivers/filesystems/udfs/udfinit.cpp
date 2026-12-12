@@ -359,7 +359,7 @@ DriverEntry(
         } __except(EXCEPTION_EXECUTE_HANDLER) {
             // we encountered an exception somewhere, eat it up
             UDFPrint(("UDF: exception\n"));
-            RC = _SEH2_GetExceptionCode();
+            RC = GetExceptionCode();
         } 
 
         InternalMMInitialized = FALSE;

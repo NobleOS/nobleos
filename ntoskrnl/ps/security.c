@@ -388,7 +388,7 @@ NtOpenProcessTokenEx(IN HANDLE ProcessHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -422,7 +422,7 @@ NtOpenProcessTokenEx(IN HANDLE ProcessHandle,
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -1065,7 +1065,7 @@ NtImpersonateThread(IN HANDLE ThreadHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }

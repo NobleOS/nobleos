@@ -373,7 +373,7 @@ NtfsFCBInitializeCache(PNTFS_VCB Vcb,
         ExFreePoolWithTag(newCCB, TAG_CCB);
         ObDereferenceObject(FileObject);
         Fcb->FileObject = NULL;
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -569,7 +569,7 @@ NtfsAttachFCBToFileObject(PNTFS_VCB Vcb,
         {
             FileObject->FsContext2 = NULL;
             ExFreePoolWithTag(newCCB, TAG_CCB);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
 

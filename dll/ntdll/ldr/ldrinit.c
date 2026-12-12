@@ -598,7 +598,7 @@ LdrpInitializeThread(IN PCONTEXT Context)
                     __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_THREAD_ATTACH) for %wZ\n",
-                                _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
+                                GetExceptionCode(), &LdrEntry->BaseDllName);
                     }
                     
 
@@ -863,7 +863,7 @@ LdrpRunInitializeRoutines(IN PCONTEXT Context OPTIONAL)
             {
                 DllStatus = FALSE;
                 DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_PROCESS_ATTACH) for %wZ\n",
-                        _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
+                        GetExceptionCode(), &LdrEntry->BaseDllName);
             }
             
 
@@ -1041,7 +1041,7 @@ LdrShutdownProcess(VOID)
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_PROCESS_DETACH) for %wZ\n",
-                            _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
+                            GetExceptionCode(), &LdrEntry->BaseDllName);
                 }
                 
 
@@ -1176,7 +1176,7 @@ LdrShutdownThread(VOID)
                     __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_THREAD_DETACH) for %wZ\n",
-                                _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
+                                GetExceptionCode(), &LdrEntry->BaseDllName);
                     }
                     
 
@@ -2677,7 +2677,7 @@ LdrpInit(PCONTEXT Context,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Fail with the SEH error */
-            LoaderStatus = _SEH2_GetExceptionCode();
+            LoaderStatus = GetExceptionCode();
         }
         
 

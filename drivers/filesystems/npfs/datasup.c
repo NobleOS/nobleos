@@ -410,7 +410,7 @@ NpAddDataQueueEntry(IN ULONG NamedPipeEnd,
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     NpFreeClientSecurityContext(ClientContext);
-                    return _SEH2_GetExceptionCode();
+                    return GetExceptionCode();
                 }
                 
 

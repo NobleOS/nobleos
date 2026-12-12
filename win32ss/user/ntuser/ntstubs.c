@@ -129,7 +129,7 @@ NtUserInitializeClientPfnArrays(
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-      Status =_SEH2_GetExceptionCode();
+      Status =GetExceptionCode();
    }
    
 
@@ -314,7 +314,7 @@ NtUserSetSysColors(
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-      SetLastNtError(_SEH2_GetExceptionCode());
+      SetLastNtError(GetExceptionCode());
       Ret = FALSE;
    }
    
@@ -483,7 +483,7 @@ NtUserProcessConnect(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -634,7 +634,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -648,7 +648,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -676,7 +676,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -706,7 +706,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             

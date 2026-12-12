@@ -1910,7 +1910,7 @@ IopGetSetSecurityObject(IN PVOID ObjectBody,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -2367,7 +2367,7 @@ IopQueryAttributesFile(IN POBJECT_ATTRIBUTES ObjectAttributes,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -2435,7 +2435,7 @@ IopQueryAttributesFile(IN POBJECT_ATTRIBUTES ObjectAttributes,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -2783,7 +2783,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
             /* Return the exception code */
             if (OpenPacket->EaBuffer != NULL) ExFreePool(OpenPacket->EaBuffer);
             ExFreePool(OpenPacket);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -2913,7 +2913,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Get exception code */
-                    Status = _SEH2_GetExceptionCode();
+                    Status = GetExceptionCode();
                 }
                 
             }
@@ -2956,7 +2956,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception status */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -3812,7 +3812,7 @@ NtCreateMailslotFile(OUT PHANDLE FileHandle,
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
-                return _SEH2_GetExceptionCode();
+                return GetExceptionCode();
             }
             
         }
@@ -3888,7 +3888,7 @@ NtCreateNamedPipeFile(OUT PHANDLE FileHandle,
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
-                return _SEH2_GetExceptionCode();
+                return GetExceptionCode();
             }
             
         }
@@ -4042,7 +4042,7 @@ NtCancelIoFile(IN HANDLE FileHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }

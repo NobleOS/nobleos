@@ -227,7 +227,7 @@ RtlpExecuteWorkItem(IN OUT PVOID NormalContext,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        DPRINT1("Exception 0x%x while executing IO work item 0x%p\n", _SEH2_GetExceptionCode(), WorkItem.Function);
+        DPRINT1("Exception 0x%x while executing IO work item 0x%p\n", GetExceptionCode(), WorkItem.Function);
     }
     
 
@@ -344,7 +344,7 @@ RtlpExecuteIoWorkItem(IN OUT PVOID NormalContext,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        DPRINT1("Exception 0x%x while executing IO work item 0x%p\n", _SEH2_GetExceptionCode(), WorkItem.Function);
+        DPRINT1("Exception 0x%x while executing IO work item 0x%p\n", GetExceptionCode(), WorkItem.Function);
     }
     
 

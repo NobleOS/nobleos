@@ -461,7 +461,7 @@ NtRequestPort(IN HANDLE PortHandle,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -533,7 +533,7 @@ NtRequestPort(IN HANDLE PortHandle,
         /* Cleanup and return the exception code */
         LpcpFreeToPortZone(Message, 0);
         ObDereferenceObject(Port);
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -738,7 +738,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             DPRINT1("Got exception\n");
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -871,7 +871,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
             DPRINT1("Got exception!\n");
             LpcpFreeToPortZone(Message, 0);
             ObDereferenceObject(Port);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
 
@@ -1008,7 +1008,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 DPRINT1("Got exception!\n");
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 

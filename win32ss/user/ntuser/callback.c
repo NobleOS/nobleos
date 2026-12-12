@@ -353,7 +353,7 @@ co_IntCallWindowProc(WNDPROC Proc,
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
       ERR("Failed to copy result from user mode, Message %u lParam size %d!\n", Message, lParamBufferSize);
-      Status = _SEH2_GetExceptionCode();
+      Status = GetExceptionCode();
    }
    
 
@@ -1077,7 +1077,7 @@ co_IntGetCharsetInfo(LCID Locale, PCHARSETINFO pCs)
       __except(EXCEPTION_EXECUTE_HANDLER)
       {
          ERR("Failed to copy result from user mode!\n");
-         Status = _SEH2_GetExceptionCode();
+         Status = GetExceptionCode();
       }
       
    }

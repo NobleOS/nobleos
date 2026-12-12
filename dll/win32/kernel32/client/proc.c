@@ -462,18 +462,18 @@ BaseProcessStartup(
         /* Call the Start Routine */
         ExitThread(lpStartAddress());
     }
-    __except(UnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+    __except(UnhandledExceptionFilter(GetExceptionInformation()))
     {
         /* Get the Exit code from the SEH Handler */
         if (!BaseRunningInServerProcess)
         {
             /* Kill the whole process, usually */
-            ExitProcess(_SEH2_GetExceptionCode());
+            ExitProcess(GetExceptionCode());
         }
         else
         {
             /* If running inside CSRSS, kill just this thread */
-            ExitThread(_SEH2_GetExceptionCode());
+            ExitThread(GetExceptionCode());
         }
     }
     

@@ -702,7 +702,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -770,7 +770,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ObDereferenceObject(SymbolicLink);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
 
@@ -796,7 +796,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
             __except(ExSystemExceptionFilter())
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -848,7 +848,7 @@ NtOpenSymbolicLinkObject(OUT PHANDLE LinkHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -870,7 +870,7 @@ NtOpenSymbolicLinkObject(OUT PHANDLE LinkHandle,
     __except(ExSystemExceptionFilter())
     {
         /* Get exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -932,7 +932,7 @@ NtQuerySymbolicLinkObject(IN HANDLE LinkHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -995,7 +995,7 @@ NtQuerySymbolicLinkObject(IN HANDLE LinkHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the error code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 

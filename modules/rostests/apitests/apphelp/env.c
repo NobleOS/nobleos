@@ -1436,7 +1436,7 @@ START_TEST(env)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        ExceptionStatus = _SEH2_GetExceptionCode();
+        ExceptionStatus = GetExceptionCode();
     }
     
 

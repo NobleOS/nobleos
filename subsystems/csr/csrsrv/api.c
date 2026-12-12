@@ -602,7 +602,7 @@ CsrApiRequestThread(
                     /* Increase the static thread count */
                     InterlockedIncrementUL(&CsrpStaticThreadCount);
                 }
-                __except(CsrUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+                __except(CsrUnhandledExceptionFilter(GetExceptionInformation()))
                 {
                     ReplyMsg = NULL;
                     ReplyPort = CsrApiPort;
@@ -868,7 +868,7 @@ CsrApiRequestThread(
                 CsrDereferenceThread(CsrThread);
             }
         }
-        __except(CsrUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+        __except(CsrUnhandledExceptionFilter(GetExceptionInformation()))
         {
             ReplyMsg = NULL;
             ReplyPort = CsrApiPort;
@@ -1198,7 +1198,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
 #ifdef CSR_DBG
-        DPRINT1("*** CSRSS: Took exception during capture %x\n", _SEH2_GetExceptionCode());
+        DPRINT1("*** CSRSS: Took exception during capture %x\n", GetExceptionCode());
         if (NtCurrentPeb()->BeingDebugged) DbgBreakPoint();
 #endif
         /* Return failure */
@@ -1227,7 +1227,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
 #ifdef CSR_DBG
-        DPRINT1("*** CSRSS: Took exception during capture %x\n", _SEH2_GetExceptionCode());
+        DPRINT1("*** CSRSS: Took exception during capture %x\n", GetExceptionCode());
         if (NtCurrentPeb()->BeingDebugged) DbgBreakPoint();
 #endif
         /* Failure, free the buffer and return */
@@ -1389,11 +1389,11 @@ CsrReleaseCapturedArguments(IN PCSR_API_MESSAGE ApiMessage)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
 #ifdef CSR_DBG
-        DPRINT1("*** CSRSS: Took exception during release %x\n", _SEH2_GetExceptionCode());
+        DPRINT1("*** CSRSS: Took exception during release %x\n", GetExceptionCode());
         if (NtCurrentPeb()->BeingDebugged) DbgBreakPoint();
 #endif
         /* Return failure */
-        ApiMessage->Status = _SEH2_GetExceptionCode();
+        ApiMessage->Status = GetExceptionCode();
     }
     
 

@@ -44,7 +44,7 @@ FxProbeAndLockForRead(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -63,7 +63,7 @@ FxProbeAndLockForWrite(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -83,7 +83,7 @@ FxProbeAndLockWithAccess(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

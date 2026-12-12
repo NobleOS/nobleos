@@ -2992,7 +2992,7 @@ NtUserResolveDesktop(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         goto Quit;
     }
     
@@ -3024,7 +3024,7 @@ NtUserResolveDesktop(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
 
         /* We failed, close the opened desktop and window station */
         if (hDesktop) ObCloseHandle(hDesktop, UserMode);

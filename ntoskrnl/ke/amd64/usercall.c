@@ -84,7 +84,7 @@ KiInitializeUserApc(
         ApcFrame->MachineFrame.Rip = TrapFrame->Rip;
         ApcFrame->MachineFrame.Rsp = TrapFrame->Rsp;
     }
-    __except(ExceptionRecord = *_SEH2_GetExceptionInformation()->ExceptionRecord, EXCEPTION_EXECUTE_HANDLER)
+    __except(ExceptionRecord = *GetExceptionInformation()->ExceptionRecord, EXCEPTION_EXECUTE_HANDLER)
     {
         /* Dispatch the exception */
         ExceptionRecord.ExceptionAddress = (PVOID)TrapFrame->Rip;
@@ -295,7 +295,7 @@ KeUserModeCallback(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the SEH exception */
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

@@ -1328,7 +1328,7 @@ UDFCommonDispatch(
             // Note: PtrIrpContext is invalid here
             UDFPrint(("  *** Thr: %x  Done!\n", PsGetCurrentThread()));
 
-        } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+        } __except(UDFExceptionFilter(PtrIrpContext, GetExceptionInformation())) {
 
             RC = UDFExceptionHandler(PtrIrpContext, Irp);
 

@@ -426,7 +426,7 @@ TestIrpHandler(
                 }
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
-                    Irp->IoStatus.Status = _SEH2_GetExceptionCode();
+                    Irp->IoStatus.Status = GetExceptionCode();
                 }
                 
 

@@ -206,7 +206,7 @@ Return Value:
             Status = CdFsdPostRequest( IrpContext, Irp );
         }
 
-    } __except(CdExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(CdExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the verify or raised
@@ -214,7 +214,7 @@ Return Value:
         //  the error status that we get back from the execption code.
         //
 
-        Status = CdProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+        Status = CdProcessException( IrpContext, Irp, GetExceptionCode() );
     } 
 
     return Status;

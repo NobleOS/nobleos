@@ -873,7 +873,7 @@ OutputDebugStringA(IN LPCSTR _OutputString)
                 while (nOutputStringLen > 0);
             }
             /* ignore access violations and let other exceptions fall through */
-            __except((_SEH2_GetExceptionCode() == STATUS_ACCESS_VIOLATION) ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
+            __except((GetExceptionCode() == STATUS_ACCESS_VIOLATION) ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
             {
                 if (a_cBuffer)
                     HeapFree(GetProcessHeap(), 0, a_cBuffer);

@@ -209,7 +209,7 @@ NtUserCopyAcceleratorTable(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         Ret = 0;
     }
     
@@ -293,7 +293,7 @@ NtUserCreateAcceleratorTable(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -392,7 +392,7 @@ NtUserTranslateAccelerator(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         goto Cleanup; // Return 0
     }
     

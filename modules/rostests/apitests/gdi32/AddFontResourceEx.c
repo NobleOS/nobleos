@@ -25,7 +25,7 @@ void Test_AddFontResourceExW()
 	__except(EXCEPTION_EXECUTE_HANDLER)
 	{
 	    result = -1;
-	    SetLastError(_SEH2_GetExceptionCode());
+	    SetLastError(GetExceptionCode());
 	}
 	
 	ok(result == -1, "AddFontResourceExW should throw an exception!, result == %d\n", result);

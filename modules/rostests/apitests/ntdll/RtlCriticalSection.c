@@ -40,7 +40,7 @@ Test_Init(void)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
     ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
@@ -96,7 +96,7 @@ Test_Init(void)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
         ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
@@ -154,7 +154,7 @@ Test_Init(void)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
         ok_ntstatus(Status, STATUS_INVALID_PARAMETER_2);
@@ -185,7 +185,7 @@ Test_Init(void)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
         ok_ntstatus(Status, STATUS_INVALID_PARAMETER_3);

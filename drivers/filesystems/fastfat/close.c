@@ -294,7 +294,7 @@ Return Value:
         FatCompleteRequest( FatNull, Irp, Status );
 
     }
-    __except(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
+    __except(FatExceptionFilter( NULL, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -302,7 +302,7 @@ Return Value:
         //  error status that we get back from the exception code.
         //
 
-        Status = FatProcessException( NULL, Irp, _SEH2_GetExceptionCode() );
+        Status = FatProcessException( NULL, Irp, GetExceptionCode() );
     } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
@@ -508,7 +508,7 @@ Return Value:
                                   TopLevel,
                                   NULL );
 
-        } __except(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
+        } __except(FatExceptionFilter( NULL, GetExceptionInformation() )) {
 
             //
             //  Ignore anything we expect.

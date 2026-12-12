@@ -256,7 +256,7 @@ AfdGetSockName( PDEVICE_OBJECT DeviceObject, PIRP Irp,
             MmProbeAndLockPages( Mdl, Irp->RequestorMode, IoModifyAccess );
         } __except(EXCEPTION_EXECUTE_HANDLER) {
             AFD_DbgPrint(MIN_TRACE, ("MmProbeAndLockPages() failed.\n"));
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         } 
 
         if( NT_SUCCESS(Status) ) {

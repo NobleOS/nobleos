@@ -753,7 +753,7 @@ NtGdiOpenDCW(
             {
                 ExFreePoolWithTag(pdmAllocated, TAG_DC);
             }
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
             return NULL;
         }
         

@@ -101,7 +101,7 @@ NpWriteDataQueue(IN PNP_DATA_QUEUE WriteQueue,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             if (AllocatedBuffer) ExFreePool(Buffer);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
 

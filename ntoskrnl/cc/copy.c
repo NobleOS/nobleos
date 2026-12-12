@@ -537,7 +537,7 @@ CcCopyRead (
             {
                 RtlCopyMemory(Buffer, (PUCHAR)Vacb->BaseAddress + VacbOffset, CopyLength);
             }
-            __except(CcpCheckInvalidUserBuffer(_SEH2_GetExceptionInformation(), Buffer, VacbLength))
+            __except(CcpCheckInvalidUserBuffer(GetExceptionInformation(), Buffer, VacbLength))
             {
                 ExRaiseStatus(STATUS_INVALID_USER_BUFFER);
             }
@@ -643,7 +643,7 @@ CcCopyWrite (
             {
                 RtlCopyMemory((PVOID)((ULONG_PTR)Vacb->BaseAddress + VacbOffset), Buffer, VacbLength);
             }
-            __except(CcpCheckInvalidUserBuffer(_SEH2_GetExceptionInformation(), Buffer, VacbLength))
+            __except(CcpCheckInvalidUserBuffer(GetExceptionInformation(), Buffer, VacbLength))
             {
                 ExRaiseStatus(STATUS_INVALID_USER_BUFFER);
             }

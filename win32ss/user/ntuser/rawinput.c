@@ -56,7 +56,7 @@ NtUserGetRawInputDeviceInfo(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return Ret;
     }
     
@@ -178,7 +178,7 @@ NtUserGetRawInputDeviceInfo(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
     }
     
 
@@ -673,7 +673,7 @@ NtUserGetRawInputDeviceList(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
     }
     
 
@@ -787,7 +787,7 @@ NtUserGetRegisteredRawInputDevices(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
     }
     
 

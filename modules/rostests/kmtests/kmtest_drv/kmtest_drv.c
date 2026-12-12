@@ -423,7 +423,7 @@ DriverIoControl(
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 IoFreeMdl(DeviceExtension->Mdl);
                 DeviceExtension->Mdl = NULL;
                 break;

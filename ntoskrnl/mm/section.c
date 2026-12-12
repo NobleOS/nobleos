@@ -3812,7 +3812,7 @@ NtQuerySection(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -3895,7 +3895,7 @@ NtQuerySection(
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
             break;
@@ -3921,7 +3921,7 @@ NtQuerySection(
                 }
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
-                    Status = _SEH2_GetExceptionCode();
+                    Status = GetExceptionCode();
                 }
                 
             }
@@ -3936,7 +3936,7 @@ NtQuerySection(
                 }
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
-                    Status = _SEH2_GetExceptionCode();
+                    Status = GetExceptionCode();
                 }
                 
             }

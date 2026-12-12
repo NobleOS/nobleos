@@ -354,7 +354,7 @@ Ext2FastIoQueryBasicInfo (
             Status =  TRUE;
 
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            IoStatus->Status = _SEH2_GetExceptionCode();
+            IoStatus->Status = GetExceptionCode();
         } 
 
     } __finally {
@@ -479,7 +479,7 @@ Ext2FastIoQueryStandardInfo (
             Status =  TRUE;
 
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            IoStatus->Status = _SEH2_GetExceptionCode();
+            IoStatus->Status = GetExceptionCode();
         } 
 
     } __finally {
@@ -592,7 +592,7 @@ Ext2FastIoLock (
             }
 
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            IoStatus->Status = _SEH2_GetExceptionCode();
+            IoStatus->Status = GetExceptionCode();
         } 
 
     } __finally {
@@ -700,7 +700,7 @@ Ext2FastIoUnlockSingle (
             Fcb->Header.IsFastIoPossible = Ext2IsFastIoPossible(Fcb);
 
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            IoStatus->Status = _SEH2_GetExceptionCode();
+            IoStatus->Status = GetExceptionCode();
         } 
 
     } __finally {
@@ -793,7 +793,7 @@ Ext2FastIoUnlockAll (
             Fcb->Header.IsFastIoPossible = Ext2IsFastIoPossible(Fcb);
 
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            IoStatus->Status = _SEH2_GetExceptionCode();
+            IoStatus->Status = GetExceptionCode();
         } 
 
     } __finally {
@@ -902,7 +902,7 @@ Ext2FastIoUnlockAllByKey (
             Fcb->Header.IsFastIoPossible = Ext2IsFastIoPossible(Fcb);
 
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            IoStatus->Status = _SEH2_GetExceptionCode();
+            IoStatus->Status = GetExceptionCode();
         } 
 
     } __finally {

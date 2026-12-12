@@ -1402,7 +1402,7 @@ NTSTATUS DispTdiQueryInformationEx(
                 } else
                     Status = STATUS_INSUFFICIENT_RESOURCES;
             } __except(EXCEPTION_EXECUTE_HANDLER) {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             } 
 
             if (NT_SUCCESS(Status)) {
@@ -1466,7 +1466,7 @@ NTSTATUS DispTdiQueryInformationEx(
 	    Status = STATUS_SUCCESS;
 	} __except(EXCEPTION_EXECUTE_HANDLER) {
 	    TI_DbgPrint(MAX_TRACE, ("Failed to acquire client buffer\n"));
-	    Status = _SEH2_GetExceptionCode();
+	    Status = GetExceptionCode();
 	} 
 
 	if( !NT_SUCCESS(Status) || !InputMdl ) {

@@ -42,7 +42,7 @@ NTSTATUS do_read_job(PIRP Irp) {
     __try {
         Status = do_read(Irp, true, &bytes_read);
     } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
 
     if (acquired_fcb_lock)
@@ -72,7 +72,7 @@ NTSTATUS do_write_job(device_extension* Vcb, PIRP Irp) {
     __try {
         Status = write_file(Vcb, Irp, true, true);
     } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
 
     if (!NT_SUCCESS(Status))
@@ -147,7 +147,7 @@ bool add_thread_job(device_extension* Vcb, PIRP Irp) {
         __try {
             MmProbeAndLockPages(Mdl, Irp->RequestorMode, op);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            ERR("MmProbeAndLockPages raised status %08lx\n", _SEH2_GetExceptionCode());
+            ERR("MmProbeAndLockPages raised status %08lx\n", GetExceptionCode());
 
             IoFreeMdl(Mdl);
             Irp->MdlAddress = NULL;

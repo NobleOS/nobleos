@@ -694,7 +694,7 @@ NtGdiGetFontData(
      }
      __except(EXCEPTION_EXECUTE_HANDLER)
      {
-         Status = _SEH2_GetExceptionCode();
+         Status = GetExceptionCode();
      }
      
   }
@@ -786,7 +786,7 @@ NtGdiGetFontUnicodeRanges(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-           Status = _SEH2_GetExceptionCode();
+           Status = GetExceptionCode();
         }
         
 
@@ -853,7 +853,7 @@ NtGdiGetGlyphOutline(
      }
      __except(EXCEPTION_EXECUTE_HANDLER)
      {
-         Status = _SEH2_GetExceptionCode();
+         Status = GetExceptionCode();
      }
      
 
@@ -869,7 +869,7 @@ NtGdiGetGlyphOutline(
      }
      __except(EXCEPTION_EXECUTE_HANDLER)
      {
-         Status = _SEH2_GetExceptionCode();
+         Status = GetExceptionCode();
      }
      
   }
@@ -943,7 +943,7 @@ NtGdiGetKerningPairs(
      }
      __except(EXCEPTION_EXECUTE_HANDLER)
      {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
      }
      
      if (!NT_SUCCESS(Status))
@@ -1023,7 +1023,7 @@ NtGdiGetOutlineTextMetricsInternalW(
   }
   __except(EXCEPTION_EXECUTE_HANDLER)
   {
-      Status = _SEH2_GetExceptionCode();
+      Status = GetExceptionCode();
   }
   
 
@@ -1101,7 +1101,7 @@ NtGdiGetFontResourceInfoInternalW(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1131,7 +1131,7 @@ NtGdiGetFontResourceInfoInternalW(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -1191,7 +1191,7 @@ NtGdiGetRealizationInfo(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -1336,7 +1336,7 @@ NtGdiHfontCreate(
   }
   __except(EXCEPTION_EXECUTE_HANDLER)
   {
-      Status = _SEH2_GetExceptionCode();
+      Status = GetExceptionCode();
   }
   
 

@@ -74,7 +74,7 @@ UDFRead(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
@@ -189,7 +189,7 @@ UDFStackOverflowRead(
     //  Do the read operation protected by a try-except clause
     __try {
         UDFCommonRead(PtrIrpContext, PtrIrpContext->Irp);
-    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, GetExceptionInformation())) {
         RC = UDFExceptionHandler(PtrIrpContext, PtrIrpContext->Irp);
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
     } 

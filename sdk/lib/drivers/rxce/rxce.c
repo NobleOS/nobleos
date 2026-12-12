@@ -5288,7 +5288,7 @@ RxLockUserBuffer(
     {
         NTSTATUS Status;
 
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
 
         /* Free the possible MDL we have allocated */
         IoFreeMdl(Mdl);

@@ -591,7 +591,7 @@ PMDL ClasspBuildDeviceMdl(PVOID Buffer, ULONG BufferLen, BOOLEAN WriteToDevice)
         #pragma warning(suppress: 6320) // We want to handle any exception that MmProbeAndLockPages might throw
 #endif
         } __except(EXCEPTION_EXECUTE_HANDLER) {
-            NTSTATUS status = _SEH2_GetExceptionCode();
+            NTSTATUS status = GetExceptionCode();
 
             TracePrint((TRACE_LEVEL_WARNING, TRACE_FLAG_INIT, "ClasspBuildDeviceMdl: MmProbeAndLockPages failed with %xh.", status));
             IoFreeMdl(mdl);

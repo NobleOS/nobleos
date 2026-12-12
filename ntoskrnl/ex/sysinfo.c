@@ -228,7 +228,7 @@ ExLockUserBuffer(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(Mdl, TAG_MDL);
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -411,7 +411,7 @@ NtQuerySystemEnvironmentValue(IN PUNICODE_STRING VariableName,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -466,7 +466,7 @@ NtQuerySystemEnvironmentValue(IN PUNICODE_STRING VariableName,
         }
         __except(ExSystemExceptionFilter())
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -1140,7 +1140,7 @@ Skip:
             ExFreePoolWithTag(ProcessImageName, TAG_SEPA);
         }
 
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1986,7 +1986,7 @@ SSI_DEF(SystemExtendServiceTableInformation)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
 
@@ -3167,7 +3167,7 @@ NtQuerySystemInformation(
     }
     __except(ExSystemExceptionFilter())
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -3215,7 +3215,7 @@ NtSetSystemInformation(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

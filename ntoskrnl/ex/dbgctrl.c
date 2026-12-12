@@ -128,7 +128,7 @@ ExpDebuggerWorker(
         {
             DbgPrintEx(DPFLTR_SYSTEM_ID, DPFLTR_ERROR_LEVEL,
                        "EX page in: Failed to page-in address 0x%p, Status 0x%08lx\n",
-                       PageInAddress, _SEH2_GetExceptionCode());
+                       PageInAddress, GetExceptionCode());
         }
         
     }
@@ -404,7 +404,7 @@ NtSystemDebugControl(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 }

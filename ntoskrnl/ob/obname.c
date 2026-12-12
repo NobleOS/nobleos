@@ -1239,7 +1239,7 @@ ObQueryNameString(IN PVOID Object,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -1270,7 +1270,7 @@ ObQueryNameString(IN PVOID Object,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -1406,7 +1406,7 @@ ObQueryNameString(IN PVOID Object,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

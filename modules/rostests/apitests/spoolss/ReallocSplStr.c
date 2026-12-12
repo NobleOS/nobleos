@@ -33,7 +33,7 @@ START_TEST(ReallocSplStr)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        dwResult = _SEH2_GetExceptionCode();
+        dwResult = GetExceptionCode();
     }
     
 
@@ -62,7 +62,7 @@ START_TEST(ReallocSplStr)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        dwResult = _SEH2_GetExceptionCode();
+        dwResult = GetExceptionCode();
     }
     
 

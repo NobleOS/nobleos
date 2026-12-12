@@ -494,9 +494,9 @@ START_TEST(delayimp_runtimehook)
     {
         err = midiOutClose((HMIDIOUT)INVALID_HANDLE_VALUE);
     }
-    __except(ExceptionFilter(_SEH2_GetExceptionInformation(), _SEH2_GetExceptionCode()))
+    __except(ExceptionFilter(GetExceptionInformation(), GetExceptionCode()))
     {
-        err = _SEH2_GetExceptionCode();
+        err = GetExceptionCode();
     }
     
     ok(err == MMSYSERR_INVALHANDLE, "Expected err to be MMSYSERR_INVALHANDLE, was 0x%lx\n", err);
@@ -511,9 +511,9 @@ START_TEST(delayimp_runtimehook)
     {
         err = mixerClose((HMIXER)INVALID_HANDLE_VALUE);
     }
-    __except(ExceptionFilter(_SEH2_GetExceptionInformation(), _SEH2_GetExceptionCode()))
+    __except(ExceptionFilter(GetExceptionInformation(), GetExceptionCode()))
     {
-        err = _SEH2_GetExceptionCode();
+        err = GetExceptionCode();
     }
     
     ok(err == MMSYSERR_INVALHANDLE, "Expected err to be MMSYSERR_INVALHANDLE, was 0x%lx\n", err);
@@ -601,7 +601,7 @@ START_TEST(delayimp_runtimehook)
         {
             ret = MapAndLoad("some_not_existing_file.aabbcc", NULL, &img, FALSE, TRUE);
         }
-        __except(ExceptionFilter(_SEH2_GetExceptionInformation(), _SEH2_GetExceptionCode()))
+        __except(ExceptionFilter(GetExceptionInformation(), GetExceptionCode()))
         {
             ;
         }

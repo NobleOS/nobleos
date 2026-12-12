@@ -175,7 +175,7 @@ TestFastIoRead(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        IoStatus->Status = _SEH2_GetExceptionCode();
+        IoStatus->Status = GetExceptionCode();
         return FALSE;
     }
     
@@ -244,7 +244,7 @@ TestFastIoWrite(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        IoStatus->Status = _SEH2_GetExceptionCode();
+        IoStatus->Status = GetExceptionCode();
         return FALSE;
     }
     

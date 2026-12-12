@@ -131,7 +131,7 @@ NtUserGetAtomName(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* On exception, set last error and fail */
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
             cjLength = 0;
         }
         

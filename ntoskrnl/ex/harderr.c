@@ -478,7 +478,7 @@ ExRaiseHardError(IN NTSTATUS ErrorStatus,
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 DPRINT1("ExRaiseHardError - Exception when writing data to user-mode, Status 0x%08lx\n", Status);
             }
             
@@ -665,7 +665,7 @@ NtRaiseHardError(IN NTSTATUS ErrorStatus,
             if (SafeParams) ExFreePoolWithTag(SafeParams, TAG_ERR);
 
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
 
@@ -689,7 +689,7 @@ NtRaiseHardError(IN NTSTATUS ErrorStatus,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }

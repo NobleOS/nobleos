@@ -162,7 +162,7 @@ WmipCaptureGuidObjectAttributes(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Got exception!\n");
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

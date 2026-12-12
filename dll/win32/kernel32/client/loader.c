@@ -369,7 +369,7 @@ LoadLibraryExW(LPCWSTR lpLibFileName,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
 
 
@@ -652,7 +652,7 @@ GetModuleFileNameW(HINSTANCE hModule,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        BaseSetLastNTError(_SEH2_GetExceptionCode());
+        BaseSetLastNTError(GetExceptionCode());
         Length = 0;
     } 
 
@@ -691,7 +691,7 @@ GetModuleHandleForUnicodeString(PUNICODE_STRING ModuleName)
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Fail with the SEH error */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }

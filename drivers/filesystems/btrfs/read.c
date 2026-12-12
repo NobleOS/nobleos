@@ -1648,7 +1648,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
         __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         } 
 
         if (!NT_SUCCESS(Status)) {
@@ -1784,7 +1784,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
         __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         } 
 
         if (!NT_SUCCESS(Status)) {
@@ -1978,7 +1978,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
             __try {
                 MmProbeAndLockPages(context.stripes[i].mdl, KernelMode, IoWriteAccess);
             } __except (EXCEPTION_EXECUTE_HANDLER) {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             } 
 
             if (!NT_SUCCESS(Status)) {
@@ -2020,7 +2020,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
         __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         } 
 
         if (!NT_SUCCESS(Status)) {
@@ -2279,7 +2279,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
         __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         } 
 
         if (!NT_SUCCESS(Status)) {
@@ -3378,7 +3378,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
 
             CcMdlRead(FileObject, &IrpSp->Parameters.Read.ByteOffset, length, &Irp->MdlAddress, &Irp->IoStatus);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
 
         if (NT_SUCCESS(Status)) {
@@ -3448,7 +3448,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
                 TRACE("CcCopyRead finished\n");
             }
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         } 
 
         if (NT_SUCCESS(Status)) {

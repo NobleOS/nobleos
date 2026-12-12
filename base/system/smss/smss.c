@@ -591,7 +591,7 @@ _main(IN INT argc,
             Parameters[1] = STATUS_UNSUCCESSFUL;
         }
     }
-    __except(SmpUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+    __except(SmpUnhandledExceptionFilter(GetExceptionInformation()))
     {
         /* The filter should never return here */
         ASSERT(FALSE);

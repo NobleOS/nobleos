@@ -90,7 +90,7 @@ NtCreateSemaphore(OUT PHANDLE SemaphoreHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -143,7 +143,7 @@ NtCreateSemaphore(OUT PHANDLE SemaphoreHandle,
             __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -179,7 +179,7 @@ NtOpenSemaphore(OUT PHANDLE SemaphoreHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -205,7 +205,7 @@ NtOpenSemaphore(OUT PHANDLE SemaphoreHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -275,7 +275,7 @@ NtQuerySemaphore(IN HANDLE SemaphoreHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -313,7 +313,7 @@ NtReleaseSemaphore(IN HANDLE SemaphoreHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -351,7 +351,7 @@ NtReleaseSemaphore(IN HANDLE SemaphoreHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 

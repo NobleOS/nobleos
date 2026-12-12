@@ -4774,7 +4774,7 @@ SetupDiGetDeviceInstallParamsW(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
+            SetLastError(RtlNtStatusToDosError(GetExceptionCode()));
             ret = FALSE;
         }
         

@@ -858,7 +858,7 @@ FsRtlFindInTunnelCache(IN PTUNNEL Cache,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the status */
-            //Status = _SEH2_GetExceptionCode();
+            //Status = GetExceptionCode();
         }
         
 

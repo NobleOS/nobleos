@@ -594,7 +594,7 @@ GlobalFlags(HGLOBAL hMem)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Set the exception code */
-        BaseSetLastNTError(_SEH2_GetExceptionCode());
+        BaseSetLastNTError(GetExceptionCode());
     }
     
 
@@ -688,7 +688,7 @@ GlobalFree(HGLOBAL hMem)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Set the exception code */
-        BaseSetLastNTError(_SEH2_GetExceptionCode());
+        BaseSetLastNTError(GetExceptionCode());
     }
     
 
@@ -738,7 +738,7 @@ GlobalHandle(LPCVOID pMem)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Set the exception code */
-        BaseSetLastNTError(_SEH2_GetExceptionCode());
+        BaseSetLastNTError(GetExceptionCode());
     }
     
 
