@@ -71,7 +71,7 @@ class UpdateModuleDurationsTest(unittest.TestCase):
         self.assertEqual(crashes, {"ntdll": 1, "user32": 0})
 
     def test_gating_seconds_leave_out_listed_cases(self):
-        seconds, gating, crashes = tool.module_durations(
+        seconds, gating, crashes, _ = tool.module_durations(
             self.junit, crash_seconds=40.0, known={"ntdll:file"})
         self.assertEqual(seconds, {"ntdll": 140.5, "user32": 20.0})
         # ntdll:file is excluded; its crash cost is not gating time either.
@@ -79,9 +79,23 @@ class UpdateModuleDurationsTest(unittest.TestCase):
         self.assertEqual(crashes, {"ntdll": 1, "user32": 0})
 
     def test_unlisted_crash_still_adds_to_gating_seconds(self):
-        _, gating, _ = tool.module_durations(
+        _, gating, _, _ = tool.module_durations(
             self.junit, crash_seconds=40.0, known={"ntdll:RtlBitmap"})
         self.assertEqual(gating["ntdll"], 40.0)
+
+    def test_gating_cases_count_the_unlisted_cases(self):
+        _, _, _, cases = tool.module_durations(
+            self.junit, crash_seconds=40.0, known={"ntdll:file"})
+        self.assertEqual(cases, {"ntdll": 2, "user32": 1})
+        _, _, _, cases = tool.module_durations(
+            self.junit, crash_seconds=40.0, known={"user32:dialog"})
+        self.assertEqual(cases, {"ntdll": 3, "user32": 0})
+
+    def test_build_records_the_gating_cases(self):
+        data, _ = tool.build(self.junit, CURRENT, "run 1",
+                             crash_seconds=40.0, known={"user32:dialog"})
+        self.assertEqual(data["modules"]["ntdll"]["gating_cases"], 3)
+        self.assertEqual(data["modules"]["user32"]["gating_cases"], 0)
 
     def test_build_records_the_gating_seconds(self):
         data, _ = tool.build(self.junit, CURRENT, "run 1",
