@@ -586,22 +586,22 @@ BufferLength and WriteToDevice to control the data direction of the device
             goto Exit;
         }
 
-        __try
+        _SEH2_TRY
         {
             MmProbeAndLockPages(mdlAddress,
                                 KernelMode,
                                 (WriteToDevice ? IoReadAccess : IoWriteAccess));
         }
-        __except(EXCEPTION_EXECUTE_HANDLER)
+        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
         {
-            status = GetExceptionCode();
+            status = _SEH2_GetExceptionCode();
 
             TracePrint((TRACE_LEVEL_ERROR, TRACE_FLAG_GENERAL,
                        "DeviceSendSrbSynchronously: Exception %lx locking buffer\n", status));
 
-            goto Exit;
+            _SEH2_YIELD(goto Exit);
         }
-        
+        _SEH2_END;
 
         memoryLocked = TRUE;
     }
@@ -3838,10 +3838,10 @@ Return Value:
         // send request and check status
 
         // Disable SDV warning about infinitely waiting in caller's context:
-        //   1. Some requests (such as SCSI_PASS_THROUGH, contains buffer from user space) need to be sent down in callerï¿½s context.
-        //      Consequently, these requests wait in callerï¿½s context until they are allowed to be sent down.
+        //   1. Some requests (such as SCSI_PASS_THROUGH, contains buffer from user space) need to be sent down in caller’s context.
+        //      Consequently, these requests wait in caller’s context until they are allowed to be sent down.
         //   2. Considering the situation that during sleep, a request can be hold by storage port driver. When system resumes, any time out value (if we set using KMDF time out value) might be expires.
-        //      This will cause the waiting request being failed (behavior change). Weï¿½d rather not set time out value.
+        //      This will cause the waiting request being failed (behavior change). We’d rather not set time out value.
 
         _Analysis_assume_(options.Timeout != 0);
         requestSent = WdfRequestSend(Request, IoTarget, &options);

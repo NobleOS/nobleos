@@ -237,7 +237,7 @@ static void check_boot_options() {
     static const WCHAR namew[] = L"SystemStartOptions";
     static const WCHAR subvol[] = L"SUBVOL=";
 
-    __try {
+    _SEH2_TRY {
         HANDLE control;
         OBJECT_ATTRIBUTES oa;
         UNICODE_STRING path;
@@ -306,9 +306,9 @@ static void check_boot_options() {
 
             s++;
         }
-    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         return;
-    } 
+    } _SEH2_END;
 
     if (boot_subvol != 0) {
         TRACE("passed subvol %I64x in boot options\n", boot_subvol);

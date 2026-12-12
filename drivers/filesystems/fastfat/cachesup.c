@@ -281,7 +281,7 @@ Arguments:
 
     DbgDoit( IrpContext->PinCount += 1 )
 
-    __try {
+    _SEH2_TRY {
 
         if (Zero) {
 
@@ -290,13 +290,13 @@ Arguments:
 
         FatSetDirtyBcb( IrpContext, *Bcb, Vcb, Reversible );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (_SEH2_AbnormalTermination()) {
 
             FatUnpinBcb(IrpContext, *Bcb);
         }
-    } 
+    } _SEH2_END;
 
     DebugTrace(-1, Dbg, "FatPrepareWriteVolumeFile -> VOID, *Bcb = %p\n", *Bcb);
 
@@ -530,7 +530,7 @@ Arguments:
 
     Vbo.QuadPart = StartingVbo;
 
-    __try {
+    _SEH2_TRY {
 
         if (StartingVbo + ByteCount > Dcb->Header.AllocationSize.LowPart) {
 
@@ -670,7 +670,7 @@ Arguments:
 
         *Status = STATUS_SUCCESS;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatPrepareWriteDirectoryFile );
 
@@ -709,7 +709,7 @@ Arguments:
         }
 
         DebugTrace(-1, Dbg, "FatPrepareWriteDirectoryFile -> (VOID), *Bcb = %p\n", *Bcb);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -876,7 +876,7 @@ Return Value:
 
         FatAcquireDirectoryFileMutex( Dcb->Vcb );
 
-        __try {
+        _SEH2_TRY {
 
             if (Dcb->Specific.Dcb.DirectoryFile == NULL) {
 
@@ -933,7 +933,7 @@ Return Value:
                 DirectoryFileObject = NULL;
             }
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             FatReleaseDirectoryFileMutex( Dcb->Vcb );
 
@@ -945,7 +945,7 @@ Return Value:
 
                 ObDereferenceObject( DirectoryFileObject );
             }
-        } 
+        } _SEH2_END;
     }
 
     //
@@ -1015,7 +1015,7 @@ Return Value:
 
     EaFileObject = IoCreateStreamFileObject( NULL, RealDevice );
 
-    __try {
+    _SEH2_TRY {
 
         FatPreallocateCloseContext( IrpContext->Vcb);
 
@@ -1052,7 +1052,7 @@ Return Value:
 
         CcSetAdditionalCacheAttributes( EaFileObject, TRUE, TRUE );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Drop the fileobject if we're raising.  Two cases: couldn't get
@@ -1065,7 +1065,7 @@ Return Value:
 
             ObDereferenceObject( EaFileObject );
         }
-    } 
+    } _SEH2_END;
 
     DebugTrace(-1, Dbg, "FatOpenEaFile -> %p\n", EaFileObject);
 

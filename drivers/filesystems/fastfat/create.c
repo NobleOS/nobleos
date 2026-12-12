@@ -342,7 +342,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, TRUE );
 
@@ -352,7 +352,7 @@ Return Value:
         Status = FatCommonCreate( IrpContext, Irp );
 #endif
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -361,9 +361,9 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
         ExceptionCompletedIrp = TRUE;
-    } 
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -838,7 +838,7 @@ Return Value:
     Lfn.MaximumLength = sizeof( LfnBuffer);
     Lfn.Buffer = LfnBuffer;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Make sure the vcb is in a usable condition.  This will raise
@@ -1232,16 +1232,16 @@ Return Value:
             //  Now verify that everybody up to the longest found prefix is valid.
             //
 
-            __try {
+            _SEH2_TRY {
 
                 FatVerifyFcb( IrpContext, Fcb );
 
-            } __except( (GetExceptionCode() == STATUS_FILE_INVALID) ?
+            } _SEH2_EXCEPT( (_SEH2_GetExceptionCode() == STATUS_FILE_INVALID) ?
                       EXCEPTION_EXECUTE_HANDLER :
                       EXCEPTION_CONTINUE_SEARCH ) {
 
                   FatResetExceptionState( IrpContext );
-            } 
+            } _SEH2_END;
 
             if ( Fcb->FcbCondition == FcbGood ) {
 
@@ -2001,7 +2001,7 @@ Return Value:
             }
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonCreate );
 
@@ -2100,7 +2100,7 @@ Return Value:
         FatFreeStringBuffer( &UpcasedFinalName);
 
         FatFreeStringBuffer( &Lfn);
-    } 
+    } _SEH2_END;
 
     //
     //  The following code is only executed if we are exiting the
@@ -2109,7 +2109,7 @@ Return Value:
     //  and possibly delete the fcb and ccb.
     //
 
-    __try {
+    _SEH2_TRY {
 
         if (PostIrp) {
 
@@ -2127,7 +2127,7 @@ Return Value:
             FatUnpinRepinnedBcbs( IrpContext );
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonCreate-in-FatCompleteRequest );
 
@@ -2276,7 +2276,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonCreate -> %08lx\n", Iosb.Status);
-    } 
+    } _SEH2_END;
 
     CollectCreateStatistics(Vcb, Iosb.Status);
 
@@ -2347,7 +2347,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatOpenVolume...\n", 0);
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Check for proper desired access and rights
@@ -2550,7 +2550,7 @@ Return Value:
         Iosb.Information = FILE_OPENED;
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatOpenVolume );
 
@@ -2571,7 +2571,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenVolume -> Iosb.Status = %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     Iosb.Status = Status;
     return Iosb;
@@ -2650,7 +2650,7 @@ Arguments:
     (VOID)FatAcquireExclusiveFcb( IrpContext, RootDcb );
     RootDcbAcquired = TRUE;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Check the create disposition and desired access
@@ -2721,7 +2721,7 @@ Arguments:
         Iosb.Information = FILE_OPENED;
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatOpenRootDcb );
 
@@ -2747,7 +2747,7 @@ Arguments:
         }
 
         DebugTrace(-1, Dbg, "FatOpenRootDcb -> Iosb.Status = %08lx\n", Iosb.Status);
-    } 
+    } _SEH2_END;
 
     return Iosb;
 }
@@ -2837,7 +2837,7 @@ Return Value:
     (VOID)FatAcquireExclusiveFcb( IrpContext, Dcb );
     DcbAcquired = TRUE;
 
-    __try {
+    _SEH2_TRY {
 
 
         *OplockPostIrp = FALSE;
@@ -3141,7 +3141,7 @@ Return Value:
         Iosb.Information = FILE_OPENED;
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatOpenExistingDcb );
 
@@ -3167,7 +3167,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenExistingDcb -> Iosb.Status = %08lx\n", Iosb.Status);
-    } 
+    } _SEH2_END;
 
     return Iosb;
 }
@@ -3279,7 +3279,7 @@ Return Value:
     (VOID)FatAcquireExclusiveFcb( IrpContext, Fcb );
     FcbAcquired = TRUE;
 
-    __try {
+    _SEH2_TRY {
 
 
         *OplockPostIrp = FALSE;
@@ -3871,7 +3871,7 @@ Return Value:
 
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatOpenExistingFcb );
 
@@ -3910,7 +3910,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenExistingFcb -> Iosb.Status = %08lx\n", Iosb.Status);
-    } 
+    } _SEH2_END;
 
     return Iosb;
 }
@@ -3981,7 +3981,7 @@ Return Value:
     (VOID)FatAcquireExclusiveFcb( IrpContext, Dcb );
     DcbAcquired = TRUE;
 
-    __try {
+    _SEH2_TRY {
 
         ULONG i;
 
@@ -4097,7 +4097,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatOpenTargetDirectory );
 
@@ -4117,7 +4117,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenTargetDirectory -> Iosb.Status = %08lx\n", Iosb.Status);
-    } 
+    } _SEH2_END;
 
     return Iosb;
 }
@@ -4224,7 +4224,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatOpenExistingDirectory...\n", 0);
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  If the caller has no Ea knowledge, we immediately check for
@@ -4369,7 +4369,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatOpenExistingDirectory );
 
@@ -4398,7 +4398,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenExistingDirectory -> Iosb.Status = %08lx\n", Iosb.Status);
-    } 
+    } _SEH2_END;
 
     return Iosb;
 }
@@ -4522,7 +4522,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatOpenExistingFile...\n", 0);
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Check if the user wanted to create the file or if access is
@@ -4846,7 +4846,7 @@ Return Value:
         }
 
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatOpenExistingFile );
 
@@ -4878,7 +4878,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenExistingFile -> Iosb.Status = %08lx\n", Iosb.Status);
-    } 
+    } _SEH2_END;
 
     return Iosb;
 }
@@ -5062,7 +5062,7 @@ Return Value:
                                            ParentDcb,
                                            DirentsNeeded,
                                            FALSE );
-    __try {
+    _SEH2_TRY {
 
         FatPrepareWriteDirectoryFile( IrpContext,
                                       ParentDcb,
@@ -5338,14 +5338,14 @@ Return Value:
         Iosb.Status = STATUS_SUCCESS;
         Iosb.Information = FILE_CREATED;
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We'll catch all exceptions and handle them below.
         //
 
         Iosb.Status = IrpContext->ExceptionStatus;
-    } 
+    } _SEH2_END;
 
     //
     //  If we failed then undo our work.
@@ -5501,7 +5501,7 @@ Return Value:
 
             if (Dcb->FirstClusterOfFile != 0) {
 
-                __try {
+                _SEH2_TRY {
 
                     Dcb->Header.FileSize.LowPart = 0;
 
@@ -5514,13 +5514,13 @@ Return Value:
 
                     FatTruncateFileAllocation( IrpContext, Dcb, 0 );
 
-                } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+                } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
                     //
                     //  We catch all exceptions that Fat catches, but don't do
                     //  anything with them.
                     //
-                } 
+                } _SEH2_END;
             }
 
             if (DirectoryFileObject != NULL) {
@@ -5530,7 +5530,7 @@ Return Value:
             }
 
 
-            __try {
+            _SEH2_TRY {
 
                 //
                 //  Remove the directory entry we made in the parent Dcb.
@@ -5544,13 +5544,13 @@ Return Value:
 
                 FatUnpinRepinnedBcbs( IrpContext );
 
-            } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+            } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
                 //
                 //  We catch all exceptions that Fat catches, but don't do
                 //  anything with them.
                 //
-            } 
+            } _SEH2_END;
 
             //
             //  Finaly, dereference the directory file object. This will
@@ -5862,7 +5862,7 @@ Return Value:
                                            DirentsNeeded,
                                            FALSE );
 
-    __try {
+    _SEH2_TRY {
 
         FatPrepareWriteDirectoryFile( IrpContext,
                                       ParentDcb,
@@ -6191,7 +6191,7 @@ Return Value:
         }
 
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCreateNewFile );
 
@@ -6294,7 +6294,7 @@ Return Value:
         //  enter a new enclosure, we cached the original state ...
         //
 
-        __try {
+        _SEH2_TRY {
 
             if (LocalAbnormalTermination) {
                 if (UnwindAllocation) {
@@ -6302,9 +6302,9 @@ Return Value:
                 }
             }
 
-        } __finally {
+        } _SEH2_FINALLY {
 
-            __try {
+            _SEH2_TRY {
 
                 if (LocalAbnormalTermination) {
                     if (UnwindFcb != NULL) {
@@ -6312,7 +6312,7 @@ Return Value:
                     }
                 }
 
-            } __finally {
+            } _SEH2_FINALLY {
 
                 if (LocalAbnormalTermination) {
                     if (UnwindFcb != NULL) {
@@ -6336,11 +6336,11 @@ Return Value:
                     ExFreePool( Dirent );
                 }
 
-            } 
-        } 
+            } _SEH2_END;
+        } _SEH2_END;
 
         DebugTrace(-1, Dbg, "FatCreateNewFile -> Iosb.Status = %08lx\n", Iosb.Status);
-    } 
+    } _SEH2_END;
 
     return Iosb;
 }
@@ -6438,7 +6438,7 @@ Return Value:
         return Iosb;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Before we actually truncate, check to see if the purge
@@ -6621,17 +6621,17 @@ Return Value:
 
             EaChange = TRUE;
 
-            __try {
+            _SEH2_TRY {
 
                 FatDeleteEa( IrpContext,
                              Fcb->Vcb,
                              Dirent->ExtendedAttributes,
                              &Fcb->ShortName.Name.Oem );
 
-            } __except( EXCEPTION_EXECUTE_HANDLER ) {
+            } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {
 
                   FatResetExceptionState( IrpContext );
-            } 
+            } _SEH2_END;
         }
 
         //
@@ -6688,7 +6688,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatSupersedeOfOverwriteFile );
 
@@ -6709,7 +6709,7 @@ Return Value:
         ClearFlag(Fcb->Vcb->VcbState, VCB_STATE_FLAG_CREATE_IN_PROGRESS);
 
         DebugTrace(-1, Dbg, "FatSupersedeOrOverwriteFile -> Iosb.Status = %08lx\n", Iosb.Status);
-    } 
+    } _SEH2_END;
 
     return Iosb;
 }

@@ -2238,11 +2238,11 @@ static NTSTATUS delete_fileref_fcb(_In_ file_ref* fileref, _In_opt_ PFILE_OBJECT
 
         Status = STATUS_SUCCESS;
 
-        __try {
+        _SEH2_TRY {
             CcSetFileSizes(FileObject, &ccfs);
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = GetExceptionCode();
-        } 
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            Status = _SEH2_GetExceptionCode();
+        } _SEH2_END;
 
         if (!NT_SUCCESS(Status)) {
             ERR("CcSetFileSizes threw exception %08lx\n", Status);
@@ -2781,11 +2781,11 @@ NTSTATUS sync_read_phys(_In_ PDEVICE_OBJECT DeviceObject, _In_ PFILE_OBJECT File
 
         Status = STATUS_SUCCESS;
 
-        __try {
+        _SEH2_TRY {
             MmProbeAndLockPages(Irp->MdlAddress, KernelMode, IoWriteAccess);
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = GetExceptionCode();
-        } 
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            Status = _SEH2_GetExceptionCode();
+        } _SEH2_END;
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -4977,12 +4977,12 @@ static NTSTATUS mount_vol(_In_ PDEVICE_OBJECT DeviceObject, _In_ PIRP Irp) {
 
     Vcb->root_file->FsContext2 = root_ccb;
 
-    __try {
+    _SEH2_TRY {
         CcInitializeCacheMap(Vcb->root_file, (PCC_FILE_SIZES)(&root_fcb->Header.AllocationSize), false, &cache_callbacks, Vcb->root_file);
-    } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Status = GetExceptionCode();
+    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        Status = _SEH2_GetExceptionCode();
         goto exit;
-    } 
+    } _SEH2_END;
 
     le = Vcb->devices.Flink;
     while (le != &Vcb->devices) {

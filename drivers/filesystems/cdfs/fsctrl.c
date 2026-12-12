@@ -792,7 +792,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Allocate a buffer to query the TOC.
@@ -1210,7 +1210,7 @@ Return Value:
 
         Status = STATUS_SUCCESS;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Free the TOC buffer if not in the Vcb.
@@ -1271,7 +1271,7 @@ Return Value:
         //
 
         CdReleaseCdData( IrpContext );
-    } 
+    } _SEH2_END;
 
     //
     //  Now send mount notification.
@@ -1384,7 +1384,7 @@ Return Value:
 
     CdAcquireCdData( IrpContext );
 
-    __try {
+    _SEH2_TRY {
 
         CdAcquireVcbExclusive( IrpContext, Vcb, FALSE );
         ReleaseVcb = TRUE;
@@ -1728,7 +1728,7 @@ Return Value:
             }
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Free the TOC buffer if allocated.
@@ -1753,7 +1753,7 @@ Return Value:
         }
 
         CdReleaseCdData( IrpContext );
-    } 
+    } _SEH2_END;
 
     //
     //  Now send mount notification.
@@ -1883,7 +1883,7 @@ Return Value:
     //  Use a try finally to free the Fcb.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Verify the Fcb.
@@ -1913,14 +1913,14 @@ Return Value:
 
         Irp = NULL;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Release all of our resources
         //
 
         CdReleaseFcb( IrpContext, Fcb );
-    } 
+    } _SEH2_END;
 
     //
     //  Complete the request if there was no exception.
@@ -1996,7 +1996,7 @@ Return Value:
     Vcb = Fcb->Vcb;
     CdAcquireVcbExclusive( IrpContext, Vcb, FALSE );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Verify the Vcb.
@@ -2006,7 +2006,7 @@ Return Value:
 
         Status = CdLockVolumeInternal( IrpContext, Vcb, IrpSp->FileObject );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Release the Vcb.
@@ -2018,7 +2018,7 @@ Return Value:
 
             FsRtlNotifyVolumeEvent( IrpSp->FileObject, FSRTL_VOLUME_LOCK_FAILED );
         }
-    } 
+    } _SEH2_END;
 
     //
     //  Complete the request if there haven't been any exceptions.
@@ -2927,7 +2927,7 @@ Return Value:
             //  Check for whether this device supports XA and multi-session.
             //
 
-            __try {
+            _SEH2_TRY {
 
                 //
                 //  Allocate a buffer for the last session information.
@@ -3005,10 +3005,10 @@ Return Value:
                     ThisPass += 1;
                 }
 
-            } __finally {
+            } _SEH2_FINALLY {
 
                 if (CdromToc != NULL) { CdFreePool( &CdromToc ); }
-            } 
+            } _SEH2_END;
         }
 
         //

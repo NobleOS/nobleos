@@ -106,13 +106,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, TRUE );
 
         Status = FatCommonCleanup( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -121,8 +121,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -375,19 +375,19 @@ Return Value:
         //  Stop any raises from FatVerifyFcb, unless it is REAL bad.
         //
 
-        __try {
+        _SEH2_TRY {
 
-            __try {
+            _SEH2_TRY {
 
                 FatVerifyFcb( IrpContext, Fcb );
 
-            } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+            } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                       EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                   FatResetExceptionState( IrpContext );
-            } 
+            } _SEH2_END;
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             if ( _SEH2_AbnormalTermination() ) {
 
@@ -398,10 +398,10 @@ Return Value:
                 if (AcquiredFcb) { FatReleaseFcb( IrpContext, Fcb ); }
                 if (AcquiredVcb) { FatReleaseVcb( IrpContext, Vcb ); }
             }
-        } 
+        } _SEH2_END;
     }
 
-    __try {
+    _SEH2_TRY {
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
@@ -576,7 +576,7 @@ Return Value:
                         //  Even if something goes wrong, we cannot turn back!
                         //
 
-                        __try {
+                        _SEH2_TRY {
 
                             DELETE_CONTEXT DeleteContext;
 
@@ -631,11 +631,11 @@ Return Value:
                                                        FILE_ACTION_REMOVED );
                             }
 
-                        } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+                        } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                               FatResetExceptionState( IrpContext );
-                        } 
+                        } _SEH2_END;
 
                         //
                         //  Remove the entry from the name table.
@@ -780,15 +780,15 @@ Return Value:
 
                         ExReleaseResourceLite( Fcb->Header.PagingIoResource );
 
-                        __try {
+                        _SEH2_TRY {
 
                             FatSetFileSizeInDirent( IrpContext, Fcb, NULL );
 
-                        } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+                        } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                               FatResetExceptionState( IrpContext );
-                        } 
+                        } _SEH2_END;
 
                         Fcb->FcbState |= FCB_STATE_TRUNCATE_ON_CLOSE;
 
@@ -815,7 +815,7 @@ Return Value:
 
                             if (ValidDataLength < Fcb->Header.FileSize.LowPart) {
 
-                                __try {
+                                _SEH2_TRY {
 
                                     (VOID)FatZeroData( IrpContext,
                                                        Vcb,
@@ -850,11 +850,11 @@ Return Value:
                                         CcSetFileSizes( FileObject, (PCC_FILE_SIZES)&Fcb->Header.AllocationSize );
                                     }
 
-                                } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+                                } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                                           EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                                       FatResetExceptionState( IrpContext );
-                                } 
+                                } _SEH2_END;
                             }
                         }
                     }
@@ -864,7 +864,7 @@ Return Value:
                     //  close.  If we cannot wait we'll ship this off to the fsp
                     //
 
-                    __try {
+                    _SEH2_TRY {
 
                         if (FlagOn(Fcb->FcbState, FCB_STATE_TRUNCATE_ON_CLOSE)) {
 
@@ -926,11 +926,11 @@ Return Value:
                                                    FILE_ACTION_REMOVED );
                         }
 
-                    } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+                    } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                           FatResetExceptionState( IrpContext );
-                    } 
+                    } _SEH2_END;
 
                     if (FlagOn(Fcb->FcbState, FCB_STATE_DELETE_ON_CLOSE)) {
 
@@ -1134,7 +1134,7 @@ Return Value:
 
 #endif
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonCleanup );
 
@@ -1157,7 +1157,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonCleanup -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }

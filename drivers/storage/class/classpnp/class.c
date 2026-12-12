@@ -4233,7 +4233,7 @@ retry:
             return STATUS_INSUFFICIENT_RESOURCES;
         }
 
-        __try {
+        _SEH2_TRY {
 
             //
             // the io manager unlocks these pages upon completion
@@ -4247,8 +4247,8 @@ retry:
 #ifdef _MSC_VER
         #pragma warning(suppress: 6320) // We want to handle any exception that MmProbeAndLockPages might throw
 #endif
-        } __except(EXCEPTION_EXECUTE_HANDLER) {
-            status = GetExceptionCode();
+        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+            status = _SEH2_GetExceptionCode();
 
             FREE_POOL(senseInfoBuffer);
             SrbSetSenseInfoBuffer(Srb, NULL);
@@ -4258,8 +4258,8 @@ retry:
 
             TracePrint((TRACE_LEVEL_ERROR, TRACE_FLAG_GENERAL,  "ClassSendSrbSynchronous: Exception %lx "
                            "locking buffer\n", status));
-            return status;
-        } 
+            _SEH2_YIELD(return status);
+        } _SEH2_END;
     }
 
     //
@@ -10754,7 +10754,7 @@ ClassUpdateInformationInRegistry(
     NT_ASSERT(DeviceName);
     targetKey = NULL;
 
-    __try {
+    _SEH2_TRY {
 
         //
         // Issue GET_ADDRESS Ioctl to determine path, target, and lun information.
@@ -10776,7 +10776,7 @@ ClassUpdateInformationInRegistry(
             TracePrint((TRACE_LEVEL_WARNING, TRACE_FLAG_INIT,
                         "UpdateInformationInRegistry: Get Address failed %lx\n",
                         status));
-            __leave;
+            _SEH2_LEAVE;
 
         } else {
 
@@ -10798,7 +10798,7 @@ ClassUpdateInformationInRegistry(
                 scsiAddress.Lun);
 
         if (!NT_SUCCESS(status)) {
-            __leave;
+            _SEH2_LEAVE;
         }
 
         RtlInitString(&string, (PCSZ)buffer);
@@ -10808,7 +10808,7 @@ ClassUpdateInformationInRegistry(
                                               TRUE);
 
         if (!NT_SUCCESS(status)) {
-            __leave;
+            _SEH2_LEAVE;
         }
 
         //
@@ -10827,7 +10827,7 @@ ClassUpdateInformationInRegistry(
                            &objectAttributes);
 
         if (!NT_SUCCESS(status)) {
-            __leave;
+            _SEH2_LEAVE;
         }
 
         //
@@ -10840,7 +10840,7 @@ ClassUpdateInformationInRegistry(
 
         status = RtlStringCchPrintfA((NTSTRSAFE_PSTR)buffer, sizeof(buffer)-1, "%s%d", DeviceName, DeviceNumber);
         if (!NT_SUCCESS(status)) {
-            __leave;
+            _SEH2_LEAVE;
         }
 
         RtlInitString(&string, (PCSZ)buffer);
@@ -10875,7 +10875,7 @@ ClassUpdateInformationInRegistry(
 
         // that's all, except to clean up.
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (!NT_SUCCESS(status)) {
             TracePrint((TRACE_LEVEL_WARNING, TRACE_FLAG_INIT,
@@ -10894,7 +10894,7 @@ ClassUpdateInformationInRegistry(
             ZwClose(targetKey);
         }
 
-    } 
+    } _SEH2_END;
 
 } // end ClassUpdateInformationInRegistry()
 
@@ -11196,7 +11196,7 @@ ClassSendDeviceIoControlSynchronous(
                     return;
                 }
 
-                __try
+                _SEH2_TRY
                 {
                     MmProbeAndLockPages(irp->MdlAddress,
                                         KernelMode,
@@ -11205,15 +11205,15 @@ ClassSendDeviceIoControlSynchronous(
 #ifdef _MSC_VER
                 #pragma warning(suppress: 6320) // We want to handle any exception that MmProbeAndLockPages might throw
 #endif
-                __except(EXCEPTION_EXECUTE_HANDLER)
+                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
                 {
                     IoFreeMdl(irp->MdlAddress);
                     IoFreeIrp(irp);
 
                     IoStatus->Information = 0;
-                    IoStatus->Status = GetExceptionCode();
-                    return;
-                } 
+                    IoStatus->Status = _SEH2_GetExceptionCode();
+                    _SEH2_YIELD(return);
+                } _SEH2_END;
             }
 
             break;

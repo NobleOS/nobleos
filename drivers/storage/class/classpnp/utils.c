@@ -585,18 +585,18 @@ PMDL ClasspBuildDeviceMdl(PVOID Buffer, ULONG BufferLen, BOOLEAN WriteToDevice)
 
     mdl = IoAllocateMdl(Buffer, BufferLen, FALSE, FALSE, NULL);
     if (mdl){
-        __try {
+        _SEH2_TRY {
             MmProbeAndLockPages(mdl, KernelMode, WriteToDevice ? IoReadAccess : IoWriteAccess);
 #ifdef _MSC_VER
         #pragma warning(suppress: 6320) // We want to handle any exception that MmProbeAndLockPages might throw
 #endif
-        } __except(EXCEPTION_EXECUTE_HANDLER) {
-            NTSTATUS status = GetExceptionCode();
+        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+            NTSTATUS status = _SEH2_GetExceptionCode();
 
             TracePrint((TRACE_LEVEL_WARNING, TRACE_FLAG_INIT, "ClasspBuildDeviceMdl: MmProbeAndLockPages failed with %xh.", status));
             IoFreeMdl(mdl);
             mdl = NULL;
-        } 
+        } _SEH2_END;
     }
     else {
         TracePrint((TRACE_LEVEL_WARNING, TRACE_FLAG_INIT, "ClasspBuildDeviceMdl: IoAllocateMdl failed"));

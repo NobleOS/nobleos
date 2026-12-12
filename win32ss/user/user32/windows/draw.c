@@ -1477,15 +1477,15 @@ DrawFrameControl(HDC hDC, LPRECT rc, UINT uType, UINT uState)
    /* Bypass SEH and go direct. */
    if (!Hook) return RealDrawFrameControl(hDC, rc, uType, uState);
 
-   __try
+   _SEH2_TRY
    {
       Ret = guah.DrawFrameControl(hDC, rc, uType, uState);
    }
-   __except(EXCEPTION_EXECUTE_HANDLER)
+   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
    {
        ERR("Got exception in hooked DrawFrameControl!\n");
    }
-   
+   _SEH2_END;
 
    EndUserApiHook();
 

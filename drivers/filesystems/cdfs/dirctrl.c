@@ -292,7 +292,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Verify the Fcb is still good.
@@ -504,7 +504,7 @@ Return Value:
             //  such trickery.
             //
 
-            __try {
+            _SEH2_TRY {
 
                 //
                 //  Zero and initialize the base part of the current entry.
@@ -718,7 +718,7 @@ Return Value:
 #ifdef _MSC_VER
 #pragma warning(suppress: 6320)
 #endif
-            } __except (EXCEPTION_EXECUTE_HANDLER) {
+            } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
 
                   //
                   //  We had a problem filling in the user's buffer, so stop and
@@ -727,13 +727,13 @@ Return Value:
                   //
 
                   Information = 0;
-                  try_leave( Status = GetExceptionCode());
-            } 
+                  try_leave( Status = _SEH2_GetExceptionCode());
+            } _SEH2_END;
         }
 
         DoCcbUpdate = TRUE;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Cleanup our search context - *before* aquiring the FCB mutex exclusive,
@@ -772,7 +772,7 @@ Return Value:
         //
 
         CdReleaseFile( IrpContext, Fcb );
-    } 
+    } _SEH2_END;
 
     //
     //  Complete the request here.
@@ -841,7 +841,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Verify the Vcb.
@@ -866,14 +866,14 @@ Return Value:
                                         NULL,
                                         NULL );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Release the Vcb.
         //
 
         CdReleaseVcb( IrpContext, IrpContext->Vcb );
-    } 
+    } _SEH2_END;
 
     //
     //  Cleanup the IrpContext.

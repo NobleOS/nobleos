@@ -1645,11 +1645,11 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         Status = STATUS_SUCCESS;
 
-        __try {
+        _SEH2_TRY {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = GetExceptionCode();
-        } 
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            Status = _SEH2_GetExceptionCode();
+        } _SEH2_END;
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -1781,11 +1781,11 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         Status = STATUS_SUCCESS;
 
-        __try {
+        _SEH2_TRY {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = GetExceptionCode();
-        } 
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            Status = _SEH2_GetExceptionCode();
+        } _SEH2_END;
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -1975,11 +1975,11 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
             Status = STATUS_SUCCESS;
 
-            __try {
+            _SEH2_TRY {
                 MmProbeAndLockPages(context.stripes[i].mdl, KernelMode, IoWriteAccess);
-            } __except (EXCEPTION_EXECUTE_HANDLER) {
-                Status = GetExceptionCode();
-            } 
+            } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+                Status = _SEH2_GetExceptionCode();
+            } _SEH2_END;
 
             if (!NT_SUCCESS(Status)) {
                 ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -2017,11 +2017,11 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         Status = STATUS_SUCCESS;
 
-        __try {
+        _SEH2_TRY {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = GetExceptionCode();
-        } 
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            Status = _SEH2_GetExceptionCode();
+        } _SEH2_END;
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -2276,11 +2276,11 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         Status = STATUS_SUCCESS;
 
-        __try {
+        _SEH2_TRY {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = GetExceptionCode();
-        } 
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            Status = _SEH2_GetExceptionCode();
+        } _SEH2_END;
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -3365,7 +3365,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
     if (!(Irp->Flags & IRP_NOCACHE) && IrpSp->MinorFunction & IRP_MN_MDL) {
         NTSTATUS Status = STATUS_SUCCESS;
 
-        __try {
+        _SEH2_TRY {
             if (!FileObject->PrivateCacheMap) {
                 CC_FILE_SIZES ccfs;
 
@@ -3377,9 +3377,9 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
             }
 
             CcMdlRead(FileObject, &IrpSp->Parameters.Read.ByteOffset, length, &Irp->MdlAddress, &Irp->IoStatus);
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Status = GetExceptionCode();
-    } 
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        Status = _SEH2_GetExceptionCode();
+    } _SEH2_END;
 
         if (NT_SUCCESS(Status)) {
             Status = Irp->IoStatus.Status;
@@ -3414,7 +3414,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
     if (!(Irp->Flags & IRP_NOCACHE)) {
         NTSTATUS Status = STATUS_SUCCESS;
 
-        __try {
+        _SEH2_TRY {
             if (!FileObject->PrivateCacheMap) {
                 CC_FILE_SIZES ccfs;
 
@@ -3447,9 +3447,9 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
                 }
                 TRACE("CcCopyRead finished\n");
             }
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = GetExceptionCode();
-        } 
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            Status = _SEH2_GetExceptionCode();
+        } _SEH2_END;
 
         if (NT_SUCCESS(Status)) {
             Status = Irp->IoStatus.Status;

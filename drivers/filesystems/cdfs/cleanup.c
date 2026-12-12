@@ -190,7 +190,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Case on the type of open that we are trying to cleanup.
@@ -313,7 +313,7 @@ Return Value:
 
         IoRemoveShareAccess( FileObject, &Fcb->ShareAccess );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         CdReleaseFcb( IrpContext, Fcb );
 
@@ -321,7 +321,7 @@ Return Value:
 
             FsRtlNotifyVolumeEvent( FileObject, FSRTL_VOLUME_UNLOCK );
         }
-    } 
+    } _SEH2_END;
 
     //
     //  If appropriate, try to spark teardown by purging the volume.  Should
@@ -339,19 +339,19 @@ Return Value:
 
         CdAcquireCdData( IrpContext);
 
-        __try {
+        _SEH2_TRY {
 
             CdAcquireVcbExclusive( IrpContext, Vcb, FALSE );
             VcbAcquired = TRUE;
 
             CdPurgeVolume( IrpContext, Vcb, FALSE );
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             if (VcbAcquired) { CdReleaseVcb( IrpContext, Vcb ); }
 
             CdReleaseCdData( IrpContext);
-        } 
+        } _SEH2_END;
     }
 
     //

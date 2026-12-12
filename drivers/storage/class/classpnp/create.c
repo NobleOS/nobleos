@@ -509,7 +509,7 @@ ClasspEjectionControl(
                 LockTypeStrings[LockType]
                 ));
 
-    __try {
+    _SEH2_TRY {
         PCDB cdb = NULL;
 
         //
@@ -538,7 +538,7 @@ ClasspEjectionControl(
                 //
 
                 status = STATUS_INVALID_PARAMETER;
-                __leave;
+                _SEH2_LEAVE;
             }
         }
 
@@ -595,7 +595,7 @@ ClasspEjectionControl(
                 case SecureMediaLock: {
                     if(fsContext->LockCount == 0) {
                         status = STATUS_INVALID_DEVICE_STATE;
-                        __leave;
+                        _SEH2_LEAVE;
                     }
                     fsContext->LockCount--;
                     FdoExtension->ProtectedLockCount--;
@@ -621,7 +621,7 @@ ClasspEjectionControl(
                 (FdoExtension->LockCount != 0)) {
 
                 status = STATUS_SUCCESS;
-                __leave;
+                _SEH2_LEAVE;
             }
         }
 
@@ -632,7 +632,7 @@ ClasspEjectionControl(
 
             if (srb == NULL) {
                 status = STATUS_INSUFFICIENT_RESOURCES;
-                __leave;
+                _SEH2_LEAVE;
             }
 
             if (FdoExtension->AdapterDescriptor->SrbType == SRB_TYPE_STORAGE_REQUEST_BLOCK) {
@@ -648,7 +648,7 @@ ClasspEjectionControl(
                                                        SrbExDataTypeScsiCdb16);
                 if (!NT_SUCCESS(status)) {
                     NT_ASSERT(FALSE);
-                    __leave;
+                    _SEH2_LEAVE;
                 }
 
             } else {
@@ -686,7 +686,7 @@ ClasspEjectionControl(
                                              FALSE);
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (!NT_SUCCESS(status)) {
             TracePrint((TRACE_LEVEL_INFORMATION, TRACE_FLAG_IOCTL,
@@ -769,7 +769,7 @@ ClasspEjectionControl(
             ClassFreeOrReuseSrb(FdoExtension, srb);
         }
 
-    } 
+    } _SEH2_END;
     return status;
 }
 

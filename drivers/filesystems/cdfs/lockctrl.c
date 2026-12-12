@@ -226,7 +226,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -280,10 +280,10 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         FsRtlExitFileSystem();
-    } 
+    } _SEH2_END;
 
     return Results;
 }
@@ -373,7 +373,7 @@ Return Value:
 
     FsRtlEnterFileSystem();
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -423,10 +423,10 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         FsRtlExitFileSystem();
-    } 
+    } _SEH2_END;
 
     return Results;
 }
@@ -507,7 +507,7 @@ Return Value:
 
     FsRtlEnterFileSystem();
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -548,10 +548,10 @@ Return Value:
         CdUnlockFcb( IrpContext, Fcb );
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         FsRtlExitFileSystem();
-    } 
+    } _SEH2_END;
 
     return Results;
 }
@@ -635,7 +635,7 @@ Return Value:
 
     FsRtlEnterFileSystem();
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -677,10 +677,10 @@ Return Value:
         CdUnlockFcb( IrpContext, Fcb );
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         FsRtlExitFileSystem();
-    } 
+    } _SEH2_END;
 
     return Results;
 }

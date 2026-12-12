@@ -436,7 +436,7 @@ Return Value:
                      NULL,
                      Lfn,
                      NULL );
-    __try {
+    _SEH2_TRY {
 
         //
         //  If we didn't find the Dirent, something is terribly wrong.
@@ -495,10 +495,10 @@ Return Value:
             NT_ASSERT( Status == STATUS_SUCCESS );
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         FatUnpinBcb( IrpContext, DirentBcb );
-    } 
+    } _SEH2_END;
 }
 
 _Requires_lock_held_(_Global_critical_region_)
@@ -547,7 +547,7 @@ Return Value:
                                                MAX_LFN_CHARACTERS * sizeof(WCHAR),
                                                TAG_FILENAME_BUFFER );
 
-        __try {
+        _SEH2_TRY {
 
             //
             //  First determine how big the name will be.  If we find an
@@ -612,7 +612,7 @@ Return Value:
                 TmpFcb = TmpFcb->ParentDcb;
             }
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             if (_SEH2_AbnormalTermination()) {
 
@@ -624,7 +624,7 @@ Return Value:
             }
 
             ExFreePool( Lfn.Buffer );
-        } 
+        } _SEH2_END;
     }
 }
 
@@ -784,7 +784,7 @@ Return Value:
 
         RtlZeroMemory( &Context, sizeof( GENERATE_NAME_CONTEXT ) );
 
-        __try {
+        _SEH2_TRY {
 
             while ( TRUE ) {
 
@@ -830,15 +830,15 @@ Return Value:
 
                 if (Bcb == NULL) {
 
-                    __leave;
+                    _SEH2_LEAVE;
 
                 }
             }
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             FatUnpinBcb( IrpContext, Bcb );
-        } 
+        } _SEH2_END;
 
     } else {
 

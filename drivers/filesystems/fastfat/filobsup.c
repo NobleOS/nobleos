@@ -508,7 +508,7 @@ Return Value:
 
     ClearFlag( Vcb->VcbState, VCB_STATE_FLAG_DELETED_FCB );
 
-    __try {
+    _SEH2_TRY {
 
         BOOLEAN DataSectionExists;
         BOOLEAN ImageSectionExists;
@@ -548,7 +548,7 @@ Return Value:
             }
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  If we purging a directory file object, release all the Fcb
@@ -585,7 +585,7 @@ Return Value:
 
             FatReleaseFcb( (IRPCONTEXT), Fcb );
         }
-    } 
+    } _SEH2_END;
 }
 
 

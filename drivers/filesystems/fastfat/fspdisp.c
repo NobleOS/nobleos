@@ -142,7 +142,7 @@ Return Value:
 
         MajorFunction = IrpContext->MajorFunction;
 
-        __try {
+        _SEH2_TRY {
 
             switch ( MajorFunction ) {
 
@@ -365,7 +365,7 @@ Return Value:
 
             }
 
-        } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+        } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
             //
             //  We had some trouble trying to perform the requested
@@ -374,9 +374,9 @@ Return Value:
             //  execption code.
             //
 
-            (VOID) FatProcessException( IrpContext, Irp, GetExceptionCode() );
+            (VOID) FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
             ExceptionCompletedIrp = TRUE;
-        } 
+        } _SEH2_END;
 
         IoSetTopLevelIrp( NULL );
 

@@ -1494,15 +1494,15 @@ EnableScrollBar( HWND hwnd, UINT nBar, UINT flags )
       SCROLL_RefreshScrollBar( hwnd, nBar, TRUE, TRUE );
       return Ret;
    }
-   __try
+   _SEH2_TRY
    {
       Ret = guah.EnableScrollBar(hwnd, nBar, flags);
    }
-   __except(EXCEPTION_EXECUTE_HANDLER)
+   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
    {
        ERR("Got exception in hooked EnableScrollBar!\n");
    }
-   
+   _SEH2_END;
 
    EndUserApiHook();
 
@@ -1569,15 +1569,15 @@ GetScrollInfo(HWND Wnd, INT SBType, LPSCROLLINFO Info)
      /* Bypass SEH and go direct. */
    if (!Hook) return RealGetScrollInfo(Wnd, SBType, Info);
 
-   __try
+   _SEH2_TRY
    {
       Ret = guah.GetScrollInfo(Wnd, SBType, Info);
    }
-   __except(EXCEPTION_EXECUTE_HANDLER)
+   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
    {
        ERR("Got exception in hooked GetScrollInfo!\n");
    }
-   
+   _SEH2_END;
 
    EndUserApiHook();
 
@@ -1693,15 +1693,15 @@ SetScrollInfo(HWND Wnd, int SBType, LPCSCROLLINFO Info, BOOL bRedraw)
      /* Bypass SEH and go direct. */
    if (!Hook) return RealSetScrollInfo(Wnd, SBType, Info, bRedraw);
 
-   __try
+   _SEH2_TRY
    {
       Ret = guah.SetScrollInfo(Wnd, SBType, Info, bRedraw);
    }
-   __except(EXCEPTION_EXECUTE_HANDLER)
+   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
    {
        ERR("Got exception in hooked SetScrollInfo!\n");
    }
-   
+   _SEH2_END;
 
    EndUserApiHook();
 

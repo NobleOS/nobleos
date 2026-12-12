@@ -585,7 +585,7 @@ Return Value:
          (Vcb->VcbCondition == VcbGood) &&
          !FlagOn(Vcb->VcbState, VCB_STATE_FLAG_SHUTDOWN) ) {
 
-        __try {
+        _SEH2_TRY {
 
             if (!FlagOn(Vcb->VcbState, VCB_STATE_FLAG_MOUNTED_DIRTY)) {
 
@@ -613,11 +613,11 @@ Return Value:
                 }
             }
 
-        } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+        } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
               NOTHING;
-        } 
+        } _SEH2_END;
     }
 
     //
@@ -626,15 +626,15 @@ Return Value:
 
     FatReleaseGlobal( &IrpContext );
 
-    __try {
+    _SEH2_TRY {
 
         FatUnpinRepinnedBcbs( &IrpContext );
 
-    } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+    } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
           NOTHING;
-    } 
+    } _SEH2_END;
 
     IoSetTopLevelIrp( NULL );
 
@@ -827,7 +827,7 @@ Return Value:
         //  Bail if we get an IO error.
         //
 
-        __try {
+        _SEH2_TRY {
 
             ULONG PinLength;
             ULONG WriteLength;
@@ -921,7 +921,7 @@ Return Value:
 
                 if (!FatIsBootSectorFat( (PPACKED_BOOT_SECTOR) Sector )) {
                     abort = TRUE;
-                    __leave;
+                    _SEH2_LEAVE;
                 }
 
                 if (FatIsFat32( Vcb )) {
@@ -1032,7 +1032,7 @@ Return Value:
             }
 
         try_exit: NOTHING;
-        } __finally {
+        } _SEH2_FINALLY {
 
             //
             //  Clean up the Irp and Mdl
@@ -1068,7 +1068,7 @@ Return Value:
 
                 FatUnpinBcb( IrpContext, Bcb );
             }
-        } 
+        } _SEH2_END;
     }
 
     if (!abort) {
@@ -1154,16 +1154,16 @@ Return Value:
     //  tried.
     //
 
-    __try {
+    _SEH2_TRY {
 
         SetFlag( Vcb->VcbState, VCB_STATE_FLAG_MOUNTED_DIRTY );
 
         FatMarkVolume( &IrpContext, Vcb, VolumeDirtyWithSurfaceTest );
 
-    } __except(FatExceptionFilter( &IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( &IrpContext, _SEH2_GetExceptionInformation() )) {
 
         NOTHING;
-    } 
+    } _SEH2_END;
 
     IoSetTopLevelIrp( NULL );
 
@@ -1225,7 +1225,7 @@ Return Value:
                        &BootSectorBcb,
                        (PVOID *)&BootSector );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Check if the magic bit is set
@@ -1293,10 +1293,10 @@ Return Value:
             }
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         FatUnpinBcb( IrpContext, BootSectorBcb );
-    } 
+    } _SEH2_END;
 }
 
 
@@ -1600,7 +1600,7 @@ Return Value:
     //  in order to avoid a deadlock in CcUninitializeCacheMap.
     //
 
-    __try {
+    _SEH2_TRY {
 
         Name.MaximumLength = 16;
         Name.Buffer = &Buffer[0];
@@ -1644,10 +1644,10 @@ Return Value:
             FatMarkFcbCondition( IrpContext, Fcb, FcbGood, FALSE );
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         FatUnpinBcb( IrpContext, DirentBcb );
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -1861,7 +1861,7 @@ Return Value:
     //  else beat us to it.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We will allow Raw to mount this volume if we were doing a
@@ -1990,7 +1990,7 @@ Return Value:
         }
 
     }
-    __except (FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    _SEH2_EXCEPT (FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the verify or raised
@@ -1998,8 +1998,8 @@ Return Value:
         //  the error status that we get back from the execption code.
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     return Status;
 }

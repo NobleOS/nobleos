@@ -111,13 +111,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
         Status = FatCommonFlushBuffers( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -126,8 +126,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -215,7 +215,7 @@ Return Value:
 
     Status = STATUS_SUCCESS;
 
-    __try {
+    _SEH2_TRY {
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
@@ -313,15 +313,15 @@ Return Value:
                     //  Make sure the Fcb is OK.
                     //
 
-                    __try {
+                    _SEH2_TRY {
 
                         FatVerifyFcb( IrpContext, NextFcb );
 
-                    } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+                    } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                         FatResetExceptionState( IrpContext );
-                    } 
+                    } _SEH2_END;
 
                     if (NextFcb->FcbCondition == FcbGood) {
 
@@ -451,7 +451,7 @@ Return Value:
 
         FatUnpinRepinnedBcbs( IrpContext );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonFlushBuffers );
 
@@ -518,7 +518,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonFlushBuffers -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -613,27 +613,27 @@ Return Value:
             //  should continue flushing the volume as much as possible.
             //
 
-            __try {
+            _SEH2_TRY {
 
                 //
                 //  Standard handler to release resources, etc.
                 //
 
-                __try {
+                _SEH2_TRY {
 
                     //
                     //  Make sure the Fcb is OK.
                     //
 
-                    __try {
+                    _SEH2_TRY {
 
                         FatVerifyFcb( IrpContext, Fcb );
 
-                    } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+                    } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                         FatResetExceptionState( IrpContext );
-                    } 
+                    } _SEH2_END;
 
                     //
                     //  If this Fcb is not good skip it.  Note that a 'continue'
@@ -707,7 +707,7 @@ Return Value:
                         ReturnStatus = Status;
                     }
 
-                } __finally {
+                } _SEH2_FINALLY {
 
                     FatUnpinBcb( IrpContext, DirentBcb );
 
@@ -721,11 +721,11 @@ Return Value:
 
                         FatReleaseFcb( (IRPCONTEXT), Fcb );
                     }
-                } 
-            } __except( (FsRtlIsNtstatusExpected( ReturnStatus = GetExceptionCode() ) != 0 ) ?
+                } _SEH2_END;
+            } _SEH2_EXCEPT( (FsRtlIsNtstatusExpected( ReturnStatus = _SEH2_GetExceptionCode() ) != 0 ) ?
                        EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
                    FatResetExceptionState( IrpContext );
-             } 
+             } _SEH2_END;
 
         }
 
@@ -749,15 +749,15 @@ Return Value:
             //  Make sure the Fcb is OK.
             //
 
-            __try {
+            _SEH2_TRY {
 
                 FatVerifyFcb( IrpContext, Fcb );
 
-            } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+            } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                       EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                 FatResetExceptionState( IrpContext );
-            } 
+            } _SEH2_END;
 
             if (Fcb->FcbCondition == FcbGood) {
 
@@ -773,14 +773,14 @@ Return Value:
         Fcb = NextFcb;
     }
 
-    __try {
+    _SEH2_TRY {
 
         FatUnpinRepinnedBcbs( IrpContext );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         ReturnStatus = IrpContext->ExceptionStatus;
-    } 
+    } _SEH2_END;
 
     if (ClearWriteThroughOnExit) {
 
@@ -844,15 +844,15 @@ Return Value:
     //  Make sure the Vcb is OK.
     //
 
-    __try {
+    _SEH2_TRY {
 
         FatVerifyVcb( IrpContext, Vcb );
 
-    } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
+    } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
         FatResetExceptionState( IrpContext );
-    } 
+    } _SEH2_END;
 
     if (Vcb->VcbCondition != VcbGood) {
 
@@ -894,7 +894,7 @@ Return Value:
               Page < NumberOfPages;
               Page++, Offset.LowPart += PAGE_SIZE ) {
 
-            __try {
+            _SEH2_TRY {
 
                 if (CcPinRead( Vcb->VirtualVolumeFile,
                                &Offset,
@@ -914,11 +914,11 @@ Return Value:
                     }
                 }
 
-            } __except(FatExceptionFilter(IrpContext, GetExceptionInformation())) {
+            } _SEH2_EXCEPT(FatExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
                 ReturnStatus = IrpContext->ExceptionStatus;
                 continue;
-            } 
+            } _SEH2_END;
         }
 
     } else {
@@ -929,7 +929,7 @@ Return Value:
 
         Offset.QuadPart = FatReservedBytes( &Vcb->Bpb );
 
-        __try {
+        _SEH2_TRY {
 
             if (CcPinRead( Vcb->VirtualVolumeFile,
                            &Offset,
@@ -949,10 +949,10 @@ Return Value:
                 }
             }
 
-        } __except(FatExceptionFilter(IrpContext, GetExceptionInformation())) {
+        } _SEH2_EXCEPT(FatExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
             ReturnStatus = IrpContext->ExceptionStatus;
-        } 
+        } _SEH2_END;
     }
 
     return ReturnStatus;

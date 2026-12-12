@@ -2625,12 +2625,12 @@ int WINAPI LookupIconIdFromDirectoryEx(
 
     /* Wrap the whole implementation in SEH in order to gracefully handle
      * any PE resource corruption case in a simple way. */
-    __try
+    _SEH2_TRY
     {
         if(!(dir && !dir->idReserved && (dir->idType & 3)))
         {
             WARN("Invalid resource.\n");
-            return 0;
+            _SEH2_YIELD(return 0);
         }
 
         if(Flags & LR_MONOCHROME)
@@ -2640,7 +2640,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
             HDC icScreen;
             icScreen = CreateICW(DISPLAYW, NULL, NULL, NULL);
             if(!icScreen)
-                return 0;
+                _SEH2_YIELD(return 0);
 
             bppDesired = GetDeviceCaps(icScreen, BITSPIXEL);
             DeleteDC(icScreen);
@@ -2688,7 +2688,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
         if(numMatch == 1)
         {
             /* Only one entry fits the asked dimensions */
-            return dir->idEntries[iIndex].wResId;
+            _SEH2_YIELD(return dir->idEntries[iIndex].wResId);
         }
 
         /* Avoid paletted icons on non-paletted device */
@@ -2716,7 +2716,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
                 continue;
             /* Exact match? */
             if(entry->wBitCount == bppDesired)
-                return entry->wResId;
+                _SEH2_YIELD(return entry->wResId);
             /* We take the highest possible but smaller  than the display depth */
             if((entry->wBitCount > BitCount) && (entry->wBitCount < bppDesired))
             {
@@ -2729,7 +2729,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
         }
 
         if(iIndex >= 0)
-            return dir->idEntries[iIndex].wResId;
+            _SEH2_YIELD(return dir->idEntries[iIndex].wResId);
 
         /* No inferior or equal depth available. Get the smallest bigger one */
         BitCount = 0xFFFF;
@@ -2760,13 +2760,13 @@ int WINAPI LookupIconIdFromDirectoryEx(
             }
         }
         if (iIndex >= 0)
-            return dir->idEntries[iIndex].wResId;
+            _SEH2_YIELD(return dir->idEntries[iIndex].wResId);
     }
-    __except(EXCEPTION_EXECUTE_HANDLER)
+    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Invalid resource (0x%p)\n", presbits);
     }
-    
+    _SEH2_END;
 
     return 0;
 }
@@ -3055,7 +3055,7 @@ HCURSOR WINAPI CreateCursor(
     if (!pBuffer)
         return NULL;
 
-    __try
+    _SEH2_TRY
     {
         RtlZeroMemory(pBuffer, (SIZE_T)Size);
 
@@ -3075,12 +3075,12 @@ HCURSOR WINAPI CreateCursor(
                               Stride);
         }
     }
-    __except(EXCEPTION_EXECUTE_HANDLER)
+    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         HeapFree(GetProcessHeap(), 0, pBuffer);
-        return NULL;
+        _SEH2_YIELD(return NULL;)
     }
-    
+    _SEH2_END;
 
     info.fIcon = FALSE;
     info.xHotspot = xHotSpot;

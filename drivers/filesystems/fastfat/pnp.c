@@ -120,7 +120,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We expect there to never be a fileobject, in which case we will always
@@ -141,7 +141,7 @@ Return Value:
 
         Status = FatCommonPnp( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -150,8 +150,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -378,7 +378,7 @@ Return Value:
     FatReleaseGlobal( IrpContext);
     GlobalHeld = FALSE;
 
-    __try {
+    _SEH2_TRY {
 
         Status = FatLockVolumeInternal( IrpContext, Vcb, NULL );
 
@@ -492,7 +492,7 @@ Return Value:
             }
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Release the Vcb if it could still remain.
@@ -507,7 +507,7 @@ Return Value:
 
             FatReleaseGlobal( IrpContext );
         }
-    } 
+    } _SEH2_END;
 
     //
     //  Cleanup our IrpContext and complete the IRP if neccesary.
@@ -621,7 +621,7 @@ Return Value:
         Status = Irp->IoStatus.Status;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Knock as many files down for this volume as we can.
@@ -640,7 +640,7 @@ Return Value:
 
         VcbDeleted = FatCheckForDismount( IrpContext, Vcb, TRUE );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Release the Vcb if it could still remain.
@@ -652,7 +652,7 @@ Return Value:
         }
 
         FatReleaseGlobal( IrpContext );
-    } 
+    } _SEH2_END;
 
     //
     //  Cleanup our IrpContext and complete the IRP.
@@ -753,7 +753,7 @@ Return Value:
         Status = Irp->IoStatus.Status;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Knock as many files down for this volume as we can.
@@ -769,7 +769,7 @@ Return Value:
 
         VcbDeleted = FatCheckForDismount( IrpContext, Vcb, TRUE );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Release the Vcb if it could still remain.
@@ -781,7 +781,7 @@ Return Value:
         }
 
         FatReleaseGlobal( IrpContext );
-    } 
+    } _SEH2_END;
 
     //
     //  Cleanup our IrpContext and complete the IRP.
@@ -853,7 +853,7 @@ Return Value:
 
     (VOID)FatUnlockVolumeInternal( IrpContext, Vcb, NULL );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Send the request.  The underlying driver will complete the
@@ -865,10 +865,10 @@ Return Value:
 
         Status = IoCallDriver(Vcb->TargetDeviceObject, Irp);
     }
-    __finally {
+    _SEH2_FINALLY {
 
         FatReleaseVcb( IrpContext, Vcb );
-    } 
+    } _SEH2_END;
 
     FatCompleteRequest( IrpContext, NULL, STATUS_SUCCESS );
 

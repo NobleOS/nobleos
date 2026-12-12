@@ -148,7 +148,7 @@ Return Value:
         }
     }
 
-    __try {
+    _SEH2_TRY {
 
         TopLevel = FatIsIrpTopLevel( Irp );
 
@@ -183,7 +183,7 @@ Return Value:
             Status = FatCommonWrite( IrpContext, Irp );
         }
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -192,8 +192,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
 //  NT_ASSERT( !(ModWriter && (Status == STATUS_CANT_WAIT)) );
 
@@ -792,7 +792,7 @@ Return Value:
 
             Vcb->Statistics[KeGetCurrentProcessorNumber() % FatData.NumberProcessors].Common.MetaDataDiskWrites += Vcb->Bpb.Fats;
 
-            __try {
+            _SEH2_TRY {
 
                 FatMultipleAsync( IrpContext,
                                   Vcb,
@@ -800,13 +800,13 @@ Return Value:
                                   (ULONG)Vcb->Bpb.Fats,
                                   IoRuns );
 
-            } __finally {
+            } _SEH2_FINALLY {
 
                 if (IoRuns != StackIoRuns) {
 
                     ExFreePool( IoRuns );
                 }
-            } 
+            } _SEH2_END;
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
@@ -974,7 +974,7 @@ Return Value:
             SetFlag( IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT );
             FatAcquireExclusiveVolume( IrpContext, Vcb );
 
-            __try {
+            _SEH2_TRY {
 
                 //
                 //  If the volume isn't locked, flush and purge it.
@@ -991,13 +991,13 @@ Return Value:
                     FatPurgeReferencedFileObjects( IrpContext, Vcb->RootDcb, Flush );
                 }
 
-            } __finally {
+            } _SEH2_FINALLY {
 
                 FatReleaseVolume( IrpContext, Vcb );
                 if (!PreviousWait) {
                     ClearFlag( IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT );
                 }
-            } 
+            } _SEH2_END;
 
             SetFlag( Ccb->Flags, CCB_FLAG_DASD_PURGE_DONE |
                                  CCB_FLAG_DASD_FLUSH_DONE );
@@ -1143,7 +1143,7 @@ Return Value:
     //  Use a try-finally to free Fcb/Dcb and buffers on the way out.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         // This case corresponds to a normal user write file.
@@ -1974,7 +1974,7 @@ Return Value:
 
                             if (ApproximateClusterCount <= Vcb->AllocationSupport.NumberOfFreeClusters) {
 
-                                __try {
+                                _SEH2_TRY {
 
                                     FatAddFileAllocation( IrpContext,
                                                           FcbOrDcb,
@@ -1984,11 +1984,11 @@ Return Value:
                                     AllocateMinimumSize = FALSE;
                                     SetFlag( FcbOrDcb->FcbState, FCB_STATE_TRUNCATE_ON_CLOSE );
 
-                                } __except( GetExceptionCode() == STATUS_DISK_FULL ?
+                                } _SEH2_EXCEPT( _SEH2_GetExceptionCode() == STATUS_DISK_FULL ?
                                           EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                                       FatResetExceptionState( IrpContext );
-                                } 
+                                } _SEH2_END;
                             }
                         }
                     }
@@ -2876,7 +2876,7 @@ Return Value:
             }
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonWrite );
 
@@ -2946,7 +2946,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonWrite -> %08lx\n", Status );
-    } 
+    } _SEH2_END;
 
     return Status;
 }

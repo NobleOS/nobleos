@@ -296,7 +296,7 @@ SendTo_NFS41Driver(
     DbgP((L"[aglo] after CreateFile Device Handle\n"));
     if ( INVALID_HANDLE_VALUE != DeviceHandle )
     {
-        __try {
+        _SEH2_TRY {
         DbgP((L"[aglo] calling DeviceIoControl\n"));
         rc = DeviceIoControl(
             DeviceHandle,
@@ -307,9 +307,9 @@ SendTo_NFS41Driver(
             *pOutputDataLen,
             pOutputDataLen,
             NULL );
-        } __except(GetExceptionCode()) {
+        } _SEH2_EXCEPT(_SEH2_GetExceptionCode()) {
             DbgP((L"#### In except\n"));
-        } 
+        } _SEH2_END;
         DbgP((L"[aglo] returned from DeviceIoControl %08lx\n", rc));
             if ( !rc )
             {

@@ -79,13 +79,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, TRUE );
 
         Status = FatCommonShutdown( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -94,8 +94,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -185,7 +185,7 @@ Return Value:
 #pragma prefast( pop )
 #endif
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  For every volume that is mounted we will flush the
@@ -213,7 +213,7 @@ Return Value:
 
             FatAcquireExclusiveVolume( IrpContext, Vcb );
 
-            __try {
+            _SEH2_TRY {
 
                 (VOID)FatFlushVolume( IrpContext, Vcb, Flush );
 
@@ -233,10 +233,10 @@ Return Value:
                     FatMarkVolume( IrpContext, Vcb, VolumeClean );
                 }
 
-            } __except( EXCEPTION_EXECUTE_HANDLER ) {
+            } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {
 
                   FatResetExceptionState( IrpContext );
-            } 
+            } _SEH2_END;
 
             //
             //  Sometimes we take an excepion while flushing the volume, such
@@ -245,7 +245,7 @@ Return Value:
             //  target device so it can know to flush its cache, if it has one.
             //
 
-            __try {
+            _SEH2_TRY {
 
                 NewIrp = IoBuildSynchronousFsdRequest( IRP_MJ_SHUTDOWN,
                                                        Vcb->TargetDeviceObject,
@@ -269,10 +269,10 @@ Return Value:
                     }
                 }
 
-            } __except( EXCEPTION_EXECUTE_HANDLER ) {
+            } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {
 
                   FatResetExceptionState( IrpContext );
-            } 
+            } _SEH2_END;
 
             SetFlag( Vcb->VcbState, VCB_STATE_FLAG_SHUTDOWN );
 
@@ -290,7 +290,7 @@ Return Value:
             }
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
 
         FatReleaseGlobal( IrpContext );
@@ -305,7 +305,7 @@ Return Value:
         IoDeleteDevice( FatCdromFileSystemDeviceObject);
 
         FatCompleteRequest( IrpContext, Irp, STATUS_SUCCESS );
-    } 
+    } _SEH2_END;
 
     //
     //  And return to our caller
