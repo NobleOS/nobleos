@@ -70,6 +70,25 @@ class UpdateModuleDurationsTest(unittest.TestCase):
         self.assertEqual(seconds, {"ntdll": 140.5, "user32": 20.0})
         self.assertEqual(crashes, {"ntdll": 1, "user32": 0})
 
+    def test_gating_seconds_leave_out_listed_cases(self):
+        seconds, gating, crashes = tool.module_durations(
+            self.junit, crash_seconds=40.0, known={"ntdll:file"})
+        self.assertEqual(seconds, {"ntdll": 140.5, "user32": 20.0})
+        # ntdll:file is excluded; its crash cost is not gating time either.
+        self.assertEqual(gating, {"ntdll": 100.5, "user32": 20.0})
+        self.assertEqual(crashes, {"ntdll": 1, "user32": 0})
+
+    def test_unlisted_crash_still_adds_to_gating_seconds(self):
+        _, gating, _ = tool.module_durations(
+            self.junit, crash_seconds=40.0, known={"ntdll:RtlBitmap"})
+        self.assertEqual(gating["ntdll"], 40.0)
+
+    def test_build_records_the_gating_seconds(self):
+        data, _ = tool.build(self.junit, CURRENT, "run 1",
+                             crash_seconds=40.0, known={"ntdll:file"})
+        self.assertEqual(data["modules"]["ntdll"]["gating_seconds"], 100.5)
+        self.assertEqual(data["modules"]["user32"]["gating_seconds"], 20.0)
+
     def test_build_keeps_only_reported_modules_and_their_files(self):
         data, missing = tool.build(self.junit, CURRENT, "run 1", crash_seconds=40.0)
         self.assertEqual(sorted(data["modules"]), ["ntdll", "user32"])
@@ -90,6 +109,49 @@ class UpdateModuleDurationsTest(unittest.TestCase):
             data = json.load(f)
         self.assertEqual(data["modules"]["ntdll"]["seconds"], 140.5)
         self.assertNotIn("mshtml", data["modules"])
+
+    def test_test_files_supply_the_binary_lists(self):
+        files = ["ntdll_winetest.exe", "ntdll_apitest.exe",
+                 "user32_winetest.exe"]
+        data, missing = tool.build(self.junit, CURRENT, "run",
+                                   crash_seconds=40.0, test_files=files)
+        self.assertEqual(data["modules"]["ntdll"]["files"],
+                         ["ntdll_apitest.exe", "ntdll_winetest.exe"])
+        self.assertEqual(data["modules"]["user32"]["files"],
+                         ["user32_winetest.exe"])
+        self.assertEqual(missing, [])
+        self.assertIn("3 binaries, 2 modules", data["files_from"])
+
+    def test_main_reads_the_test_files(self):
+        path = os.path.join(self.tmp.name, "durations.json")
+        files = os.path.join(self.tmp.name, "test-files.txt")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(CURRENT, f)
+        with open(files, "w", encoding="utf-8") as f:
+            f.write("ntdll_winetest.exe\nuser32_winetest.exe\n")
+        rc = tool.main([self.junit, "--source", "run 4",
+                        "--durations", path, "--test-files", files])
+        self.assertEqual(rc, 0)
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        self.assertEqual(data["modules"]["ntdll"]["files"],
+                         ["ntdll_winetest.exe"])
+        self.assertEqual(data["modules"]["user32"]["files"],
+                         ["user32_winetest.exe"])
+
+    def test_main_reads_the_known_failures_file(self):
+        path = os.path.join(self.tmp.name, "durations.json")
+        known = os.path.join(self.tmp.name, "known-failures.txt")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(CURRENT, f)
+        with open(known, "w", encoding="utf-8") as f:
+            f.write("# reason: crashes\nntdll:file\n")
+        rc = tool.main([self.junit, "--source", "run 3",
+                        "--durations", path, "--known-failures", known])
+        self.assertEqual(rc, 0)
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        self.assertEqual(data["modules"]["ntdll"]["gating_seconds"], 100.5)
 
 
 if __name__ == "__main__":
