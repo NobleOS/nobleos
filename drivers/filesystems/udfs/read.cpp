@@ -74,7 +74,7 @@ UDFRead(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
@@ -189,7 +189,7 @@ UDFStackOverflowRead(
     //  Do the read operation protected by a try-except clause
     __try {
         UDFCommonRead(PtrIrpContext, PtrIrpContext->Irp);
-    } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
         RC = UDFExceptionHandler(PtrIrpContext, PtrIrpContext->Irp);
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
     } 
@@ -893,7 +893,7 @@ UDFGetCallersBuffer(
 #ifdef UDF_DBG
                 LockBufferCounter++;
 #endif //UDF_DBG
-            } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+            } __except(EXCEPTION_EXECUTE_HANDLER) {
                 //RC = STATUS_INVALID_USER_BUFFER;
                 BrutePoint();
                 return NULL;
@@ -953,7 +953,7 @@ UDFLockCallersBuffer(
                 }
                 __try {
                     RtlCopyMemory(PtrIrpContext->TransitionBuffer, Irp->UserBuffer, Length);
-                } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+                } __except(EXCEPTION_EXECUTE_HANDLER) {
                     RC = STATUS_INVALID_USER_BUFFER;
                 } 
             } else*/ {
@@ -980,7 +980,7 @@ UDFLockCallersBuffer(
             __try {
                 MmPrint(("    MmProbeAndLockPages()\n"));
                 MmProbeAndLockPages(PtrMdl, Irp->RequestorMode, (IsReadOperation ? IoWriteAccess:IoReadAccess));
-            } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+            } __except(EXCEPTION_EXECUTE_HANDLER) {
                 MmPrint(("    MmProbeAndLockPages() failed\n"));
                 Irp->MdlAddress = NULL;
                 RC = STATUS_INVALID_USER_BUFFER;

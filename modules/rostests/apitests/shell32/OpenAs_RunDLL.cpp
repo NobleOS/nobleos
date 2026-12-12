@@ -115,7 +115,7 @@ static void DoEntry(const TEST_ENTRY *pEntry)
         {
             (*pOpenAs_RunDLLW)(NULL, pEntry->hInst, pEntry->pszFileW, SW_SHOWDEFAULT);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             s_nRet = DEATH;
         }
@@ -148,7 +148,7 @@ static void DoEntry(const TEST_ENTRY *pEntry)
         {
             (*pOpenAs_RunDLLA)(NULL, pEntry->hInst, pEntry->pszFileA, SW_SHOWDEFAULT);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             s_nRet = DEATH;
         }

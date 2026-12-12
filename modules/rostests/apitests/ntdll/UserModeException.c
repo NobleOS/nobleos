@@ -218,7 +218,7 @@ void Test_SingleInstruction(
     {
         Func();
     }
-    _SEH2_EXCEPT(ExcPtrs = _SEH2_GetExceptionInformation(),
+    __except(ExcPtrs = _SEH2_GetExceptionInformation(),
                  ExceptionRecord = *ExcPtrs->ExceptionRecord,
                  EXCEPTION_EXECUTE_HANDLER)
     {

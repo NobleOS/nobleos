@@ -404,7 +404,7 @@ NtUserEnumDisplayDevices(
             /* Copy the string */
             RtlCopyUnicodeString(&ustrDevice, pustrDevice);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
 //            _SEH2_YIELD(return _SEH2_GetExceptionCode());
             _SEH2_YIELD(return NT_SUCCESS(_SEH2_GetExceptionCode()));
@@ -446,7 +446,7 @@ NtUserEnumDisplayDevices(
                 RtlCopyMemory(pDisplayDevice, &dispdev, pDisplayDevice->cb);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -617,7 +617,7 @@ NtUserEnumDisplaySettings(
 
         ProbeForWrite(lpDevMode, cbSize + cbExtra, sizeof(UCHAR));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
@@ -648,7 +648,7 @@ NtUserEnumDisplaySettings(
             /* Copy the string */
             RtlCopyUnicodeString(&ustrDevice, &ustrDeviceUser);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return STATUS_INVALID_PARAMETER_1);
         }
@@ -698,7 +698,7 @@ NtUserEnumDisplaySettings(
                               min(cbExtra, pdm->dmDriverExtra));
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -997,7 +997,7 @@ NtUserChangeDisplaySettings(
             /* Copy the string */
             RtlCopyUnicodeString(&ustrDevice, pustrDevice);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Set and return error */
             SetLastNtError(_SEH2_GetExceptionCode());
@@ -1023,7 +1023,7 @@ NtUserChangeDisplaySettings(
             ProbeForRead(lpDevMode, dmLocal.dmSize, 1);
             RtlCopyMemory(&dmLocal, lpDevMode, dmLocal.dmSize);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Set and return error */
             SetLastNtError(_SEH2_GetExceptionCode());

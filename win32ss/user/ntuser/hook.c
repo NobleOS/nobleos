@@ -409,7 +409,7 @@ co_IntCallDebugHook(PHOOK Hook,
                           (PVOID)lParam,
                           sizeof(DEBUGHOOKINFO));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             BadChk = TRUE;
         }
@@ -494,7 +494,7 @@ co_IntCallDebugHook(PHOOK Hook,
                           (PVOID)Debug.lParam,
                           Size);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             BadChk = TRUE;
         }
@@ -544,7 +544,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                               (PVOID)lParam,
                               sizeof(MOUSEHOOKSTRUCTEX));
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 BadChk = TRUE;
             }
@@ -582,7 +582,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                                   (PVOID)lParam,
                                   sizeof(MSLLHOOKSTRUCT));
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     BadChk = TRUE;
                 }
@@ -617,7 +617,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                                   (PVOID)lParam,
                                   sizeof(KBDLLHOOKSTRUCT));
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     BadChk = TRUE;
                 }
@@ -654,7 +654,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                                   (PVOID)lParam,
                                   sizeof(MSG));
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     BadChk = TRUE;
                 }
@@ -682,7 +682,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                                       &Msg,
                                       sizeof(MSG));
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         BadChk = TRUE;
                     }
@@ -749,7 +749,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                             }
                         }
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         BadChk = TRUE;
                     }
@@ -785,7 +785,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                                           (PVOID)lParam,
                                           sizeof(RECT));
                         }
-                        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                        __except(EXCEPTION_EXECUTE_HANDLER)
                         {
                             BadChk = TRUE;
                         }
@@ -821,7 +821,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                                           (PVOID)lParam,
                                           sizeof(CBTACTIVATESTRUCT));
                         }
-                        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                        __except(EXCEPTION_EXECUTE_HANDLER)
                         {
                             BadChk = TRUE;
                         }
@@ -869,7 +869,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                                   (PVOID)lParam,
                                   sizeof(EVENTMSG));
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     BadChk = TRUE;
                 }
@@ -897,7 +897,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                                       &EventMsg,
                                       sizeof(EVENTMSG));
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         BadChk = TRUE;
                     }
@@ -1066,7 +1066,7 @@ IntRemoveHook(PVOID Object)
             {
                 ptiHook->pClientInfo->fsHooks = ptiHook->fsHooks;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Do nothing */
                 (void)0;
@@ -1188,7 +1188,7 @@ co_HOOK_CallHooks( INT HookId,
           {
              ClientInfo->phkCurrent = Hook;
           }
-          _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+          __except(EXCEPTION_EXECUTE_HANDLER)
           {
              ClientInfo = NULL; // Don't bother next run.
           }
@@ -1209,7 +1209,7 @@ co_HOOK_CallHooks( INT HookId,
           {
              ClientInfo->phkCurrent = SaveHook;
           }
-          _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+          __except(EXCEPTION_EXECUTE_HANDLER)
           {
               /* Do nothing */
               (void)0;
@@ -1395,7 +1395,7 @@ NtUserCallNextHookEx( int Code,
     {
        ClientInfo->phkCurrent = NextObj;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
        ClientInfo = NULL;
     }
@@ -1593,7 +1593,7 @@ NtUserSetWindowsHookEx( HINSTANCE Mod,
                 ptiHook->pClientInfo->fsHooks = ptiHook->fsHooks;
                 ptiHook->pClientInfo->phkCurrent = NULL;
              }
-             _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+             __except(EXCEPTION_EXECUTE_HANDLER)
              {
                 ERR("Problem writing to Local ClientInfo!\n");
              }
@@ -1609,7 +1609,7 @@ NtUserSetWindowsHookEx( HINSTANCE Mod,
                 ptiHook->pClientInfo->fsHooks = ptiHook->fsHooks;
                 ptiHook->pClientInfo->phkCurrent = NULL;
              }
-             _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+             __except(EXCEPTION_EXECUTE_HANDLER)
              {
                 ERR("Problem writing to Remote ClientInfo!\n");
              }

@@ -899,7 +899,7 @@ PspCreateProcess(OUT PHANDLE ProcessHandle,
         /* Save the process handle */
        *ProcessHandle = hProcess;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the exception code */
        Status = _SEH2_GetExceptionCode();
@@ -1405,7 +1405,7 @@ NtCreateProcessEx(OUT PHANDLE ProcessHandle,
             /* Probe process handle */
             ProbeForWriteHandle(ProcessHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1526,7 +1526,7 @@ NtOpenProcess(OUT PHANDLE ProcessHandle,
             /* Validate user attributes */
             Attributes = ObpValidateAttributes(ObjectAttributes->Attributes, PreviousMode);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1643,7 +1643,7 @@ NtOpenProcess(OUT PHANDLE ProcessHandle,
             /* Write back the handle */
             *ProcessHandle = hProcess;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -1721,7 +1721,7 @@ NtGetNextProcess(
             ProbeForWriteHandle(NewProcessHandle);
         *NewProcessHandle = NULL;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception while accessing NewProcessHandle\n");
         return _SEH2_GetExceptionCode();
@@ -1793,7 +1793,7 @@ NtGetNextProcess(
     {
         *NewProcessHandle = NextProcessHandle;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception while accessing NewProcessHandle\n");
         ObCloseHandle(NextProcessHandle, PreviousMode);
@@ -1828,7 +1828,7 @@ NtGetNextThread(
             ProbeForWriteHandle(NewThreadHandle);
         *NewThreadHandle = NULL;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception while accessing NewThreadHandle\n");
         return _SEH2_GetExceptionCode();
@@ -1915,7 +1915,7 @@ NtGetNextThread(
     {
         *NewThreadHandle = NextThreadHandle;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception while accessing NewThreadHandle\n");
         ObCloseHandle(NextThreadHandle, PreviousMode);

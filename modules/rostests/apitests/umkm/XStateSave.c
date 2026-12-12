@@ -164,7 +164,7 @@ void Test_SSE(void)
         // Set the state
         set_SSE_state(InSseState);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(FALSE, "Failed to set SSE state\n");
         return;
@@ -232,7 +232,7 @@ void Test_AVX(void)
         // Set the state
         set_AVX_state(InAvxState);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(FALSE, "Failed to set AVX state\n");
         return;
@@ -300,7 +300,7 @@ void Test_AVX512(void)
         // Set the state
         set_AVX512_state(InAvx512State);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(FALSE, "Failed to set AVX512 state\n");
         return;

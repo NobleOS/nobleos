@@ -210,7 +210,7 @@ Ext2DeQueueRequest (IN PVOID Context)
 
             Ext2DispatchRequest(IrpContext);
 
-        } _SEH2_EXCEPT (Ext2ExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
+        } __except (Ext2ExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
             Ext2ExceptionHandler(IrpContext);
         } 
@@ -350,7 +350,7 @@ Ext2BuildRequest (PDEVICE_OBJECT   DeviceObject, PIRP Irp)
 
                 Status = Ext2DispatchRequest(IrpContext);
             }
-        } _SEH2_EXCEPT (Ext2ExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
+        } __except (Ext2ExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
             Status = Ext2ExceptionHandler(IrpContext);
         } 

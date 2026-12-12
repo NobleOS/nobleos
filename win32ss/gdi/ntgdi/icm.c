@@ -64,7 +64,7 @@ NtGdiCreateColorSpace(
         ProbeForRead( pLogColorSpace, sizeof(LOGCOLORSPACEEXW), 1);
         RtlCopyMemory(&Safelcs, pLogColorSpace, sizeof(LOGCOLORSPACEEXW));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -162,7 +162,7 @@ NtGdiGetDeviceGammaRamp(
         ProbeForWrite(Ramp, sizeof(GAMMARAMP), 1);
         RtlCopyMemory(Ramp, SafeRamp, sizeof(GAMMARAMP));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -393,7 +393,7 @@ NtGdiSetDeviceGammaRamp(
         ProbeForRead(Ramp, sizeof(GAMMARAMP), 1);
         RtlCopyMemory(SafeRamp, Ramp, sizeof(GAMMARAMP));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

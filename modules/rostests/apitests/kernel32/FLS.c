@@ -245,7 +245,7 @@ START_TEST(FLS)
         bRet = pFlsFree(dwIndex3);
         dwErr = GetLastError();
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bRet = 12345;
         dwErr = 0xdeaddead;

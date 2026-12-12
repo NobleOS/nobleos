@@ -84,7 +84,7 @@ KiInitializeUserApc(
         ApcFrame->MachineFrame.Rip = TrapFrame->Rip;
         ApcFrame->MachineFrame.Rsp = TrapFrame->Rsp;
     }
-    _SEH2_EXCEPT(ExceptionRecord = *_SEH2_GetExceptionInformation()->ExceptionRecord, EXCEPTION_EXECUTE_HANDLER)
+    __except(ExceptionRecord = *_SEH2_GetExceptionInformation()->ExceptionRecord, EXCEPTION_EXECUTE_HANDLER)
     {
         /* Dispatch the exception */
         ExceptionRecord.ExceptionAddress = (PVOID)TrapFrame->Rip;
@@ -292,7 +292,7 @@ KeUserModeCallback(
         /* Read the GDI Batch count */
         GdiBatchCount = Teb->GdiBatchCount;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the SEH exception */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());

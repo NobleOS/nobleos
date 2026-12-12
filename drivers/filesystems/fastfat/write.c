@@ -183,7 +183,7 @@ Return Value:
             Status = FatCommonWrite( IrpContext, Irp );
         }
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -1984,7 +1984,7 @@ Return Value:
                                     AllocateMinimumSize = FALSE;
                                     SetFlag( FcbOrDcb->FcbState, FCB_STATE_TRUNCATE_ON_CLOSE );
 
-                                } _SEH2_EXCEPT( _SEH2_GetExceptionCode() == STATUS_DISK_FULL ?
+                                } __except( _SEH2_GetExceptionCode() == STATUS_DISK_FULL ?
                                           EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                                       FatResetExceptionState( IrpContext );

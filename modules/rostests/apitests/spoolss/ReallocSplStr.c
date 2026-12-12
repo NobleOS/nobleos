@@ -31,7 +31,7 @@ START_TEST(ReallocSplStr)
         dwResult = 0;
         ReallocSplStr(NULL, NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         dwResult = _SEH2_GetExceptionCode();
     }
@@ -60,7 +60,7 @@ START_TEST(ReallocSplStr)
     {
         dwResult = (DWORD)wcscmp(pwszBackup, wszTestString1);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         dwResult = _SEH2_GetExceptionCode();
     }

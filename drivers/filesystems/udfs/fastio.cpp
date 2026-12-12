@@ -202,7 +202,7 @@ UDFFastIoQueryBasicInfo(
             ReturnedStatus =
                 ((RC = UDFGetBasicInformation(FileObject, Fcb, Buffer, &Length)) == STATUS_SUCCESS);
 
-        } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+        } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
             RC = UDFExceptionHandler(PtrIrpContext, NULL);
 
@@ -293,7 +293,7 @@ UDFFastIoQueryStdInfo(
             ReturnedStatus =
                 ((RC = UDFGetStandardInformation(Fcb, Buffer, &Length)) == STATUS_SUCCESS);
 
-        } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+        } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
             RC = UDFExceptionHandler(PtrIrpContext, NULL);
 
@@ -643,7 +643,7 @@ UDFFastIoQueryNetInfo(
             ReturnedStatus =
                 ((RC = UDFGetNetworkInformation(Fcb, Buffer, &Length)) == STATUS_SUCCESS);
 
-        } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+        } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
             RC = UDFExceptionHandler(PtrIrpContext, NULL);
 

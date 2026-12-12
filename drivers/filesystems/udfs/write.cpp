@@ -74,7 +74,7 @@ UDFWrite(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } _SEH2_EXCEPT (UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except (UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
@@ -1219,7 +1219,7 @@ UDFPurgeCacheEx_(
             if(VDL < Offset)
                 NtReqFcb->CommonFCBHeader.ValidDataLength.QuadPart = Offset;
         }
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 } // end UDFPurgeCacheEx_()

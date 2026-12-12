@@ -211,7 +211,7 @@ NtReplyPort(IN HANDLE PortHandle,
             ProbeForRead(ReplyMessage, sizeof(*ReplyMessage), sizeof(ULONG));
             CapturedReplyMessage = *(volatile PORT_MESSAGE*)ReplyMessage;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -298,7 +298,7 @@ NtReplyPort(IN HANDLE PortHandle,
                         LPC_REPLY,
                         NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Cleanup and return the exception code */
         LpcpFreeToPortZone(Message, LPCP_LOCK_HELD | LPCP_LOCK_RELEASE);
@@ -402,7 +402,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
                 Timeout = &CapturedTimeout;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -543,7 +543,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
                             LPC_REPLY,
                             NULL);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Cleanup and return the exception code */
             LpcpFreeToPortZone(Message, LPCP_LOCK_HELD | LPCP_LOCK_RELEASE);
@@ -706,7 +706,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
             ASSERT(FALSE);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -796,7 +796,7 @@ LpcpCopyRequestData(
             ProbeForRead(Message, sizeof(*Message), sizeof(PVOID));
             CapturedMessage = *(volatile PORT_MESSAGE*)Message;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -933,7 +933,7 @@ LpcpCopyRequestData(
         {
             *ReturnLength = LocalReturnLength;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Ignore */
             DPRINT1("Exception writing ReturnLength, ignoring\n");

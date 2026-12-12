@@ -134,7 +134,7 @@ START_TEST(StackOverflow)
         (void)Value;
         Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -145,7 +145,7 @@ START_TEST(StackOverflow)
     {
         infinite_recursive();
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         trace("Exception after %d iteration.\n", iteration);
         Status = _SEH2_GetExceptionCode();
@@ -175,7 +175,7 @@ START_TEST(StackOverflow)
         (void)Value;
         Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -190,7 +190,7 @@ START_TEST(StackOverflow)
         (void)Value;
         Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         trace("Exception after %d iteration.\n", iteration);
         Status = _SEH2_GetExceptionCode();

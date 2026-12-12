@@ -590,7 +590,7 @@ PMDL ClasspBuildDeviceMdl(PVOID Buffer, ULONG BufferLen, BOOLEAN WriteToDevice)
 #ifdef _MSC_VER
         #pragma warning(suppress: 6320) // We want to handle any exception that MmProbeAndLockPages might throw
 #endif
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             NTSTATUS status = _SEH2_GetExceptionCode();
 
             TracePrint((TRACE_LEVEL_WARNING, TRACE_FLAG_INIT, "ClasspBuildDeviceMdl: MmProbeAndLockPages failed with %xh.", status));

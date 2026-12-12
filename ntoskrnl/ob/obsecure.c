@@ -828,7 +828,7 @@ NtQuerySecurityObject(IN HANDLE Handle,
             ProbeForWrite(SecurityDescriptor, Length, sizeof(ULONG));
             ProbeForWriteUlong(ResultLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -872,7 +872,7 @@ NtQuerySecurityObject(IN HANDLE Handle,
         /* Return the needed length */
         *ResultLength = Length;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();

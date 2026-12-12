@@ -89,7 +89,7 @@ UDFCleanup(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 

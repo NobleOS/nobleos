@@ -180,14 +180,14 @@ VOID DebugFreePool(PVOID addr);
 #define DbgMoveMemory(d, s, l)   \
 __try {                               \
     RtlMoveMemory(d, s, l);               \
-} _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {  \
+} __except (EXCEPTION_EXECUTE_HANDLER) {  \
     BrutePoint();                         \
 } 
 
 #define DbgCopyMemory(d, s, l)   \
 __try {                               \
     RtlCopyMemory(d, s, l);               \
-} _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {  \
+} __except (EXCEPTION_EXECUTE_HANDLER) {  \
     BrutePoint();                         \
 } 
 
@@ -196,7 +196,7 @@ ULONG
 DbgCompareMemory(PVOID d, PVOID s, ULONG l) {
     __try {
         return RtlCompareMemory(d, s, l);
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
     return -1;

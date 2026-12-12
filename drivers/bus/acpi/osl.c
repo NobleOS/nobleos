@@ -375,7 +375,7 @@ AcpiOsReadable(
         ProbeForRead(Memory, Length, sizeof(UCHAR));
         Ret = TRUE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Ret = FALSE;
     }
@@ -396,7 +396,7 @@ AcpiOsWritable(
         ProbeForWrite(Memory, Length, sizeof(UCHAR));
         Ret = TRUE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Ret = FALSE;
     }

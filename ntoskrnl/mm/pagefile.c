@@ -393,7 +393,7 @@ NtCreatePagingFile(
             SafeMaximumSize = ProbeForReadLargeInteger(MaximumSize);
             PageFileName = ProbeForReadUnicodeString(FileName);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -448,7 +448,7 @@ NtCreatePagingFile(
             ProbeForRead(PageFileName.Buffer, PageFileName.Length, sizeof(WCHAR));
             RtlCopyMemory(Buffer, PageFileName.Buffer, PageFileName.Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ExFreePoolWithTag(Buffer, TAG_MM);
 

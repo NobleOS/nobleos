@@ -1311,7 +1311,7 @@ NtGdiGetDeviceCapsAll(
         ProbeForWrite(pDevCaps, sizeof(DEVCAPS), 1);
         RtlCopyMemory(pDevCaps, &devcaps, sizeof(DEVCAPS));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         bResult = FALSE;

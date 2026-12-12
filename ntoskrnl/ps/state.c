@@ -65,7 +65,7 @@ PsSuspendThread(
             /* Do the suspend */
             OldCount = KeSuspendThread(&Thread->Tcb);
         }
-        _SEH2_EXCEPT(_SEH2_GetExceptionCode() == STATUS_SUSPEND_COUNT_EXCEEDED)
+        __except(_SEH2_GetExceptionCode() == STATUS_SUSPEND_COUNT_EXCEEDED)
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -91,7 +91,7 @@ PsSuspendThread(
                     /* Do the suspend */
                     OldCount = KeSuspendThread(&Thread->Tcb);
                 }
-                _SEH2_EXCEPT(_SEH2_GetExceptionCode() == STATUS_SUSPEND_COUNT_EXCEEDED)
+                __except(_SEH2_GetExceptionCode() == STATUS_SUSPEND_COUNT_EXCEEDED)
                 {
                     /* Get the exception code */
                     Status = _SEH2_GetExceptionCode();
@@ -240,7 +240,7 @@ NtAlertResumeThread(IN HANDLE ThreadHandle,
             /* Probe the count */
             ProbeForWriteUlong(SuspendCount);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -272,7 +272,7 @@ NtAlertResumeThread(IN HANDLE ThreadHandle,
                 /* Write state back */
                 *SuspendCount = PreviousState;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -305,7 +305,7 @@ NtResumeThread(IN HANDLE ThreadHandle,
             /* Probe the count */
             ProbeForWriteUlong(SuspendCount);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -334,7 +334,7 @@ NtResumeThread(IN HANDLE ThreadHandle,
             /* Write the count */
             *SuspendCount = Prev;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -367,7 +367,7 @@ NtSuspendThread(IN HANDLE ThreadHandle,
             /* Probe the count */
             ProbeForWriteUlong(PreviousSuspendCount);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -395,7 +395,7 @@ NtSuspendThread(IN HANDLE ThreadHandle,
         /* Return the Previous Count */
         if (PreviousSuspendCount) *PreviousSuspendCount = Prev;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();

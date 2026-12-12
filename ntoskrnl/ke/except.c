@@ -71,7 +71,7 @@ KiContinue(IN PCONTEXT Context,
                                  KernelMode);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Save the exception code */
         Status = _SEH2_GetExceptionCode();
@@ -136,7 +136,7 @@ KiRaiseException(
             /* Update the parameter count */
             ExceptionRecord->NumberParameters = ParameterCount;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Don't fail silently */
             DPRINT1("KiRaiseException: Failed to Probe\n");

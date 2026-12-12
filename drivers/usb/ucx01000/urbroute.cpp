@@ -110,7 +110,7 @@ UcxLockTransferBuffer(
     {
         MmProbeAndLockPages(Mdl, KernelMode, Operation);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Locking the buffer of URB %p failed 0x%lx\n", Urb, _SEH2_GetExceptionCode());
         IoFreeMdl(Mdl);

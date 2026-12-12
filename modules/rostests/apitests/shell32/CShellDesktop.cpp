@@ -25,7 +25,7 @@ compare_imp(IShellFolder* psf, LPCITEMIDLIST pidl1, LPCITEMIDLIST pidl2, HRESULT
     {
         hr = psf->CompareIDs(0, pidl1, pidl2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         winetest_ok(0, "Exception %lx!\n", _SEH2_GetExceptionCode());
         hr = HRESULT_FROM_WIN32(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));

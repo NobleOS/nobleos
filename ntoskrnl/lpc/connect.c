@@ -182,7 +182,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                 }
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* There was an exception, return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -518,7 +518,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                           ConnectionInformation,
                           ConnectionInfoLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             DPRINT1("Exception 0x%lx when copying connection info to user mode\n",
                     _SEH2_GetExceptionCode());
@@ -648,7 +648,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                               ConnectMessage + 1,
                               ConnectionInfoLength);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Cleanup and return the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -704,7 +704,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                                       sizeof(*ServerView));
                     }
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* An exception happened, close the opened handle */
                     ObCloseHandle(Handle, PreviousMode);

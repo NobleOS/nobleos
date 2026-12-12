@@ -173,7 +173,7 @@ TestFastIoRead(
     {
         Status = TestCommonRead(Buffer, Length, FileOffset->QuadPart, LockKey, IoStatus);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         IoStatus->Status = _SEH2_GetExceptionCode();
         return FALSE;
@@ -242,7 +242,7 @@ TestFastIoWrite(
     {
         Status = TestCommonWrite(Buffer, Length, FileOffset->QuadPart, LockKey, IoStatus);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         IoStatus->Status = _SEH2_GetExceptionCode();
         return FALSE;

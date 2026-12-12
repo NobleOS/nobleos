@@ -352,7 +352,7 @@ Return Value:
         Status = FatCommonCreate( IrpContext, Irp );
 #endif
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -1236,7 +1236,7 @@ Return Value:
 
                 FatVerifyFcb( IrpContext, Fcb );
 
-            } _SEH2_EXCEPT( (_SEH2_GetExceptionCode() == STATUS_FILE_INVALID) ?
+            } __except( (_SEH2_GetExceptionCode() == STATUS_FILE_INVALID) ?
                       EXCEPTION_EXECUTE_HANDLER :
                       EXCEPTION_CONTINUE_SEARCH ) {
 
@@ -5338,7 +5338,7 @@ Return Value:
         Iosb.Status = STATUS_SUCCESS;
         Iosb.Information = FILE_CREATED;
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We'll catch all exceptions and handle them below.
@@ -5514,7 +5514,7 @@ Return Value:
 
                     FatTruncateFileAllocation( IrpContext, Dcb, 0 );
 
-                } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+                } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
                     //
                     //  We catch all exceptions that Fat catches, but don't do
@@ -5544,7 +5544,7 @@ Return Value:
 
                 FatUnpinRepinnedBcbs( IrpContext );
 
-            } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+            } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
                 //
                 //  We catch all exceptions that Fat catches, but don't do
@@ -6628,7 +6628,7 @@ Return Value:
                              Dirent->ExtendedAttributes,
                              &Fcb->ShortName.Name.Oem );
 
-            } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {
+            } __except( EXCEPTION_EXECUTE_HANDLER ) {
 
                   FatResetExceptionState( IrpContext );
             } 

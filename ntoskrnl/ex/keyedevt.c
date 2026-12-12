@@ -329,7 +329,7 @@ NtCreateKeyedEvent(
             ProbeForWrite(OutHandle, sizeof(HANDLE), sizeof(HANDLE));
             *OutHandle = KeyedEventHandle;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -381,7 +381,7 @@ NtOpenKeyedEvent(
             ProbeForWrite(OutHandle, sizeof(HANDLE), sizeof(HANDLE));
             *OutHandle = KeyedEventHandle;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -429,7 +429,7 @@ NtWaitForKeyedEvent(
             TimeoutCopy = *Timeout;
             Timeout = &TimeoutCopy;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -498,7 +498,7 @@ NtReleaseKeyedEvent(
             TimeoutCopy = *Timeout;
             Timeout = &TimeoutCopy;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }

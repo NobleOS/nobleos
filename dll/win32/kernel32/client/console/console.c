@@ -115,7 +115,7 @@ ConsoleControlDispatcher(IN LPVOID lpThreadParameter)
                 {
                     RtlRaiseException(&erException);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     RtlEnterCriticalSection(&ConsoleLock);
 
@@ -3092,7 +3092,7 @@ IntRegisterConsoleIME(
         {
             *pdwAttachToThreadId = RegisterConsoleIME->dwAttachToThreadId;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             BaseSetLastNTError(STATUS_ACCESS_VIOLATION);
             _SEH2_YIELD(return FALSE);
@@ -3245,7 +3245,7 @@ IntGetConsoleKeyboardLayoutName(OUT PVOID pszLayoutName,
         else
             wcsncpy(pszLayoutName, (PWCHAR)GetKbdLayoutNameRequest->LayoutBuffer, KL_NAMELENGTH);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         _SEH2_YIELD(return FALSE);

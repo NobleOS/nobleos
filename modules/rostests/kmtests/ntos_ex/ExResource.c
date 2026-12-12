@@ -613,7 +613,7 @@ START_TEST(ExResource)
     Status = STATUS_SUCCESS;
     __try {
         ExInitializeResourceLite(NULL);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_ACCESS_VIOLATION);

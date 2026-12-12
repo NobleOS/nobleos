@@ -165,7 +165,7 @@ Test_CreateDIBitmap_Params(void)
     {
         hbmp = CreateDIBitmap(hdc, &bmi.bmiHeader, 0, ajBits, INVALID_POINTER, DIB_PAL_COLORS);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         hbmp = (HBITMAP)-1;
     }
@@ -221,7 +221,7 @@ Test_CreateDIBitmap_Params(void)
                                 {
                                     hbmp = CreateDIBitmap(ahdc[i1], apbih[i2], afInitf[i3], apvBits[i4], apbmi[i5], aiUsage[i6]);
                                 }
-                                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                                __except(EXCEPTION_EXECUTE_HANDLER)
                                 {
                                     hbmp = (HBITMAP)0;
                                 }

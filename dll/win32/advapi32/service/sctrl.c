@@ -578,7 +578,7 @@ ScControlService(PACTIVE_SERVICE lpService,
             {
                 (lpService->HandlerFunction)(dwControl);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 dwError = ERROR_EXCEPTION_IN_SERVICE;
             }
@@ -604,7 +604,7 @@ ScControlService(PACTIVE_SERVICE lpService,
                                            pEventData,
                                            lpService->HandlerContext);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             dwError = ERROR_EXCEPTION_IN_SERVICE;
         }

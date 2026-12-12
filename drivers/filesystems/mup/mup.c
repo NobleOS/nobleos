@@ -723,7 +723,7 @@ BuildAndSubmitIrp(PIRP Irp,
         /* And call the device with our brand new IRP */
         Status = IoCallDriver(Ccb->DeviceObject, LowerIrp);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -834,7 +834,7 @@ MupForwardIoRequest(PDEVICE_OBJECT DeviceObject,
         ExReleaseResourceLite(&MupCcbListLock);
         CcbLockAcquired = FALSE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         if (CcbLockAcquired)
         {
@@ -1281,7 +1281,7 @@ MupFsControl(PDEVICE_OBJECT DeviceObject,
             Status = DfsFsdFileSystemControl(DeviceObject, Irp);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -1482,7 +1482,7 @@ BroadcastOpen(PIRP Irp)
         ExReleaseResourceLite(&MupGlobalLock);
         Locked = FALSE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -2231,7 +2231,7 @@ MupCreate(PDEVICE_OBJECT DeviceObject,
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
 
@@ -2347,7 +2347,7 @@ MupCleanup(PDEVICE_OBJECT DeviceObject,
                 break;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -2452,7 +2452,7 @@ MupClose(PDEVICE_OBJECT DeviceObject,
         Irp->IoStatus.Status = STATUS_SUCCESS;
         IoCompleteRequest(Irp, IO_DISK_INCREMENT);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

@@ -461,7 +461,7 @@ FsRtlInitializeLargeMcb(IN PLARGE_MCB Mcb,
     {
         FsRtlInitializeBaseMcb(&(Mcb->BaseMcb), PoolType);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreeToNPagedLookasideList(&FsRtlFastMutexLookasideList,
                                     Mcb->GuardedMutex);

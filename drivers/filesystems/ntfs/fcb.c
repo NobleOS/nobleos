@@ -367,7 +367,7 @@ NtfsFCBInitializeCache(PNTFS_VCB Vcb,
                              &(NtfsGlobalData->CacheMgrCallbacks),
                              Fcb);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         FileObject->FsContext2 = NULL;
         ExFreePoolWithTag(newCCB, TAG_CCB);
@@ -565,7 +565,7 @@ NtfsAttachFCBToFileObject(PNTFS_VCB Vcb,
                                  &(NtfsGlobalData->CacheMgrCallbacks),
                                  Fcb);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             FileObject->FsContext2 = NULL;
             ExFreePoolWithTag(newCCB, TAG_CCB);

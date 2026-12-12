@@ -38,7 +38,7 @@ Test_Init(void)
         RtlInitializeCriticalSection(NULL);
         Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -94,7 +94,7 @@ Test_Init(void)
             pfnRtlInitializeCriticalSectionEx(NULL, 0, 0);
             Status = STATUS_SUCCESS;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -152,7 +152,7 @@ Test_Init(void)
         {
             Status = pfnRtlInitializeCriticalSectionEx(NULL, 0x12345678, 0);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -183,7 +183,7 @@ Test_Init(void)
         {
             Status = pfnRtlInitializeCriticalSectionEx(NULL, 0, 0xFFFFFFFF);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }

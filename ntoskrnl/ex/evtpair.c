@@ -74,7 +74,7 @@ NtCreateEventPair(OUT PHANDLE EventPairHandle,
             /* Check handle pointer */
             ProbeForWriteHandle(EventPairHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -118,7 +118,7 @@ NtCreateEventPair(OUT PHANDLE EventPairHandle,
                 /* Return the handle */
                 *EventPairHandle = hEventPair;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -151,7 +151,7 @@ NtOpenEventPair(OUT PHANDLE EventPairHandle,
             /* Check handle pointer */
             ProbeForWriteHandle(EventPairHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -177,7 +177,7 @@ NtOpenEventPair(OUT PHANDLE EventPairHandle,
             /* Return the handle */
             *EventPairHandle = hEventPair;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();

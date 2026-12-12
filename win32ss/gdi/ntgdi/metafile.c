@@ -78,7 +78,7 @@ NtGdiCreateServerMetaFile(
                 ProbeForRead( pjData, cjData, 1 );
                 RtlCopyMemory( pmto->pjData, pjData, cjData) ;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Pass = FALSE;
             }
@@ -147,7 +147,7 @@ NtGdiGetServerMetaFileBits(
                     ProbeForWrite( pjData, cjData, 1 );
                     RtlCopyMemory( pjData, pmto->pjData, cjData) ;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     cjRet = 0;
                 }

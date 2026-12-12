@@ -315,7 +315,7 @@ SampValidateDbObject(SAMPR_HANDLE Handle,
                 bValid = TRUE;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bValid = FALSE;
     }

@@ -1465,7 +1465,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
             else
                PreResult = guah.PreDefDlgProc(AnsiMsg.hwnd, AnsiMsg.message, AnsiMsg.wParam, AnsiMsg.lParam, (ULONG_PTR)&Result, &Data );
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             ERR("Got exception in hooked PreWndProc, dlg:%d!\n", DlgOverride);
          }
@@ -1482,7 +1482,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
       {
          Result = CALL_EXTERN_WNDPROC(WndProc, AnsiMsg.hwnd, AnsiMsg.message, AnsiMsg.wParam, AnsiMsg.lParam);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          ERR("Exception Dialog Ansi %p Msg %d pti %p Wndpti %p\n",WndProc,Msg,GetW32ThreadInfo(),pWnd->head.pti);
       }
@@ -1498,7 +1498,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
             else
                guah.PostDefDlgProc(AnsiMsg.hwnd, AnsiMsg.message, AnsiMsg.wParam, AnsiMsg.lParam, (ULONG_PTR)&Result, &Data );
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             ERR("Got exception in hooked PostWndProc, dlg:%d!\n", DlgOverride);
          }
@@ -1521,7 +1521,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
             else
                PreResult = guah.PreDefDlgProc(hWnd, Msg, wParam, lParam, (ULONG_PTR)&Result, &Data );
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             ERR("Got exception in hooked PreWndProc, dlg:%d!\n", DlgOverride);
          }
@@ -1538,7 +1538,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
       {
          Result = CALL_EXTERN_WNDPROC(WndProc, hWnd, Msg, wParam, lParam);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          ERR("Exception Dialog unicode %p Msg %d pti %p Wndpti %p\n",WndProc, Msg,GetW32ThreadInfo(),pWnd->head.pti);
       }
@@ -1554,7 +1554,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
             else
                guah.PostDefDlgProc(hWnd, Msg, wParam, lParam, (ULONG_PTR)&Result, &Data );
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             ERR("Got exception in hooked PostWndProc, dlg:%d!\n", DlgOverride);
          }
@@ -1615,7 +1615,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
             else
                PreResult = guah.PreDefDlgProc(hWnd, Msg, wParam, lParam, (ULONG_PTR)&Result, &Data );
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             ERR("Got exception in hooked PreWndProc, dlg:%d!\n", DlgOverride);
          }
@@ -1632,7 +1632,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
       {
          Result = CALL_EXTERN_WNDPROC(WndProc, hWnd, Msg, wParam, lParam);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          ERR("Exception Dialog Ansi %p Msg %d pti %p Wndpti %p\n",WndProc,Msg,GetW32ThreadInfo(),pWnd->head.pti);
       }
@@ -1648,7 +1648,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
             else
                guah.PostDefDlgProc(hWnd, Msg, wParam, lParam, (ULONG_PTR)&Result, &Data );
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             ERR("Got exception in hooked PostWndProc, dlg:%d!\n", DlgOverride);
          }
@@ -1678,7 +1678,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
             else
                PreResult = guah.PreDefDlgProc(UnicodeMsg.hwnd, UnicodeMsg.message, UnicodeMsg.wParam, UnicodeMsg.lParam, (ULONG_PTR)&Result, &Data );
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             ERR("Got exception in hooked PreWndProc, dlg:%d!\n", DlgOverride);
          }
@@ -1695,7 +1695,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
       {
          Result = CALL_EXTERN_WNDPROC(WndProc, UnicodeMsg.hwnd, UnicodeMsg.message, UnicodeMsg.wParam, UnicodeMsg.lParam);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          ERR("Exception Dialog unicode %p Msg %d pti %p Wndpti %p\n",WndProc, Msg,GetW32ThreadInfo(),pWnd->head.pti);
       }
@@ -1711,7 +1711,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
             else
                guah.PostDefDlgProc(UnicodeMsg.hwnd, UnicodeMsg.message, UnicodeMsg.wParam, UnicodeMsg.lParam, (ULONG_PTR)&Result, &Data );
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             ERR("Got exception in hooked PostWndProc, dlg:%d!\n", DlgOverride);
          }
@@ -1931,7 +1931,7 @@ DispatchMessageA(CONST MSG *lpmsg)
                          lpmsg->wParam,
                          GetTickCount());
        }
-       _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+       __except(EXCEPTION_EXECUTE_HANDLER)
        {
            ERR("Exception in Timer Callback!\n");
        }
@@ -2020,7 +2020,7 @@ DispatchMessageW(CONST MSG *lpmsg)
                          lpmsg->wParam,
                          GetTickCount());
        }
-       _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+       __except(EXCEPTION_EXECUTE_HANDLER)
        {
           Hit = TRUE;
        }

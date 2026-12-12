@@ -210,7 +210,7 @@ void Test_exceptions(void)
             native_fpcw = get_native_fpcw();
             statusfp = _clearfp();
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             native_fpcw = get_native_fpcw();
             statusfp = _clearfp();

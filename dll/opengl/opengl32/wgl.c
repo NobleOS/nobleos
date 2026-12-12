@@ -111,7 +111,7 @@ struct wgl_context* get_context(HGLRC hglrc)
         if(context->magic != 'GLRC')
             context = NULL;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         context = NULL;
     }

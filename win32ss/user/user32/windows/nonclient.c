@@ -138,7 +138,7 @@ AdjustWindowRectEx(LPRECT lpRect,
    {
       Ret = guah.AdjustWindowRectEx(lpRect, dwStyle, bMenu, dwExStyle);
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
    }
    
@@ -197,7 +197,7 @@ DrawCaption(HWND hWnd, HDC hDC, LPCRECT lprc, UINT uFlags)
    {
       Ret = guah.DrawCaption(hWnd, hDC, lprc, uFlags);
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
    }
    

@@ -216,7 +216,7 @@ Ext2ZeroData (
     /* clear data in range [Start, End) */
     __try {
         rc = CcZeroData(FileObject, Start, End, Ext2CanIWait());
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
     } 
 

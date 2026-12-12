@@ -330,7 +330,7 @@ MDIRedrawFrame(HWND hWnd, DWORD flags)
    {
       Ret = guah.MDIRedrawFrame(hWnd, flags);
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
        ERR("Got exception in hooked MDIRedrawFrame!\n");
    }

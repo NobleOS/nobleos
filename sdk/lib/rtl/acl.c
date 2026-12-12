@@ -1017,7 +1017,7 @@ RtlValidAcl(IN PACL Acl)
             Ace = (PACE_HEADER)((ULONG_PTR)Ace + Ace->AceSize);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Something was invalid, fail */
         _SEH2_YIELD(return FALSE);

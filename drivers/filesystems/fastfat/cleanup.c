@@ -112,7 +112,7 @@ Return Value:
 
         Status = FatCommonCleanup( IrpContext, Irp );
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -381,7 +381,7 @@ Return Value:
 
                 FatVerifyFcb( IrpContext, Fcb );
 
-            } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+            } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                       EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                   FatResetExceptionState( IrpContext );
@@ -631,7 +631,7 @@ Return Value:
                                                        FILE_ACTION_REMOVED );
                             }
 
-                        } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+                        } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                               FatResetExceptionState( IrpContext );
@@ -784,7 +784,7 @@ Return Value:
 
                             FatSetFileSizeInDirent( IrpContext, Fcb, NULL );
 
-                        } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+                        } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                               FatResetExceptionState( IrpContext );
@@ -850,7 +850,7 @@ Return Value:
                                         CcSetFileSizes( FileObject, (PCC_FILE_SIZES)&Fcb->Header.AllocationSize );
                                     }
 
-                                } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+                                } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                                           EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                                       FatResetExceptionState( IrpContext );
@@ -926,7 +926,7 @@ Return Value:
                                                    FILE_ACTION_REMOVED );
                         }
 
-                    } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+                    } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                           FatResetExceptionState( IrpContext );

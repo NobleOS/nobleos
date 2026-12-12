@@ -638,7 +638,7 @@ Ext2ClearAllExtents(PLARGE_MCB  Zone)
 {
     __try {
         FsRtlTruncateLargeMcb(Zone, (LONGLONG)0);
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
     } 
 }
@@ -675,7 +675,7 @@ Again:
                 Offset,
                 Length
                 );
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
         rc = FALSE;
     } 
@@ -724,7 +724,7 @@ Again:
             Offset,
             Length
         );
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
         rc = FALSE;
     } 
@@ -822,7 +822,7 @@ Again:
             Length
         );
 
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
 
         DbgBreak();
         rc = FALSE;
@@ -874,7 +874,7 @@ Again:
             Vbn,
             Length
         );
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
         rc = FALSE;
     } 
@@ -960,7 +960,7 @@ Again:
                 Length
              );
 
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
 
         DbgBreak();
         rc = FALSE;
@@ -1003,7 +1003,7 @@ Again:
             Length
         );
 
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
         rc = FALSE;
     } 
@@ -1498,7 +1498,7 @@ Ext2AllocateMcb (
     __try {
         FsRtlInitializeLargeMcb(&(Mcb->Extents), NonPagedPool);
         FsRtlInitializeLargeMcb(&(Mcb->MetaExts), NonPagedPool);
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         Status = STATUS_INSUFFICIENT_RESOURCES;
         DbgBreak();
     } 
@@ -2535,7 +2535,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
            it will raise an expcetion if failed */
         __try {
             FsRtlInitializeLargeMcb(&(Vcb->Extents), PagedPool);
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
             DbgBreak();
         } 

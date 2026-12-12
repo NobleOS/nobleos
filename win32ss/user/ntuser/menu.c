@@ -218,7 +218,7 @@ PMENU FASTCALL VerifyMenu(PMENU pMenu)
          pItem[0].wID = i;
       }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       ERR("Run away LOOP!\n");
       EngSetLastError(Error);
@@ -5780,7 +5780,7 @@ NtUserGetTitleBarInfo(
         ProbeForRead(bti, sizeof(TITLEBARINFO), 1);
         RtlCopyMemory(&bartitleinfo, bti, sizeof(TITLEBARINFO));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         EngSetLastError(ERROR_INVALID_PARAMETER);
         _SEH2_YIELD(goto Exit);
@@ -5801,7 +5801,7 @@ NtUserGetTitleBarInfo(
         ProbeForWrite(bti, sizeof(TITLEBARINFO), 1);
         RtlCopyMemory(bti, &bartitleinfo, sizeof(TITLEBARINFO));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         EngSetLastError(ERROR_INVALID_PARAMETER);
         retValue = FALSE;
@@ -6003,7 +6003,7 @@ NtUserGetMenuBarInfo(
        ProbeForRead(pmbi, sizeof(MENUBARINFO), 1);
        kmbi.cbSize = pmbi->cbSize;
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
        kmbi.cbSize = 0;
    }
@@ -6059,7 +6059,7 @@ NtUserGetMenuBarInfo(
       ProbeForWrite(pmbi, sizeof(MENUBARINFO), 1);
       RtlCopyMemory(pmbi, &kmbi, sizeof(MENUBARINFO));
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Status = _SEH2_GetExceptionCode();
    }
@@ -6184,7 +6184,7 @@ NtUserGetMenuItemRect(
    {
       RtlCopyMemory(lprcItem, &Rect, sizeof(RECTL));
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Status = _SEH2_GetExceptionCode();
    }
@@ -6278,7 +6278,7 @@ NtUserDrawMenuBarTemp(
       ProbeForRead(pRect, sizeof(RECT), sizeof(ULONG));
       RtlCopyMemory(&Rect, pRect, sizeof(RECT));
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Status = _SEH2_GetExceptionCode();
    }
@@ -6677,7 +6677,7 @@ NtUserTrackPopupMenuEx(
             ProbeForRead(lptpm, sizeof(TPMPARAMS), sizeof(ULONG));
             tpm = *lptpm;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         { 
             _SEH2_YIELD(goto Exit);
         }

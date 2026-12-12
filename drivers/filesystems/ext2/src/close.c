@@ -235,7 +235,7 @@ Ext2DeQueueCloseRequest (IN PVOID Context)
             FsRtlEnterFileSystem();
             Ext2Close(IrpContext);
 
-        } _SEH2_EXCEPT (Ext2ExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
+        } __except (Ext2ExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
             Ext2ExceptionHandler(IrpContext);
         } 

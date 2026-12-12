@@ -288,7 +288,7 @@ restart:
         {
             NewHeader.Next = *OldHeader.Next.Next;
         }
-        _SEH2_EXCEPT((SListHead->Next.Next != OldHeader.Next.Next) ?
+        __except((SListHead->Next.Next != OldHeader.Next.Next) ?
                      EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
         {
             /* We got an exception and the list head changed.

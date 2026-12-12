@@ -95,7 +95,7 @@ NtGetCurrentProcessorNumberEx(
         ProcessorNumber->Number = (UCHAR)KeGetCurrentProcessorNumber();
         ProcessorNumber->Reserved = 0;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         return _SEH2_GetExceptionCode();
     }

@@ -134,7 +134,7 @@ CopyDeviceFindData(OUT LPWIN32_FIND_DATAW lpFindFileData,
                           sizeof(lpFindFileData->cFileName),
                           DeviceName, Length);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -202,7 +202,7 @@ do { \
             ASSERT(FALSE);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -244,7 +244,7 @@ CopyStreamData(IN OUT PFIND_STREAM_DATA FindStreamData,
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -550,7 +550,7 @@ FindClose(HANDLE hFindFile)
 
         RtlFreeHeap(RtlGetProcessHeap(), 0, FindDataHandle);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         BaseSetLastNTError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);

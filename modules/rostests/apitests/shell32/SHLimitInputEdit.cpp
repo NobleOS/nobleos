@@ -247,7 +247,7 @@ DoNullFolderTest(HWND hEdt1)
     {
         hr = SHLimitInputEdit(hEdt1, NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         hr = 0xDEAD;
     }
@@ -366,7 +366,7 @@ START_TEST(SHLimitInputEdit)
     {
         hr = SHLimitInputEdit(NULL, NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         hr = 0xDEAD;
     }
@@ -377,7 +377,7 @@ START_TEST(SHLimitInputEdit)
     {
         hr = SHLimitInputEdit((HWND)0xDEAD, NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         hr = 0xDEAD;
     }

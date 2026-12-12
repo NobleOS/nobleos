@@ -187,7 +187,7 @@ KiSystemCallHandler(
         {
             GdiBatchCount = NtCurrentTeb()->GdiBatchCount;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             GdiBatchCount = 0;
         }
@@ -257,7 +257,7 @@ KiSystemCallHandler(
                 break;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         TrapFrame->Rax = _SEH2_GetExceptionCode();
         return (PVOID)NtSyscallFailure;

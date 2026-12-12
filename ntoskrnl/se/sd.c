@@ -476,7 +476,7 @@ SeCaptureSecurityDescriptor(
             DescriptorSize += ROUND_UP(DaclSize, sizeof(ULONG));
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
@@ -550,7 +550,7 @@ SeCaptureSecurityDescriptor(
         /* Make sure the size was correct */
         ASSERT(Offset == DescriptorSize);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* We failed to copy the data to the new descriptor */
         ExFreePoolWithTag(NewDescriptor, TAG_SD);

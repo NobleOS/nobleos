@@ -289,7 +289,7 @@ NtUserGetLayeredWindowAttributes(
           *pdwFlags = pLrdProp->Flags;
       }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       SetLastNtError(_SEH2_GetExceptionCode());
       _SEH2_YIELD(goto Exit);
@@ -391,7 +391,7 @@ NtUserUpdateLayeredWindow(
          Dirty = *prcDirty;
       }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       EngSetLastError( ERROR_INVALID_PARAMETER );
       _SEH2_YIELD(goto Exit);

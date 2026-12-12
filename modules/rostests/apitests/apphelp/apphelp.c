@@ -1197,7 +1197,7 @@ static void test_SdbGetAppPatchDir(void)
         else
             ok_hex(hr, S_OK);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Some versions accept it, some don't */
         trace("SdbGetAppPatchDir did not handle a NULL pointer very gracefully.\n");

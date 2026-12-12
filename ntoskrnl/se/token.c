@@ -2357,7 +2357,7 @@ NtOpenThreadTokenEx(
         {
             ProbeForWriteHandle(TokenHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -2440,7 +2440,7 @@ NtOpenThreadTokenEx(
     {
         *TokenHandle = hToken;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -2521,7 +2521,7 @@ NtCompareTokens(
         {
             ProbeForWriteBoolean(Equal);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -2574,7 +2574,7 @@ NtCompareTokens(
         {
             *Equal = IsEqual;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             Status = _SEH2_GetExceptionCode();
         }

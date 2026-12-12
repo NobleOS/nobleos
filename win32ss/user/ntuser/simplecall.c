@@ -365,7 +365,7 @@ NtUserCallOneParam(
                pptl = (PPOINTL)Param;
                *pptl = gpsi->ptCursor;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Result = FALSE;
             }
@@ -407,7 +407,7 @@ NtUserCallOneParam(
                pdwLayout = (PDWORD)Param;
                *pdwLayout = ppi->dwLayout;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 SetLastNtError(_SEH2_GetExceptionCode());
                 Result = FALSE;

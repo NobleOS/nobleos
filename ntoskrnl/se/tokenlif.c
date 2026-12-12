@@ -301,7 +301,7 @@ SepCreateToken(
                               Privileges,
                               PrivilegeCount * sizeof(LUID_AND_ATTRIBUTES));
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
             }
@@ -1663,7 +1663,7 @@ NtCreateToken(
                          sizeof(ULONG));
             LocalTokenSource = *TokenSource;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1807,7 +1807,7 @@ NtCreateToken(
         {
             *TokenHandle = hToken;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1901,7 +1901,7 @@ NtDuplicateToken(
         {
             ProbeForWriteHandle(NewTokenHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1993,7 +1993,7 @@ NtDuplicateToken(
             {
                 *NewTokenHandle = hToken;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
             }
@@ -2141,7 +2141,7 @@ NtFilterToken(
         /* Probe the handle */
         ProbeForWriteHandle(NewTokenHandle);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -2254,7 +2254,7 @@ NtFilterToken(
     {
         *NewTokenHandle = FilteredTokenHandle;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Quit);

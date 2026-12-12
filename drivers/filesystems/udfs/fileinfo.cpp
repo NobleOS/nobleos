@@ -76,7 +76,7 @@ UDFFileInfo(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
@@ -1923,7 +1923,7 @@ UDFPrepareForRenameMoveLink(
             UDFCloseAllDelayedInDir(Vcb, Dir2);
         }
 
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
         UDFInterlockedDecrement((PLONG)&(Vcb->VCBOpenCount));
         return (STATUS_DRIVER_INTERNAL_ERROR);

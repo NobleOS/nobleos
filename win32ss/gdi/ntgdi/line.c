@@ -733,7 +733,7 @@ NtGdiPolyDraw(
         RtlCopyMemory(pptSafe, ppt, cjSizePt);
         RtlCopyMemory(pjSafe, pjAttr, cpt);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         bResult = FALSE;
@@ -780,7 +780,7 @@ NtGdiMoveTo(
            ProbeForWrite(pptOut, sizeof(POINT), 1);
            RtlCopyMemory(pptOut, &Point, sizeof(POINT));
        }
-       _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+       __except(EXCEPTION_EXECUTE_HANDLER)
        {
            SetLastNtError(_SEH2_GetExceptionCode());
            Ret = FALSE; // CHECKME: is this correct?

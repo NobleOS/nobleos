@@ -105,7 +105,7 @@ PsGetContextThread(IN PETHREAD Thread,
             ProbeForWrite(ThreadContext, Size, sizeof(ULONG));
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -177,7 +177,7 @@ PsGetContextThread(IN PETHREAD Thread,
         /* Copy the context */
         RtlCopyMemory(ThreadContext, &GetSetContext.Context, Size);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
@@ -221,7 +221,7 @@ PsSetContextThread(IN PETHREAD Thread,
         /* Copy the context */
         RtlCopyMemory(&GetSetContext.Context, ThreadContext, Size);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());

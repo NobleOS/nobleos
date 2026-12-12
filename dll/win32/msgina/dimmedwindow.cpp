@@ -276,7 +276,7 @@ ShellDimScreen(void** pUnknown, HWND* hWindow)
         *hWindow = pWindow->Wnd();
         hr = S_OK;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         hr = E_INVALIDARG;
         refcount = pWindow->AddRef();

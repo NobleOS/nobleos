@@ -97,7 +97,7 @@ UDFClose(
 
         RC = UDFCommonClose(PtrIrpContext, Irp);
 
-    } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
@@ -452,7 +452,7 @@ UDFCleanUpFcbChain(
             UDF_CHECK_PAGING_IO_RESOURCE(NtReqFcb);
             UDFAcquireResourceExclusive(&(NtReqFcb->MainResource),TRUE);
 #ifdef UDF_DBG
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             BrutePoint();
             if(ParentFI) {
                 UDF_CHECK_PAGING_IO_RESOURCE(ParentFcb->NTRequiredFCB);
@@ -981,7 +981,7 @@ UDFCloseAllXXXDelayedInDir(
                 CurFileInfo->ListPtr->EntryRefCount++;
                 ListPtrArray[i] = CurFileInfo->ListPtr;
 
-            } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            } __except (EXCEPTION_EXECUTE_HANDLER) {
                 BrutePoint();
             } 
         }
@@ -1031,7 +1031,7 @@ UDFCloseAllXXXDelayedInDir(
                             CurListPtr->FileInfo->ListPtr = NULL;
                         MyFreePool__(CurListPtr);
                     }
-                } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+                } __except(EXCEPTION_EXECUTE_HANDLER) {
                     BrutePoint();
                 } 
                 UDFReleaseResource(&(Vcb->VCBResource));

@@ -1236,7 +1236,7 @@ ObQueryNameString(IN PVOID Object,
                                                                ReturnLength,
                                                                KernelMode);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -1267,7 +1267,7 @@ ObQueryNameString(IN PVOID Object,
                 RtlInitEmptyUnicodeString(&ObjectNameInfo->Name, NULL, 0);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -1403,7 +1403,7 @@ ObQueryNameString(IN PVOID Object,
             ObjectNameInfo->Name.Buffer = ObjectName;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
         Status = _SEH2_GetExceptionCode();

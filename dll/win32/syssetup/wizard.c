@@ -2411,7 +2411,7 @@ RegisterDlls(
             Error = GetLastError();
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT("Catching exception\n");
         Error = RtlNtStatusToDosError(_SEH2_GetExceptionCode());

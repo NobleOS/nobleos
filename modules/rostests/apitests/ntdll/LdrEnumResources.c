@@ -331,7 +331,7 @@ Test_Parameters(PTEST_IMAGE TestImage)
     {
         Status = LdrEnumResources(NULL, NULL, 0, NULL, NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = 0xDeadC0de;
     }
@@ -343,7 +343,7 @@ Test_Parameters(PTEST_IMAGE TestImage)
     {
         Status = LdrEnumResources(TestImage, &ResourceInfo, 1, NULL, Resources);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = 0xDeadC0de;
     }

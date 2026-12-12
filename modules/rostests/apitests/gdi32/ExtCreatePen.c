@@ -40,7 +40,7 @@ void Test_ExtCreatePen_Params()
     {
         hPen = ExtCreatePen(PS_COSMETIC, 1, NULL, 0, 0);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(0xdeadc0de);
     }
@@ -419,7 +419,7 @@ Test_ExtCreatePen_Helper(
     {
         hpen = ExtCreatePen(dwPenStyle, dwWidth, &lb, dwStyleCount, pdwStyles);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bGotException = TRUE;
     }

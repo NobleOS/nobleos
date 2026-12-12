@@ -38,7 +38,7 @@ CharLowerA(LPSTR str)
     {
         CharLowerBuffA( str, strlen(str) );
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError( ERROR_INVALID_PARAMETER );
         _SEH2_YIELD(return NULL);
@@ -265,7 +265,7 @@ LPSTR WINAPI CharUpperA(LPSTR str)
     {
         CharUpperBuffA( str, strlen(str) );
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError( ERROR_INVALID_PARAMETER );
         _SEH2_YIELD(return NULL);

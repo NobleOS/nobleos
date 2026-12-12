@@ -98,7 +98,7 @@ NtCreateMutant(OUT PHANDLE MutantHandle,
             /* Check handle pointer */
             ProbeForWriteHandle(MutantHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -141,7 +141,7 @@ NtCreateMutant(OUT PHANDLE MutantHandle,
                 /* Return the handle to the caller */
                 *MutantHandle = hMutant;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -179,7 +179,7 @@ NtOpenMutant(OUT PHANDLE MutantHandle,
             /* Check handle pointer */
             ProbeForWriteHandle(MutantHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -205,7 +205,7 @@ NtOpenMutant(OUT PHANDLE MutantHandle,
             /* Return the handle to the caller */
             *MutantHandle = hMutant;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -274,7 +274,7 @@ NtQueryMutant(IN HANDLE MutantHandle,
             /* Return the Result Length if requested */
            if (ResultLength) *ResultLength = sizeof(MUTANT_BASIC_INFORMATION);
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -313,7 +313,7 @@ NtReleaseMutant(IN HANDLE MutantHandle,
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousCount);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -347,7 +347,7 @@ NtReleaseMutant(IN HANDLE MutantHandle,
             /* Return the previous count if requested */
             if (PreviousCount) *PreviousCount = Prev;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();

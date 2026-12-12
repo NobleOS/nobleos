@@ -523,7 +523,7 @@ static VOID Test_SpareCode(VOID)
         ok_eq_hex64(Ctx.Rdi, 0xAAAAAAAAAAAAAAAAULL);
         ok_eq_hex64(Ctx.Rax, INIT_RAX);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         skip("UWOP_SPARE_CODE triggered exception 0x%08lx (debug build ASSERT)\n",
              _SEH2_GetExceptionCode());

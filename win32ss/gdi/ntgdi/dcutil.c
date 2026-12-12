@@ -536,7 +536,7 @@ NtGdiGetDCDword(
             ProbeForWrite(Result, sizeof(DWORD), 1);
             *Result = SafeResult;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -672,7 +672,7 @@ NtGdiGetAndSetDCDword(
             ProbeForWrite(pdwResult, sizeof(DWORD), 1);
             *pdwResult = SafeResult;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -759,7 +759,7 @@ NtGdiGetBoundsRect(
         ProbeForWrite(prc, sizeof(RECT), 1);
         *prc = rc;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ret = 0;
     }
@@ -828,7 +828,7 @@ NtGdiSetBoundsRect(
             ProbeForRead(prc, sizeof(RECT), 1);
             rcl = *prc;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             DC_UnlockDc(pdc);
             _SEH2_YIELD(return 0;)

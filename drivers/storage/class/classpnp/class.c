@@ -4247,7 +4247,7 @@ retry:
 #ifdef _MSC_VER
         #pragma warning(suppress: 6320) // We want to handle any exception that MmProbeAndLockPages might throw
 #endif
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             status = _SEH2_GetExceptionCode();
 
             FREE_POOL(senseInfoBuffer);
@@ -11205,7 +11205,7 @@ ClassSendDeviceIoControlSynchronous(
 #ifdef _MSC_VER
                 #pragma warning(suppress: 6320) // We want to handle any exception that MmProbeAndLockPages might throw
 #endif
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     IoFreeMdl(irp->MdlAddress);
                     IoFreeIrp(irp);

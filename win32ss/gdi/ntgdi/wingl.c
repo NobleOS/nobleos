@@ -108,7 +108,7 @@ NtGdiDescribePixelFormat(
             ProbeForWrite(ppfd, cjpfd, 1);
             RtlCopyMemory(ppfd, &pfdSafe, cjpfd);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }

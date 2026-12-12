@@ -40,7 +40,7 @@ SetParameters(
                                   HardErrorParameters,                  \
                                   ResponseOption,                       \
                                   &Response);                           \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                         \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                         \
         Status = _SEH2_GetExceptionCode();                              \
     }                                                         \
     ok_eq_hex(Status, ExpectedStatus);                                  \
@@ -56,7 +56,7 @@ SetParameters(
         Ret = IoRaiseInformationalHardError(ErrStatus,                  \
                                             String,                     \
                                             Thread);                    \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                         \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                         \
         Status = _SEH2_GetExceptionCode();                              \
     }                                                         \
     ok_eq_hex(Status, ExpectedStatus);                                  \

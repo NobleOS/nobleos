@@ -2990,7 +2990,7 @@ NtUserResolveDesktop(
         // ProbeForWriteHandle
         ProbeForWrite(phWinSta, sizeof(HWINSTA), sizeof(HWINSTA));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Quit);
@@ -3022,7 +3022,7 @@ NtUserResolveDesktop(
         /* Return the window station handle */
         *phWinSta = hWinSta;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
 

@@ -200,7 +200,7 @@ ProbeAndCaptureUnicodeStringOrAtom(
             pustrOut->Buffer[pustrOut->Length / sizeof(WCHAR)] = L'\0';
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Check if we already allocated a buffer */
         if (pustrOut->Buffer)
@@ -364,7 +364,7 @@ IntRegisterClassAtom(IN PUNICODE_STRING ClassName,
                           ClassName->Buffer,
                           ClassName->Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             if (AtomName != szBuf)
                 ExFreePoolWithTag(AtomName, TAG_USTR);
@@ -1218,7 +1218,7 @@ IntCreateClass(IN CONST WNDCLASSEXW* lpwcx,
             if (Class->style & CS_GLOBALCLASS)
                 Class->Global = TRUE;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1327,7 +1327,7 @@ IntGetAtomFromStringOrAtom(
                           ClassName->Buffer,
                           ClassName->Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             if (AtomName != szBuf)
                 ExFreePoolWithTag(AtomName, TAG_USTR);
@@ -1749,7 +1749,7 @@ UserGetClassName(IN PCLS Class,
             Ret = BufLen / sizeof(WCHAR);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
@@ -1806,7 +1806,7 @@ IntSetClassMenuName(IN PCLS Class,
 
                 Ret = TRUE;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 SetLastNtError(_SEH2_GetExceptionCode());
             }
@@ -2573,7 +2573,7 @@ InvalidParameter:
 
         TRACE("NtUserRegisterClassExWOW MnuN %wZ\n",&CapturedMenuName);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("NtUserRegisterClassExWOW Exception Error!\n");
         SetLastNtError(_SEH2_GetExceptionCode());
@@ -2688,7 +2688,7 @@ InvalidParameter:
                }
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }
@@ -2800,7 +2800,7 @@ NtUserGetClassInfo(
             ProbeForWrite(ppszMenuName, sizeof(*ppszMenuName), sizeof(PVOID));
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);
@@ -2862,7 +2862,7 @@ NtUserGetClassInfo(
             /* Undocumented behavior! Return the class atom as a BOOL! */
             Ret = (BOOL)ClassAtom;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             EngSetLastError(ERROR_CLASS_DOES_NOT_EXIST);
             Ret = FALSE;
@@ -2923,7 +2923,7 @@ NtUserGetClassName (IN HWND hWnd,
                 ClassName->Length = CapturedClassName.Length;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }

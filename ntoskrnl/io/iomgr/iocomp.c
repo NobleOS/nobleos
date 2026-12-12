@@ -270,7 +270,7 @@ NtCreateIoCompletion(OUT PHANDLE IoCompletionHandle,
             /* Probe the handle */
             ProbeForWriteHandle(IoCompletionHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -308,7 +308,7 @@ NtCreateIoCompletion(OUT PHANDLE IoCompletionHandle,
                 /* Write the handle back */
                 *IoCompletionHandle = hIoCompletionHandle;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -341,7 +341,7 @@ NtOpenIoCompletion(OUT PHANDLE IoCompletionHandle,
             /* Probe the handle */
             ProbeForWriteHandle(IoCompletionHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -365,7 +365,7 @@ NtOpenIoCompletion(OUT PHANDLE IoCompletionHandle,
             /* Write the handle back */
             *IoCompletionHandle = hIoCompletionHandle;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -425,7 +425,7 @@ NtQueryIoCompletion(IN  HANDLE IoCompletionHandle,
                 *ResultLength = sizeof(IO_COMPLETION_BASIC_INFORMATION);
             }
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get exception code */
             Status = _SEH2_GetExceptionCode();
@@ -480,7 +480,7 @@ NtRemoveIoCompletion(IN HANDLE IoCompletionHandle,
                 Timeout = &SafeTimeout;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -550,7 +550,7 @@ NtRemoveIoCompletion(IN HANDLE IoCompletionHandle,
                 *KeyContext = Key;
                 *IoStatusBlock = IoStatus;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();

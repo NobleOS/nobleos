@@ -27,7 +27,7 @@ START_TEST(NtUserGetKeyboardLayoutName)
     {
         ret = fn(szBuff);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bHung = TRUE;
     }
@@ -47,7 +47,7 @@ START_TEST(NtUserGetKeyboardLayoutName)
     {
         ret = fn(&ustr);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bHung = TRUE;
     }

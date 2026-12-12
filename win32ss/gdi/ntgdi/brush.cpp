@@ -464,7 +464,7 @@ NtGdiCreateDIBBrush(
         ProbeForRead(pv, cj, 1);
         RtlCopyMemory(pvPackedDIB, pv, cj);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Got exception, pv = %p, cj = %lu\n", pv, cj);
         goto cleanup;
@@ -537,7 +537,7 @@ NtGdiGetObjectBitmapHandle(
         ProbeForWrite(piUsage, sizeof(*piUsage), 1);
         *piUsage = uUsage;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Got exception! piUsage = %p\n", piUsage);
         hbm = NULL;

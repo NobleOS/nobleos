@@ -365,7 +365,7 @@ Return Value:
 
             }
 
-        } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+        } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
             //
             //  We had some trouble trying to perform the requested

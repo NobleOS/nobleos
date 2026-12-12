@@ -494,7 +494,7 @@ NpTransceive(IN PDEVICE_OBJECT DeviceObject,
             ProbeForRead(InBuffer, InLength, sizeof(CHAR));
             ProbeForWrite(OutBuffer, OutLength, sizeof(CHAR));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -586,7 +586,7 @@ NpTransceive(IN PDEVICE_OBJECT DeviceObject,
                               (PVOID)((ULONG_PTR)InBuffer + InLength - BytesWritten),
                               BytesWritten);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(goto Quickie);

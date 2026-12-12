@@ -1401,7 +1401,7 @@ NTSTATUS DispTdiQueryInformationEx(
                         InputBuffer, sizeof(TCP_REQUEST_QUERY_INFORMATION_EX));
                 } else
                     Status = STATUS_INSUFFICIENT_RESOURCES;
-            } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+            } __except(EXCEPTION_EXECUTE_HANDLER) {
                 Status = _SEH2_GetExceptionCode();
             } 
 
@@ -1464,7 +1464,7 @@ NTSTATUS DispTdiQueryInformationEx(
 
 	    InputMdlLocked = TRUE;
 	    Status = STATUS_SUCCESS;
-	} _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+	} __except(EXCEPTION_EXECUTE_HANDLER) {
 	    TI_DbgPrint(MAX_TRACE, ("Failed to acquire client buffer\n"));
 	    Status = _SEH2_GetExceptionCode();
 	} 

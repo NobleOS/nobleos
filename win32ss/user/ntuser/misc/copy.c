@@ -18,7 +18,7 @@ _MmCopyFromCaller(
         ProbeForRead(Source, Bytes, 1);
         RtlCopyMemory(Target, Source, Bytes);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -45,7 +45,7 @@ _MmCopyToCaller(
         ProbeForWrite(Target, Bytes, 1);
         RtlCopyMemory(Target, Source, Bytes);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

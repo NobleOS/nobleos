@@ -331,7 +331,7 @@ SepCaptureSid(
             SidSize = RtlLengthRequiredSid(Sid->SubAuthorityCount);
             ProbeForRead(Sid, SidSize, sizeof(UCHAR));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -349,7 +349,7 @@ SepCaptureSid(
 
             *CapturedSid = NewSid;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Free the SID and return the exception code */
             ExFreePoolWithTag(NewSid, TAG_SID);
@@ -783,7 +783,7 @@ SeCaptureSidAndAttributesArray(
                 RequiredLength += ALIGN_UP_BY(SidLength, sizeof(ULONG));
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
             _SEH2_YIELD(goto Cleanup);
@@ -899,7 +899,7 @@ SeCaptureSidAndAttributesArray(
                 CurrentDest += ALIGN_UP_BY(SidLength, sizeof(ULONG));
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }

@@ -356,7 +356,7 @@ DriverEntry(
 #endif
             RC = STATUS_SUCCESS;
 
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             // we encountered an exception somewhere, eat it up
             UDFPrint(("UDF: exception\n"));
             RC = _SEH2_GetExceptionCode();

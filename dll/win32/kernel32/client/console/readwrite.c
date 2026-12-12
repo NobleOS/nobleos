@@ -154,7 +154,7 @@ IntReadConsole(IN HANDLE hConsoleInput,
             pInputControl = NULL;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         // HACK
         if (CaptureBuffer) CsrFreeCaptureBuffer(CaptureBuffer);
@@ -196,7 +196,7 @@ IntReadConsole(IN HANDLE hConsoleInput,
                           ReadConsoleRequest->Buffer,
                           ReadConsoleRequest->NumBytes);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(ERROR_INVALID_ACCESS);
             Success = FALSE;
@@ -247,7 +247,7 @@ IntGetConsoleInput(IN HANDLE hConsoleInput,
             *lpNumberOfEventsRead = 0;
             SetLastError(ERROR_INVALID_HANDLE);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(ERROR_INVALID_ACCESS);
         }
@@ -321,7 +321,7 @@ IntGetConsoleInput(IN HANDLE hConsoleInput,
             BaseSetLastNTError(ApiMessage.Status);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
@@ -373,7 +373,7 @@ IntReadConsoleOutput(IN HANDLE hConsoleOutput,
 
         ReadOutputRequest->ReadRegion = *lpReadRegion;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         _SEH2_YIELD(return FALSE);
@@ -457,7 +457,7 @@ IntReadConsoleOutput(IN HANDLE hConsoleOutput,
             BaseSetLastNTError(ApiMessage.Status);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
@@ -574,7 +574,7 @@ IntReadConsoleOutputCode(IN HANDLE hConsoleOutput,
             BaseSetLastNTError(ApiMessage.Status);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
@@ -643,7 +643,7 @@ IntWriteConsole(IN HANDLE hConsoleOutput,
                           lpBuffer,
                           SizeBytes);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(ERROR_INVALID_ACCESS);
             _SEH2_YIELD(return FALSE);
@@ -688,7 +688,7 @@ IntWriteConsole(IN HANDLE hConsoleOutput,
         {
             *lpNumberOfCharsWritten = WriteConsoleRequest->NumBytes / CharSize;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(ERROR_INVALID_ACCESS);
             Success = FALSE;
@@ -745,7 +745,7 @@ IntWriteConsoleInput(IN HANDLE hConsoleInput,
                           lpBuffer,
                           nLength * sizeof(INPUT_RECORD));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(ERROR_INVALID_ACCESS);
             _SEH2_YIELD(return FALSE);
@@ -793,7 +793,7 @@ IntWriteConsoleInput(IN HANDLE hConsoleInput,
         if (!Success)
             BaseSetLastNTError(ApiMessage.Status);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
@@ -842,7 +842,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
 
         WriteOutputRequest->WriteRegion = *lpWriteRegion;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         _SEH2_YIELD(return FALSE);
@@ -928,7 +928,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
 #endif
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         _SEH2_YIELD(return FALSE);
@@ -964,7 +964,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
         if (!Success)
             BaseSetLastNTError(ApiMessage.Status);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
@@ -1042,7 +1042,7 @@ IntWriteConsoleOutputCode(IN HANDLE hConsoleOutput,
                           pCode,
                           SizeBytes);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(ERROR_INVALID_ACCESS);
             _SEH2_YIELD(return FALSE);
@@ -1087,7 +1087,7 @@ IntWriteConsoleOutputCode(IN HANDLE hConsoleOutput,
         if (!Success)
             BaseSetLastNTError(ApiMessage.Status);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
@@ -1147,7 +1147,7 @@ IntFillConsoleOutputCode(IN HANDLE hConsoleOutput,
         if (!Success)
             BaseSetLastNTError(ApiMessage.Status);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;

@@ -613,7 +613,7 @@ Return Value:
                 }
             }
 
-        } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+        } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
               NOTHING;
@@ -630,7 +630,7 @@ Return Value:
 
         FatUnpinRepinnedBcbs( &IrpContext );
 
-    } _SEH2_EXCEPT( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+    } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
           NOTHING;
@@ -1160,7 +1160,7 @@ Return Value:
 
         FatMarkVolume( &IrpContext, Vcb, VolumeDirtyWithSurfaceTest );
 
-    } _SEH2_EXCEPT(FatExceptionFilter( &IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( &IrpContext, _SEH2_GetExceptionInformation() )) {
 
         NOTHING;
     } 
@@ -1990,7 +1990,7 @@ Return Value:
         }
 
     }
-    _SEH2_EXCEPT (FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    __except (FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the verify or raised

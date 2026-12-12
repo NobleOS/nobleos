@@ -1036,7 +1036,7 @@ BOOL UserExtTextOutW(HDC hdc,
             ProbeForRead(ResultPointer, sizeof(BOOL), 1);
             bResult = *(LPBOOL)ResultPointer;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ERR("Failed to copy result from user mode!\n");
             Status = _SEH2_GetExceptionCode();

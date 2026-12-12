@@ -194,7 +194,7 @@ CmpSetValueKeyNew(IN PHHIVE Hive,
                                                       CellData->u.KeyValue.Name,
                                                       ValueName);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail */
         DPRINT1("Invalid user data!\n");
@@ -810,7 +810,7 @@ DoAgain:
             /* Copy it */
             RtlCopyMemory(&SmallData, Data, DataLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return failure code */
             Status = _SEH2_GetExceptionCode();
@@ -1165,7 +1165,7 @@ DoAgain:
                 _SEH2_YIELD(goto DoAgain);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1334,7 +1334,7 @@ DoAgain:
             _SEH2_YIELD(goto DoAgain);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();
@@ -1551,7 +1551,7 @@ CmpQueryNameInformation(
             _SEH2_YIELD(return STATUS_BUFFER_OVERFLOW);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
@@ -1594,7 +1594,7 @@ CmpQueryNameInformation(
             CurrentKcb = CurrentKcb->ParentKcb;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
@@ -1711,7 +1711,7 @@ CmQueryKey(_In_ PCM_KEY_CONTROL_BLOCK Kcb,
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail with exception code */
         Status = _SEH2_GetExceptionCode();
@@ -1800,7 +1800,7 @@ CmEnumerateKey(IN PCM_KEY_CONTROL_BLOCK Kcb,
                                  Length,
                                  ResultLength);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail with exception code */
         Status = _SEH2_GetExceptionCode();

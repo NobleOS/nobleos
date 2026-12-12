@@ -57,7 +57,7 @@ START_TEST(SHAreIconsEqual)
         pSHAreIconsEqual((HICON)IDC_APPSTARTING, (HICON)IDC_APPSTARTING);
         Continue = TRUE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Continue = FALSE;
         trace("SHAreIconsEqual not implemented?\n");

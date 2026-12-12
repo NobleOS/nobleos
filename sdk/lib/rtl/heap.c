@@ -1466,7 +1466,7 @@ RtlCreateHeap(ULONG Flags,
             if (Parameters->Length == sizeof(RTL_HEAP_PARAMETERS))
                 RtlCopyMemory(&SafeParams, Parameters, sizeof(RTL_HEAP_PARAMETERS));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return NULL);
         }
@@ -2325,7 +2325,7 @@ BOOLEAN NTAPI RtlFreeHeap(
             _SEH2_YIELD(return FALSE);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* The pointer was invalid */
         DPRINT1("HEAP: Trying to free an invalid address %p!\n", Ptr);
@@ -4185,7 +4185,7 @@ RtlMultipleFreeHeap(IN PVOID HeapHandle,
                 break;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* ERROR_INVALID_PARAMETER */
             RtlSetLastWin32ErrorAndNtStatusFromNtStatus(STATUS_INVALID_PARAMETER);

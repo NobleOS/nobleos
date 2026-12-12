@@ -203,7 +203,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlMoveMemory(NULL, NULL, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -223,7 +223,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlMoveMemory(NULL, NULL, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -242,7 +242,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlCopyMemory(NULL, NULL, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -259,7 +259,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlCopyMemoryNonTemporal(NULL, NULL, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -278,7 +278,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlCopyBytes(NULL, NULL, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -319,7 +319,7 @@ START_TEST(RtlMemory)
         ok_eq_size(RetSize, HalfSize - 8 + 1);
         RetSize = RtlCompareMemory(NULL, NULL, 0);
         ok_eq_size(RetSize, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -353,7 +353,7 @@ START_TEST(RtlMemory)
     __try {
         RetSize = RtlCompareMemoryUlong(NULL, 0, 0x55555555LU);
         ok_eq_size(RetSize, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -371,7 +371,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlZeroMemory(NULL, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -389,7 +389,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlSecureZeroMemory(NULL, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -407,7 +407,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlZeroBytes(NULL, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -432,7 +432,7 @@ START_TEST(RtlMemory)
 #if defined(__GNUC__) && __GNUC__ >= 5
 #pragma GCC diagnostic pop
 #endif
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -451,7 +451,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlFillMemory(NULL, 0, 0x55);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -473,7 +473,7 @@ START_TEST(RtlMemory)
         ok_bool_true(CheckBuffer(Buffer, 1, 0, sizeof(ULONG), 0xAA, Size - sizeof(ULONG) - 1, 0, 1, 0, 0), "CheckBuffer");
 
         RtlFillMemoryUlong(NULL, 0, 0x55555555LU);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -495,7 +495,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlFillBytes(NULL, 0, 0x55);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
@@ -508,7 +508,7 @@ START_TEST(RtlMemory)
     Status = STATUS_SUCCESS;
     __try {
         RtlPrefetchMemoryNonTemporal(NULL, 0);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);

@@ -4772,7 +4772,7 @@ SetupDiGetDeviceInstallParamsW(
         {
             memcpy(DeviceInstallParams, Source, Source->cbSize);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
             ret = FALSE;

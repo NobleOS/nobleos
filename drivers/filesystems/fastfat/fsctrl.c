@@ -623,7 +623,7 @@ FatRemoveMcbEntry (
                                   (LONGLONG) SectorCount);
 
 #if DBG
-    } _SEH2_EXCEPT(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
+    } __except(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
 
           NOTHING;
     } 
@@ -720,7 +720,7 @@ Return Value:
             Status = FatCommonFileSystemControl( IrpContext, Irp );
         }
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -1197,7 +1197,7 @@ Return Value:
                                &BootBcb,
                                (PVOID *)&BootSector );
 
-        } _SEH2_EXCEPT( Vpb->RealDevice->DeviceType == FILE_DEVICE_CD_ROM ?
+        } __except( Vpb->RealDevice->DeviceType == FILE_DEVICE_CD_ROM ?
                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
               NOTHING;
@@ -1385,7 +1385,7 @@ Return Value:
 
             FatCreateRootDcb( IrpContext, Vcb );
 
-        } _SEH2_EXCEPT (_SEH2_GetExceptionCode() == STATUS_FILE_CORRUPT_ERROR ? EXCEPTION_EXECUTE_HANDLER :
+        } __except (_SEH2_GetExceptionCode() == STATUS_FILE_CORRUPT_ERROR ? EXCEPTION_EXECUTE_HANDLER :
                                                                     EXCEPTION_CONTINUE_SEARCH) {
 
             //
@@ -5117,7 +5117,7 @@ Return Value:
 
         StartingLcn = ((PSTARTING_LCN_INPUT_BUFFER)IrpSp->Parameters.FileSystemControl.Type3InputBuffer)->StartingLcn;
 
-    } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+    } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
           Status = _SEH2_GetExceptionCode();
 
@@ -5222,7 +5222,7 @@ Return Value:
                                       (PULONG)&OutputBuffer->Buffer[0] );
             }
 
-        } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+        } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
             Status = _SEH2_GetExceptionCode();
 
@@ -5477,7 +5477,7 @@ Return Value:
 
             StartingVcn = ((PSTARTING_VCN_INPUT_BUFFER)IrpSp->Parameters.FileSystemControl.Type3InputBuffer)->StartingVcn;
 
-        } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+        } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
               Status = _SEH2_GetExceptionCode();
 
@@ -5541,7 +5541,7 @@ Return Value:
 
                     OutputBuffer->ExtentCount = Index;
 
-                } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+                } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
                     Status = _SEH2_GetExceptionCode();
 
@@ -5584,7 +5584,7 @@ Return Value:
                     OutputBuffer->StartingVcn.QuadPart = Vcn >> ClusterShift;
                 }
 
-            } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+            } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
                 Status = _SEH2_GetExceptionCode();
 

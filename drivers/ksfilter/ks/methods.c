@@ -290,7 +290,7 @@ KsFastMethodHandler(
             ProbeForRead(Method, sizeof(KSPROPERTY), sizeof(UCHAR));
             RtlMoveMemory(&MethodRequest, Method, sizeof(KSMETHOD));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();

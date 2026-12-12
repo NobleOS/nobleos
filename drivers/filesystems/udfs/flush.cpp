@@ -71,7 +71,7 @@ UDFFlush(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
@@ -303,14 +303,14 @@ UDFFlushAFile(
     __try {
         if(Fcb->Vcb->VCBFlags & UDF_VCB_FLAGS_RAW_DISK)
             return 0;
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 #ifndef UDF_READ_ONLY_BUILD
     // Flush Security if required
     __try {
         UDFWriteSecurity(Fcb->Vcb, Fcb, &(Fcb->NTRequiredFCB->SecurityDesc));
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 #endif //UDF_READ_ONLY_BUILD
@@ -322,7 +322,7 @@ UDFFlushAFile(
             ret_val |=
                 UDFFlushADirectory(Fcb->Vcb, Fcb->FileInfo->Dloc->SDirInfo, PtrIoStatus, FlushFlags);
         }
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
     // Flush File
@@ -362,7 +362,7 @@ UDFFlushAFile(
             }
 #endif //UDF_READ_ONLY_BUILD
         }
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 
@@ -380,7 +380,7 @@ UDFFlushAFile(
         }
 #endif //UDF_READ_ONLY_BUILD
         UDFFlushFile__( Fcb->Vcb, Fcb->FileInfo, FlushFlags);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 
@@ -388,7 +388,7 @@ UDFFlushAFile(
         __try {
             MmPrint(("    CcPurgeCacheSection()\n"));
             CcPurgeCacheSection( &(Fcb->NTRequiredFCB->SectionObject), NULL, 0, FALSE );
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             BrutePoint();
         } 
     }*/
@@ -434,7 +434,7 @@ UDFFlushADirectory(
     // Flush Security if required
     __try {
         UDFWriteSecurity(Vcb, FI->Fcb, &(FI->Fcb->NTRequiredFCB->SecurityDesc));
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
     // Flush SDir if any
@@ -445,7 +445,7 @@ UDFFlushADirectory(
             ret_val |=
                 UDFFlushADirectory(Vcb, FI->Dloc->SDirInfo, PtrIoStatus, FlushFlags);
         }
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 
@@ -464,7 +464,7 @@ UDFFlushADirectory(
                     } else {
                         UDFFlushAFile(tempFI->Fcb, NULL, PtrIoStatus, FlushFlags);
                     }
-                } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+                } __except(EXCEPTION_EXECUTE_HANDLER) {
                     BrutePoint();
                 } 
                 if(UDFFlushIsBreaking(Vcb, FlushFlags)) {
@@ -473,14 +473,14 @@ UDFFlushADirectory(
                 }
             }
         }
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 SkipFlushDir:
     // Flush Dir
     __try {
         UDFFlushFile__( Vcb, FI, FlushFlags );
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 

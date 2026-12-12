@@ -1680,7 +1680,7 @@ NtUserEndPaint(HWND hWnd, CONST PAINTSTRUCT* pUnsafePs)
       ProbeForRead(pUnsafePs, sizeof(*pUnsafePs), 1);
       RtlCopyMemory(&Ps, pUnsafePs, sizeof(PAINTSTRUCT));
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Status = _SEH2_GetExceptionCode();
    }
@@ -1761,7 +1761,7 @@ NtUserFlashWindowEx(IN PFLASHWINFO pfwi)
       ProbeForRead(pfwi, sizeof(FLASHWINFO), 1);
       RtlCopyMemory(&finfo, pfwi, sizeof(FLASHWINFO));
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       SetLastNtError(_SEH2_GetExceptionCode());
       _SEH2_YIELD(goto Exit);
@@ -2027,7 +2027,7 @@ NtUserRedrawWindow(
           ProbeForRead(lprcUpdate, sizeof(RECTL), 1);
           RtlCopyMemory(&SafeUpdateRect, lprcUpdate, sizeof(RECTL));
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Status = _SEH2_GetExceptionCode();
       }
@@ -2411,7 +2411,7 @@ NtUserDrawCaptionTemp(
          }
       }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Status = _SEH2_GetExceptionCode();
    }

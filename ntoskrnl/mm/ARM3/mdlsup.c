@@ -1062,7 +1062,7 @@ MmProbeAndLockPages(IN PMDL Mdl,
         ASSERT(LockPages == 0);
         MdlPages = (PPFN_NUMBER)(Mdl + 1);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         //
         // Oops :(

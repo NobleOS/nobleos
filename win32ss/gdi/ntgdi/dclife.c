@@ -747,7 +747,7 @@ NtGdiOpenDCW(
                 ProbeForWrite(pUMdhpdev, sizeof(HANDLE), 1);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             if (pdmAllocated)
             {
@@ -794,7 +794,7 @@ NtGdiOpenDCW(
             /* Pointer was already probed */
             *(HANDLE*)pUMdhpdev = dhpdev;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Ignore error */
             (void)0;

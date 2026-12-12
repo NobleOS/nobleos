@@ -302,7 +302,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
     __try {                                                         \
         if (AT)                                                         \
             RtlZeroMemory((AT), (BYTE_COUNT));                          \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                         \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                         \
          Ext2RaiseStatus( IrpContext, STATUS_INVALID_USER_BUFFER );     \
     }                                                         \
 }

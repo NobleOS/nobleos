@@ -61,7 +61,7 @@ RegisterInfSection(
                     Section, GetLastError());
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("liveinit: exception while running section %S\n", Section);
     }
@@ -187,7 +187,7 @@ RegisterTypeLibraries(
         {
             __wine_register_resources(hModule);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             DPRINT1("liveinit: exception while registering %S\n", szPath);
         }

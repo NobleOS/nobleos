@@ -3810,7 +3810,7 @@ NtQuerySection(
                               __alignof(SIZE_T));
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -3893,7 +3893,7 @@ NtQuerySection(
                     *ResultLength = sizeof(Sbi);
                 }
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
             }
@@ -3919,7 +3919,7 @@ NtQuerySection(
                         *ResultLength = sizeof(*Sii);
                     }
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -3934,7 +3934,7 @@ NtQuerySection(
                     if (ResultLength != NULL)
                         *ResultLength = sizeof(*Sii);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }

@@ -2184,7 +2184,7 @@ AddFontResourceExA(
     {
         FilenameW = HEAP_strdupA2W_buf(lpszFilename, szBuff, _countof(szBuff));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return 0);
     }
@@ -2257,7 +2257,7 @@ RemoveFontResourceExA(
     {
         FilenameW = HEAP_strdupA2W_buf(lpFileName, szBuff, _countof(szBuff));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         FilenameW = NULL;
     }

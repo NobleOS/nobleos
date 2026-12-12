@@ -3413,7 +3413,7 @@ NtUserGetInternalWindowPos( HWND hWnd,
        }
 
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
        SetLastNtError(_SEH2_GetExceptionCode());
        Hit = TRUE;
@@ -3436,7 +3436,7 @@ NtUserGetInternalWindowPos( HWND hWnd,
           }
 
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
           SetLastNtError(_SEH2_GetExceptionCode());
           Hit = TRUE;
@@ -3726,7 +3726,7 @@ NtUserSetInternalWindowPos(
          RtlCopyMemory(&rect, lprect, sizeof(RECT));
       }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       SetLastNtError(_SEH2_GetExceptionCode());
       _SEH2_YIELD(goto Exit); // Return FALSE
@@ -3781,7 +3781,7 @@ NtUserSetWindowPlacement(HWND hWnd,
         ProbeForRead(lpwndpl, sizeof(*lpwndpl), 1);
         Safepl = *lpwndpl;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(goto Exit); // Return FALSE

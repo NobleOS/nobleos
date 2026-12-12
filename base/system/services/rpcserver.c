@@ -208,7 +208,7 @@ ScmGetServiceManagerFromHandle(SC_RPC_HANDLE Handle)
         if (((PMANAGER_HANDLE)Handle)->Handle.Tag == MANAGER_TAG)
             pManager = (PMANAGER_HANDLE)Handle;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception: Invalid Service Manager handle\n");
     }
@@ -228,7 +228,7 @@ ScmGetServiceFromHandle(SC_RPC_HANDLE Handle)
         if (((PSERVICE_HANDLE)Handle)->Handle.Tag == SERVICE_TAG)
             pService = (PSERVICE_HANDLE)Handle;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception: Invalid Service handle\n");
     }

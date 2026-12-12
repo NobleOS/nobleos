@@ -96,7 +96,7 @@ UDFCreate(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
@@ -825,7 +825,7 @@ op_vol_accs_dnd:
                 __try {
                     AdPrint(("    ObjName %x, ", PtrRelatedFCB->FCBName->ObjectName));
                     AdPrint(("    Name %S\n", PtrRelatedFCB->FCBName->ObjectName.Buffer));
-                } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+                } __except(EXCEPTION_EXECUTE_HANDLER) {
                     AdPrint(("    exception when printing name\n"));
                 } 
                 try_return(RC);
@@ -976,7 +976,7 @@ op_vol_accs_dnd:
 
         __try {
             AdPrint(("    Opening file %ws %8.8x\n",AbsolutePathName.Buffer, PtrNewFileObject));
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             AdPrint(("    Exception when printing FN\n"));
         } 
         // ****************

@@ -1164,7 +1164,7 @@ InstallLiveCD(VOID)
 
         RegisterTypeLibraries(NULL, NULL, hSysSetupInf, L"TypeLibraries");
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Catching exception\n");
     }

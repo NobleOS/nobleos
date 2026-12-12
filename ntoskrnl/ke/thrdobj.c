@@ -858,7 +858,7 @@ KeInitThread(IN OUT PKTHREAD Thread,
                                   StartContext,
                                   Context);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Set failure status */
         Status = STATUS_UNSUCCESSFUL;

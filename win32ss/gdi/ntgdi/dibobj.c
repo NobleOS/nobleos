@@ -141,7 +141,7 @@ CreateDIBPalette(
             {
                 RtlCopyMemory(colors, prgb, cColors * sizeof(colors[0]));
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
               /* Do Nothing */
             }
@@ -511,7 +511,7 @@ NtGdiSetDIBitsToDeviceInternal(
         RtlCopyMemory(pbmiSafe, bmi, cjMaxInfo);
         bmi = pbmiSafe;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ret = 0;
         goto Exit;
@@ -1152,7 +1152,7 @@ NtGdiGetDIBitsInternal(
         ProbeForRead(pbmi, cjMaxInfo, 1);
         RtlCopyMemory(pbmiSafe, pbmi, cjMaxInfo);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         goto cleanup;
     }
@@ -1198,7 +1198,7 @@ NtGdiGetDIBitsInternal(
             ProbeForWrite(pbmi, cjMaxInfo, 1);
             RtlCopyMemory(pbmi, pbmiSafe, cjMaxInfo);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Ignore */
             (VOID)0;
@@ -1290,7 +1290,7 @@ NtGdiStretchDIBitsInternal(
         ProbeForRead(pbmi, cjMaxInfo, 1);
         RtlCopyMemory(pbmiSafe, pbmi, cjMaxInfo);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(pbmiSafe, 'imBG');
         return 0;
@@ -1338,7 +1338,7 @@ NtGdiStretchDIBitsInternal(
             ProbeForRead(pjInit, cjMaxBits, 1);
             RtlCopyMemory(pvBits, pjInit, cjMaxBits);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ExFreePoolWithTag(pvBits, TAG_DIB);
             return 0;
@@ -1680,7 +1680,7 @@ NtGdiCreateDIBitmapInternal(
             RtlCopyMemory(safeBits, pjInit, cjMaxBits);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -1862,7 +1862,7 @@ NtGdiCreateDIBSection(
         ProbeForRead(bmi, bmi->bmiHeader.biSize, 1);
         ProbeForRead(bmi, DIB_BitmapInfoSize(bmi, (WORD)Usage), 1);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

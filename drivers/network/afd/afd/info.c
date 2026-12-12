@@ -88,7 +88,7 @@ AfdGetInfo( PDEVICE_OBJECT DeviceObject, PIRP Irp,
             Status = STATUS_INVALID_PARAMETER;
             break;
         }
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         AFD_DbgPrint(MIN_TRACE,("Exception executing GetInfo\n"));
         Status = STATUS_INVALID_PARAMETER;
     } 
@@ -218,7 +218,7 @@ AfdSetInfo( PDEVICE_OBJECT DeviceObject, PIRP Irp,
                 AFD_DbgPrint(MIN_TRACE,("Unknown request %u\n", InfoReq->InformationClass));
                 break;
         }
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         AFD_DbgPrint(MIN_TRACE,("Exception executing SetInfo\n"));
         Status = STATUS_INVALID_PARAMETER;
     } 
@@ -254,7 +254,7 @@ AfdGetSockName( PDEVICE_OBJECT DeviceObject, PIRP Irp,
     if( Mdl != NULL ) {
         __try {
             MmProbeAndLockPages( Mdl, Irp->RequestorMode, IoModifyAccess );
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             AFD_DbgPrint(MIN_TRACE, ("MmProbeAndLockPages() failed.\n"));
             Status = _SEH2_GetExceptionCode();
         } 

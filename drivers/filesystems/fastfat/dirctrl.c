@@ -119,7 +119,7 @@ Return Value:
 
         Status = FatCommonDirectoryControl( IrpContext, Irp );
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -906,7 +906,7 @@ Return Value:
                                             Dirent,
                                             &FullDirInfo->EaSize );
 
-                        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+                        } __except(EXCEPTION_EXECUTE_HANDLER) {
 
                               FatResetExceptionState( IrpContext );
                               FullDirInfo->EaSize = 0;
@@ -1124,7 +1124,7 @@ Return Value:
                                             Dirent,
                                             &FullDirInfo->EaSize );
 
-                        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+                        } __except(EXCEPTION_EXECUTE_HANDLER) {
 
                               FatResetExceptionState( IrpContext );
                               FullDirInfo->EaSize = 0;
@@ -1249,7 +1249,7 @@ Return Value:
                     break;
                 }
 
-            }  _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            }  __except (EXCEPTION_EXECUTE_HANDLER) {
 
                   //
                   //  We had a problem filling in the user's buffer, so stop and

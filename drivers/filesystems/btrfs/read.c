@@ -1647,7 +1647,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
         } 
 
@@ -1783,7 +1783,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
         } 
 
@@ -1977,7 +1977,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
             __try {
                 MmProbeAndLockPages(context.stripes[i].mdl, KernelMode, IoWriteAccess);
-            } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            } __except (EXCEPTION_EXECUTE_HANDLER) {
                 Status = _SEH2_GetExceptionCode();
             } 
 
@@ -2019,7 +2019,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
         } 
 
@@ -2278,7 +2278,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
         } 
 
@@ -3377,7 +3377,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
             }
 
             CcMdlRead(FileObject, &IrpSp->Parameters.Read.ByteOffset, length, &Irp->MdlAddress, &Irp->IoStatus);
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
     } 
 
@@ -3447,7 +3447,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
                 }
                 TRACE("CcCopyRead finished\n");
             }
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
         } 
 

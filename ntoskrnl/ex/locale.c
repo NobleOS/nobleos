@@ -417,7 +417,7 @@ NtQueryDefaultLocale(IN BOOLEAN UserProfile,
             *DefaultLocaleId = PsDefaultSystemLocaleId;
         }
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();
@@ -622,7 +622,7 @@ NtQueryInstallUILanguage(OUT LANGID* LanguageId)
         /* Return it */
         *LanguageId = PsInstallUILanguageId;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();
@@ -669,7 +669,7 @@ NtQueryDefaultUILanguage(OUT LANGID* LanguageId)
             *LanguageId = PsInstallUILanguageId;
         }
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Return exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());

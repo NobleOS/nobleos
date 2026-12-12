@@ -592,7 +592,7 @@ UDFPerformVerify(
             RC = UDFPostRequest( IrpContext, Irp );
         }
 
-    } _SEH2_EXCEPT(UDFExceptionFilter( IrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter( IrpContext, _SEH2_GetExceptionInformation())) {
         //  We had some trouble trying to perform the verify or raised
         //  an error ourselves.  So we'll abort the I/O request with
         //  the error status that we get back from the execption code.

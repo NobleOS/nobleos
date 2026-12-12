@@ -930,7 +930,7 @@ SetDIBitsToDevice(
         {
             RtlCopyMemory(pvSafeBits, Bits, cjBmpScanSize);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Hit = TRUE;
         }
@@ -1141,7 +1141,7 @@ StretchDIBits(
             {
                 RtlCopyMemory(pvSafeBits, lpBits, cjBmpScanSize);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Hit = TRUE;
             }

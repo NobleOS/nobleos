@@ -123,7 +123,7 @@ NtCreateEvent(OUT PHANDLE EventHandle,
             /* Check handle pointer */
             ProbeForWriteHandle(EventHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -170,7 +170,7 @@ NtCreateEvent(OUT PHANDLE EventHandle,
         /* Return the handle to the caller */
         *EventHandle = hEvent;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
@@ -206,7 +206,7 @@ NtOpenEvent(OUT PHANDLE EventHandle,
             /* Check handle pointer */
             ProbeForWriteHandle(EventHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -232,7 +232,7 @@ NtOpenEvent(OUT PHANDLE EventHandle,
             /* Return the handle to the caller */
             *EventHandle = hEvent;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -268,7 +268,7 @@ NtPulseEvent(IN HANDLE EventHandle,
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousState);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -300,7 +300,7 @@ NtPulseEvent(IN HANDLE EventHandle,
                 /* Return previous state */
                 *PreviousState = Prev;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -371,7 +371,7 @@ NtQueryEvent(IN HANDLE EventHandle,
             /* Return length */
             if(ReturnLength) *ReturnLength = sizeof(EVENT_BASIC_INFORMATION);
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -410,7 +410,7 @@ NtResetEvent(IN HANDLE EventHandle,
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousState);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -442,7 +442,7 @@ NtResetEvent(IN HANDLE EventHandle,
                 /* Return previous state */
                 *PreviousState = Prev;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -479,7 +479,7 @@ NtSetEvent(IN HANDLE EventHandle,
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousState);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -509,7 +509,7 @@ NtSetEvent(IN HANDLE EventHandle,
                 /* Return previous state */
                 *PreviousState = Prev;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 Status = _SEH2_GetExceptionCode();
             }

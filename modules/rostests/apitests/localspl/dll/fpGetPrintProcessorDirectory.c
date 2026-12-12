@@ -58,7 +58,7 @@ START_TEST(fpGetPrintProcessorDirectory)
         dwReturned = 0;
         pp.fpGetPrintProcessorDirectory(NULL, L"wIndows nt x86", 0, NULL, 0, NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         dwReturned = _SEH2_GetExceptionCode();
     }
@@ -84,7 +84,7 @@ START_TEST(fpGetPrintProcessorDirectory)
         dwReturned = 0;
         pp.fpGetPrintProcessorDirectory(NULL, L"wIndows nt x86", 1, NULL, cbNeeded, &cbTemp);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         dwReturned = _SEH2_GetExceptionCode();
     }

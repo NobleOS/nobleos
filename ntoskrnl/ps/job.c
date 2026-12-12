@@ -1542,7 +1542,7 @@ PspQueryJobProcessIdList(
                                                   PspQueryJobProcessIdListCallback,
                                                   &QueryContext);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -1749,7 +1749,7 @@ NtCreateJobObject(
         {
             ProbeForWriteHandle(JobHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             return _SEH2_GetExceptionCode();
         }
@@ -1819,7 +1819,7 @@ NtCreateJobObject(
         {
             *JobHandle = Handle;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1880,7 +1880,7 @@ NtOpenJobObject(
         {
             ProbeForWriteHandle(JobHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -1900,7 +1900,7 @@ NtOpenJobObject(
         {
             *JobHandle = Handle;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -2253,7 +2253,7 @@ NtQueryInformationJobObject(
                 ProbeForWriteUlong(ReturnLength);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -2361,7 +2361,7 @@ NtQueryInformationJobObject(
                 *ReturnLength = ReturnRequiredLength;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -2451,7 +2451,7 @@ NtSetInformationJobObject(
                 ProbeForRead(JobInformation, JobInformationLength, RequiredAlign);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -2516,7 +2516,7 @@ NtSetInformationJobObject(
                     *(PJOBOBJECT_BASIC_LIMIT_INFORMATION)JobInformation;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
             goto Exit;
@@ -2538,7 +2538,7 @@ NtSetInformationJobObject(
                           JobInformation,
                           sizeof(AssociateCpInfo));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
             break;
@@ -2556,7 +2556,7 @@ NtSetInformationJobObject(
         {
             UiRestrictions = *(PJOBOBJECT_BASIC_UI_RESTRICTIONS)JobInformation;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
             goto Exit;

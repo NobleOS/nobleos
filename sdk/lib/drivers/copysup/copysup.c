@@ -165,7 +165,7 @@ FsRtlCopyRead2(
             FileObject->CurrentByteOffset.QuadPart = FileOffset->QuadPart + IoStatus->Information;
         }
     }
-    _SEH2_EXCEPT(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+    __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                  EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
     {
         Ret = FALSE;
@@ -408,7 +408,7 @@ FsRtlCopyWrite2(
                                   Length, Wait, Buffer);
             }
         }
-        _SEH2_EXCEPT(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+        __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                                              EXCEPTION_EXECUTE_HANDLER :
                                              EXCEPTION_CONTINUE_SEARCH)
         {
@@ -628,7 +628,7 @@ FsRtlCopyWrite2(
             /* Write data */
             CcFastCopyWrite(FileObject, WriteOffset.LowPart, Length, Buffer);
         }
-        _SEH2_EXCEPT(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+        __except(FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
                                              EXCEPTION_EXECUTE_HANDLER :
                                              EXCEPTION_CONTINUE_SEARCH)
         {

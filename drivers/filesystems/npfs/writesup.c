@@ -98,7 +98,7 @@ NpWriteDataQueue(IN PNP_DATA_QUEUE WriteQueue,
                           (PVOID)((ULONG_PTR)OutBuffer + OutBufferSize - *BytesNotWritten),
                           BufferSize);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             if (AllocatedBuffer) ExFreePool(Buffer);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());

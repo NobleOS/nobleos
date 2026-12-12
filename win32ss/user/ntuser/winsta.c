@@ -824,7 +824,7 @@ FreeUserModeWindowStationName(
             ProbeForWrite(UserModeObjectAttributes, sizeof(OBJECT_ATTRIBUTES), sizeof(ULONG));
             *UserModeObjectAttributes = *LocalObjectAttributes;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             NOTHING;
         }
@@ -945,7 +945,7 @@ BuildUserModeWindowStationName(
 
         Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -1025,7 +1025,7 @@ NtUserCreateWindowStation(
             OwnerMode = KernelMode;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status =_SEH2_GetExceptionCode();
         ERR("ObjectAttributes capture failed, Status 0x%08lx\n", Status);
@@ -1181,7 +1181,7 @@ NtUserOpenWindowStation(
             OwnerMode = KernelMode;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status =_SEH2_GetExceptionCode();
         ERR("ObjectAttributes capture failed, Status 0x%08lx\n", Status);
@@ -1354,7 +1354,7 @@ NtUserGetObjectInformation(
             ProbeForWrite(nLengthNeeded, sizeof(*nLengthNeeded), 1);
         ProbeForWrite(pvInformation, nLength, 1);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         return FALSE;
@@ -1517,7 +1517,7 @@ Exit:
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -2262,7 +2262,7 @@ NtUserSetWindowStationUser(
         ProbeForRead(pluid, sizeof(LUID), 1);
         luidUser = *pluid;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Leave);
@@ -2295,7 +2295,7 @@ NtUserSetWindowStationUser(
             ProbeForRead(psid, size, 1);
             RtlCopyMemory(WindowStation->psidUser, psid, size);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }

@@ -73,7 +73,7 @@ int seh0058();
     { \
         ok_int(test(), 0); \
     } \
-    _SEH2_EXCEPT(1) \
+    __except(1) \
     { \
         ok(0, "Exception while running test " #test "\n"); \
     } \

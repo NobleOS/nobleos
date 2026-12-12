@@ -271,7 +271,7 @@ NtGdiCombineTransform(
                                   (XFORML*)Unsafexform1,
                                   (XFORML*)Unsafexform2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Ret = FALSE;
     }
@@ -340,7 +340,7 @@ NtGdiGetTransform(
         ProbeForWrite(pXForm, sizeof(XFORML), 1);
         XFORMOBJ_iGetXform(&xo, (XFORML*)pXForm);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ret = FALSE;
     }
@@ -406,7 +406,7 @@ NtGdiTransformPoints(
         ProbeForRead(UnsafePtsIn, Size, 1);
         RtlCopyMemory(Points, UnsafePtsIn, Size);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Do not set last error */
         _SEH2_YIELD(goto leave;)
@@ -439,7 +439,7 @@ NtGdiTransformPoints(
             /* Pointer was already probed! */
             RtlCopyMemory(UnsafePtOut, Points, Size);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do not set last error */
             ret = FALSE;
@@ -538,7 +538,7 @@ NtGdiModifyWorldTransform(
             ProbeForRead(pxformUnsafe, sizeof(XFORML), 1);
             RtlCopyMemory(&xformSafe, pxformUnsafe, sizeof(XFORML));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Ret = FALSE;
         }
@@ -583,7 +583,7 @@ NtGdiOffsetViewportOrgEx(
                 UnsafePoint->x = -UnsafePoint->x;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -639,7 +639,7 @@ NtGdiOffsetWindowOrgEx(
             Point->x = pdcattr->ptlWindowOrg.x;
             Point->y = pdcattr->ptlWindowOrg.y;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -729,7 +729,7 @@ NtGdiScaleViewportExtEx(
             pSize->cx = pdcattr->szlViewportExt.cx;
             pSize->cy = pdcattr->szlViewportExt.cy;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
             Ret = FALSE;
@@ -777,7 +777,7 @@ NtGdiScaleWindowExtEx(
             pSize->cx = X;
             pSize->cy = pdcattr->szlWindowExt.cy;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -972,7 +972,7 @@ NtGdiSetViewportOrgEx(
             Point->x = pdcattr->ptlViewportOrg.x;
             Point->y = pdcattr->ptlViewportOrg.y;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1024,7 +1024,7 @@ NtGdiSetWindowOrgEx(
             Point->x = pdcattr->ptlWindowOrg.x;
             Point->y = pdcattr->ptlWindowOrg.y;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1443,7 +1443,7 @@ NtGdiGetDCPoint(
             ProbeForWrite(Point, sizeof(POINT), 1);
             *Point = SafePoint;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Ret = FALSE;
         }

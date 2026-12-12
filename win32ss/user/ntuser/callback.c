@@ -225,7 +225,7 @@ co_IntClientLoadLibrary(PUNICODE_STRING pstrLibName,
        ProbeForRead(ResultPointer, sizeof(HMODULE), 1);
        bResult = *(BOOL*)ResultPointer;
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
        bResult = FALSE;
    }
@@ -350,7 +350,7 @@ co_IntCallWindowProc(WNDPROC Proc,
       /* Simulate old behaviour: copy into our local buffer */
       RtlMoveMemory(Arguments, ResultPointer, ArgumentLength);
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       ERR("Failed to copy result from user mode, Message %u lParam size %d!\n", Message, lParamBufferSize);
       Status = _SEH2_GetExceptionCode();
@@ -410,7 +410,7 @@ co_IntCallWindowProc(WNDPROC Proc,
                              (PVOID) ((char *) Arguments + sizeof(WINDOWPROC_CALLBACK_ARGUMENTS)),
                               lParamBufferSize);
              }
-             _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+             __except(EXCEPTION_EXECUTE_HANDLER)
              {
                 ERR("Failed to copy lParam to user space, Message %u!\n", Message);
              }
@@ -453,7 +453,7 @@ co_IntLoadSysMenuTemplate(VOID)
         ProbeForRead(ResultPointer, sizeof(LRESULT), 1);
         Result = *(LRESULT*)ResultPointer;
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
         Result = 0;
       }
@@ -771,7 +771,7 @@ co_IntCallHookProc(INT HookId,
          RtlMoveMemory(Argument, ResultPointer, ArgumentLength);
          Result = Common->Result;
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Result = 0;
          Hit = TRUE;
@@ -1074,7 +1074,7 @@ co_IntGetCharsetInfo(LCID Locale, PCHARSETINFO pCs)
          /* Need to copy into our local buffer */
          RtlMoveMemory(Argument, ResultPointer, ArgumentLength);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          ERR("Failed to copy result from user mode!\n");
          Status = _SEH2_GetExceptionCode();
@@ -1307,7 +1307,7 @@ co_ClientImmLoadLayout(
         if (ret)
             RtlCopyMemory(pImeInfoEx, &ResultPointer->iiex, sizeof(IMEINFOEX));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ret = FALSE;
     }

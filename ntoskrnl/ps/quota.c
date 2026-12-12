@@ -1111,7 +1111,7 @@ PspSetQuotaLimits(
             _SEH2_YIELD(return STATUS_INFO_LENGTH_MISMATCH);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception while copying data\n");
         _SEH2_YIELD(return _SEH2_GetExceptionCode());

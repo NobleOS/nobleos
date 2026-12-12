@@ -140,7 +140,7 @@ KiDispatchExceptionToUser(
         UserStack->MachineFrame.Rsp = Context->Rsp;
         UserStack->MachineFrame.SegSs = Context->SegSs;
     }
-    _SEH2_EXCEPT((LocalExceptRecord = *_SEH2_GetExceptionInformation()->ExceptionRecord),
+    __except((LocalExceptRecord = *_SEH2_GetExceptionInformation()->ExceptionRecord),
                  EXCEPTION_EXECUTE_HANDLER)
     {
         // FIXME: handle stack overflow
@@ -235,7 +235,7 @@ KiPrepareUserDebugData(void)
         }
 
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -611,7 +611,7 @@ KiGeneralProtectionFaultUserMode(
             Status = STATUS_ACCESS_VIOLATION;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

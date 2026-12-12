@@ -198,7 +198,7 @@ ExpRaiseHardError(IN NTSTATUS ErrorStatus,
                     PortHandle = NULL;
                 }
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 NOTHING;
             }
@@ -475,7 +475,7 @@ ExRaiseHardError(IN NTSTATUS ErrorStatus,
                     }
                 }
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -659,7 +659,7 @@ NtRaiseHardError(IN NTSTATUS ErrorStatus,
                 }
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Free captured buffer */
             if (SafeParams) ExFreePoolWithTag(SafeParams, TAG_ERR);
@@ -686,7 +686,7 @@ NtRaiseHardError(IN NTSTATUS ErrorStatus,
             /* Return the response */
             *Response = SafeResponse;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();

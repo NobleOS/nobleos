@@ -349,7 +349,7 @@ CheckAlignment()
         *(int*)BaseAddress = 1;
         *(int*)UlongToPtr(0x50004080) = 1;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(0, "Got exception\n");
     }
@@ -450,7 +450,7 @@ CheckAdjacentVADs()
     {
         *(int*)UlongToPtr(0x50000000) = 1;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(0, "Got exception\n");
     }
@@ -460,7 +460,7 @@ CheckAdjacentVADs()
     {
         (void)*(volatile int*)UlongToPtr(0x50002000);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -482,7 +482,7 @@ CheckAdjacentVADs()
     {
         *(int*)UlongToPtr(0x50000000) = 1;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

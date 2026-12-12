@@ -718,7 +718,7 @@ Return Value:
 #ifdef _MSC_VER
 #pragma warning(suppress: 6320)
 #endif
-            } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            } __except (EXCEPTION_EXECUTE_HANDLER) {
 
                   //
                   //  We had a problem filling in the user's buffer, so stop and

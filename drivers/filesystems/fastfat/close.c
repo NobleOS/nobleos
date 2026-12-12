@@ -294,7 +294,7 @@ Return Value:
         FatCompleteRequest( FatNull, Irp, Status );
 
     }
-    _SEH2_EXCEPT(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
+    __except(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -508,7 +508,7 @@ Return Value:
                                   TopLevel,
                                   NULL );
 
-        } _SEH2_EXCEPT(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
+        } __except(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
 
             //
             //  Ignore anything we expect.

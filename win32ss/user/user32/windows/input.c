@@ -898,7 +898,7 @@ IntPrepareLayoutModule(
         /* Retrieve the KbdLayerDescriptor procedure */
         pfnMain = (PFN_KbdLayerDescriptor)GetProcAddress(*phModule, IFN_KbdLayerDescriptor);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception caught! Status: 0x%lx\n", _SEH2_GetExceptionCode());
     }
@@ -946,7 +946,7 @@ IntGetTableOffsets(
         *poffTable = MAKELONG(MainOffset, NlsOffset);
         _SEH2_YIELD(return TRUE);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception caught! Status: 0x%x\n", _SEH2_GetExceptionCode());
     }

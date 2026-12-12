@@ -68,7 +68,7 @@ UDFFSControl(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
         UDFPrintErr(("UDFFSControl: exception ***"));
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
@@ -1432,7 +1432,7 @@ UDFCleanupVCB(
     __try {
         UDFReleaseFileIdCache(Vcb);
         UDFReleaseDlocList(Vcb);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 
@@ -2173,7 +2173,7 @@ UDFGetVolumeBitmap(
                 UDFSetFreeBit(FSBM, i);
         }
 
-    } _SEH2_EXCEPT(UDFExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
         BrutePoint();
         UDFPrintErr(("UDFGetVolumeBitmap: Exception\n"));
@@ -2284,7 +2284,7 @@ UDFGetRetrievalPointers(
             }
             StartingVcn = InputBuffer->StartingVcn;
 
-        } _SEH2_EXCEPT(Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH) {
+        } __except(Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH) {
 
             RC = _SEH2_GetExceptionCode();
             RC = FsRtlIsNtstatusExpected(RC) ?

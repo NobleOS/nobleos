@@ -681,7 +681,7 @@ UDFStopEjectWaiter(PVCB Vcb) {
         } else {
 //            return;
         }
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
     UDFReleaseResource(&(Vcb->VCBResource));
@@ -692,7 +692,7 @@ UDFStopEjectWaiter(PVCB Vcb) {
             KeWaitForSingleObject(&(Vcb->WaiterStopped), Executive, KernelMode, FALSE, NULL);
         }
         Vcb->VCBFlags &= ~UDF_VCB_FLAGS_STOP_WAITER_EVENT;
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
     ASSERT(!Vcb->EjectWaiter);

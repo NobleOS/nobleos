@@ -89,7 +89,7 @@ vDbgPrintExWithPrefixInternal(IN PCCH Prefix,
                             Format,
                             ap);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* In user-mode, clear the InDbgPrint Flag */
         RtlpClearInDbgPrint();

@@ -592,7 +592,7 @@ BufferLength and WriteToDevice to control the data direction of the device
                                 KernelMode,
                                 (WriteToDevice ? IoReadAccess : IoWriteAccess));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             status = _SEH2_GetExceptionCode();
 

@@ -25,7 +25,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         hAccel = NtUserCreateAcceleratorTable(Entries, EntriesCount);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bCrashed = TRUE;
     }
@@ -43,7 +43,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         hAccel = NtUserCreateAcceleratorTable(NULL, MIN_VALID_NUMBER);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bCrashed = TRUE;
     }
@@ -61,7 +61,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         hAccel = NtUserCreateAcceleratorTable((LPACCEL)(ULONG_PTR)0xC0FEC0FE, MIN_VALID_NUMBER);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bCrashed = TRUE;
     }
@@ -79,7 +79,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         hAccel = NtUserCreateAcceleratorTable(Entries, MIN_VALID_NUMBER - 1);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bCrashed = TRUE;
     }
@@ -97,7 +97,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         hAccel = NtUserCreateAcceleratorTable(Entries, MIN_VALID_NUMBER);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bCrashed = TRUE;
     }
@@ -118,7 +118,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         hAccel = NtUserCreateAcceleratorTable(Entries, _countof(Entries));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bCrashed = TRUE;
     }
@@ -146,7 +146,7 @@ START_TEST(NtUserCreateAcceleratorTable)
         {
             hAccel = NtUserCreateAcceleratorTable(pEntries, MAX_VALID_NUMBER);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             bCrashed = TRUE;
         }
@@ -177,7 +177,7 @@ START_TEST(NtUserCreateAcceleratorTable)
         {
             hAccel = NtUserCreateAcceleratorTable(pEntries, MAX_VALID_NUMBER + 1);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             bCrashed = TRUE;
         }

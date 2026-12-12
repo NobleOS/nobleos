@@ -294,7 +294,7 @@ NtQueryInformationProcess(
                 ProcessBasicInfo->BasePriority = Process->Pcb.BasePriority;
 
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -383,7 +383,7 @@ NtQueryInformationProcess(
             {
                 RtlCopyMemory(ProcessInformation, &QuotaLimits, Length);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -424,7 +424,7 @@ NtQueryInformationProcess(
             {
                 RtlCopyMemory(IoCounters, &ProcessValues.IoInfo, sizeof(IO_COUNTERS));
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Ignore exception */
             }
@@ -472,7 +472,7 @@ NtQueryInformationProcess(
                 ProcessTime->KernelTime.QuadPart = (LONGLONG)KernelTime * KeMaximumIncrement;
                 ProcessTime->ExitTime = Process->ExitTime;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -512,7 +512,7 @@ NtQueryInformationProcess(
                 *(PHANDLE)ProcessInformation = (Process->DebugPort ?
                                                 (HANDLE)-1 : NULL);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -554,7 +554,7 @@ NtQueryInformationProcess(
                 /* Return the count of handles */
                 *(PULONG)ProcessInformation = HandleCount;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -595,7 +595,7 @@ NtQueryInformationProcess(
                 /* Write back the Session ID */
                 SessionInfo->SessionId = PsGetProcessSessionId(Process);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -650,7 +650,7 @@ NtQueryInformationProcess(
                 /* Set the return length */
                 Length = ProcessInformationLength;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -690,7 +690,7 @@ NtQueryInformationProcess(
                 *(PULONG)ProcessInformation = Process->
                                               DefaultHardErrorProcessing;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -729,7 +729,7 @@ NtQueryInformationProcess(
                 *(PULONG)ProcessInformation = Process->Pcb.DisableBoost ?
                                               TRUE : FALSE;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -754,7 +754,7 @@ NtQueryInformationProcess(
 
                     Flags = DeviceMapEx->Flags;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Get the exception code */
                     Status = _SEH2_GetExceptionCode();
@@ -835,7 +835,7 @@ NtQueryInformationProcess(
                 PsPriorityClass->PriorityClass = Process->PriorityClass;
                 PsPriorityClass->Foreground = FALSE;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -883,7 +883,7 @@ NtQueryInformationProcess(
                         ((PUNICODE_STRING)ProcessInformation)->Buffer =
                             (PWSTR)((PUNICODE_STRING)ProcessInformation + 1);
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         /* Get the exception code */
                         Status = _SEH2_GetExceptionCode();
@@ -959,7 +959,7 @@ NtQueryInformationProcess(
                         ImageName->Buffer = NULL;
                     }
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -1001,7 +1001,7 @@ NtQueryInformationProcess(
                 /* Return the debug flag state */
                 *(PULONG)ProcessInformation = Process->NoDebugInherit ? 0 : 1;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1038,7 +1038,7 @@ NtQueryInformationProcess(
                 /* Return the BreakOnTermination state */
                 *(PULONG)ProcessInformation = Process->BreakOnTermination;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1095,7 +1095,7 @@ NtQueryInformationProcess(
                 /* Write back the cookie */
                 *(PULONG)ProcessInformation = Cookie;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1124,7 +1124,7 @@ NtQueryInformationProcess(
             {
                 MmGetImageInformation((PSECTION_IMAGE_INFORMATION)ProcessInformation);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1166,7 +1166,7 @@ NtQueryInformationProcess(
                 /* Return debug port's handle */
                 *(PHANDLE)ProcessInformation = DebugPort;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 if (DebugPort)
                     ObCloseHandle(DebugPort, PreviousMode);
@@ -1204,7 +1204,7 @@ NtQueryInformationProcess(
                 /* Query Ob */
                 *(PULONG)ProcessInformation = ObIsLUIDDeviceMapsEnabled();
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1238,7 +1238,7 @@ NtQueryInformationProcess(
                 /* Return if the flag is set */
                 *(PULONG)ProcessInformation = (ULONG)Process->VdmAllowed;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1323,7 +1323,7 @@ NtQueryInformationProcess(
                 /* Return the Wow64 process information */
                 *(PULONG_PTR)ProcessInformation = Wow64;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1361,7 +1361,7 @@ NtQueryInformationProcess(
                     /* Return them */
                     *(PULONG)ProcessInformation = ExecuteOptions;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Get exception code */
                     Status = _SEH2_GetExceptionCode();
@@ -1402,7 +1402,7 @@ NtQueryInformationProcess(
         {
             *ReturnLength = Length;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get exception code.
              * Note: This overwrites any previous failure status. */
@@ -1505,7 +1505,7 @@ NtSetInformationProcess(
                 /* Capture the boolean */
                 VdmPower = *(PULONG)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1549,7 +1549,7 @@ NtSetInformationProcess(
                 /* Capture the handle */
                 PortHandle = *(PHANDLE)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1602,7 +1602,7 @@ NtSetInformationProcess(
                 TokenHandle = ((PPROCESS_ACCESS_TOKEN)ProcessInformation)->
                                Token;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1629,7 +1629,7 @@ NtSetInformationProcess(
             {
                 DefaultHardErrorMode = *(PULONG)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1668,7 +1668,7 @@ NtSetInformationProcess(
                 /* Capture the caller's buffer */
                 SessionInfo = *(PPROCESS_SESSION_INFORMATION)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1719,7 +1719,7 @@ NtSetInformationProcess(
                 /* Capture the caller's buffer */
                 PriorityClass = *(PPROCESS_PRIORITY_CLASS)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1782,7 +1782,7 @@ NtSetInformationProcess(
                 /* Capture the caller's buffer */
                 Foreground = *(PPROCESS_FOREGROUND_BACKGROUND)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1812,7 +1812,7 @@ NtSetInformationProcess(
             {
                 BasePriority = *(KPRIORITY*)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Break = 0;
@@ -1876,7 +1876,7 @@ NtSetInformationProcess(
             {
                 Boost = *(PULONG)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Break = 0;
@@ -1931,7 +1931,7 @@ NtSetInformationProcess(
             {
                 Break = *(PULONG)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Break = 0;
@@ -1974,7 +1974,7 @@ NtSetInformationProcess(
             {
                 Affinity = *(PKAFFINITY)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Break = 0;
@@ -2040,7 +2040,7 @@ NtSetInformationProcess(
             {
                 DisableBoost = *(PBOOLEAN)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Break = 0;
@@ -2098,7 +2098,7 @@ NtSetInformationProcess(
             {
                 DebugFlags = *(PULONG)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2141,7 +2141,7 @@ NtSetInformationProcess(
             {
                 EnableFixup = *(PULONG)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2211,7 +2211,7 @@ NtSetInformationProcess(
             {
                 NoExecute = *(PULONG)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2238,7 +2238,7 @@ NtSetInformationProcess(
                 /* Capture the handle */
                 DirectoryHandle = *(PHANDLE)ProcessInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2346,7 +2346,7 @@ NtSetInformationThread(
                 /* Get the priority */
                 Priority = *(PLONG)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2411,7 +2411,7 @@ NtSetInformationThread(
                 /* Get the priority */
                 Priority = *(PLONG)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2473,7 +2473,7 @@ NtSetInformationThread(
                 /* Get the priority */
                 Affinity = *(PULONG_PTR)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2555,7 +2555,7 @@ NtSetInformationThread(
                 /* Save the token handle */
                 TokenHandle = *(PHANDLE)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2598,7 +2598,7 @@ NtSetInformationThread(
                 /* Get the priority */
                 Address = *(PVOID*)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2641,7 +2641,7 @@ NtSetInformationThread(
                 /* Get the priority */
                 IdealProcessor = *(PULONG_PTR)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2704,7 +2704,7 @@ NtSetInformationThread(
                 /* Get the priority */
                 DisableBoost = *(PULONG_PTR)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2748,7 +2748,7 @@ NtSetInformationThread(
                 /* Get the priority */
                 TlsIndex = *(PULONG)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2840,7 +2840,7 @@ NtSetInformationThread(
             {
                 Break = *(PULONG)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Break = 0;
@@ -3086,7 +3086,7 @@ NtQueryInformationThread(
                 ThreadBasicInfo->Priority = Thread->Tcb.Priority;
                 ThreadBasicInfo->BasePriority = KeQueryBasePriorityThread(&Thread->Tcb);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3140,7 +3140,7 @@ NtQueryInformationThread(
                     ThreadTime->ExitTime.QuadPart = 0;
                 }
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3179,7 +3179,7 @@ NtQueryInformationThread(
                 /* Return the Win32 Start Address */
                 *(PVOID*)ThreadInformation = Thread->Win32StartAddress;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3218,7 +3218,7 @@ NtQueryInformationThread(
                 /* FIXME */
                 (*(PLARGE_INTEGER)ThreadInformation).QuadPart = 0;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3251,7 +3251,7 @@ NtQueryInformationThread(
                 /* Return whether or not we are the last thread */
                 *(PULONG)ThreadInformation = Process->ActiveThreads == 1;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3293,7 +3293,7 @@ NtQueryInformationThread(
                 /* Check if the IRP list is empty or not */
                 *(PULONG)ThreadInformation = !IsListEmpty(&Thread->IrpList);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3341,7 +3341,7 @@ NtQueryInformationThread(
             {
                 *(PULONG)ThreadInformation = Thread->Tcb.DisableBoost ? 1 : 0;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
             }
@@ -3379,7 +3379,7 @@ NtQueryInformationThread(
             {
                 *(PBOOLEAN)ThreadInformation = Thread->HideFromDebugger;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3417,7 +3417,7 @@ NtQueryInformationThread(
             {
                 *(PULONG)ThreadInformation = Thread->BreakOnTermination;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
             }
@@ -3457,7 +3457,7 @@ NtQueryInformationThread(
             {
                 *(PULONG)ThreadInformation = ThreadTerminated ? 1 : 0;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
             }
@@ -3519,7 +3519,7 @@ NtQueryInformationThread(
                     RtlInitEmptyUnicodeString(&NameInfo->ThreadName, NULL, 0);
                 }
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3549,7 +3549,7 @@ NtQueryInformationThread(
         /* Check if caller wanted return length */
         if (ReturnLength) *ReturnLength = Length;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();

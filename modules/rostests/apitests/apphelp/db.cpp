@@ -1053,7 +1053,7 @@ static void test_GetDatabaseInformation(PDB pdb)
     {
         pSdbFreeDatabaseInformation(NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(0, "SdbFreeDatabaseInformation did not handle a NULL pointer very gracefully.\n");
     }

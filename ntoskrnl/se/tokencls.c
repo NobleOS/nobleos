@@ -548,7 +548,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -590,7 +590,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -623,7 +623,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -657,7 +657,7 @@ NtQueryInformationToken(
 
                    *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -691,7 +691,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -733,7 +733,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -762,7 +762,7 @@ NtQueryInformationToken(
 
                    *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -791,7 +791,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -828,7 +828,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -866,7 +866,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -895,7 +895,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -974,7 +974,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -1016,7 +1016,7 @@ NtQueryInformationToken(
 
                     *ReturnLength = RequiredLength;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -1038,7 +1038,7 @@ NtQueryInformationToken(
                     *(PULONG)TokenInformation = IsTokenSandBoxInert;
                     *ReturnLength = sizeof(ULONG);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
@@ -1062,7 +1062,7 @@ NtQueryInformationToken(
                         *(PULONG)TokenInformation = SessionId;
                         *ReturnLength = RequiredLength;
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         Status = _SEH2_GetExceptionCode();
                     }
@@ -1177,7 +1177,7 @@ NtSetInformationToken(
                     {
                         InputSid = to->Owner;
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         Status = _SEH2_GetExceptionCode();
                         _SEH2_YIELD(goto Cleanup);
@@ -1236,7 +1236,7 @@ NtSetInformationToken(
                     {
                         InputSid = tpg->PrimaryGroup;
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         Status = _SEH2_GetExceptionCode();
                         _SEH2_YIELD(goto Cleanup);
@@ -1353,7 +1353,7 @@ NtSetInformationToken(
                     {
                         InputAcl = tdd->DefaultDacl;
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         Status = _SEH2_GetExceptionCode();
                         _SEH2_YIELD(goto Cleanup);
@@ -1479,7 +1479,7 @@ NtSetInformationToken(
                     /* Buffer size was already verified, no need to check here again */
                     SessionId = *(PULONG)TokenInformation;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(goto Cleanup);
@@ -1514,7 +1514,7 @@ NtSetInformationToken(
                     /* Buffer size was already verified, no need to check here again */
                     SessionReference = *(PULONG)TokenInformation;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(goto Cleanup);
@@ -1622,7 +1622,7 @@ NtSetInformationToken(
                         }
                     }
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(goto Cleanup);
@@ -1658,7 +1658,7 @@ NtSetInformationToken(
                     /* Copy the token origin */
                     TokenOrigin = *(PTOKEN_ORIGIN)TokenInformation;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(goto Cleanup);

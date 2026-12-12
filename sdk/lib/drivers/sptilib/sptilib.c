@@ -115,7 +115,7 @@ SptiCreateIrpContext(
                                 IsDirectMemoryAccess ? OriginalIrp->RequestorMode : KernelMode,
                                 IsBufferReadAccess ? IoReadAccess : IoWriteAccess);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(goto Cleanup);
         }

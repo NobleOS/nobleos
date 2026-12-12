@@ -192,7 +192,7 @@ UDFDebugDeleteResource(
         ASSERT((*(((PULONG)Resource)+1)));
         ExDeleteResourceLite(Resource);
         RtlZeroMemory(Resource, sizeof(ERESOURCE));
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 #ifdef TRACK_RESOURCES

@@ -169,7 +169,7 @@ NtCreateProfile(OUT PHANDLE ProfileHandle,
                           BufferSize,
                           sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -263,7 +263,7 @@ NtCreateProfile(OUT PHANDLE ProfileHandle,
         /* Copy the created handle back to the caller*/
         *ProfileHandle = hProfile;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -295,7 +295,7 @@ NtQueryPerformanceCounter(OUT PLARGE_INTEGER PerformanceCounter,
                 ProbeForWriteLargeInteger(PerformanceFrequency);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -312,7 +312,7 @@ NtQueryPerformanceCounter(OUT PLARGE_INTEGER PerformanceCounter,
         /* Return Frequency if requested */
         if (PerformanceFrequency) *PerformanceFrequency = PerfFrequency;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
@@ -380,7 +380,7 @@ NtStartProfile(IN HANDLE ProfileHandle)
         /* Probe and Lock for Write Access */
         MmProbeAndLockPages(Profile->Mdl, PreviousMode, IoWriteAccess);
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Release our lock, free the buffer, dereference and return */
         KeReleaseMutex(&ExpProfileMutex, FALSE);
@@ -485,7 +485,7 @@ NtQueryIntervalProfile(IN KPROFILE_SOURCE ProfileSource,
             /* Validate interval */
             ProbeForWriteUlong(Interval);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -502,7 +502,7 @@ NtQueryIntervalProfile(IN KPROFILE_SOURCE ProfileSource,
         /* Return the data */
         *Interval = ReturnInterval;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();

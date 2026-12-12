@@ -385,7 +385,7 @@ NtOpenProcessTokenEx(IN HANDLE ProcessHandle,
             /* Probe the token handle */
             ProbeForWriteHandle(TokenHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -419,7 +419,7 @@ NtOpenProcessTokenEx(IN HANDLE ProcessHandle,
                 /* Return the handle */
                 *TokenHandle = hToken;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1062,7 +1062,7 @@ NtImpersonateThread(IN HANDLE ThreadHandle,
             SafeServiceQoS = *SecurityQualityOfService;
             SecurityQualityOfService = &SafeServiceQoS;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());

@@ -278,7 +278,7 @@ KbdBuildImage(
         *pcbImage = cbVirt;
         _SEH2_YIELD(return pbImage);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in KbdBuildImage! Status: 0x%lx\n", _SEH2_GetExceptionCode());
     }
@@ -1054,7 +1054,7 @@ UserLoadKbdDll(
             _SEH2_YIELD(return FALSE);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in UserLoadKbdDll! Status: 0x%lx\n", _SEH2_GetExceptionCode());
         KbdUnloadImage(hModule);
@@ -1926,7 +1926,7 @@ NtUserGetKeyboardLayoutList(
     {
         ProbeForWrite(pHklBuff, nBuff * sizeof(HKL), 1);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(goto Quit);
@@ -1939,7 +1939,7 @@ NtUserGetKeyboardLayoutList(
     {
         ret = IntGetKeyboardLayoutList(pWinSta, nBuff, pHklBuff);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(goto Quit);
@@ -2005,7 +2005,7 @@ NtUserGetKeyboardLayoutName(
             bRet = TRUE;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
@@ -2065,7 +2065,7 @@ NtUserLoadKeyboardLayoutEx(
             multi = *pMulti;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return NULL);
