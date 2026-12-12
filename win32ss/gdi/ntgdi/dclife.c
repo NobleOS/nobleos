@@ -707,7 +707,7 @@ NtGdiOpenDCW(
     HDC hdc;
     WORD dmSize, dmDriverExtra;
     DWORD Size;
-    DEVMODEW * _SEH2_VOLATILE pdmAllocated = NULL;
+    DEVMODEW *  pdmAllocated = NULL;
 
     /* Only if a devicename is given, we need any data */
     if (pustrDevice)

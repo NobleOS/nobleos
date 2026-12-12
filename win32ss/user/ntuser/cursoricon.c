@@ -1517,7 +1517,7 @@ NtUserSetCursorIconData(
 {
     CURSORDATA cursordata;
     UNICODE_STRING ustrModule, ustrRsrc;
-    _SEH2_VOLATILE PVOID pvBuffer;
+     PVOID pvBuffer;
     CURSORDATA* aspcur;
     DWORD* aicur;
     PINT ajifRate;

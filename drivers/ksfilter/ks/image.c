@@ -33,7 +33,7 @@ KsLoadResource(
     PIMAGE_RESOURCE_DATA_ENTRY ResourceDataEntry;
     PVOID Data;
     ULONG Size;
-    PVOID _SEH2_VOLATILE Result = NULL;
+    PVOID  Result = NULL;
 
     /* set up resource info */
     ResourceInfo.Type = ResourceType;

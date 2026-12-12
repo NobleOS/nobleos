@@ -86,7 +86,7 @@ FsRtlCancelNotify(IN PDEVICE_OBJECT DeviceObject,
     PNOTIFY_CHANGE NotifyChange;
     PREAL_NOTIFY_SYNC RealNotifySync;
     BOOLEAN PoolQuotaCharged;
-    PSECURITY_SUBJECT_CONTEXT _SEH2_VOLATILE SubjectContext = NULL;
+    PSECURITY_SUBJECT_CONTEXT  SubjectContext = NULL;
 
     /* Get the NOTIFY_CHANGE struct and reset it */
     NotifyChange = (PNOTIFY_CHANGE)Irp->IoStatus.Information;
@@ -662,7 +662,7 @@ FsRtlNotifyCleanup(IN PNOTIFY_SYNC NotifySync,
 {
     PNOTIFY_CHANGE NotifyChange;
     PREAL_NOTIFY_SYNC RealNotifySync;
-    PSECURITY_SUBJECT_CONTEXT _SEH2_VOLATILE SubjectContext = NULL;
+    PSECURITY_SUBJECT_CONTEXT  SubjectContext = NULL;
 
     /* Get real structure hidden behind the opaque pointer */
     RealNotifySync = (PREAL_NOTIFY_SYNC)NotifySync;

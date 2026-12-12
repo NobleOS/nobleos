@@ -212,7 +212,7 @@ RtlFlsFree(
        Note: Vista doesn't do that and will leak the FLS lock!
        Windows 10 releases the lock and leaves the remaining values and the
        callback in place. We replicate Windows 10 behavior. */
-    _SEH2_VOLATILE PLIST_ENTRY listEntry;
+     PLIST_ENTRY listEntry;
     __try
     {
         /* Loop all thread FLS data structures */

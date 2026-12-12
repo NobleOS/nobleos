@@ -381,7 +381,7 @@ ObpCaptureObjectName(IN OUT PUNICODE_STRING CapturedName,
 {
     NTSTATUS Status = STATUS_SUCCESS;
     ULONG StringLength;
-    PWCHAR _SEH2_VOLATILE StringBuffer = NULL;
+    PWCHAR  StringBuffer = NULL;
     UNICODE_STRING LocalName;
     PAGED_CODE();
 

@@ -906,7 +906,7 @@ ExpQuerySystemProcessInformation(
     PUCHAR Current;
     NTSTATUS Status = STATUS_SUCCESS;
     PUNICODE_STRING TempProcessImageName;
-    _SEH2_VOLATILE PUNICODE_STRING ProcessImageName = NULL;
+     PUNICODE_STRING ProcessImageName = NULL;
     PWCHAR szSrc;
     BOOLEAN Overflow = FALSE;
 
