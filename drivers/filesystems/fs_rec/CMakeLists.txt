@@ -1,15 +1,9 @@
 list(APPEND SOURCE
     blockdev.c
-    btrfs.c
     cdfs.c
-    ext.c
     fat.c
-    fatx.c
-    ffs.c
     fs_rec.c
     ntfs.c
-    reiserfs.c
-    udfs.c
     fs_rec.h)
 
 add_library(fs_rec MODULE ${SOURCE} fs_rec.rc)

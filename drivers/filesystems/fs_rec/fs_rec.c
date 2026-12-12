@@ -152,42 +152,6 @@ FsRecFsControl(IN PDEVICE_OBJECT DeviceObject,
             Status = FsRecCdfsFsControl(DeviceObject, Irp);
             break;
 
-        case FS_TYPE_UDFS:
-
-            /* Send UDFS command */
-            Status = FsRecUdfsFsControl(DeviceObject, Irp);
-            break;
-
-        case FS_TYPE_EXT:
-
-            /* Send EXT command */
-            Status = FsRecExtFsControl(DeviceObject, Irp);
-            break;
-
-        case FS_TYPE_BTRFS:
-
-            /* Send BTRFS command */
-            Status = FsRecBtrfsFsControl(DeviceObject, Irp);
-            break;
-
-        case FS_TYPE_REISERFS:
-
-            /* Send REISERFS command */
-            Status = FsRecReiserfsFsControl(DeviceObject, Irp);
-            break;
-
-        case FS_TYPE_FFS:
-
-            /* Send FFS command */
-            Status = FsRecFfsFsControl(DeviceObject, Irp);
-            break;
-
-        case FS_TYPE_FATX:
-
-            /* Send FATX command */
-            Status = FsRecFatxFsControl(DeviceObject, Irp);
-            break;
-
         default:
 
             /* Unrecognized FS */
@@ -327,9 +291,7 @@ DriverEntry(IN PDRIVER_OBJECT DriverObject,
     NTSTATUS Status;
     ULONG DeviceCount = 0;
     PDEVICE_OBJECT CdfsObject;
-    PDEVICE_OBJECT UdfsObject;
     PDEVICE_OBJECT FatObject;
-    PDEVICE_OBJECT ExtObject;
 
     PAGED_CODE();
 
@@ -376,28 +338,6 @@ DriverEntry(IN PDRIVER_OBJECT DriverObject,
                              DO_LOW_PRIORITY_FILESYSTEM);
     if (NT_SUCCESS(Status)) DeviceCount++;
 
-    /* Register UDFS for CDs */
-    Status = FsRecRegisterFs(DriverObject,
-                             NULL,
-                             &UdfsObject,
-                             L"\\UdfsCdRom",
-                             L"\\FileSystem\\UdfsCdRomRecognizer",
-                             FS_TYPE_UDFS,
-                             FILE_DEVICE_CD_ROM_FILE_SYSTEM,
-                             0);
-    if (NT_SUCCESS(Status)) DeviceCount++;
-
-    /* Register UDFS for HDDs */
-    Status = FsRecRegisterFs(DriverObject,
-                             UdfsObject,
-                             NULL,
-                             L"\\UdfsDisk",
-                             L"\\FileSystem\\UdfsDiskRecognizer",
-                             FS_TYPE_UDFS,
-                             FILE_DEVICE_DISK_FILE_SYSTEM,
-                             0);
-    if (NT_SUCCESS(Status)) DeviceCount++;
-
     /* Register FAT */
     Status = FsRecRegisterFs(DriverObject,
                              NULL,
@@ -427,72 +367,6 @@ DriverEntry(IN PDRIVER_OBJECT DriverObject,
                              L"\\Ntfs",
                              L"\\FileSystem\\NtfsRecognizer",
                              FS_TYPE_NTFS,
-                             FILE_DEVICE_DISK_FILE_SYSTEM,
-                             0);
-    if (NT_SUCCESS(Status)) DeviceCount++;
-
-    /* Register EXT */
-    Status = FsRecRegisterFs(DriverObject,
-                             NULL,
-                             &ExtObject,
-                             L"\\Extfs",
-                             L"\\FileSystem\\ExtRecognizer",
-                             FS_TYPE_EXT,
-                             FILE_DEVICE_DISK_FILE_SYSTEM,
-                             0);
-    if (NT_SUCCESS(Status)) DeviceCount++;
-
-    /* Register EXT for CDs */
-    Status = FsRecRegisterFs(DriverObject,
-                             ExtObject,
-                             NULL,
-                             L"\\ExtfsCdrom",
-                             L"\\FileSystem\\ExtCdRomRecognizer",
-                             FS_TYPE_EXT,
-                             FILE_DEVICE_CD_ROM_FILE_SYSTEM,
-                             0);
-    if (NT_SUCCESS(Status)) DeviceCount++;
-
-    /* Register BTRFS */
-    Status = FsRecRegisterFs(DriverObject,
-                             NULL,
-                             NULL,
-                             L"\\Btrfs",
-                             L"\\FileSystem\\BtrfsRecognizer",
-                             FS_TYPE_BTRFS,
-                             FILE_DEVICE_DISK_FILE_SYSTEM,
-                             0);
-    if (NT_SUCCESS(Status)) DeviceCount++;
-
-    /* Register REISERFS */
-    Status = FsRecRegisterFs(DriverObject,
-                             NULL,
-                             NULL,
-                             L"\\Reiserfs",
-                             L"\\FileSystem\\ReiserfsRecognizer",
-                             FS_TYPE_REISERFS,
-                             FILE_DEVICE_DISK_FILE_SYSTEM,
-                             0);
-    if (NT_SUCCESS(Status)) DeviceCount++;
-
-    /* Register FFS */
-    Status = FsRecRegisterFs(DriverObject,
-                             NULL,
-                             NULL,
-                             L"\\ffs",
-                             L"\\FileSystem\\FfsRecognizer",
-                             FS_TYPE_FFS,
-                             FILE_DEVICE_DISK_FILE_SYSTEM,
-                             0);
-    if (NT_SUCCESS(Status)) DeviceCount++;
-
-    /* Register FATX */
-    Status = FsRecRegisterFs(DriverObject,
-                             NULL,
-                             NULL,
-                             L"\\FatX",
-                             L"\\FileSystem\\FatXRecognizer",
-                             FS_TYPE_FATX,
                              FILE_DEVICE_DISK_FILE_SYSTEM,
                              0);
     if (NT_SUCCESS(Status)) DeviceCount++;

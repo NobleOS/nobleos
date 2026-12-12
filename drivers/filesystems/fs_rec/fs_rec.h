@@ -15,10 +15,6 @@
 /* Tag for memory allocations */
 #define FSREC_TAG 'cRsF'
 
-/* UDFS Offsets */
-#define UDFS_VRS_START_OFFSET  32768
-#define UDFS_AVDP_SECTOR       256
-
 /* Non-standard rounding macros */
 #ifndef ROUND_UP
 #define ROUND_UP(n, align) \
@@ -137,34 +133,6 @@ typedef struct BIOS_PARAMETER_BLOCK
     USHORT BackupBootSector;
 } BIOS_PARAMETER_BLOCK, *PBIOS_PARAMETER_BLOCK;
 
-/* UDFS Structures */
-#include <pshpack1.h>
-typedef struct _TAG
-{
-    USHORT Identifier;
-    USHORT Version;
-    UCHAR  Checksum;
-    UCHAR  Reserved;
-    USHORT SerialNumber;
-    USHORT Crc;
-    USHORT CrcLength;
-    ULONG  Location;
-} TAG, *PTAG;
-
-typedef struct _EXTENT
-{
-    ULONG Length;
-    ULONG Location;
-} EXTENT, *PEXTENT;
-
-typedef struct _AVDP
-{
-    TAG DescriptorTag;
-    EXTENT MainVolumeDescriptorExtent;
-    EXTENT ReserveVolumeDescriptorExtent;
-} AVDP, *PAVDP;
-#include <poppack.h>
-
 /* Filesystem Types */
 typedef enum _FILE_SYSTEM_TYPE
 {
@@ -172,12 +140,6 @@ typedef enum _FILE_SYSTEM_TYPE
     FS_TYPE_VFAT,
     FS_TYPE_NTFS,
     FS_TYPE_CDFS,
-    FS_TYPE_UDFS,
-    FS_TYPE_EXT,
-    FS_TYPE_BTRFS,
-    FS_TYPE_REISERFS,
-    FS_TYPE_FFS,
-    FS_TYPE_FATX,
 } FILE_SYSTEM_TYPE, *PFILE_SYSTEM_TYPE;
 
 /* FS Recognizer State */
@@ -214,48 +176,6 @@ FsRecVfatFsControl(
 NTSTATUS
 NTAPI
 FsRecNtfsFsControl(
-    IN PDEVICE_OBJECT DeviceObject,
-    IN PIRP Irp
-);
-
-NTSTATUS
-NTAPI
-FsRecUdfsFsControl(
-    IN PDEVICE_OBJECT DeviceObject,
-    IN PIRP Irp
-);
-
-NTSTATUS
-NTAPI
-FsRecExtFsControl(
-    IN PDEVICE_OBJECT DeviceObject,
-    IN PIRP Irp
-);
-
-NTSTATUS
-NTAPI
-FsRecBtrfsFsControl(
-    IN PDEVICE_OBJECT DeviceObject,
-    IN PIRP Irp
-);
-
-NTSTATUS
-NTAPI
-FsRecReiserfsFsControl(
-    IN PDEVICE_OBJECT DeviceObject,
-    IN PIRP Irp
-);
-
-NTSTATUS
-NTAPI
-FsRecFfsFsControl(
-    IN PDEVICE_OBJECT DeviceObject,
-    IN PIRP Irp
-);
-
-NTSTATUS
-NTAPI
-FsRecFatxFsControl(
     IN PDEVICE_OBJECT DeviceObject,
     IN PIRP Irp
 );
