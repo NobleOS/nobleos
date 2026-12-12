@@ -8,25 +8,25 @@ Who wrote the code in this repository: ReactOS Contributors, Claude and IASoft E
 
 | | Lines | ReactOS Contributors | Claude | IASoft Engineers |
 | --- | --- | --- | --- | --- |
-| Whole repository | 4,515,851 | **99.7%** | **0.3%** | **0.0%** |
-| Commits | |  | 190 | 102 |
+| Whole repository | 4,513,624 | **99.6%** | **0.3%** | **0.1%** |
+| Commits | |  | 231 | 113 |
 
-Commits assisted by other models: DeepSeek Flash 85, Gemini 4 Hydrogen 43, Claude Opus 5.5 26
+Commits assisted by other models: DeepSeek Flash 122, Gemini 4 Hydrogen 43, Claude Opus 5.5 27
 
-Measured at the code in `HEAD`, from the fork point `9425bc51790`. 5,163,307 more lines are Wine and other third-party code, which isn't credited to anyone. Percentages are rounded.
+Measured at the code in `HEAD`, from the fork point `9425bc51790`. 5,163,296 more lines are Wine and other third-party code, which isn't credited to anyone. Percentages are rounded.
 
 ## Map
 
 | Area | Lines | ReactOS Contributors | Claude | IASoft Engineers | Mostly |
 | --- | --- | --- | --- | --- | --- |
-| Kernel, HAL and boot | 347,031 | 99.9% | 0.1% | 0.0% | ReactOS Contributors |
-| Console | 25,064 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
-| Drivers | 415,938 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
-| Win32 subsystem | 282,197 | 99.9% | 0.1% | 0.0% | ReactOS Contributors |
-| User-mode DLLs | 1,136,021 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
-| Programs and services | 718,949 | 100.0% | 0.0% | 0.0% | ReactOS Contributors |
-| Tests | 319,618 | 99.9% | 0.1% | 0.0% | ReactOS Contributors |
-| SDK and build | 1,234,243 | 99.8% | 0.2% | 0.0% | ReactOS Contributors |
-| Other | 36,790 | 69.7% | 30.3% | 0.0% | ReactOS Contributors |
+| Kernel, HAL and boot | 346,815 | 99.3% | 0.2% | 0.5% | ReactOS Contributors |
+| Console | 25,036 | 99.6% | 0.0% | 0.3% | ReactOS Contributors |
+| Drivers | 415,894 | 99.8% | 0.0% | 0.2% | ReactOS Contributors |
+| Win32 subsystem | 281,859 | 99.6% | 0.1% | 0.4% | ReactOS Contributors |
+| User-mode DLLs | 1,134,853 | 99.9% | 0.0% | 0.0% | ReactOS Contributors |
+| Programs and services | 719,212 | 99.9% | 0.0% | 0.0% | ReactOS Contributors |
+| Tests | 319,689 | 99.5% | 0.2% | 0.3% | ReactOS Contributors |
+| SDK and build | 1,234,193 | 99.8% | 0.2% | 0.0% | ReactOS Contributors |
+| Other | 36,073 | 71.1% | 28.9% | 0.0% | ReactOS Contributors |
 
 <!-- /measured -->
