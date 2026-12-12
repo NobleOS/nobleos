@@ -196,7 +196,7 @@ NtUserCopyAcceleratorTable(
     if (Accel->Count < EntriesCount)
         EntriesCount = Accel->Count;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(Entries, EntriesCount*sizeof(Entries[0]), 4);
 
@@ -268,7 +268,7 @@ NtUserCreateAcceleratorTable(
         goto Exit; // Return NULL
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(Entries, EntriesCount * sizeof(ACCEL), 4);
 
@@ -385,7 +385,7 @@ NtUserTranslateAccelerator(
         goto Cleanup; // Return 0
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pUnsafeMessage, sizeof(MSG), 4);
         RtlCopyMemory(&Message, pUnsafeMessage, sizeof(MSG));

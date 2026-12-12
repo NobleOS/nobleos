@@ -149,7 +149,7 @@ LdrUnlockLoaderLock(
     else
     {
         /* Wrap this in SEH, since we're not supposed to raise */
-        _SEH2_TRY
+        __try
         {
             /* Leave the lock */
             RtlLeaveCriticalSection(&LdrpLoaderLock);
@@ -263,7 +263,7 @@ LdrLockLoaderLock(
     else
     {
         /* Wrap this in SEH, since we're not supposed to raise */
-        _SEH2_TRY
+        __try
         {
             /* Check if we should enter or simply try */
             if (Flags & LDR_LOCK_LOADER_LOCK_FLAG_TRY_ONLY)
@@ -334,7 +334,7 @@ LdrLoadDll(
 
     /* Check if there's a TLD DLL being loaded */
     OldTldDll = LdrpTopLevelDllBeingLoaded;
-    _SEH2_TRY
+    __try
     {
 
         if (OldTldDll)
@@ -887,7 +887,7 @@ LdrVerifyImageMatchesChecksum(
     }
 
     /* Protect with SEH */
-    _SEH2_TRY
+    __try
     {
         /* Check if this is the KnownDll hack */
         if (NoActualCheck)
@@ -979,7 +979,7 @@ LdrQueryProcessModuleInformationEx(
     /* Acquire loader lock */
     RtlEnterCriticalSection(NtCurrentPeb()->LoaderLock);
 
-    _SEH2_TRY
+    __try
     {
         /* Check if we were given enough space */
         if (Size < UsedSize)
@@ -1128,7 +1128,7 @@ LdrEnumerateLoadedModules(
         LdrEntry = CONTAINING_RECORD(ListEntry, LDR_DATA_TABLE_ENTRY, InLoadOrderLinks);
 
         /* Call the enumeration proc inside SEH */
-        _SEH2_TRY
+        __try
         {
             EnumProc(LdrEntry, Context, &Stop);
         }
@@ -1466,7 +1466,7 @@ LdrUnloadDll(
                                                    LdrEntry->EntryPointActivationContext);
 
             /* Call the entrypoint */
-            _SEH2_TRY
+            __try
             {
                 LdrpCallInitRoutine(LdrEntry->EntryPoint,
                                     LdrEntry->DllBase,

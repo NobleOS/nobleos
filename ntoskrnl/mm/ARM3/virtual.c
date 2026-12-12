@@ -846,7 +846,7 @@ MiDoMappedCopy(IN PEPROCESS SourceProcess,
         //
         // Protect user-mode copy
         //
-        _SEH2_TRY
+        __try
         {
             //
             // If this is our first time, probe the buffer
@@ -910,7 +910,7 @@ MiDoMappedCopy(IN PEPROCESS SourceProcess,
         //
         KeStackAttachProcess(&TargetProcess->Pcb, &ApcState);
 
-        _SEH2_TRY
+        __try
         {
             //
             // Check if this is our first time through
@@ -1089,7 +1089,7 @@ MiDoPoolCopy(IN PEPROCESS SourceProcess,
         //
         // Protect user-mode copy
         //
-        _SEH2_TRY
+        __try
         {
             //
             // If this is our first time, probe the buffer
@@ -1165,7 +1165,7 @@ MiDoPoolCopy(IN PEPROCESS SourceProcess,
         /* Grab the target process */
         KeStackAttachProcess(&TargetProcess->Pcb, &ApcState);
 
-        _SEH2_TRY
+        __try
         {
             //
             // Check if this is our first time through
@@ -1712,7 +1712,7 @@ MiQueryMemoryBasicInformation(IN HANDLE ProcessHandle,
         /* Return the data, NtQueryInformation already probed it*/
         if (PreviousMode != KernelMode)
         {
-            _SEH2_TRY
+            __try
             {
                 *(PMEMORY_BASIC_INFORMATION)MemoryInformation = MemoryInfo;
                 if (ReturnLength) *ReturnLength = sizeof(MEMORY_BASIC_INFORMATION);
@@ -1870,7 +1870,7 @@ MiQueryMemoryBasicInformation(IN HANDLE ProcessHandle,
         /* Return the data, NtQueryInformation already probed it*/
         if (PreviousMode != KernelMode)
         {
-            _SEH2_TRY
+            __try
             {
                 *(PMEMORY_BASIC_INFORMATION)MemoryInformation = MemoryInfo;
                 if (ReturnLength) *ReturnLength = sizeof(MEMORY_BASIC_INFORMATION);
@@ -1972,7 +1972,7 @@ MiQueryMemoryBasicInformation(IN HANDLE ProcessHandle,
     /* Return the data, NtQueryInformation already probed it */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             *(PMEMORY_BASIC_INFORMATION)MemoryInformation = MemoryInfo;
             if (ReturnLength) *ReturnLength = sizeof(MEMORY_BASIC_INFORMATION);
@@ -2812,7 +2812,7 @@ NtReadVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Enter SEH for probe
         //
-        _SEH2_TRY
+        __try
         {
             //
             // Probe the output value
@@ -2871,7 +2871,7 @@ NtReadVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Enter SEH to guard write
         //
-        _SEH2_TRY
+        __try
         {
             //
             // Return the number of bytes read
@@ -2926,7 +2926,7 @@ NtWriteVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Enter SEH for probe
         //
-        _SEH2_TRY
+        __try
         {
             //
             // Probe the output value
@@ -2985,7 +2985,7 @@ NtWriteVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Enter SEH to guard write
         //
-        _SEH2_TRY
+        __try
         {
             //
             // Return the number of bytes written
@@ -3118,7 +3118,7 @@ NtProtectVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Enter SEH for probing
         //
-        _SEH2_TRY
+        __try
         {
             //
             // Validate all outputs
@@ -3217,7 +3217,7 @@ NtProtectVirtualMemory(IN HANDLE ProcessHandle,
     //
     // Enter SEH to return data
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Return data to user
@@ -3382,7 +3382,7 @@ MiLockVirtualMemory(
     }
 
     /* Enter SEH for probing */
-    _SEH2_TRY
+    __try
     {
         /* Loop all pages and probe them */
         CurrentVa = *BaseAddress;
@@ -3531,7 +3531,7 @@ NtLockVirtualMemory(IN HANDLE ProcessHandle,
     //
     // Enter SEH for probing
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Validate output data
@@ -3636,7 +3636,7 @@ NtLockVirtualMemory(IN HANDLE ProcessHandle,
     //
     // Enter SEH to return data
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Return data to user
@@ -3867,7 +3867,7 @@ NtUnlockVirtualMemory(IN HANDLE ProcessHandle,
     //
     // Enter SEH for probing
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Validate output data
@@ -3972,7 +3972,7 @@ NtUnlockVirtualMemory(IN HANDLE ProcessHandle,
     //
     // Enter SEH to return data
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Return data to user
@@ -4018,7 +4018,7 @@ NtFlushVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Enter SEH for probing
         //
-        _SEH2_TRY
+        __try
         {
             //
             // Validate all outputs
@@ -4094,7 +4094,7 @@ NtFlushVirtualMemory(IN HANDLE ProcessHandle,
     //
     // Enter SEH to return data
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Return data to user
@@ -4142,7 +4142,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
         //
         // Enter SEH for probing
         //
-        _SEH2_TRY
+        __try
         {
             //
             // Catch illegal base address
@@ -4262,7 +4262,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
     //
     // Enter SEH to return data
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Return data to user
@@ -4390,7 +4390,7 @@ NtQueryVirtualMemory(IN HANDLE ProcessHandle,
     PreviousMode =  ExGetPreviousMode();
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(MemoryInformation,
                           MemoryInformationLength,
@@ -4568,7 +4568,7 @@ NtAllocateVirtualMemory(IN HANDLE ProcessHandle,
     }
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Check for user-mode parameters */
         if (PreviousMode != KernelMode)
@@ -4790,7 +4790,7 @@ NtAllocateVirtualMemory(IN HANDLE ProcessHandle,
         // or do some other similar trick to actually find out where its memory
         // allocation ended up
         //
-        _SEH2_TRY
+        __try
         {
             *URegionSize = PRegionSize;
             *UBaseAddress = (PVOID)StartingAddress;
@@ -5165,7 +5165,7 @@ FailPathNoLock:
         // though the memory *has* been allocated. This mimics Windows behavior and
         // there is not much we can do about it.
         //
-        _SEH2_TRY
+        __try
         {
             *URegionSize = PRegionSize;
             *UBaseAddress = (PVOID)StartingAddress;
@@ -5224,7 +5224,7 @@ NtFreeVirtualMemory(IN HANDLE ProcessHandle,
     // Enter SEH for probe and capture. On failure, return back to the caller
     // with an exception violation.
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Check for user-mode parameters and make sure that they are writeable
@@ -5653,7 +5653,7 @@ NtFreeVirtualMemory(IN HANDLE ProcessHandle,
     // as the deallocation *has* happened. The caller will just have to figure
     // out another way to find out where it is (such as VirtualQuery).
     //
-    _SEH2_TRY
+    __try
     {
         *URegionSize = PRegionSize;
         *UBaseAddress = (PVOID)StartingAddress;

@@ -61,7 +61,7 @@ IntGetImeHotKeyLanguageScore(
     if (HotKeyLangId == LANGID_NEUTRAL || HotKeyLangId == LOWORD(hKL))
         return 3;
 
-    _SEH2_TRY
+    __try
     {
         lcid = NtCurrentTeb()->CurrentLocale;
     }
@@ -436,7 +436,7 @@ NtUserGetImeHotKey(
 
     UserEnterShared();
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(lpuModifiers, sizeof(UINT), 1);
         ProbeForWrite(lpuVirtualKey, sizeof(UINT), 1);
@@ -454,7 +454,7 @@ NtUserGetImeHotKey(
     if (!pNode)
         goto Quit;
 
-    _SEH2_TRY
+    __try
     {
         *lpuModifiers = pNode->uModifiers;
         *lpuVirtualKey = pNode->uVirtualKey;
@@ -764,7 +764,7 @@ NtUserBuildHimcList(
             goto Quit;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(phList, dwCount * sizeof(HIMC), 1);
         ProbeForWrite(pdwCount, sizeof(DWORD), 1);
@@ -1083,7 +1083,7 @@ NtUserGetImeInfoEx(
         goto Quit;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pImeInfoEx, sizeof(*pImeInfoEx), 1);
         ImeInfoEx = *pImeInfoEx;
@@ -1100,7 +1100,7 @@ NtUserGetImeInfoEx(
     if (!ret)
         goto Quit;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pImeInfoEx, sizeof(*pImeInfoEx), 1);
         *pImeInfoEx = ImeInfoEx;
@@ -1221,7 +1221,7 @@ NtUserSetImeInfoEx(_In_ const IMEINFOEX *pImeInfoEx)
         goto Quit;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pImeInfoEx, sizeof(*pImeInfoEx), 1);
         ImeInfoEx = *pImeInfoEx;
@@ -2107,7 +2107,7 @@ co_IntCreateDefaultImeWindow(
     {
         pimeui = IntGetImeUIFromWnd(pImeWnd);
         ASSERT(pimeui);
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pimeui, sizeof(*pimeui), 1);
             pimeui->fDefault = TRUE;
@@ -2140,7 +2140,7 @@ IntImeCanDestroyDefIMEforChild(
         return FALSE;
 
     // Check IMEUI.fChildThreadDef
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pimeui, sizeof(IMEUI), 1);
         SafeImeUI = *pimeui;
@@ -2187,7 +2187,7 @@ IntImeCanDestroyDefIME(
         return FALSE;
 
     // Check IMEUI.fDestroy
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pimeui, sizeof(IMEUI), 1);
         SafeImeUI = *pimeui;
@@ -2290,7 +2290,7 @@ IntCheckImeShowStatus(
         }
 
         // Get pwndIMC and update IMEUI.fShowStatus flag
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pimeui, sizeof(IMEUI), 1);
             SafeImeUI = *pimeui;
@@ -2359,7 +2359,7 @@ IntSendMessageToUI(
     }
 
     // Get the pwndUI
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pimeui, sizeof(IMEUI), 1);
         SafeImeUI = *pimeui;
@@ -2377,7 +2377,7 @@ IntSendMessageToUI(
 
     // Increment the recursion count of the IME procedure.
     // See also ImeWndProc_common of user32.
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(&pimeui->nCntInIMEProc, sizeof(LONG), 1);
         InterlockedIncrement(&pimeui->nCntInIMEProc);
@@ -2402,7 +2402,7 @@ IntSendMessageToUI(
         KeAttachProcess(&(ptiIME->ppi->peProcess->Pcb));
 
     // Decrement the recursion count of the IME procedure
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(&pimeui->nCntInIMEProc, sizeof(LONG), 1);
         InterlockedDecrement(&pimeui->nCntInIMEProc);
@@ -2470,7 +2470,7 @@ IntNotifyImeShowStatus(_In_ PWND pImeWnd)
         KeAttachProcess(&(ptiIME->ppi->peProcess->Pcb));
 
     // Get an IMEUI and check whether hwndIMC is valid and update fShowStatus
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pimeui, sizeof(*pimeui), 1);
         SafeImeUI = *pimeui;

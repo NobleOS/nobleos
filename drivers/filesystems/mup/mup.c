@@ -645,7 +645,7 @@ BuildAndSubmitIrp(PIRP Irp,
         Stack->Flags = SL_WRITE_THROUGH;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Does the device requires we do buffered IOs? */
         if (DeviceObject->Flags & DO_BUFFERED_IO)
@@ -807,7 +807,7 @@ MupForwardIoRequest(PDEVICE_OBJECT DeviceObject,
     MasterIoContext->LastFailed = STATUS_BAD_NETWORK_PATH;
     MasterIoContext->Fcb = Fcb;
 
-    _SEH2_TRY
+    __try
     {
         ExAcquireResourceExclusiveLite(&MupCcbListLock, TRUE);
         CcbLockAcquired = TRUE;
@@ -1125,7 +1125,7 @@ RegisterUncProvider(PDEVICE_OBJECT DeviceObject,
 
     /* Get the registration information */
     RegInfo = (PMUP_PROVIDER_REGISTRATION_INFO)Irp->AssociatedIrp.SystemBuffer;
-    _SEH2_TRY
+    __try
     {
         RedirectorDeviceName.Length = RegInfo->RedirectorDeviceNameLength;
         RedirectorDeviceName.MaximumLength = RedirectorDeviceName.Length;
@@ -1247,7 +1247,7 @@ MupFsControl(PDEVICE_OBJECT DeviceObject,
 
     Stack = IoGetCurrentIrpStackLocation(Irp);
 
-    _SEH2_TRY
+    __try
     {
         /* MUP only understands a single FSCTL code: registering UNC provider */
         if (Stack->Parameters.FileSystemControl.FsControlCode == FSCTL_MUP_REGISTER_PROVIDER)
@@ -1368,7 +1368,7 @@ BroadcastOpen(PIRP Irp)
     LastFailed = STATUS_NO_SUCH_FILE;
     LastOrder = (ULONG)-1;
 
-    _SEH2_TRY
+    __try
     {
         ExAcquireResourceExclusiveLite(&MupGlobalLock, TRUE);
         Locked = TRUE;
@@ -2029,7 +2029,7 @@ CreateRedirectedFile(PIRP Irp,
         ++Prefix->NodeReferences;
         ExReleaseResourceLite(&MupGlobalLock);
 
-        _SEH2_TRY
+        __try
         {
             ExAcquireResourceExclusiveLite(&MupGlobalLock, TRUE);
             Locked = TRUE;
@@ -2168,7 +2168,7 @@ OpenMupFileSystem(PMUP_VCB Vcb,
     DPRINT1("Opening MUP\n");
 
     ExAcquireResourceExclusiveLite(&MupVcbLock, TRUE);
-    _SEH2_TRY
+    __try
     {
         /* Update share access, increase reference count, and associated VCB to the FO, that's it! */
         Status = IoCheckShareAccess(DesiredAccess, ShareAccess, FileObject, &Vcb->ShareAccess, TRUE);
@@ -2199,7 +2199,7 @@ MupCreate(PDEVICE_OBJECT DeviceObject,
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY
+    __try
     {
         /* If DFS is enabled, check if that's for DFS and is so relay */
         if (MupEnableDfs && (DeviceObject->DeviceType == FILE_DEVICE_DFS || DeviceObject->DeviceType == FILE_DEVICE_DFS_FILE_SYSTEM))
@@ -2291,7 +2291,7 @@ MupCleanup(PDEVICE_OBJECT DeviceObject,
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY
+    __try
     {
         Stack = IoGetCurrentIrpStackLocation(Irp);
         Type = MupDecodeFileObject(Stack->FileObject, &Fcb, &Ccb);
@@ -2413,7 +2413,7 @@ MupClose(PDEVICE_OBJECT DeviceObject,
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY
+    __try
     {
         /* Get our internal structures from FO */
         Stack = IoGetCurrentIrpStackLocation(Irp);

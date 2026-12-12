@@ -60,7 +60,7 @@ BaseThreadStartup(
     _In_ LPVOID lpParameter)
 {
     /* Attempt to call the Thread Start Address */
-    _SEH2_TRY
+    __try
     {
         /* Legacy check which is still used today for Win32 threads */
         if (NtCurrentTeb()->NtTib.Version == (30 << 8)) // OS/2 V3.0 ("Cruiser")
@@ -113,7 +113,7 @@ BaseDispatchApc(IN PAPCFUNC ApcRoutine,
     RtlActivateActivationContextUnsafeFast(&ActivationFrame, ActivationContext);
 
     /* Call the routine under SEH */
-    _SEH2_TRY
+    __try
     {
         ApcRoutine((ULONG_PTR)Data);
     }

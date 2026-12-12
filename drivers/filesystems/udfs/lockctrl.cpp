@@ -54,7 +54,7 @@ UDFLockControl(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     //  Call the common Lock Control routine, with blocking allowed if
     //  synchronous
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -120,7 +120,7 @@ UDFCommonLockControl(
 
     UDFPrint(("UDFCommonLockControl\n"));
 
-    _SEH2_TRY {
+    __try {
         // First, get a pointer to the current I/O stack location.
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
         ASSERT(IrpSp);
@@ -246,7 +246,7 @@ UDFFastLock (
     // BUGBUG: kenr
     // (VOID) ExAcquireResourceShared( Fcb->Header.Resource, TRUE );
 
-    _SEH2_TRY {
+    __try {
 
         //  We check whether we can proceed
         //  based on the state of the file oplocks.
@@ -349,7 +349,7 @@ UDFFastUnlockSingle(
     // BUGBUG: kenr
     // (VOID) ExAcquireResourceShared( Fcb->Header.Resource, TRUE );
 
-    _SEH2_TRY {
+    __try {
 
         //  We check whether we can proceed
         //  based on the state of the file oplocks.
@@ -441,7 +441,7 @@ UDFFastUnlockAll(
     UDF_CHECK_PAGING_IO_RESOURCE(Fcb->NTRequiredFCB);
     UDFAcquireResourceShared( &(Fcb->NTRequiredFCB->MainResource),TRUE );
 
-    _SEH2_TRY {
+    __try {
 
         //  We check whether we can proceed
         //  based on the state of the file oplocks.
@@ -532,7 +532,7 @@ UDFFastUnlockAllByKey(
     UDF_CHECK_PAGING_IO_RESOURCE(Fcb->NTRequiredFCB);
     UDFAcquireResourceShared( &(Fcb->NTRequiredFCB->MainResource),TRUE );
 
-    _SEH2_TRY {
+    __try {
 
         //  We check whether we can proceed
         //  based on the state of the file oplocks.

@@ -677,7 +677,7 @@ static void testCharPrev(void)
 
         //trace("0x%p 0x%p\n", pEntry->wszStart, pEntry->wszCurrent);
         pchW = NULL;
-        _SEH2_TRY
+        __try
         {
             pchW = CharPrevW(pEntry->wszStart, pEntry->wszCurrent);
         }
@@ -691,7 +691,7 @@ static void testCharPrev(void)
 
         //trace("0x%p 0x%p\n", pEntry->szStart, pEntry->szCurrent);
         pchA = NULL;
-        _SEH2_TRY
+        __try
         {
             pchA = CharPrevA(pEntry->szStart, pEntry->szCurrent);
         }
@@ -704,7 +704,7 @@ static void testCharPrev(void)
         ok(pchA == pEntry->szResult, "[%u] CharPrevA: pchA is 0x%p, expected 0x%p\n", i, pchA, pEntry->szResult);
 
         pchA = NULL;
-        _SEH2_TRY
+        __try
         {
             pchA = CharPrevExA(TEST_ACP, pEntry->szStart, pEntry->szCurrent, 0);
         }
@@ -769,7 +769,7 @@ static void testCharNext(void)
 
         //trace("0x%p\n", pEntry->wszString);
         pchW = NULL;
-        _SEH2_TRY
+        __try
         {
             pchW = CharNextW(pEntry->wszString);
         }
@@ -783,7 +783,7 @@ static void testCharNext(void)
 
         //trace("0x%p 0x%p\n", pEntry->szString);
         pchA = NULL;
-        _SEH2_TRY
+        __try
         {
             pchA = CharNextA(pEntry->szString);
         }
@@ -796,7 +796,7 @@ static void testCharNext(void)
         ok(pchA == pEntry->szResult, "[%u] CharNextA: pchA is 0x%p, expected 0x%p\n", i, pchA, pEntry->szResult);
 
         pchA = NULL;
-        _SEH2_TRY
+        __try
         {
             pchA = CharNextExA(TEST_ACP, pEntry->szString, 0);
         }

@@ -508,7 +508,7 @@ UDFTWrite(
     //ASSERT(!(rLba & (32-1)));
 #endif //DBG
 
-    _SEH2_TRY {
+    __try {
 #ifdef _BROWSE_UDF_
 
         if(!(Flags & PH_IO_LOCKED)) {
@@ -625,7 +625,7 @@ UDFTRead(
     RelocExtent = UDFRelocateSectors(Vcb, LBA, BCount);
     if(!RelocExtent) return STATUS_INSUFFICIENT_RESOURCES;
 
-    _SEH2_TRY {
+    __try {
 
         if(!(Flags & PH_IO_LOCKED)) {
             UDFAcquireResourceExclusive(&(Vcb->IoResource), TRUE);
@@ -1301,7 +1301,7 @@ UDFRecoverFromError(
         return status;
     (*retry)--;
     // allocate tmp buffer
-    _SEH2_TRY {
+    __try {
         if(!Vcb->Error) {
             if(!(Vcb->Error = (PGET_LAST_ERROR_USER_OUT)
                             MyAllocatePool__(NonPagedPool, sizeof(GET_LAST_ERROR_USER_OUT))))
@@ -1652,7 +1652,7 @@ UDFReadDiscTrackInfo(
     PUDFFmtState            fms = Vcb->fms;
 #endif
 
-    _SEH2_TRY {
+    __try {
         if(!DiscInfo || !TrackInfoOut)
             try_return(RC = STATUS_INSUFFICIENT_RESOURCES);
 
@@ -2407,7 +2407,7 @@ UDFUseStandard(
 
     UDFPrint(("UDFUseStandard\n"));
 
-    _SEH2_TRY {
+    __try {
 
         if(!toc || !LastSes) {
             try_return (RC = STATUS_INSUFFICIENT_RESOURCES);
@@ -3071,7 +3071,7 @@ UDFGetDiskInfo(
         return STATUS_INSUFFICIENT_RESOURCES;
     }
 
-    _SEH2_TRY {
+    __try {
         RC = UDFGetBlockSize(DeviceObject, Vcb);
         if(!OS_SUCCESS(RC)) try_return(RC);
 

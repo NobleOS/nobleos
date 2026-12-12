@@ -71,7 +71,7 @@ START_TEST(RtlAllocateHeap)
     ok(Not16BytesAligned == FALSE || broken(GetNTVersion() < _WIN32_WINNT_VISTA),
        "Found address that was not 16 byte aligned\n");
 
-    _SEH2_TRY
+    __try
     {
         hHeap = RtlCreateHeap(HEAP_CREATE_ALIGN_16, NULL, 0, 0, NULL, (PRTL_HEAP_PARAMETERS)(ULONG_PTR)0xdeadbeefdeadbeefULL);
     }

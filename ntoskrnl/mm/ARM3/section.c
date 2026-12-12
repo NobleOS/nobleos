@@ -1779,7 +1779,7 @@ MiQueryMemorySectionName(IN HANDLE ProcessHandle,
         SectionName = MemoryInformation;
         if (PreviousMode != KernelMode)
         {
-            _SEH2_TRY
+            __try
             {
                 RtlInitEmptyUnicodeString(&SectionName->SectionFileName,
                                           (PWSTR)(SectionName + 1),
@@ -3144,7 +3144,7 @@ NtCreateSection(OUT PHANDLE SectionHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Safely check user-mode parameters */
             if (MaximumSize) SafeMaximumSize = ProbeForReadLargeInteger(MaximumSize);
@@ -3187,7 +3187,7 @@ NtCreateSection(OUT PHANDLE SectionHandle,
     if (NT_SUCCESS(Status))
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Return the handle safely */
             *SectionHandle = Handle;
@@ -3218,7 +3218,7 @@ NtOpenSection(OUT PHANDLE SectionHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Safely check user-mode parameters */
             ProbeForWriteHandle(SectionHandle);
@@ -3241,7 +3241,7 @@ NtOpenSection(OUT PHANDLE SectionHandle,
                                 &Handle);
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Return the handle safely */
         *SectionHandle = Handle;
@@ -3316,7 +3316,7 @@ NtMapViewOfSection(
     SafeSectionOffset.QuadPart = 0;
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Check for unsafe parameters */
         if (PreviousMode != KernelMode)
@@ -3463,7 +3463,7 @@ NtMapViewOfSection(
         }
 
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Return parameters to user */
             *BaseAddress = SafeBaseAddress;
@@ -3530,7 +3530,7 @@ NtExtendSection(IN HANDLE SectionHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Probe and capture the maximum size, it's both read and write */
             ProbeForWriteLargeInteger(NewMaximumSize);
@@ -3565,7 +3565,7 @@ NtExtendSection(IN HANDLE SectionHandle,
 
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             /* Write back the new size */
             *NewMaximumSize = SafeNewMaximumSize;

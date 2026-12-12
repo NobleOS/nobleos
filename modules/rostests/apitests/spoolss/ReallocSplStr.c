@@ -26,7 +26,7 @@ START_TEST(ReallocSplStr)
     PWSTR pwszTest;
 
     // Verify that ReallocSplStr raises an exception if all parameters are NULL.
-    _SEH2_TRY
+    __try
     {
         dwResult = 0;
         ReallocSplStr(NULL, NULL);
@@ -56,7 +56,7 @@ START_TEST(ReallocSplStr)
     ok(ReallocSplStr(&pwszTest, wszTestString2), "ReallocSplStr is FALSE!\n");
     ok(wcscmp(pwszTest, wszTestString2) == 0, "New string was not copied into pwszTest!\n");
 
-    _SEH2_TRY
+    __try
     {
         dwResult = (DWORD)wcscmp(pwszBackup, wszTestString1);
     }

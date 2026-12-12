@@ -258,7 +258,7 @@ WdmAudGetDeviceInterface(
     }
     else
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(DeviceInfo->u.Interface.DeviceInterfaceString, Length, sizeof(WCHAR));
             RtlMoveMemory(DeviceInfo->u.Interface.DeviceInterfaceString, Device, Length);

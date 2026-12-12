@@ -159,7 +159,7 @@ ProbeAndCaptureUnicodeStringOrAtom(
     /* Default to NULL */
     RtlInitEmptyUnicodeString(pustrOut, NULL, 0);
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pustrUnsafe, sizeof(UNICODE_STRING), 1);
 
@@ -358,7 +358,7 @@ IntRegisterClassAtom(IN PUNICODE_STRING ClassName,
             }
         }
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(AtomName,
                           ClassName->Buffer,
@@ -1119,7 +1119,7 @@ IntCreateClass(IN CONST WNDCLASSEXW* lpwcx,
             gpsi->atomSysClass[iCls] = Class->atomClassName;
         }
 
-        _SEH2_TRY
+        __try
         {
             PWSTR pszMenuNameBuffer = pszMenuName;
 
@@ -1321,7 +1321,7 @@ IntGetAtomFromStringOrAtom(
             }
         }
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(AtomName,
                           ClassName->Buffer,
@@ -1657,7 +1657,7 @@ UserGetClassName(IN PCLS Class,
 
     /* Note: Accessing the buffer in ClassName may raise an exception! */
 
-    _SEH2_TRY
+    __try
     {
         if (Ansi)
         {
@@ -1783,7 +1783,7 @@ IntSetClassMenuName(IN PCLS Class,
                                 AnsiString.MaximumLength);
         if (strBufW != NULL)
         {
-            _SEH2_TRY
+            __try
             {
                 NTSTATUS Status;
 
@@ -2482,7 +2482,7 @@ NtUserRegisterClassExWOW(
        UserRegisterSystemClasses();
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Probe the parameters and basic parameter checks */
         if (ProbeForReadUint(&lpwcx->cbSize) != sizeof(WNDCLASSEXW))
@@ -2626,7 +2626,7 @@ IntNtUserSetClassLongPtr(HWND hWnd,
             goto Cleanup;
         }
 
-        _SEH2_TRY
+        __try
         {
             UNICODE_STRING Value;
 
@@ -2791,7 +2791,7 @@ NtUserGetClassInfo(
     BOOL Ret = TRUE;
     NTSTATUS Status;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite( lpWndClassEx, sizeof(WNDCLASSEXW), sizeof(ULONG));
         RtlCopyMemory( &Safewcexw, lpWndClassEx, sizeof(WNDCLASSEXW));
@@ -2850,7 +2850,7 @@ NtUserGetClassInfo(
 
     if (Ret)
     {
-        _SEH2_TRY
+        __try
         {
             /* Emulate Function. */
             if (ppszMenuName) *ppszMenuName = (LPWSTR)Safewcexw.lpszMenuName;
@@ -2900,7 +2900,7 @@ NtUserGetClassName (IN HWND hWnd,
            }
         }
 
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteUnicodeString(ClassName);
             CapturedClassName = *ClassName;

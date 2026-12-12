@@ -457,7 +457,7 @@ FsRtlInitializeLargeMcb(IN PLARGE_MCB Mcb,
 
     KeInitializeGuardedMutex(Mcb->GuardedMutex);
 
-    _SEH2_TRY
+    __try
     {
         FsRtlInitializeBaseMcb(&(Mcb->BaseMcb), PoolType);
     }

@@ -713,7 +713,7 @@ static void DoEntry(INT SectionNumber, INT LineNumber, const TEST_ENTRY *pEntry)
         }
     }
 
-    _SEH2_TRY
+    __try
     {
         SetLastError(ERR_NO_CHANGE);
         if (pEntry->NameBefore)

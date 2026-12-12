@@ -117,7 +117,7 @@ KspEnableEvent(
 
     if (Irp->RequestorMode == UserMode)
     {
-        _SEH2_TRY
+        __try
         {
            ProbeForRead(IoStack->Parameters.DeviceIoControl.Type3InputBuffer, sizeof(KSEVENT), sizeof(UCHAR));
            ProbeForRead(Irp->UserBuffer, IoStack->Parameters.DeviceIoControl.OutputBufferLength, sizeof(UCHAR));

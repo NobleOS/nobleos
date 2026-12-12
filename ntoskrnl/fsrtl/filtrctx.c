@@ -373,7 +373,7 @@ FsRtlTeardownPerStreamContexts(IN PFSRTL_ADVANCED_FCB_HEADER AdvFcbHeader)
     volatile BOOLEAN IsMutexLocked = FALSE;
     PFSRTL_PER_STREAM_CONTEXT PerStreamContext;
 
-    _SEH2_TRY
+    __try
     {
         /* Acquire mutex to deal with the list */
         ExAcquireFastMutex(AdvFcbHeader->FastMutex);

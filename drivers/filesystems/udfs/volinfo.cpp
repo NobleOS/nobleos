@@ -102,7 +102,7 @@ UDFQueryVolInfo(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     ASSERT(!UDFIsFSDevObj(DeviceObject));
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -162,7 +162,7 @@ UDFCommonQueryVolInfo(
 //    PtrUDFFCB               Fcb = NULL;
     PtrUDFCCB               Ccb = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         UDFPrint(("UDFCommonQueryVolInfo: \n"));
 
@@ -633,7 +633,7 @@ UDFSetVolInfo(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     ASSERT(!UDFIsFSDevObj(DeviceObject));
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -679,7 +679,7 @@ UDFCommonSetVolInfo(
 //    PtrUDFFCB               Fcb = NULL;
     PtrUDFCCB               Ccb = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         UDFPrint(("UDFCommonSetVolInfo: \n"));
         ASSERT(PtrIrpContext);

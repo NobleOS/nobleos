@@ -171,7 +171,7 @@ PspSystemThreadStartup(IN PKSTART_ROUTINE StartRoutine,
     Thread = PsGetCurrentThread();
 
     /* Make sure the thread isn't gone */
-    _SEH2_TRY
+    __try
     {
         if (!(Thread->Terminated) && !(Thread->DeadThread))
         {
@@ -341,7 +341,7 @@ PspCreateThread(OUT PHANDLE ThreadHandle,
         }
 
         /* Set the Start Addresses from the untrusted ThreadContext */
-        _SEH2_TRY
+        __try
         {
             Thread->StartAddress = (PVOID)KeGetContextPc(ThreadContext);
             Thread->Win32StartAddress = (PVOID)KeGetContextReturnRegister(ThreadContext);
@@ -483,7 +483,7 @@ PspCreateThread(OUT PHANDLE ThreadHandle,
     if (NT_SUCCESS(Status))
     {
         /* Wrap in SEH to protect against bad user-mode pointers */
-        _SEH2_TRY
+        __try
         {
             /* Return Cid and Handle */
             if (ClientId) *ClientId = Thread->Cid;
@@ -983,7 +983,7 @@ NtCreateThread(OUT PHANDLE ThreadHandle,
         if (!ThreadContext) return STATUS_INVALID_PARAMETER;
 
         /* Protect checks */
-        _SEH2_TRY
+        __try
         {
             /* Make sure the handle pointer we got is valid */
             ProbeForWriteHandle(ThreadHandle);
@@ -1056,7 +1056,7 @@ NtOpenThread(OUT PHANDLE ThreadHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the thread handle */
             ProbeForWriteHandle(ThreadHandle);
@@ -1188,7 +1188,7 @@ NtOpenThread(OUT PHANDLE ThreadHandle,
     if (NT_SUCCESS(Status))
     {
         /* Protect against bad user-mode pointers */
-        _SEH2_TRY
+        __try
         {
             /* Write back the handle */
             *ThreadHandle = hThread;

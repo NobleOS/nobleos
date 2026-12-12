@@ -436,7 +436,7 @@ Return Value:
                      NULL,
                      Lfn,
                      NULL );
-    _SEH2_TRY {
+    __try {
 
         //
         //  If we didn't find the Dirent, something is terribly wrong.
@@ -547,7 +547,7 @@ Return Value:
                                                MAX_LFN_CHARACTERS * sizeof(WCHAR),
                                                TAG_FILENAME_BUFFER );
 
-        _SEH2_TRY {
+        __try {
 
             //
             //  First determine how big the name will be.  If we find an
@@ -784,7 +784,7 @@ Return Value:
 
         RtlZeroMemory( &Context, sizeof( GENERATE_NAME_CONTEXT ) );
 
-        _SEH2_TRY {
+        __try {
 
             while ( TRUE ) {
 

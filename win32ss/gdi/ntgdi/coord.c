@@ -262,7 +262,7 @@ NtGdiCombineTransform(
 {
     BOOL Ret;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(UnsafeXFormResult, sizeof(XFORM), 1);
         ProbeForRead(Unsafexform1, sizeof(XFORM), 1);
@@ -335,7 +335,7 @@ NtGdiGetTransform(
     /* Initialize an XFORMOBJ */
     XFORMOBJ_vInit(&xo, pmx);
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pXForm, sizeof(XFORML), 1);
         XFORMOBJ_iGetXform(&xo, (XFORML*)pXForm);
@@ -400,7 +400,7 @@ NtGdiTransformPoints(
         return FALSE;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(UnsafePtOut, Size, 1);
         ProbeForRead(UnsafePtsIn, Size, 1);
@@ -434,7 +434,7 @@ NtGdiTransformPoints(
 
     if (ret)
     {
-        _SEH2_TRY
+        __try
         {
             /* Pointer was already probed! */
             RtlCopyMemory(UnsafePtOut, Points, Size);
@@ -533,7 +533,7 @@ NtGdiModifyWorldTransform(
 
     if (pxformUnsafe != NULL)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(pxformUnsafe, sizeof(XFORML), 1);
             RtlCopyMemory(&xformSafe, pxformUnsafe, sizeof(XFORML));
@@ -573,7 +573,7 @@ NtGdiOffsetViewportOrgEx(
 
     if (UnsafePoint)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(UnsafePoint, sizeof(POINT), 1);
             UnsafePoint->x = pdcattr->ptlViewportOrg.x;
@@ -633,7 +633,7 @@ NtGdiOffsetWindowOrgEx(
     {
         NTSTATUS Status = STATUS_SUCCESS;
 
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(Point, sizeof(POINT), 1);
             Point->x = pdcattr->ptlWindowOrg.x;
@@ -722,7 +722,7 @@ NtGdiScaleViewportExtEx(
 
     if (pSize)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pSize, sizeof(SIZE), 1);
 
@@ -768,7 +768,7 @@ NtGdiScaleWindowExtEx(
     {
         NTSTATUS Status = STATUS_SUCCESS;
 
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pSize, sizeof(SIZE), 1);
 
@@ -966,7 +966,7 @@ NtGdiSetViewportOrgEx(
     {
         NTSTATUS Status = STATUS_SUCCESS;
 
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(Point, sizeof(POINT), 1);
             Point->x = pdcattr->ptlViewportOrg.x;
@@ -1018,7 +1018,7 @@ NtGdiSetWindowOrgEx(
     {
         NTSTATUS Status = STATUS_SUCCESS;
 
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(Point, sizeof(POINT), 1);
             Point->x = pdcattr->ptlWindowOrg.x;
@@ -1438,7 +1438,7 @@ NtGdiGetDCPoint(
     Ret = GreGetDCPoint(hDC, iPoint, &SafePoint);
     if (Ret)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(Point, sizeof(POINT), 1);
             *Point = SafePoint;

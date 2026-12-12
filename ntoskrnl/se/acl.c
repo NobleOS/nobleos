@@ -372,7 +372,7 @@ SepCaptureAcl(
     /* Otherwise, capture and validate the ACL, depending on the access mode */
     if (AccessMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(InputAcl,
                          sizeof(ACL),
@@ -399,7 +399,7 @@ SepCaptureAcl(
         if (!NewAcl)
             return STATUS_INSUFFICIENT_RESOURCES;
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(NewAcl, InputAcl, AclSize);
         }

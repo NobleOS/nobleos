@@ -64,7 +64,7 @@ UDFShutdown(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     //ASSERT(!UDFIsFSDevObj(DeviceObject));
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -126,7 +126,7 @@ UDFCommonShutdown(
 
     UDFPrint(("UDFCommonShutdown\n"));
 
-    _SEH2_TRY {
+    __try {
         // First, get a pointer to the current I/O stack location
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
         ASSERT(IrpSp);

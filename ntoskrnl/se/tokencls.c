@@ -529,7 +529,7 @@ NtQueryInformationToken(
                 RequiredLength = sizeof(TOKEN_USER) +
                     RtlLengthSid(Token->UserAndGroups[0].Sid);
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -565,7 +565,7 @@ NtQueryInformationToken(
                 RequiredLength = sizeof(tg->GroupCount) +
                     RtlLengthSidAndAttributes(Token->UserAndGroupCount - 1, &Token->UserAndGroups[1]);
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -607,7 +607,7 @@ NtQueryInformationToken(
                 RequiredLength = sizeof(tp->PrivilegeCount) +
                     (Token->PrivilegeCount * sizeof(LUID_AND_ATTRIBUTES));
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -641,7 +641,7 @@ NtQueryInformationToken(
                 SidLen = RtlLengthSid(Token->UserAndGroups[Token->DefaultOwnerIndex].Sid);
                 RequiredLength = sizeof(TOKEN_OWNER) + SidLen;
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -675,7 +675,7 @@ NtQueryInformationToken(
                 SidLen = RtlLengthSid(Token->PrimaryGroup);
                 RequiredLength = sizeof(TOKEN_PRIMARY_GROUP) + SidLen;
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -710,7 +710,7 @@ NtQueryInformationToken(
                 if (Token->DefaultDacl != NULL)
                     RequiredLength += Token->DefaultDacl->AclSize;
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -749,7 +749,7 @@ NtQueryInformationToken(
                 DPRINT("NtQueryInformationToken(TokenSource)\n");
                 RequiredLength = sizeof(TOKEN_SOURCE);
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -778,7 +778,7 @@ NtQueryInformationToken(
                 DPRINT("NtQueryInformationToken(TokenType)\n");
                 RequiredLength = sizeof(TOKEN_TYPE);
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -815,7 +815,7 @@ NtQueryInformationToken(
 
                 RequiredLength = sizeof(SECURITY_IMPERSONATION_LEVEL);
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -844,7 +844,7 @@ NtQueryInformationToken(
                 DPRINT("NtQueryInformationToken(TokenStatistics)\n");
                 RequiredLength = sizeof(TOKEN_STATISTICS);
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -882,7 +882,7 @@ NtQueryInformationToken(
                 DPRINT("NtQueryInformationToken(TokenOrigin)\n");
                 RequiredLength = sizeof(TOKEN_ORIGIN);
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -919,7 +919,7 @@ NtQueryInformationToken(
                 RequiredLength = sizeof(TOKEN_GROUPS_AND_PRIVILEGES) +
                                  UserGroupLength + RestrictedSidLength + PrivilegeLength;
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -991,7 +991,7 @@ NtQueryInformationToken(
                 RequiredLength = sizeof(tg->GroupCount) +
                 RtlLengthSidAndAttributes(Token->RestrictedSidCount, Token->RestrictedSids);
 
-                _SEH2_TRY
+                __try
                 {
                     if (TokenInformationLength >= RequiredLength)
                     {
@@ -1032,7 +1032,7 @@ NtQueryInformationToken(
                 DPRINT("NtQueryInformationToken(TokenSandBoxInert)\n");
 
                 IsTokenSandBoxInert = SeTokenIsInert(Token);
-                _SEH2_TRY
+                __try
                 {
                     /* Buffer size was already verified, no need to check here again */
                     *(PULONG)TokenInformation = IsTokenSandBoxInert;
@@ -1056,7 +1056,7 @@ NtQueryInformationToken(
                 Status = SeQuerySessionIdToken(Token, &SessionId);
                 if (NT_SUCCESS(Status))
                 {
-                    _SEH2_TRY
+                    __try
                     {
                         /* Buffer size was already verified, no need to check here again */
                         *(PULONG)TokenInformation = SessionId;
@@ -1173,7 +1173,7 @@ NtSetInformationToken(
                     PSID InputSid = NULL, CapturedSid;
                     ULONG DefaultOwnerIndex;
 
-                    _SEH2_TRY
+                    __try
                     {
                         InputSid = to->Owner;
                     }
@@ -1232,7 +1232,7 @@ NtSetInformationToken(
                     PSID InputSid = NULL, CapturedSid;
                     ULONG PrimaryGroupIndex, NewDynamicLength;
 
-                    _SEH2_TRY
+                    __try
                     {
                         InputSid = tpg->PrimaryGroup;
                     }
@@ -1349,7 +1349,7 @@ NtSetInformationToken(
                     PTOKEN_DEFAULT_DACL tdd = (PTOKEN_DEFAULT_DACL)TokenInformation;
                     PACL InputAcl = NULL;
 
-                    _SEH2_TRY
+                    __try
                     {
                         InputAcl = tdd->DefaultDacl;
                     }
@@ -1474,7 +1474,7 @@ NtSetInformationToken(
             {
                 ULONG SessionId = 0;
 
-                _SEH2_TRY
+                __try
                 {
                     /* Buffer size was already verified, no need to check here again */
                     SessionId = *(PULONG)TokenInformation;
@@ -1509,7 +1509,7 @@ NtSetInformationToken(
             {
                 ULONG SessionReference;
 
-                _SEH2_TRY
+                __try
                 {
                     /* Buffer size was already verified, no need to check here again */
                     SessionReference = *(PULONG)TokenInformation;
@@ -1571,7 +1571,7 @@ NtSetInformationToken(
                 SEP_AUDIT_POLICY AuditPolicy;
                 ULONG i;
 
-                _SEH2_TRY
+                __try
                 {
                     ProbeForRead(PolicyInformation,
                                  FIELD_OFFSET(TOKEN_AUDIT_POLICY_INFORMATION,
@@ -1653,7 +1653,7 @@ NtSetInformationToken(
             {
                 TOKEN_ORIGIN TokenOrigin;
 
-                _SEH2_TRY
+                __try
                 {
                     /* Copy the token origin */
                     TokenOrigin = *(PTOKEN_ORIGIN)TokenInformation;

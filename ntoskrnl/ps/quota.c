@@ -1057,7 +1057,7 @@ PspSetQuotaLimits(
 
     UNREFERENCED_PARAMETER(Unused);
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(QuotaLimits, QuotaLimitsLength, sizeof(ULONG));
 

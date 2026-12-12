@@ -111,7 +111,7 @@ ConsoleControlDispatcher(IN LPVOID lpThreadParameter)
                 erException.ExceptionAddress = DefaultConsoleCtrlHandler;
                 erException.NumberParameters = 0;
 
-                _SEH2_TRY
+                __try
                 {
                     RtlRaiseException(&erException);
                 }
@@ -2801,7 +2801,7 @@ SetConsoleInputExeNameW(IN LPCWSTR lpExeName)
     }
 
     RtlEnterCriticalSection(&ExeNameLock);
-    _SEH2_TRY
+    __try
     {
         /* Set the input EXE name, not NULL terminated */
         RtlCopyMemory(ExeNameBuffer, lpExeName, ExeLength * sizeof(WCHAR));
@@ -2915,7 +2915,7 @@ GetConsoleInputExeNameW(IN DWORD nBufferLength,
     }
 
     RtlEnterCriticalSection(&ExeNameLock);
-    _SEH2_TRY
+    __try
     {
         /* Copy the input EXE name and NULL-terminate it */
         RtlCopyMemory(lpExeName, ExeNameBuffer, ExeNameLength * sizeof(WCHAR));
@@ -3088,7 +3088,7 @@ IntRegisterConsoleIME(
 
     if (pdwAttachToThreadId)
     {
-        _SEH2_TRY
+        __try
         {
             *pdwAttachToThreadId = RegisterConsoleIME->dwAttachToThreadId;
         }
@@ -3237,7 +3237,7 @@ IntGetConsoleKeyboardLayoutName(OUT PVOID pszLayoutName,
     }
 
     /* Retrieve the results */
-    _SEH2_TRY
+    __try
     {
         /* Copy only KL_NAMELENGTH == 9 characters, ANSI or UNICODE */
         if (bAnsi)

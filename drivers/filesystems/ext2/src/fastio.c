@@ -79,11 +79,11 @@ Ext2FastIoCheckIfPossible (
 
     lLength.QuadPart = Length;
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlEnterFileSystem();
 
-        _SEH2_TRY {
+        __try {
 
             if (IsExt2FsDevice(DeviceObject)) {
                 _SEH2_LEAVE;
@@ -222,7 +222,7 @@ Ext2FastIoWrite (
     if (Fcb == NULL)
         return FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlEnterFileSystem();
 
@@ -290,11 +290,11 @@ Ext2FastIoQueryBasicInfo (
     BOOLEAN     Status = FALSE;
     BOOLEAN     FcbMainResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlEnterFileSystem();
 
-        _SEH2_TRY {
+        __try {
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
@@ -407,11 +407,11 @@ Ext2FastIoQueryStandardInfo (
     PEXT2_FCB   Fcb = NULL;
     BOOLEAN     FcbMainResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlEnterFileSystem();
 
-        _SEH2_TRY {
+        __try {
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
@@ -529,11 +529,11 @@ Ext2FastIoLock (
     BOOLEAN     Status = FALSE;
     PEXT2_FCB   Fcb;
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlEnterFileSystem();
 
-        _SEH2_TRY {
+        __try {
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
@@ -639,11 +639,11 @@ Ext2FastIoUnlockSingle (
     BOOLEAN     Status = FALSE;
     PEXT2_FCB   Fcb;
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlEnterFileSystem();
 
-        _SEH2_TRY {
+        __try {
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
@@ -742,11 +742,11 @@ Ext2FastIoUnlockAll (
     BOOLEAN     Status = FALSE;
     PEXT2_FCB   Fcb;
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlEnterFileSystem();
 
-        _SEH2_TRY {
+        __try {
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
@@ -843,11 +843,11 @@ Ext2FastIoUnlockAllByKey (
     BOOLEAN     Status = FALSE;
     PEXT2_FCB   Fcb;
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlEnterFileSystem();
 
-        _SEH2_TRY {
+        __try {
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
@@ -954,7 +954,7 @@ Ext2FastIoQueryNetworkOpenInfo (
     BOOLEAN     bResult = FALSE;
     BOOLEAN FcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlEnterFileSystem();
 

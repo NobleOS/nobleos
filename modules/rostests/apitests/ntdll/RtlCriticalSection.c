@@ -33,7 +33,7 @@ Test_Init(void)
     NTSTATUS Status;
     BOOL HasDebugInfo = (g_Version <= _WIN32_WINNT_VISTA);
 
-    _SEH2_TRY
+    __try
     {
         RtlInitializeCriticalSection(NULL);
         Status = STATUS_SUCCESS;
@@ -89,7 +89,7 @@ Test_Init(void)
 
     if (pfnRtlInitializeCriticalSectionEx != NULL)
     {
-        _SEH2_TRY
+        __try
         {
             pfnRtlInitializeCriticalSectionEx(NULL, 0, 0);
             Status = STATUS_SUCCESS;
@@ -148,7 +148,7 @@ Test_Init(void)
         Status = pfnRtlInitializeCriticalSectionEx(&CritSect, 0x80000000, 0);
         ok_ntstatus(Status, STATUS_INVALID_PARAMETER_2);
 
-        _SEH2_TRY
+        __try
         {
             Status = pfnRtlInitializeCriticalSectionEx(NULL, 0x12345678, 0);
         }
@@ -179,7 +179,7 @@ Test_Init(void)
 
         Status = pfnRtlInitializeCriticalSectionEx(&CritSect, 0, 0xFFFFFFFF);
         ok_ntstatus(Status, STATUS_INVALID_PARAMETER_3);
-        _SEH2_TRY
+        __try
         {
             Status = pfnRtlInitializeCriticalSectionEx(NULL, 0, 0xFFFFFFFF);
         }

@@ -400,7 +400,7 @@ IsValidRangeList(
     if (pRangeList == NULL)
         return FALSE;
 
-    _SEH2_TRY
+    __try
     {
         if (pRangeList->ulMagic != RANGE_LIST_MAGIC)
             bValid = FALSE;
@@ -424,7 +424,7 @@ IsValidLogConf(
     if (pLogConfInfo == NULL)
         return FALSE;
 
-    _SEH2_TRY
+    __try
     {
         if (pLogConfInfo->ulMagic != LOG_CONF_MAGIC)
             bValid = FALSE;
@@ -448,7 +448,7 @@ IsValidResDes(
     if (pResDesInfo == NULL)
         return FALSE;
 
-    _SEH2_TRY
+    __try
     {
         if (pResDesInfo->ulMagic != RES_DES_MAGIC)
             bValid = FALSE;
@@ -472,7 +472,7 @@ IsValidConflictData(
     if (pConflictData == NULL)
         return FALSE;
 
-    _SEH2_TRY
+    __try
     {
         if (pConflictData->ulMagic != CONFLICT_MAGIC)
             bValid = FALSE;

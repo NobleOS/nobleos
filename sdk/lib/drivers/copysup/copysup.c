@@ -137,7 +137,7 @@ FsRtlCopyRead2(
     /* Set caller provided context as TLI */
     IoSetTopLevelIrp(TopLevelContext);
 
-    _SEH2_TRY
+    __try
     {
         /* If we cannot wait, or if file is bigger than 4GB */
         if (!Wait || (FinalOffset.HighPart | Fcb->FileSize.HighPart) != 0)
@@ -392,7 +392,7 @@ FsRtlCopyWrite2(
         Ret = TRUE;
 
         /* And perform the writing */
-        _SEH2_TRY
+        __try
         {
             /* Check whether we've to create a hole first */
             if (LastOffset.QuadPart > Fcb->ValidDataLength.QuadPart)
@@ -615,7 +615,7 @@ FsRtlCopyWrite2(
         Ret = TRUE;
 
         /* And perform the writing */
-        _SEH2_TRY
+        __try
         {
             /* Check whether we've to create a hole first -
              * it cannot fail, we can wait

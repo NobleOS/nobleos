@@ -399,7 +399,7 @@ co_IntCallDebugHook(PHOOK Hook,
 
     if (lParam)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead((PVOID)lParam,
                          sizeof(DEBUGHOOKINFO),
@@ -484,7 +484,7 @@ co_IntCallDebugHook(PHOOK Hook,
 
     if (HooklParam)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead((PVOID)Debug.lParam,
                          Size,
@@ -534,7 +534,7 @@ co_UserCallNextHookEx(PHOOK Hook,
         MOUSEHOOKSTRUCTEX Mouse;
         if (lParam)
         {
-            _SEH2_TRY
+            __try
             {
                 ProbeForRead((PVOID)lParam,
                              sizeof(MOUSEHOOKSTRUCTEX),
@@ -572,7 +572,7 @@ co_UserCallNextHookEx(PHOOK Hook,
 
             if (lParam)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForRead((PVOID)lParam,
                                  sizeof(MSLLHOOKSTRUCT),
@@ -607,7 +607,7 @@ co_UserCallNextHookEx(PHOOK Hook,
 
             if (lParam)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForRead((PVOID)lParam,
                                  sizeof(KBDLLHOOKSTRUCT),
@@ -644,7 +644,7 @@ co_UserCallNextHookEx(PHOOK Hook,
 
             if (lParam)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForRead((PVOID)lParam,
                                  sizeof(MSG),
@@ -672,7 +672,7 @@ co_UserCallNextHookEx(PHOOK Hook,
 
                 if (lParam && (Hook->HookId == WH_GETMESSAGE))
                 {
-                    _SEH2_TRY
+                    __try
                     {
                         ProbeForWrite((PVOID)lParam,
                                       sizeof(MSG),
@@ -706,7 +706,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                     LPCBT_CREATEWNDW pcbtcww = (LPCBT_CREATEWNDW)lParam;
 
                     TRACE("HOOK HCBT_CREATEWND\n");
-                    _SEH2_TRY
+                    __try
                     {
                         if (Ansi)
                         {
@@ -775,7 +775,7 @@ co_UserCallNextHookEx(PHOOK Hook,
 
                     if (lParam)
                     {
-                        _SEH2_TRY
+                        __try
                         {
                             ProbeForRead((PVOID)lParam,
                                          sizeof(RECT),
@@ -811,7 +811,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                     TRACE("HOOK HCBT_ACTIVATE\n");
                     if (lParam)
                     {
-                        _SEH2_TRY
+                        __try
                         {
                             ProbeForRead((PVOID)lParam,
                                          sizeof(CBTACTIVATESTRUCT),
@@ -859,7 +859,7 @@ co_UserCallNextHookEx(PHOOK Hook,
 
             if (lParam)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForRead((PVOID)lParam,
                                  sizeof(EVENTMSG),
@@ -887,7 +887,7 @@ co_UserCallNextHookEx(PHOOK Hook,
 
                 if (lParam)
                 {
-                    _SEH2_TRY
+                    __try
                     {
                         ProbeForWrite((PVOID)lParam,
                                       sizeof(EVENTMSG),
@@ -1062,7 +1062,7 @@ IntRemoveHook(PVOID Object)
             if (bOtherProcess)
                 KeStackAttachProcess(&ptiHook->ppi->peProcess->Pcb, &ApcState);
 
-            _SEH2_TRY
+            __try
             {
                 ptiHook->pClientInfo->fsHooks = ptiHook->fsHooks;
             }
@@ -1184,7 +1184,7 @@ co_HOOK_CallHooks( INT HookId,
        Hook->phkNext = IntGetNextHook(Hook);
        if (ClientInfo)
        {
-          _SEH2_TRY
+          __try
           {
              ClientInfo->phkCurrent = Hook;
           }
@@ -1205,7 +1205,7 @@ co_HOOK_CallHooks( INT HookId,
                                    &Hook->ModuleName);
        if (ClientInfo)
        {
-          _SEH2_TRY
+          __try
           {
              ClientInfo->phkCurrent = SaveHook;
           }
@@ -1391,7 +1391,7 @@ NtUserCallNextHookEx( int Code,
 
     pti->sphkCurrent = NextObj;
     ClientInfo = pti->pClientInfo;
-    _SEH2_TRY
+    __try
     {
        ClientInfo->phkCurrent = NextObj;
     }
@@ -1588,7 +1588,7 @@ NtUserSetWindowsHookEx( HINSTANCE Mod,
        {
           if ( ptiHook->ppi == pti->ppi) /* gptiCurrent->ppi) */
           {
-             _SEH2_TRY
+             __try
              {
                 ptiHook->pClientInfo->fsHooks = ptiHook->fsHooks;
                 ptiHook->pClientInfo->phkCurrent = NULL;
@@ -1604,7 +1604,7 @@ NtUserSetWindowsHookEx( HINSTANCE Mod,
              KAPC_STATE ApcState;
 
              KeStackAttachProcess(&ptiHook->ppi->peProcess->Pcb, &ApcState);
-             _SEH2_TRY
+             __try
              {
                 ptiHook->pClientInfo->fsHooks = ptiHook->fsHooks;
                 ptiHook->pClientInfo->phkCurrent = NULL;

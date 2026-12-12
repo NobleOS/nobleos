@@ -203,7 +203,7 @@ ScmGetServiceManagerFromHandle(SC_RPC_HANDLE Handle)
 {
     PMANAGER_HANDLE pManager = NULL;
 
-    _SEH2_TRY
+    __try
     {
         if (((PMANAGER_HANDLE)Handle)->Handle.Tag == MANAGER_TAG)
             pManager = (PMANAGER_HANDLE)Handle;
@@ -223,7 +223,7 @@ ScmGetServiceFromHandle(SC_RPC_HANDLE Handle)
 {
     PSERVICE_HANDLE pService = NULL;
 
-    _SEH2_TRY
+    __try
     {
         if (((PSERVICE_HANDLE)Handle)->Handle.Tag == SERVICE_TAG)
             pService = (PSERVICE_HANDLE)Handle;

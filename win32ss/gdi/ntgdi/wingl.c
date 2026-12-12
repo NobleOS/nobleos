@@ -102,7 +102,7 @@ NtGdiDescribePixelFormat(
 
     if (Ret && cjpfd)
     {
-        _SEH2_TRY
+        __try
         {
             cjpfd = min(cjpfd, sizeof(PIXELFORMATDESCRIPTOR));
             ProbeForWrite(ppfd, cjpfd, 1);

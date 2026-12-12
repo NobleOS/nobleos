@@ -292,7 +292,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Verify the Fcb is still good.
@@ -504,7 +504,7 @@ Return Value:
             //  such trickery.
             //
 
-            _SEH2_TRY {
+            __try {
 
                 //
                 //  Zero and initialize the base part of the current entry.
@@ -841,7 +841,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Verify the Vcb.

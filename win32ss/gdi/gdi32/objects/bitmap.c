@@ -926,7 +926,7 @@ SetDIBitsToDevice(
     pvSafeBits = RtlAllocateHeap(GetProcessHeap(), 0, cjBmpScanSize);
     if (pvSafeBits)
     {
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(pvSafeBits, Bits, cjBmpScanSize);
         }
@@ -1137,7 +1137,7 @@ StretchDIBits(
         pvSafeBits = RtlAllocateHeap(GetProcessHeap(), 0, cjBmpScanSize);
         if (pvSafeBits)
         {
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory(pvSafeBits, lpBits, cjBmpScanSize);
             }

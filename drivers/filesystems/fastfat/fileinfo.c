@@ -243,7 +243,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
@@ -324,7 +324,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
@@ -435,7 +435,7 @@ Return Value:
 
     Status = STATUS_SUCCESS;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Case on the type of open we're dealing with
@@ -727,7 +727,7 @@ Return Value:
 
     TypeOfOpen = FatDecodeFileObject( FileObject, &Vcb, &Fcb, &Ccb );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Case on the type of open we're dealing with
@@ -1275,7 +1275,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatQueryInternalInfo...\n", 0);
 
-    _SEH2_TRY {
+    __try {
 
         Buffer->IndexNumber.QuadPart = FatGenerateFileIdFromFcb( Fcb );
 
@@ -1344,7 +1344,7 @@ Return Value:
 
     Bcb = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Zero out the output buffer
@@ -2010,7 +2010,7 @@ Return Value:
 
     Status = STATUS_SUCCESS;
 
-    _SEH2_TRY {
+    __try {
 
         LARGE_INTEGER FatLocalDecThirtyOne1979;
         LARGE_INTEGER FatLocalJanOne1980;
@@ -2557,7 +2557,7 @@ Return Value:
                                &LocalBcb,
                                (PVOID *)&LocalBuffer );
 
-            _SEH2_TRY {
+            __try {
 
                 if (!CcPinMappedData( Vcb->VirtualVolumeFile,
                                       &FatLargeZero,
@@ -2631,7 +2631,7 @@ Return Value:
             //  volume synch).
             //
 
-            _SEH2_TRY {
+            __try {
 
                 FatSetDirtyBcb( IrpContext, Bcb, Fcb->Vcb, TRUE );
 
@@ -2907,7 +2907,7 @@ Return Value:
     //  Test if rename is legal.  Only small side-effects are not undone.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Can't rename the root directory
@@ -3468,7 +3468,7 @@ Return Value:
     //  P H A S E  2: Actually perform the rename.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Report the fact that we are going to remove this entry.
@@ -3494,7 +3494,7 @@ Return Value:
                                 : FILE_NOTIFY_CHANGE_DIR_NAME ),
                                NotifyAction );
 
-        _SEH2_TRY {
+        __try {
 
             //
             //  Capture a copy of the source dirent.
@@ -4208,7 +4208,7 @@ Return Value:
 
     SetFlag( FileObject->Flags, FO_FILE_MODIFIED );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Increase or decrease the allocation size.
@@ -4297,7 +4297,7 @@ Return Value:
                 //
 
 #if DBG
-                _SEH2_TRY {
+                __try {
 #endif
 
                     CcSetFileSizes( FileObject, (PCC_FILE_SIZES)&Fcb->Header.AllocationSize );
@@ -4438,7 +4438,7 @@ Return Value:
 
     Buffer = Irp->AssociatedIrp.SystemBuffer;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  File Size changes are only allowed on a file and not a directory
@@ -4560,7 +4560,7 @@ Return Value:
                                           FALSE,
                                           &Dirent,
                                           &DirentBcb );
-                _SEH2_TRY {
+                __try {
 
 
                     if ( NewFileSize > Dirent->FileSize ) {
@@ -4831,7 +4831,7 @@ Return Value:
 
     Buffer = Irp->AssociatedIrp.SystemBuffer;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  User must have manage volume privilege to explicitly tweak the VDL
@@ -4992,13 +4992,13 @@ FatRenameEAs (
 
     Vcb = Fcb->Vcb;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Use a try-except to catch any errors.
         //
 
-        _SEH2_TRY {
+        __try {
 
 
             //
@@ -5171,7 +5171,7 @@ FatDeleteFile (
 
     Fcb->Header.FileSize.LowPart = 0;
 
-    _SEH2_TRY {
+    __try {
 
         FatTruncateFileAllocation( IrpContext, Fcb, 0 );
 

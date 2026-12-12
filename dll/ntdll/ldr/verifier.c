@@ -588,7 +588,7 @@ AVrfpLoadAndInitializeProvider(PVERIFIER_PROVIDER Provider)
         return STATUS_PROCEDURE_NOT_FOUND;
     }
 
-    _SEH2_TRY
+    __try
     {
         if (LdrpCallInitRoutine(Provider->EntryPoint,
                                 Provider->BaseAddress,
@@ -645,7 +645,7 @@ AVrfpLoadAndInitializeProvider(PVERIFIER_PROVIDER Provider)
     AVrfpResnapInitialModules();
 
     /* Manually call with DLL_PROCESS_ATTACH, since the process is not done initializing */
-    _SEH2_TRY
+    __try
     {
         if (!LdrpCallInitRoutine(Provider->EntryPoint,
                                  Provider->BaseAddress,

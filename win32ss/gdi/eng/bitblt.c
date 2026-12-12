@@ -296,7 +296,7 @@ NtGdiEngBitBlt(
     POINTL ptlMask;
     POINTL ptlBrush;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(prclTrg, sizeof(RECTL), 1);
         RtlCopyMemory(&rclTrg,prclTrg, sizeof(RECTL));

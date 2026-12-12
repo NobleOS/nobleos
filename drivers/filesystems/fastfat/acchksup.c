@@ -80,7 +80,7 @@ Return Value:
 
     Result = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Check for Volume ID or Device Dirents, these are not allowed user

@@ -111,7 +111,7 @@ NtUserInitializeClientPfnArrays(
 
    UserEnterExclusive();
 
-   _SEH2_TRY
+   __try
    {
       ProbeForRead( pfnClientA, sizeof(PFNCLIENT), 1);
       ProbeForRead( pfnClientW, sizeof(PFNCLIENT), 1);
@@ -305,7 +305,7 @@ NtUserSetSysColors(
 
    UserEnterExclusive();
 
-   _SEH2_TRY
+   __try
    {
       ProbeForRead(lpaElements, cElements * sizeof(INT), 1);
       ProbeForRead(lpaRgbValues, cElements * sizeof(COLORREF), 1);
@@ -433,7 +433,7 @@ NtUserProcessConnect(
     /* Get Win32 process information */
     W32Process = PsGetProcessWin32Process(Process);
 
-    _SEH2_TRY
+    __try
     {
         UINT i;
 
@@ -627,7 +627,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
 
             /* Capture the caller value */
             Status = STATUS_SUCCESS;
-            _SEH2_TRY
+            __try
             {
                 ProbeForWrite(ThreadInformation, sizeof(CapturedFlags), __alignof(CapturedFlags));
                 CapturedFlags = *(PULONG)ThreadInformation;
@@ -642,7 +642,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
             Status = UserInitiateShutdown(Thread, &CapturedFlags);
 
             /* Return the modified value to the caller */
-            _SEH2_TRY
+            __try
             {
                 *(PULONG)ThreadInformation = CapturedFlags;
             }
@@ -669,7 +669,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
 
             /* Capture the caller value */
             Status = STATUS_SUCCESS;
-            _SEH2_TRY
+            __try
             {
                 ProbeForRead(ThreadInformation, sizeof(ShutdownStatus), __alignof(ShutdownStatus));
                 ShutdownStatus = *(NTSTATUS*)ThreadInformation;
@@ -699,7 +699,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
 
             /* Capture the caller value */
             Status = STATUS_SUCCESS;
-            _SEH2_TRY
+            __try
             {
                 ProbeForRead(ThreadInformation, sizeof(CsrPortHandle), __alignof(CsrPortHandle));
                 CsrPortHandle = *(PHANDLE)ThreadInformation;

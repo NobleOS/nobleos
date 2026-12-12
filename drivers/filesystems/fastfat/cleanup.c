@@ -106,7 +106,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, TRUE );
 
@@ -375,9 +375,9 @@ Return Value:
         //  Stop any raises from FatVerifyFcb, unless it is REAL bad.
         //
 
-        _SEH2_TRY {
+        __try {
 
-            _SEH2_TRY {
+            __try {
 
                 FatVerifyFcb( IrpContext, Fcb );
 
@@ -401,7 +401,7 @@ Return Value:
         } _SEH2_END;
     }
 
-    _SEH2_TRY {
+    __try {
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
@@ -576,7 +576,7 @@ Return Value:
                         //  Even if something goes wrong, we cannot turn back!
                         //
 
-                        _SEH2_TRY {
+                        __try {
 
                             DELETE_CONTEXT DeleteContext;
 
@@ -780,7 +780,7 @@ Return Value:
 
                         ExReleaseResourceLite( Fcb->Header.PagingIoResource );
 
-                        _SEH2_TRY {
+                        __try {
 
                             FatSetFileSizeInDirent( IrpContext, Fcb, NULL );
 
@@ -815,7 +815,7 @@ Return Value:
 
                             if (ValidDataLength < Fcb->Header.FileSize.LowPart) {
 
-                                _SEH2_TRY {
+                                __try {
 
                                     (VOID)FatZeroData( IrpContext,
                                                        Vcb,
@@ -864,7 +864,7 @@ Return Value:
                     //  close.  If we cannot wait we'll ship this off to the fsp
                     //
 
-                    _SEH2_TRY {
+                    __try {
 
                         if (FlagOn(Fcb->FcbState, FCB_STATE_TRUNCATE_ON_CLOSE)) {
 

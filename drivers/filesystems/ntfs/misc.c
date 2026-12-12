@@ -173,7 +173,7 @@ NtfsLockUserBuffer(IN PIRP Irp,
         return STATUS_INSUFFICIENT_RESOURCES;
     }
 
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages(Irp->MdlAddress, Irp->RequestorMode, Operation);
     }

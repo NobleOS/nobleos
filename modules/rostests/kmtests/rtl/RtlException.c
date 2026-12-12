@@ -30,7 +30,7 @@ InnerFunction(
 
     AddressOfVar = &Var;
     ok_eq_ulong(*State, 1);
-    _SEH2_TRY
+    __try
     {
         *State = 2;
         PossiblyRaise(Raise);
@@ -66,7 +66,7 @@ OuterFunction(
 
     AddressOfVar = &Var;
     ok_eq_ulong(*State, 0);
-    _SEH2_TRY
+    __try
     {
         *State = 1;
         InnerFunction(State, Raise);

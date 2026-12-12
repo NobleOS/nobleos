@@ -214,7 +214,7 @@ Ext2ZeroData (
     }
 
     /* clear data in range [Start, End) */
-    _SEH2_TRY {
+    __try {
         rc = CcZeroData(FileObject, Start, End, Ext2CanIWait());
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
@@ -261,7 +261,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
     PEXT2_EXTENT        Chain = NULL;
     EXT2_EXTENT         BlockArray;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -679,7 +679,7 @@ Ext2WriteInode (
     PEXT2_EXTENT    Chain = NULL;
     NTSTATUS        Status = STATUS_UNSUCCESSFUL;
 
-    _SEH2_TRY {
+    __try {
 
         if (BytesWritten) {
             *BytesWritten = 0;
@@ -796,7 +796,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
     BOOLEAN             rc;
 
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -1325,7 +1325,7 @@ Ext2WriteComplete (IN PEXT2_IRP_CONTEXT IrpContext)
     PIRP            Irp;
     PIO_STACK_LOCATION IrpSp;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -1366,7 +1366,7 @@ Ext2Write (IN PEXT2_IRP_CONTEXT IrpContext)
     ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
            (IrpContext->Identifier.Size == sizeof(EXT2_IRP_CONTEXT)));
 
-    _SEH2_TRY {
+    __try {
 
         if (IsFlagOn(IrpContext->MinorFunction, IRP_MN_COMPLETE)) {
 

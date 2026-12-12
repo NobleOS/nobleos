@@ -1533,7 +1533,7 @@ PspQueryJobProcessIdList(
 
     ExEnterCriticalRegionAndAcquireResourceShared(&Job->JobLock);
 
-    _SEH2_TRY
+    __try
     {
         ProcIdList->NumberOfAssignedProcesses = Job->ActiveProcesses;
         ProcIdList->NumberOfProcessIdsInList = 0;
@@ -1745,7 +1745,7 @@ NtCreateJobObject(
     /* Check for valid buffers */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteHandle(JobHandle);
         }
@@ -1815,7 +1815,7 @@ NtCreateJobObject(
     if (NT_SUCCESS(Status))
     {
         /* Pass the handle back to the caller */
-        _SEH2_TRY
+        __try
         {
             *JobHandle = Handle;
         }
@@ -1876,7 +1876,7 @@ NtOpenJobObject(
     /* Check for valid buffers */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteHandle(JobHandle);
         }
@@ -1896,7 +1896,7 @@ NtOpenJobObject(
                                 &Handle);
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             *JobHandle = Handle;
         }
@@ -2239,7 +2239,7 @@ NtQueryInformationJobObject(
                RequiredAlign == 8 ||
                RequiredAlign == 16);
 
-        _SEH2_TRY
+        __try
         {
             /* Probe the buffer */
             if (JobInformation != NULL)
@@ -2347,7 +2347,7 @@ NtQueryInformationJobObject(
     /* If we succeeded, copy back data */
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             /* If we have anything to copy, do it */
             if (!NoOutput)
@@ -2443,7 +2443,7 @@ NtSetInformationJobObject(
                RequiredAlign == 8 ||
                RequiredAlign == 16);
 
-        _SEH2_TRY
+        __try
         {
             /* Probe out buffer for read */
             if (JobInformationLength != 0)
@@ -2502,7 +2502,7 @@ NtSetInformationJobObject(
         JOBOBJECT_EXTENDED_LIMIT_INFORMATION ExtendedLimit;
         BOOLEAN IsExtendedLimit = JobInformationClass == JobObjectExtendedLimitInformation;
 
-        _SEH2_TRY
+        __try
         {
             /* If asking for extending limits */
             if (IsExtendedLimit)
@@ -2532,7 +2532,7 @@ NtSetInformationJobObject(
     {
         JOBOBJECT_ASSOCIATE_COMPLETION_PORT AssociateCpInfo;
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(&AssociateCpInfo,
                           JobInformation,
@@ -2552,7 +2552,7 @@ NtSetInformationJobObject(
     {
         JOBOBJECT_BASIC_UI_RESTRICTIONS UiRestrictions;
 
-        _SEH2_TRY
+        __try
         {
             UiRestrictions = *(PJOBOBJECT_BASIC_UI_RESTRICTIONS)JobInformation;
         }

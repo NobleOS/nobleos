@@ -454,7 +454,7 @@ NtGdiExtCreatePen(
             SetLastNtError(ERROR_NOT_ENOUGH_MEMORY);
             return 0;
         }
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(pUnsafeStyle, dwStyleCount * sizeof(DWORD), 1);
             RtlCopyMemory(pSafeStyle,
@@ -476,7 +476,7 @@ NtGdiExtCreatePen(
 
     if (ulBrushStyle == BS_PATTERN)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead((PVOID)ulHatch, cjDIB, 1);
         }

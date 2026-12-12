@@ -627,7 +627,7 @@ MmCreatePeb(IN PEPROCESS Process,
     //
     // Use SEH in case we can't load the PEB
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Initialize the PEB
@@ -692,7 +692,7 @@ MmCreatePeb(IN PEPROCESS Process,
     //
     // Use SEH in case we can't load the image
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Get NT Headers
@@ -718,7 +718,7 @@ MmCreatePeb(IN PEPROCESS Process,
         //
         // Use SEH in case we can't load the headers
         //
-        _SEH2_TRY
+        __try
         {
             //
             // Get the Image Config Data too
@@ -834,7 +834,7 @@ MmCreateTeb(IN PEPROCESS Process,
     //
     // Use SEH in case we can't load the TEB
     //
-    _SEH2_TRY
+    __try
     {
         //
         // Initialize the PEB

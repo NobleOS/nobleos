@@ -38,7 +38,7 @@ NtUserConsoleControl(
                 break;
             }
 
-            _SEH2_TRY
+            __try
             {
                 ProbeForWrite(ConsoleCtrlInfo, ConsoleCtrlInfoLength, sizeof(USHORT));
                 DesktopConsoleThreadInfo = *(PDESKTOP_CONSOLE_THREAD)ConsoleCtrlInfo;
@@ -75,7 +75,7 @@ NtUserConsoleControl(
             ObDereferenceObject(Desktop);
 
             /* Return the information back to the caller */
-            _SEH2_TRY
+            __try
             {
                 *(PDESKTOP_CONSOLE_THREAD)ConsoleCtrlInfo = DesktopConsoleThreadInfo;
             }
@@ -96,7 +96,7 @@ NtUserConsoleControl(
                 break;
             }
 
-            _SEH2_TRY
+            __try
             {
                 ProbeForRead(ConsoleCtrlInfo, ConsoleCtrlInfoLength, sizeof(USHORT));
                 gaGuiConsoleWndClass = *(ATOM*)ConsoleCtrlInfo;
@@ -120,7 +120,7 @@ NtUserConsoleControl(
                 break;
             }
 
-            _SEH2_TRY
+            __try
             {
                 ProbeForRead(ConsoleCtrlInfo, ConsoleCtrlInfoLength, sizeof(USHORT));
                 hPalette = *(HPALETTE*)ConsoleCtrlInfo;

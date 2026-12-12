@@ -350,7 +350,7 @@ WSCGetProviderPath(IN LPGUID lpProviderId,
     /* Get the catalog */
     Catalog = WsProcGetNsCatalog(Process);
 
-    _SEH2_TRY
+    __try
     {
         /* Setup the context */
         Context.ProviderId = *lpProviderId;

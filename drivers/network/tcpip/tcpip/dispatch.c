@@ -1377,7 +1377,7 @@ NTSTATUS DispTdiQueryInformationEx(
 
         QueryContext = ExAllocatePoolWithTag(NonPagedPool, sizeof(TI_QUERY_CONTEXT), QUERY_CONTEXT_TAG);
         if (QueryContext) {
-	    _SEH2_TRY {
+	    __try {
                 InputMdl = IoAllocateMdl(InputBuffer,
                     sizeof(TCP_REQUEST_QUERY_INFORMATION_EX),
                     FALSE, TRUE, NULL);
@@ -1454,7 +1454,7 @@ NTSTATUS DispTdiQueryInformationEx(
         QueryContext = ExAllocatePoolWithTag(NonPagedPool, sizeof(TI_QUERY_CONTEXT), QUERY_CONTEXT_TAG);
         if (!QueryContext) return STATUS_INSUFFICIENT_RESOURCES;
 
-	_SEH2_TRY {
+	__try {
 	    InputMdl = IoAllocateMdl(InputBuffer,
 				     sizeof(TCP_REQUEST_QUERY_INFORMATION_EX),
 				     FALSE, TRUE, NULL);

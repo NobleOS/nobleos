@@ -63,7 +63,7 @@ LpcpCreatePort(OUT PHANDLE PortHandle,
     /* Check if the call comes from user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the PortHandle */
             ProbeForWriteHandle(PortHandle);
@@ -193,7 +193,7 @@ LpcpCreatePort(OUT PHANDLE PortHandle,
                             &Handle);
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             /* Write back the handle, pointer was already probed */
             *PortHandle = Handle;

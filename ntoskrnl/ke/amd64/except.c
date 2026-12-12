@@ -123,7 +123,7 @@ KiDispatchExceptionToUser(
     _enable();
 
     /* Set up the user-stack */
-    _SEH2_TRY
+    __try
     {
         /* Probe the user stack frame and zero it out */
         ProbeForWrite(UserStack, sizeof(*UserStack), TYPE_ALIGNMENT(KUSER_EXCEPTION_STACK));
@@ -211,7 +211,7 @@ KiPrepareUserDebugData(void)
     /* Enable interrupts */
     _enable();
 
-    _SEH2_TRY
+    __try
     {
         /* Get a pointer to the loader data */
         PebLdr = Teb->ProcessEnvironmentBlock->Ldr;
@@ -596,7 +596,7 @@ KiGeneralProtectionFaultUserMode(
     /* We need to decode the instruction at RIP */
     InstructionPointer = (PUCHAR)TrapFrame->Rip;
 
-    _SEH2_TRY
+    __try
     {
         /* Probe the instruction address */
         ProbeForRead(InstructionPointer, 64, 1);

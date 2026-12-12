@@ -98,7 +98,7 @@ KdpSysReadMsr(
     _Out_ PULONGLONG MsrValue)
 {
     /* Use SEH to protect from invalid MSRs */
-    _SEH2_TRY
+    __try
     {
         *MsrValue = __readmsr(Msr);
     }
@@ -118,7 +118,7 @@ KdpSysWriteMsr(
     _In_ PULONGLONG MsrValue)
 {
     /* Use SEH to protect from invalid MSRs */
-    _SEH2_TRY
+    __try
     {
         __writemsr(Msr, *MsrValue);
     }

@@ -121,7 +121,7 @@ CopyDeviceFindData(OUT LPWIN32_FIND_DATAW lpFindFileData,
     LPCWSTR DeviceName;
     SIZE_T Length;
 
-    _SEH2_TRY
+    __try
     {
         /* DeviceNameInfo == { USHORT Offset; USHORT Length } */
         Length     =  (SIZE_T)(DeviceNameInfo & 0xFFFF);
@@ -153,7 +153,7 @@ do { \
     (ft).dwLowDateTime  = (ul).u.LowPart ; \
 } while(0)
 
-    _SEH2_TRY
+    __try
     {
         RtlZeroMemory(lpFindFileData, sizeof(*lpFindFileData));
 
@@ -214,7 +214,7 @@ static VOID
 CopyStreamData(IN OUT PFIND_STREAM_DATA FindStreamData,
                OUT PWIN32_FIND_STREAM_DATA lpFindStreamData)
 {
-    _SEH2_TRY
+    __try
     {
         ASSERT(FindStreamData->CurrentInfo);
 
@@ -513,7 +513,7 @@ FindClose(HANDLE hFindFile)
     }
 
     /* Protect with SEH against closing attempts on invalid handles. */
-    _SEH2_TRY
+    __try
     {
         PFIND_DATA_HANDLE FindDataHandle = (PFIND_DATA_HANDLE)hFindFile;
 

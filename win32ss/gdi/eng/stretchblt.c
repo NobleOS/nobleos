@@ -873,7 +873,7 @@ NtGdiEngStretchBlt(
     RECTL rclSrc;
     POINTL lMaskOrigin;
 
-    _SEH2_TRY
+    __try
     {
         if (pca)
         {

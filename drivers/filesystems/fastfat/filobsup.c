@@ -508,7 +508,7 @@ Return Value:
 
     ClearFlag( Vcb->VcbState, VCB_STATE_FLAG_DELETED_FCB );
 
-    _SEH2_TRY {
+    __try {
 
         BOOLEAN DataSectionExists;
         BOOLEAN ImageSectionExists;

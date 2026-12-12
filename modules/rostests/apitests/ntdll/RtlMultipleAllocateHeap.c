@@ -17,7 +17,7 @@ static FN_RtlMultipleFreeHeap g_free = NULL;
 #define TEST_ALLOC(ret_expected,err_expected,threw_excepted,HeapHandle,Flags,Size,Count,Array) \
     threw = 0; \
     SetLastError(-1); \
-    _SEH2_TRY { \
+    __try { \
         ret = g_alloc((HeapHandle), (Flags), (Size), (Count), (Array)); \
         err = GetLastError(); \
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) { \
@@ -31,7 +31,7 @@ static FN_RtlMultipleFreeHeap g_free = NULL;
 #define TEST_ALLOC_NO_RET(err_expected,threw_excepted,HeapHandle,Flags,Size,Count,Array) \
     threw = 0; \
     SetLastError(-1); \
-    _SEH2_TRY { \
+    __try { \
         ret = g_alloc((HeapHandle), (Flags), (Size), (Count), (Array)); \
         err = GetLastError(); \
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) { \
@@ -44,7 +44,7 @@ static FN_RtlMultipleFreeHeap g_free = NULL;
 #define TEST_FREE(ret_expected,err_expected,threw_excepted,HeapHandle,Flags,Count,Array) \
     threw = 0; \
     SetLastError(-1); \
-    _SEH2_TRY { \
+    __try { \
         ret = g_free((HeapHandle), (Flags), (Count), (Array)); \
         err = GetLastError(); \
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) { \

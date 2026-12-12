@@ -175,7 +175,7 @@ void Test_exceptions(void)
             _control87(g_exception_Testcases[i].Fpcw, 0xffffffff);
 #endif
 
-        _SEH2_TRY
+        __try
         {
             switch (g_exception_Testcases[i].Operation)
             {

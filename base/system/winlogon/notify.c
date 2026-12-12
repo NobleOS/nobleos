@@ -505,7 +505,7 @@ CallNotificationDll(
     }
 
     /* Call the notification handler in SEH to prevent any Winlogon crashes */
-    _SEH2_TRY
+    __try
     {
         pNotifyHandler(&Info);
     }

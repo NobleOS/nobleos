@@ -88,7 +88,7 @@ NTAPI
 NtGetCurrentProcessorNumberEx(
     _Out_ PPROCESSOR_NUMBER ProcessorNumber)
 {
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(ProcessorNumber, sizeof(PROCESSOR_NUMBER), __alignof(PROCESSOR_NUMBER));
         ProcessorNumber->Group = 0; // TODO: Support processor groups

@@ -1058,7 +1058,7 @@ RtlValidSecurityDescriptor(IN PSECURITY_DESCRIPTOR SecurityDescriptor)
     PACL Sacl, Dacl;
     PAGED_CODE_RTL();
 
-    _SEH2_TRY
+    __try
     {
         /* Fail on bad revisions */
         if (Sd->Revision != SECURITY_DESCRIPTOR_REVISION) _SEH2_YIELD(return FALSE);

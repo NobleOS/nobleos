@@ -41,7 +41,7 @@ Test_RtlInitializeBitMap(void)
     ULONG Buffer[2];
     BOOLEAN Exception = FALSE;
 
-    _SEH2_TRY
+    __try
     {
         RtlInitializeBitMap(NULL, NULL, 0);
     }

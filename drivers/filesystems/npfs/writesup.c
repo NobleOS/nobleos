@@ -92,7 +92,7 @@ NpWriteDataQueue(IN PNP_DATA_QUEUE WriteQueue,
             AllocatedBuffer = FALSE;
         }
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(Buffer,
                           (PVOID)((ULONG_PTR)OutBuffer + OutBufferSize - *BytesNotWritten),

@@ -917,7 +917,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(InputBuffer, InputBufferLength, 1);
             ProbeForWrite(OutputBuffer, OutputBufferLength, sizeof(ULONG));
@@ -957,7 +957,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
                 BatteryState.AcOnLine = TRUE;
             }
 
-            _SEH2_TRY
+            __try
             {
                 /* Copy the battery state to the output buffer */
                 RtlCopyMemory(OutputBuffer, &BatteryState, sizeof(BatteryState));
@@ -981,7 +981,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
             if (OutputBufferLength < sizeof(SYSTEM_POWER_CAPABILITIES))
                 return STATUS_BUFFER_TOO_SMALL;
 
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory(PowerCapabilities,
                               &PopCapabilities,
@@ -1009,7 +1009,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
 
             /* FIXME: return structures for all processors */
 
-            _SEH2_TRY
+            __try
             {
                 /* FIXME: some values are hardcoded */
                 PowerInformation->Number = 0;
@@ -1086,7 +1086,7 @@ NtSetThreadExecutionState(IN EXECUTION_STATE esFlags,
     if (PreviousMode != KernelMode)
     {
         /* Protect the probes */
-        _SEH2_TRY
+        __try
         {
             /* Check if the pointer is valid */
             ProbeForWriteUlong(PreviousFlags);
@@ -1106,7 +1106,7 @@ NtSetThreadExecutionState(IN EXECUTION_STATE esFlags,
     if (esFlags & ES_CONTINUOUS) Thread->PowerState = (UCHAR)esFlags;
 
     /* Protect the write back to user mode */
-    _SEH2_TRY
+    __try
     {
         /* Return the previous flags */
         *PreviousFlags = PreviousState;

@@ -67,7 +67,7 @@ Ext2FlushFile (
     ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
            (Fcb->Identifier.Size == sizeof(EXT2_FCB)));
 
-    _SEH2_TRY {
+    __try {
 
         /* do nothing if target fie was deleted */
         if (FlagOn(Fcb->Flags, FCB_DELETE_PENDING)) {
@@ -162,7 +162,7 @@ Ext2Flush (IN PEXT2_IRP_CONTEXT IrpContext)
 
     BOOLEAN                 MainResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
 

@@ -473,7 +473,7 @@ LogfClearFile(PLOGFILE LogFile,
     /* Lock the log file exclusive */
     RtlAcquireResourceExclusive(&LogFile->Lock, TRUE);
 
-    _SEH2_TRY
+    __try
     {
     if (BackupFileName->Length > 0)
     {
@@ -522,7 +522,7 @@ LogfBackupFile(PLOGFILE LogFile,
     /* Lock the log file shared */
     RtlAcquireResourceShared(&LogFile->Lock, TRUE);
 
-    _SEH2_TRY
+    __try
     {
     InitializeObjectAttributes(&ObjectAttributes,
                                BackupFileName,
@@ -777,7 +777,7 @@ LogfReadEvents(PLOGFILE LogFile,
     /* Lock the log file shared */
     RtlAcquireResourceShared(&LogFile->Lock, TRUE);
 
-    _SEH2_TRY
+    __try
     {
     /*
      * In sequential read mode, a record number of ELF_INVALID_RECORD_NUMBER
@@ -905,7 +905,7 @@ LogfWriteRecord(PLOGFILE LogFile,
     /* Lock the log file exclusive */
     RtlAcquireResourceExclusive(&LogFile->Lock, TRUE);
 
-    _SEH2_TRY
+    __try
     {
     /*
      * Retrieve the record written time now, that will also be compared

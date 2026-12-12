@@ -95,7 +95,7 @@ static inline ULONG GetNTDDIVersion(VOID)
 #define StartSeh()                                  \
 {                                                   \
     NTSTATUS ExceptionStatus = STATUS_SUCCESS;      \
-    _SEH2_TRY                                       \
+    __try                                       \
     {
 
 #define EndSeh(ExpectedStatus)                      \

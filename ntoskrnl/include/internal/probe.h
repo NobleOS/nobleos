@@ -96,7 +96,7 @@ DefaultSetInfoBufferCheck(
         {
             if (PreviousMode != KernelMode)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForRead(Buffer,
                                  BufferLength,
@@ -248,7 +248,7 @@ DefaultQueryInfoBufferCheck(
         {
             if (PreviousMode != KernelMode)
             {
-                _SEH2_TRY
+                __try
                 {
                     if (Buffer != NULL)
                     {

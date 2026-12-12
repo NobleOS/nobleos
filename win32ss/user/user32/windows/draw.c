@@ -1477,7 +1477,7 @@ DrawFrameControl(HDC hDC, LPRECT rc, UINT uType, UINT uState)
    /* Bypass SEH and go direct. */
    if (!Hook) return RealDrawFrameControl(hDC, rc, uType, uState);
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.DrawFrameControl(hDC, rc, uType, uState);
    }

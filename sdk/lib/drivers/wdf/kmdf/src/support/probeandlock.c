@@ -38,7 +38,7 @@ FxProbeAndLockForRead(
     __in  KPROCESSOR_MODE AccessMode
     )
 {
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages(Mdl, AccessMode, IoReadAccess);
     }
@@ -57,7 +57,7 @@ FxProbeAndLockForWrite(
     __in  KPROCESSOR_MODE AccessMode
     )
 {
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages(Mdl, AccessMode, IoWriteAccess);
     }
@@ -77,7 +77,7 @@ FxProbeAndLockWithAccess(
     __in  LOCK_OPERATION Operation
     )
 {
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages(Mdl, AccessMode, Operation);
     }

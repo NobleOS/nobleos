@@ -118,10 +118,10 @@ typedef int RPC_STATUS;
     #include <excpt.h>
     #include <winerror.h>
 
-    #define RpcTryExcept _SEH2_TRY
+    #define RpcTryExcept __try
     #define RpcExcept(expr) _SEH2_EXCEPT((expr))
     #define RpcEndExcept _SEH2_END;
-    #define RpcTryFinally _SEH2_TRY
+    #define RpcTryFinally __try
     #define RpcFinally _SEH2_FINALLY
     #define RpcEndFinally _SEH2_END;
     #define RpcExceptionCode() _SEH2_GetExceptionCode()

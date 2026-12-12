@@ -611,7 +611,7 @@ START_TEST(ExResource)
 
     /* parameter checks */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         ExInitializeResourceLite(NULL);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();

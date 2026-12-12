@@ -219,7 +219,7 @@ co_IntClientLoadLibrary(PUNICODE_STRING pstrLibName,
        return FALSE;
    }
 
-   _SEH2_TRY
+   __try
    {
        /* Probe and copy the usermode result data */
        ProbeForRead(ResultPointer, sizeof(HMODULE), 1);
@@ -345,7 +345,7 @@ co_IntCallWindowProc(WNDPROC Proc,
       return 0;
    }
 
-   _SEH2_TRY
+   __try
    {
       /* Simulate old behaviour: copy into our local buffer */
       RtlMoveMemory(Arguments, ResultPointer, ArgumentLength);
@@ -404,7 +404,7 @@ co_IntCallWindowProc(WNDPROC Proc,
                               lParamBufferSize);
             else
             {
-             _SEH2_TRY
+             __try
              { // Copy into user space.
                RtlMoveMemory((PVOID) lParam,
                              (PVOID) ((char *) Arguments + sizeof(WINDOWPROC_CALLBACK_ARGUMENTS)),
@@ -448,7 +448,7 @@ co_IntLoadSysMenuTemplate(VOID)
    if (NT_SUCCESS(Status))
    {
       /* Simulate old behaviour: copy into our local buffer */
-      _SEH2_TRY
+      __try
       {
         ProbeForRead(ResultPointer, sizeof(LRESULT), 1);
         Result = *(LRESULT*)ResultPointer;
@@ -765,7 +765,7 @@ co_IntCallHookProc(INT HookId,
 
    if (ResultPointer)
    {
-      _SEH2_TRY
+      __try
       {
          /* Simulate old behaviour: copy into our local buffer */
          RtlMoveMemory(Argument, ResultPointer, ArgumentLength);
@@ -1069,7 +1069,7 @@ co_IntGetCharsetInfo(LCID Locale, PCHARSETINFO pCs)
 
    if (NT_SUCCESS(Status))
    {
-      _SEH2_TRY
+      __try
       {
          /* Need to copy into our local buffer */
          RtlMoveMemory(Argument, ResultPointer, ArgumentLength);
@@ -1300,7 +1300,7 @@ co_ClientImmLoadLayout(
         return FALSE;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(ResultPointer, ResultLength, 1);
         ret = ResultPointer->ret;

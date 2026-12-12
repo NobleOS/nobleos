@@ -2625,7 +2625,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
 
     /* Wrap the whole implementation in SEH in order to gracefully handle
      * any PE resource corruption case in a simple way. */
-    _SEH2_TRY
+    __try
     {
         if(!(dir && !dir->idReserved && (dir->idType & 3)))
         {
@@ -3055,7 +3055,7 @@ HCURSOR WINAPI CreateCursor(
     if (!pBuffer)
         return NULL;
 
-    _SEH2_TRY
+    __try
     {
         RtlZeroMemory(pBuffer, (SIZE_T)Size);
 

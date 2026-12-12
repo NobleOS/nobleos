@@ -4909,7 +4909,7 @@ RegSetValueExW(
     {
         PWSTR pwsData = (PWSTR)lpData;
 
-        _SEH2_TRY
+        __try
         {
             if((pwsData[cbData / sizeof(WCHAR) - 1] != L'\0') &&
                 (pwsData[cbData / sizeof(WCHAR)] == L'\0'))

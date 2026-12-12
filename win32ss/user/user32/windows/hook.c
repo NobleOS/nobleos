@@ -654,7 +654,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
 
       if (Proc)
       {
-         _SEH2_TRY
+         __try
          {
             Result = Proc(Common->Code, wParam, lParam);
          }
@@ -696,7 +696,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
       break;
     case WH_MOUSE: /* SEH support */
       pMHook = (PMOUSEHOOKSTRUCT)((PCHAR) Common + Common->lParam);
-      _SEH2_TRY
+      __try
       {
          Result = Proc(Common->Code, Common->wParam, (LPARAM) pMHook);
       }
@@ -749,7 +749,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
       pcMsg = HeapAlloc( GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(MSG));
       RtlCopyMemory(pcMsg, pMsg, sizeof(MSG));
 //      ERR("pMsg %d  pcMsg %d\n",pMsg->message, pcMsg->message);
-      _SEH2_TRY
+      __try
       {
          Result = Proc(Common->Code, Common->wParam, (LPARAM) pcMsg);
       }
@@ -767,7 +767,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
       Result = Proc(Common->Code, Common->wParam, Common->lParam);
       break;
     case WH_FOREGROUNDIDLE: /* <-- SEH support */
-      _SEH2_TRY
+      __try
       {
          Result = Proc(Common->Code, Common->wParam, Common->lParam);
       }

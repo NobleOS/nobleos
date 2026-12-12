@@ -692,7 +692,7 @@ VOID
 WINAPI
 OutputDebugStringA(IN LPCSTR _OutputString)
 {
-    _SEH2_TRY
+    __try
     {
         ULONG_PTR a_nArgs[2];
 
@@ -738,7 +738,7 @@ OutputDebugStringA(IN LPCSTR _OutputString)
             s_hDBMonMutex = hDBMonMutex;
         }
 
-        _SEH2_TRY
+        __try
         {
             volatile PCHAR a_cBuffer = NULL;
 
@@ -788,7 +788,7 @@ OutputDebugStringA(IN LPCSTR _OutputString)
                 if (hDBMonDataReady == NULL) ReleaseMutex(hDBMonMutex);
             }
 
-            _SEH2_TRY
+            __try
             {
                 /* size of the current output block */
                 volatile SIZE_T nRoundLen;

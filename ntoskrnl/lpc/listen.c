@@ -36,7 +36,7 @@ NtListenPort(IN HANDLE PortHandle,
                                         NULL,
                                         ConnectMessage);
 
-        _SEH2_TRY
+        __try
         {
             /* Accept only LPC_CONNECTION_REQUEST requests */
             if ((Status != STATUS_SUCCESS) ||

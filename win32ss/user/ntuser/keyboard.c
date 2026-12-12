@@ -1813,7 +1813,7 @@ NtUserToUnicodeEx(
         return 0;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Probe and copy key state to smaller bitmap */
         ProbeForRead(pKeyStateUnsafe, 256 * sizeof(BYTE), 1);
@@ -1963,7 +1963,7 @@ NtUserGetKeyNameText(LONG lParam, LPWSTR lpString, int cchSize)
         if (cchKeyName > (cchSize - 1UL))
             cchKeyName = cchSize - 1UL; // Don't count '\0'
 
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(lpString, (cchKeyName + 1) * sizeof(WCHAR), 1);
             RtlCopyMemory(lpString, pKeyName, cchKeyName * sizeof(WCHAR));

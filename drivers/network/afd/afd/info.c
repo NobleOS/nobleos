@@ -29,7 +29,7 @@ AfdGetInfo( PDEVICE_OBJECT DeviceObject, PIRP Irp,
     if (!InfoReq)
         return UnlockAndMaybeComplete(FCB, STATUS_NO_MEMORY, Irp, 0);
 
-    _SEH2_TRY {
+    __try {
         switch( InfoReq->InformationClass ) {
         case AFD_INFO_RECEIVE_WINDOW_SIZE:
             InfoReq->Information.Ulong = FCB->Recv.Size;
@@ -114,7 +114,7 @@ AfdSetInfo( PDEVICE_OBJECT DeviceObject, PIRP Irp,
     if (!InfoReq)
         return UnlockAndMaybeComplete(FCB, STATUS_NO_MEMORY, Irp, 0);
 
-    _SEH2_TRY {
+    __try {
         switch (InfoReq->InformationClass) {
             case AFD_INFO_BLOCKING_MODE:
                 AFD_DbgPrint(MID_TRACE,("Blocking mode set to %u\n", InfoReq->Information.Boolean));
@@ -252,7 +252,7 @@ AfdGetSockName( PDEVICE_OBJECT DeviceObject, PIRP Irp,
                          NULL );
 
     if( Mdl != NULL ) {
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages( Mdl, Irp->RequestorMode, IoModifyAccess );
         } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
             AFD_DbgPrint(MIN_TRACE, ("MmProbeAndLockPages() failed.\n"));

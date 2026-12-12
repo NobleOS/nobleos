@@ -419,7 +419,7 @@ NtGdiGetAppClipBox(
 
     if (iComplexity != ERROR)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(prc, sizeof(RECT), 1);
             *prc = rect;
@@ -638,7 +638,7 @@ NtGdiRectVisible(
         return FALSE;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(UnsafeRect,
                    sizeof(RECT),

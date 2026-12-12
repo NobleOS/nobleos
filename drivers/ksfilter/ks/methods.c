@@ -285,7 +285,7 @@ KsFastMethodHandler(
     else
     {
         /* need to probe the buffer */
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Method, sizeof(KSPROPERTY), sizeof(UCHAR));
             RtlMoveMemory(&MethodRequest, Method, sizeof(KSMETHOD));

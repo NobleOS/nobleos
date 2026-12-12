@@ -214,7 +214,7 @@ void Test_SingleInstruction(
                   TestEntry->InstructionBytes,
                   sizeof(TestEntry->InstructionBytes));
 
-    _SEH2_TRY
+    __try
     {
         Func();
     }

@@ -530,7 +530,7 @@ NtfsMountVolume(PDEVICE_OBJECT DeviceObject,
 //    Fcb->Entry.ExtentLocationL = 0;
 //    Fcb->Entry.DataLengthL = DeviceExt->CdInfo.VolumeSpaceSize * BLOCKSIZE;
 
-    _SEH2_TRY
+    __try
     {
         CcInitializeCacheMap(Vcb->StreamFileObject,
                              (PCC_FILE_SIZES)(&Fcb->RFCB.AllocationSize),
@@ -780,7 +780,7 @@ GetVolumeBitmap(PDEVICE_EXTENSION DeviceExt,
     BitmapBuffer = NtfsGetUserBuffer(Irp, FALSE);
     if (Irp->RequestorMode == UserMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Stack->Parameters.FileSystemControl.Type3InputBuffer,
                          Stack->Parameters.FileSystemControl.InputBufferLength,
@@ -834,7 +834,7 @@ GetVolumeBitmap(PDEVICE_EXTENSION DeviceExt,
 
     KeEnterCriticalRegion();
     ExAcquireResourceSharedLite(&DeviceExt->BitmapResource, TRUE);
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(BitmapBuffer->Buffer, (PUCHAR)DeviceExt->BitmapBuffer + StartingLcn / 8, (SIZE_T)ToCopy);
         Irp->IoStatus.Information += (ULONG_PTR)ToCopy;

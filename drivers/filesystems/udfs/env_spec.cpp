@@ -475,7 +475,7 @@ UDFTSendIOCTL(
 
     Acquired = UDFAcquireResourceExclusiveWithCheck(&(Vcb->IoResource));
 
-    _SEH2_TRY {
+    __try {
 
         RC = UDFPhSendIOCTL(IoControlCode,
                             Vcb->TargetDeviceObject,

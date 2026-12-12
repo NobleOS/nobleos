@@ -1255,7 +1255,7 @@ SetResidentAttributeDataLength(PDEVICE_EXTENSION Vcb,
                                  FILE_RECORD_END);
 
                 // Initialize the MCB, potentially catch an exception
-                _SEH2_TRY
+                __try
                 {
                     FsRtlInitializeLargeMcb(&AttrContext->DataRunsMCB, NonPagedPool);
                 }

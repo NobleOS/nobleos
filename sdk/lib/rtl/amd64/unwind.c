@@ -1045,7 +1045,7 @@ RtlWalkFrameChain(OUT PVOID *Callers,
     /* Get the stack limits */
     RtlpGetStackLimits(&StackLow, &StackHigh);
 
-    _SEH2_TRY
+    __try
     {
         /* Loop the frames */
         for (i = 0; i < FramesToSkip + Count; i++)

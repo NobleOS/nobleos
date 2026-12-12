@@ -87,7 +87,7 @@ START_TEST(fpEnumPrinters)
     {
         // Try with no valid arguments at all.
         // This scenario is usually caugt by RPC, so it just raises an exception here.
-        _SEH2_TRY
+        __try
         {
             dwReturned = 0;
             pp.fpEnumPrinters(PRINTER_ENUM_LOCAL, NULL, i, NULL, 0, NULL, NULL);
@@ -113,7 +113,7 @@ START_TEST(fpEnumPrinters)
 #if 0
         // Now provide the demanded size, but no buffer. This also mustn't touch cbNeeded.
         // This scenario is also caught by RPC and we just have an exception here.
-        _SEH2_TRY
+        __try
         {
             dwReturned = 0;
             pp.fpEnumPrinters(PRINTER_ENUM_LOCAL, NULL, i, NULL, cbNeeded, &cbTemp, &dwReturned);

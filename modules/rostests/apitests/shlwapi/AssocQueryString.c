@@ -154,7 +154,7 @@ static void TEST_TrickyPointers(void)
 
     lstrcpynA(szPathA, s_szTextFileA, _countof(szPathA));
     cch = _countof(szOutputA);
-    _SEH2_TRY
+    __try
     {
         hr = AssocQueryStringA(ASSOCF_NONE, ASSOCSTR_EXECUTABLE, szPathA, NULL, szOutputA, (PDWORD)UlongToPtr(cch));
     }
@@ -171,7 +171,7 @@ static void TEST_TrickyPointers(void)
 
     lstrcpynW(szPathW, s_szTextFileW, _countof(szPathW));
     cch = _countof(szOutputW);
-    _SEH2_TRY
+    __try
     {
         hr = AssocQueryStringW(ASSOCF_NONE, ASSOCSTR_EXECUTABLE, szPathW, NULL, szOutputW, (PDWORD)UlongToPtr(cch));
     }

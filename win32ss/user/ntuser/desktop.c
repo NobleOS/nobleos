@@ -2984,7 +2984,7 @@ NtUserResolveDesktop(
 
     UserEnterExclusive();
 
-    _SEH2_TRY
+    __try
     {
         /* Probe the handle pointer */
         // ProbeForWriteHandle
@@ -3017,7 +3017,7 @@ NtUserResolveDesktop(
         hDesktop = NULL;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Return the window station handle */
         *phWinSta = hWinSta;

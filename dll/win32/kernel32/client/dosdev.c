@@ -40,7 +40,7 @@ IsGlobalDeviceMap(
     }
 
     PNameInfo = NULL;
-    _SEH2_TRY
+    __try
     {
         /* Query handle information */
         Status = NtQueryObject(DirectoryHandle,
@@ -575,7 +575,7 @@ QueryDosDeviceW(
     }
 
     Buffer = NULL;
-    _SEH2_TRY
+    __try
     {
         if (lpDeviceName != NULL)
         {

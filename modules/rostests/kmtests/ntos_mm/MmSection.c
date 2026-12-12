@@ -101,7 +101,7 @@ TestCreateSection(
     LARGE_INTEGER MaximumSize;
     ULONG PointerCount1, PointerCount2;
 
-    _SEH2_TRY
+    __try
     {
         Status = MmCreateSection(NULL, 0, NULL, NULL, 0, SEC_RESERVE, NULL, NULL);
     }
@@ -135,7 +135,7 @@ TestCreateSection(
     }
 
     SectionObject = KmtInvalidPointer;
-    _SEH2_TRY
+    __try
     {
         Status = MmCreateSection(&SectionObject, 0, NULL, NULL, 0, SEC_RESERVE, NULL, NULL);
     }

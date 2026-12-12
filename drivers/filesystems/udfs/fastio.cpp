@@ -178,9 +178,9 @@ UDFFastIoQueryBasicInfo(
     UDFPrint(("UDFFastIo  \n"));
     // if the file is already opended we can satisfy this request
     // immediately 'cause all the data we need must be cached
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             // Get the FCB and CCB pointers.
             Ccb = (PtrUDFCCB)(FileObject->FsContext2);
@@ -268,9 +268,9 @@ UDFFastIoQueryStdInfo(
     UDFPrint(("UDFFastIo  \n"));
     // if the file is already opended we can satisfy this request
     // immediately 'cause all the data we need must be cached
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             // Get the FCB and CCB pointers.
             Ccb = (PtrUDFCCB)(FileObject->FsContext2);
@@ -619,9 +619,9 @@ UDFFastIoQueryNetInfo(
     UDFPrint(("UDFFastIo  \n"));
     // if the file is already opended we can satisfy this request
     // immediately 'cause all the data we need must be cached
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             // Get the FCB and CCB pointers.
             Ccb = (PtrUDFCCB)(FileObject->FsContext2);
@@ -701,9 +701,9 @@ IN PDEVICE_OBJECT           DeviceObject)
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             // See description in UDFFastIoRead() before filling-in the
             // stub here.
@@ -757,9 +757,9 @@ IN PDEVICE_OBJECT               DeviceObject)
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             // See description in UDFFastIoRead() before filling-in the
             // stub here.
@@ -816,9 +816,9 @@ UDFFastIoPrepareMdlWrite(
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             // See description in UDFFastIoRead() before filling-in the
             // stub here.
@@ -872,9 +872,9 @@ IN PDEVICE_OBJECT               DeviceObject)
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             // See description in UDFFastIoRead() before filling-in the
             // stub here.

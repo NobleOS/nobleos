@@ -193,7 +193,7 @@ UserLoadImage(PCWSTR pwszName)
     /* Get a pointer to the BITMAPINFO */
     pbmi = (LPBITMAPINFO)(pbmfh + 1);
 
-	_SEH2_TRY
+	__try
 	{
 		ProbeForRead(&pbmfh->bfSize, sizeof(DWORD), 1);
 		ProbeForRead(pbmfh, pbmfh->bfSize, 1);

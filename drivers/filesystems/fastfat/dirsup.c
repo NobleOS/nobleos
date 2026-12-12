@@ -402,7 +402,7 @@ Return Value:
 
             Bcb = NULL;
 
-            _SEH2_TRY {
+            __try {
 
                 PVOID Buffer;
 
@@ -438,7 +438,7 @@ Return Value:
         (DirentsNeeded == 1) &&
         (ByteOffset > (NodeType(ParentDirectory) == FAT_NTC_ROOT_DCB ?
                        0 : 2 * sizeof(DIRENT)))) {
-        _SEH2_TRY {
+        __try {
 
             FatReadDirent( IrpContext,
                            ParentDirectory,
@@ -492,7 +492,7 @@ Return Value:
     //  Assert that the dirents are in fact unused
     //
 
-    _SEH2_TRY {
+    __try {
 
         ULONG i;
 
@@ -628,7 +628,7 @@ Return Value:
     //  Add the . and .. entries
     //
 
-    _SEH2_TRY {
+    __try {
 
         FatConstructDot( IrpContext, Dcb, ParentDirent, (PDIRENT)Buffer + 0);
 
@@ -871,7 +871,7 @@ Return Value:
     //  Note that this loop will end with Dirent pointing to the short name.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We must acquire our parent exclusive to synchronize with enumerators
@@ -925,7 +925,7 @@ Return Value:
         if (!FatIsFat32(FcbOrDcb->Vcb) &&
             DeleteEa && (Dirent->ExtendedAttributes != 0)) {
 
-            _SEH2_TRY {
+            __try {
 
                 FatDeleteEa( IrpContext,
                              FcbOrDcb->Vcb,
@@ -1044,7 +1044,7 @@ Retrn Value:
     Ccb.ContainsWildCards = FALSE;
     Ccb.Flags = CCB_FLAG_SKIP_SHORT_NAME_COMPARE | CCB_FLAG_QUERY_TEMPLATE_MIXED;
 
-    _SEH2_TRY {
+    __try {
 
         FatLocateDirent( IrpContext,
                          Dcb,
@@ -1248,7 +1248,7 @@ Return Value:
     *ByteOffset = (OffsetToStartSearchFrom +  (sizeof(DIRENT) - 1))
                                            & ~(sizeof(DIRENT) - 1);
 
-    _SEH2_TRY {
+    __try {
 
         while ( TRUE ) {
 
@@ -2098,7 +2098,7 @@ Return Value:
 
     Bcb = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         while ( TRUE ) {
 
@@ -2535,7 +2535,7 @@ Return Value:
                               FALSE,
                               &Dirent,
                               &DirentBcb );
-    _SEH2_TRY {
+    __try {
 
         Dirent->FileSize = ARGUMENT_PRESENT( AlternativeFileSize ) ?
                            *AlternativeFileSize : Fcb->Header.FileSize.LowPart;
@@ -2579,7 +2579,7 @@ Return Value:
 --*/
 
 {
-    _SEH2_TRY {
+    __try {
 
         FatSetFileSizeInDirent( IrpContext, Fcb, AlternativeFileSize );
 
@@ -2713,9 +2713,9 @@ Return Value:
 
         DebugTrace(0, Dbg, "Update Time and/or file size on File/Dir\n", 0);
 
-        _SEH2_TRY {
+        __try {
 
-            _SEH2_TRY {
+            __try {
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
                 //
@@ -3140,7 +3140,7 @@ Return Value:
     DirentIndex =
     StartIndexOfThisRun = 0;
 
-    _SEH2_TRY {
+    __try {
 
         while ( TRUE ) {
 
@@ -3400,7 +3400,7 @@ Return Value:
         (VOID)ExAcquireResourceExclusiveLite( Fcb->Header.Resource, TRUE );
     }
 
-    _SEH2_TRY {
+    __try {
 
         CCB Ccb;
         ULONG QueryOffset = 0;
@@ -3667,7 +3667,7 @@ Return Value:
         //  probably purged the cache to boot.
         //
 
-        _SEH2_TRY {
+        __try {
 
             FatUnpinRepinnedBcbs( IrpContext );
 
@@ -3708,7 +3708,7 @@ Return Value:
 
             if (!InvalidateFcbs) {
 
-                _SEH2_TRY {
+                __try {
 
                     FatLocateSimpleOemDirent( IrpContext,
                                               Dcb,

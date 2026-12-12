@@ -98,7 +98,7 @@ IopFinalizeAsynchronousIo(IN NTSTATUS SynchStatus,
     }
 
     /* Wrap potential user-mode write in SEH */
-    _SEH2_TRY
+    __try
     {
         *IoStatusBlock = *KernelIosb;
     }
@@ -231,7 +231,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
     /* Check if we came from user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -374,7 +374,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
             if (PreviousMode != KernelMode && OutputBuffer != NULL)
             {
                 /* Probe it according to its usage */
-                _SEH2_TRY
+                __try
                 {
                     if (AccessType == METHOD_IN_DIRECT)
                     {
@@ -416,7 +416,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                 IO_COMPLETION_CONTEXT CompletionInfo = { NULL, NULL };
 
                 /* Write the IOSB back */
-                _SEH2_TRY
+                __try
                 {
                     *IoStatusBlock = KernelIosb;
 
@@ -516,7 +516,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
         case METHOD_BUFFERED:
 
             /* Enter SEH for allocations */
-            _SEH2_TRY
+            __try
             {
                 /* Select the right Buffer Length */
                 BufferLength = (InputBufferLength > OutputBufferLength) ?
@@ -567,7 +567,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
         case METHOD_OUT_DIRECT:
 
             /* Enter SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Check if we got an input buffer */
                 if ((InputBufferLength) && (InputBuffer))
@@ -1503,7 +1503,7 @@ NtFlushBuffersFile(IN HANDLE FileHandle,
     if (PreviousMode != KernelMode)
     {
         /* Protect probes */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O Status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -1644,7 +1644,7 @@ NtNotifyChangeDirectoryFile(IN HANDLE FileHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O STatus block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -1818,7 +1818,7 @@ NtLockFile(IN HANDLE FileHandle,
         }
 
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O STatus block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -1876,7 +1876,7 @@ NtLockFile(IN HANDLE FileHandle,
                                        DeviceObject))
         {
             /* Write the IOSB back */
-            _SEH2_TRY
+            __try
             {
                 *IoStatusBlock = KernelIosb;
             }
@@ -2022,7 +2022,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O Status Block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -2177,7 +2177,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
     if (DeviceObject->Flags & DO_BUFFERED_IO)
     {
         /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
-        _SEH2_TRY
+        __try
         {
             /* Allocate a buffer */
             Irp->AssociatedIrp.SystemBuffer =
@@ -2202,7 +2202,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
     }
     else if (DeviceObject->Flags & DO_DIRECT_IO)
     {
-        _SEH2_TRY
+        __try
         {
             /* Allocate an MDL */
             Mdl = IoAllocateMdl(FileInformation, Length, FALSE, TRUE, Irp);
@@ -2324,7 +2324,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
         }
 
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O Status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -2397,7 +2397,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
         if (FileInformationClass == FilePositionInformation)
         {
             /* Protect write in SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Write the offset */
                 ((PFILE_POSITION_INFORMATION)FileInformation)->
@@ -2460,7 +2460,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
         if (Success)
         {
             /* Write the IOSB back */
-            _SEH2_TRY
+            __try
             {
                 *IoStatusBlock = KernelIosb;
             }
@@ -2513,7 +2513,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
     StackPtr->FileObject = FileObject;
 
     /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
-    _SEH2_TRY
+    __try
     {
         /* Allocate a buffer */
         Irp->AssociatedIrp.SystemBuffer =
@@ -2609,7 +2609,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
             Status = KernelIosb.Status;
 
             /* Enter SEH to write the IOSB back */
-            _SEH2_TRY
+            __try
             {
                 /* Write it back to the caller */
                 *IoStatusBlock = KernelIosb;
@@ -2746,7 +2746,7 @@ NtReadFile(IN HANDLE FileHandle,
     /* Validate User-Mode Buffers */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -2904,7 +2904,7 @@ NtReadFile(IN HANDLE FileHandle,
                                        (ULONG)KernelIosb.Information);
 
                 /* Enter SEH to write the IOSB back */
-                _SEH2_TRY
+                __try
                 {
                     /* Write it back to the caller */
                     *IoStatusBlock = KernelIosb;
@@ -2981,7 +2981,7 @@ NtReadFile(IN HANDLE FileHandle,
         if (Length)
         {
             /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
-            _SEH2_TRY
+            __try
             {
                 /* Allocate a buffer */
                 Irp->AssociatedIrp.SystemBuffer =
@@ -3012,7 +3012,7 @@ NtReadFile(IN HANDLE FileHandle,
         /* Check if we have a buffer length */
         if (Length)
         {
-            _SEH2_TRY
+            __try
             {
                 /* Allocate an MDL */
                 Mdl = IoAllocateMdl(Buffer, Length, FALSE, TRUE, Irp);
@@ -3139,7 +3139,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
         }
 
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O Status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -3216,7 +3216,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
         if (FileInformationClass == FilePositionInformation)
         {
             /* Protect write in SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Write the offset */
                 FileObject->CurrentByteOffset =
@@ -3282,7 +3282,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
     StackPtr->FileObject = FileObject;
 
     /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
-    _SEH2_TRY
+    __try
     {
         /* Allocate a buffer */
         Irp->AssociatedIrp.SystemBuffer =
@@ -3455,7 +3455,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
             Status = KernelIosb.Status;
 
             /* Enter SEH to write the IOSB back */
-            _SEH2_TRY
+            __try
             {
                 /* Write it back to the caller */
                 *IoStatusBlock = KernelIosb;
@@ -3593,7 +3593,7 @@ NtUnlockFile(IN HANDLE FileHandle,
         }
 
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O Status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -3640,7 +3640,7 @@ NtUnlockFile(IN HANDLE FileHandle,
                                                DeviceObject))
         {
             /* Write the IOSB back */
-            _SEH2_TRY
+            __try
             {
                 *IoStatusBlock = KernelIosb;
             }
@@ -3703,7 +3703,7 @@ NtUnlockFile(IN HANDLE FileHandle,
     StackPtr->FileObject = FileObject;
 
     /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
-    _SEH2_TRY
+    __try
     {
         /* Allocate a buffer */
         LocalLength = ExAllocatePoolWithQuotaTag(NonPagedPool,
@@ -3803,7 +3803,7 @@ NtWriteFile(IN HANDLE FileHandle,
     /* Validate User-Mode Buffers */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -3975,7 +3975,7 @@ NtWriteFile(IN HANDLE FileHandle,
                                        (ULONG)KernelIosb.Information);
 
                 /* Enter SEH to write the IOSB back */
-                _SEH2_TRY
+                __try
                 {
                     /* Write it back to the caller */
                     *IoStatusBlock = KernelIosb;
@@ -4054,7 +4054,7 @@ NtWriteFile(IN HANDLE FileHandle,
         if (Length)
         {
             /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
-            _SEH2_TRY
+            __try
             {
                 /* Allocate a buffer */
                 Irp->AssociatedIrp.SystemBuffer =
@@ -4085,7 +4085,7 @@ NtWriteFile(IN HANDLE FileHandle,
         /* Check if we have a buffer length */
         if (Length)
         {
-            _SEH2_TRY
+            __try
             {
                 /* Allocate an MDL */
                 Mdl = IoAllocateMdl(Buffer, Length, FALSE, TRUE, Irp);
@@ -4186,7 +4186,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
         }
 
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O Status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -4242,7 +4242,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
         PFILE_FS_DEVICE_INFORMATION FsDeviceInfo = FsInformation;
         DeviceObject = FileObject->DeviceObject;
 
-        _SEH2_TRY
+        __try
         {
             FsDeviceInfo->DeviceType = DeviceObject->DeviceType;
 
@@ -4290,7 +4290,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
         _SEH2_VOLATILE PFILE_FS_DRIVER_PATH_INFORMATION DriverPathInfo = NULL;
 
         /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
-        _SEH2_TRY
+        __try
         {
             /* Allocate our local structure */
             DriverPathInfo = ExAllocatePoolWithQuotaTag(NonPagedPool, Length, TAG_IO);
@@ -4381,7 +4381,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
     StackPtr->FileObject = FileObject;
 
     /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
-    _SEH2_TRY
+    __try
     {
         /* Allocate a buffer */
         Irp->AssociatedIrp.SystemBuffer =
@@ -4474,7 +4474,7 @@ NtSetVolumeInformationFile(IN HANDLE FileHandle,
         }
 
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O Status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -4562,7 +4562,7 @@ NtSetVolumeInformationFile(IN HANDLE FileHandle,
     StackPtr->FileObject = FileObject;
 
     /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
-    _SEH2_TRY
+    __try
     {
         /* Allocate a buffer */
         Irp->AssociatedIrp.SystemBuffer =

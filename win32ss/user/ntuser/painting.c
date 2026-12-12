@@ -1675,7 +1675,7 @@ NtUserEndPaint(HWND hWnd, CONST PAINTSTRUCT* pUnsafePs)
 
    UserRefObjectCo(Window, &Ref); // Here for the exception.
 
-   _SEH2_TRY
+   __try
    {
       ProbeForRead(pUnsafePs, sizeof(*pUnsafePs), 1);
       RtlCopyMemory(&Ps, pUnsafePs, sizeof(PAINTSTRUCT));
@@ -1756,7 +1756,7 @@ NtUserFlashWindowEx(IN PFLASHWINFO pfwi)
 
    UserEnterExclusive();
 
-   _SEH2_TRY
+   __try
    {
       ProbeForRead(pfwi, sizeof(FLASHWINFO), 1);
       RtlCopyMemory(&finfo, pfwi, sizeof(FLASHWINFO));
@@ -2022,7 +2022,7 @@ NtUserRedrawWindow(
 
    if (lprcUpdate)
    {
-      _SEH2_TRY
+      __try
       {
           ProbeForRead(lprcUpdate, sizeof(RECTL), 1);
           RtlCopyMemory(&SafeUpdateRect, lprcUpdate, sizeof(RECTL));
@@ -2396,7 +2396,7 @@ NtUserDrawCaptionTemp(
      }
    }
 
-   _SEH2_TRY
+   __try
    {
       ProbeForRead(lpRc, sizeof(RECTL), sizeof(ULONG));
       RtlCopyMemory(&SafeRect, lpRc, sizeof(RECTL));

@@ -257,7 +257,7 @@ static void DoEntry(INT EntryNumber, const ENTRY *pEntry, const WCHAR *PathVar)
         }
     }
 
-    _SEH2_TRY
+    __try
     {
         SetLastError(BEEF);
         if (pEntry->NameBefore)

@@ -153,7 +153,7 @@ GetSystemMetrics(int nIndex)
    /* Bypass SEH and go direct. */
    if (!Hook) return RealGetSystemMetrics(nIndex);
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.GetSystemMetrics(nIndex);
    }
@@ -382,7 +382,7 @@ SystemParametersInfoA(UINT uiAction,
    /* Bypass SEH and go direct. */
    if (!Hook) return RealSystemParametersInfoA(uiAction, uiParam, pvParam, fWinIni);
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.SystemParametersInfoA(uiAction, uiParam, pvParam, fWinIni);
    }
@@ -415,7 +415,7 @@ SystemParametersInfoW(UINT uiAction,
    /* Bypass SEH and go direct. */
    if (!Hook) return RealSystemParametersInfoW(uiAction, uiParam, pvParam, fWinIni);
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.SystemParametersInfoW(uiAction, uiParam, pvParam, fWinIni);
    }

@@ -342,7 +342,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, TRUE );
 
@@ -838,7 +838,7 @@ Return Value:
     Lfn.MaximumLength = sizeof( LfnBuffer);
     Lfn.Buffer = LfnBuffer;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Make sure the vcb is in a usable condition.  This will raise
@@ -1232,7 +1232,7 @@ Return Value:
             //  Now verify that everybody up to the longest found prefix is valid.
             //
 
-            _SEH2_TRY {
+            __try {
 
                 FatVerifyFcb( IrpContext, Fcb );
 
@@ -2109,7 +2109,7 @@ Return Value:
     //  and possibly delete the fcb and ccb.
     //
 
-    _SEH2_TRY {
+    __try {
 
         if (PostIrp) {
 
@@ -2347,7 +2347,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatOpenVolume...\n", 0);
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Check for proper desired access and rights
@@ -2650,7 +2650,7 @@ Arguments:
     (VOID)FatAcquireExclusiveFcb( IrpContext, RootDcb );
     RootDcbAcquired = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Check the create disposition and desired access
@@ -2837,7 +2837,7 @@ Return Value:
     (VOID)FatAcquireExclusiveFcb( IrpContext, Dcb );
     DcbAcquired = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
 
         *OplockPostIrp = FALSE;
@@ -3279,7 +3279,7 @@ Return Value:
     (VOID)FatAcquireExclusiveFcb( IrpContext, Fcb );
     FcbAcquired = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
 
         *OplockPostIrp = FALSE;
@@ -3981,7 +3981,7 @@ Return Value:
     (VOID)FatAcquireExclusiveFcb( IrpContext, Dcb );
     DcbAcquired = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
         ULONG i;
 
@@ -4224,7 +4224,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatOpenExistingDirectory...\n", 0);
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  If the caller has no Ea knowledge, we immediately check for
@@ -4522,7 +4522,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatOpenExistingFile...\n", 0);
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Check if the user wanted to create the file or if access is
@@ -5062,7 +5062,7 @@ Return Value:
                                            ParentDcb,
                                            DirentsNeeded,
                                            FALSE );
-    _SEH2_TRY {
+    __try {
 
         FatPrepareWriteDirectoryFile( IrpContext,
                                       ParentDcb,
@@ -5501,7 +5501,7 @@ Return Value:
 
             if (Dcb->FirstClusterOfFile != 0) {
 
-                _SEH2_TRY {
+                __try {
 
                     Dcb->Header.FileSize.LowPart = 0;
 
@@ -5530,7 +5530,7 @@ Return Value:
             }
 
 
-            _SEH2_TRY {
+            __try {
 
                 //
                 //  Remove the directory entry we made in the parent Dcb.
@@ -5862,7 +5862,7 @@ Return Value:
                                            DirentsNeeded,
                                            FALSE );
 
-    _SEH2_TRY {
+    __try {
 
         FatPrepareWriteDirectoryFile( IrpContext,
                                       ParentDcb,
@@ -6294,7 +6294,7 @@ Return Value:
         //  enter a new enclosure, we cached the original state ...
         //
 
-        _SEH2_TRY {
+        __try {
 
             if (LocalAbnormalTermination) {
                 if (UnwindAllocation) {
@@ -6304,7 +6304,7 @@ Return Value:
 
         } _SEH2_FINALLY {
 
-            _SEH2_TRY {
+            __try {
 
                 if (LocalAbnormalTermination) {
                     if (UnwindFcb != NULL) {
@@ -6438,7 +6438,7 @@ Return Value:
         return Iosb;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Before we actually truncate, check to see if the purge
@@ -6621,7 +6621,7 @@ Return Value:
 
             EaChange = TRUE;
 
-            _SEH2_TRY {
+            __try {
 
                 FatDeleteEa( IrpContext,
                              Fcb->Vcb,

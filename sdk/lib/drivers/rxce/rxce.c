@@ -800,7 +800,7 @@ RxChangeBufferingState(
 
     /* Assume success */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         /* If we're asked to compute a new state, ask the mini-rdr for it */
         if (ComputeNewState)
@@ -1980,7 +1980,7 @@ RxCreateSrvOpen(
 
     PoolType = (BooleanFlagOn(Fcb->FcbState, FCB_STATE_PAGING_FILE) ? NonPagedPool : PagedPool);
 
-    _SEH2_TRY
+    __try
     {
         SrvOpen = Fcb->InternalSrvOpen;
         /* Check whethet we have to allocate a new SRV_OPEN */
@@ -2671,7 +2671,7 @@ RxFinalizeConnection(
     AdditionalRef = 0;
     UncleanAny = 0;
     UncleanDir = 0;
-    _SEH2_TRY
+    __try
     {
         RxAcquirePrefixTableLockExclusive(PrefixTable, TRUE);
         PrefixLocked = TRUE;
@@ -3735,7 +3735,7 @@ RxFindOrCreateConnections(
     Container = NULL;
     PrefixTable = RxContext->RxDeviceObject->pRxNetNameTable;
 
-    _SEH2_TRY
+    __try
     {
 RetryLookup:
         ASSERT(*LockState != LHS_LockNotHeld);
@@ -5256,7 +5256,7 @@ RxLockUserBuffer(
 
     PAGED_CODE();
 
-    _SEH2_TRY
+    __try
     {
         Irp = RxContext->CurrentIrp;
         /* If we already have a MDL, make sure it's locked */
@@ -5838,7 +5838,7 @@ RxOrphanSrvOpens(
     FcbTable = &NetRoot->FcbTable;
     RxAcquireFcbTableLockExclusive(FcbTable, TRUE);
 
-    _SEH2_TRY
+    __try
     {
         /* Now, we'll browse all the FCBs attached, and orphan related SRV_OPENs */
         for (Bucket = 0; Bucket < FcbTable->NumberOfBuckets; ++Bucket)
@@ -9095,7 +9095,7 @@ __RxAcquireFcb(
     }
 
     /* Verify operation */
-    _SEH2_TRY
+    __try
     {
         RxVerifyOperationIsLegal(RxContext);
     }

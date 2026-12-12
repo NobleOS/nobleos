@@ -289,7 +289,7 @@ VOID KmtFreeGuarded(PVOID Pointer);
 #define KmtStartSeh()                               \
 {                                                   \
     NTSTATUS ExceptionStatus = STATUS_SUCCESS;      \
-    _SEH2_TRY                                       \
+    __try                                       \
     {
 
 #define KmtEndSeh(ExpectedStatus)                   \

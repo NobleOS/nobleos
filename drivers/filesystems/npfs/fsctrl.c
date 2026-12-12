@@ -489,7 +489,7 @@ NpTransceive(IN PDEVICE_OBJECT DeviceObject,
 
     if (Irp->RequestorMode == UserMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(InBuffer, InLength, sizeof(CHAR));
             ProbeForWrite(OutBuffer, OutLength, sizeof(CHAR));
@@ -580,7 +580,7 @@ NpTransceive(IN PDEVICE_OBJECT DeviceObject,
                 goto Quickie;
             }
 
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory(NewIrp->AssociatedIrp.SystemBuffer,
                               (PVOID)((ULONG_PTR)InBuffer + InLength - BytesWritten),

@@ -137,7 +137,7 @@ CreateDIBPalette(
             // FIXME: do we need to handle PALETTEINDEX / PALETTERGB macro?
 
             /* Use SEH to verify we can READ prgb[] succesfully */
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory(colors, prgb, cColors * sizeof(colors[0]));
             }
@@ -504,7 +504,7 @@ NtGdiSetDIBitsToDeviceInternal(
     pbmiSafe = ExAllocatePoolWithTag(PagedPool, cjMaxInfo, 'pmTG');
     if (!pbmiSafe) return 0;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(bmi, cjMaxInfo, 1);
         ProbeForRead(Bits, cjMaxBits, 1);
@@ -1146,7 +1146,7 @@ NtGdiGetDIBitsInternal(
     }
 
     /* Use SEH */
-    _SEH2_TRY
+    __try
     {
         /* Probe and copy the BITMAPINFO */
         ProbeForRead(pbmi, cjMaxInfo, 1);
@@ -1191,7 +1191,7 @@ NtGdiGetDIBitsInternal(
     if (iResult)
     {
         /* Use SEH to copy back to user mode */
-        _SEH2_TRY
+        __try
         {
             /* Copy the data back */
             cjMaxInfo = min(cjMaxInfo, (UINT)DIB_BitmapInfoSize(pbmiSafe, (WORD)iUsage));
@@ -1284,7 +1284,7 @@ NtGdiStretchDIBitsInternal(
     }
 
     /* Use SEH */
-    _SEH2_TRY
+    __try
     {
         /* Probe and copy the BITMAPINFO */
         ProbeForRead(pbmi, cjMaxInfo, 1);
@@ -1333,7 +1333,7 @@ NtGdiStretchDIBitsInternal(
             return 0;
         }
 
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(pjInit, cjMaxBits, 1);
             RtlCopyMemory(pvBits, pjInit, cjMaxBits);
@@ -1671,7 +1671,7 @@ NtGdiCreateDIBitmapInternal(
         }
     }
 
-    _SEH2_TRY
+    __try
     {
         if(pbmi) ProbeForRead(pbmi, cjMaxInitInfo, 1);
         if(pjInit && (fInit & CBM_INIT))
@@ -1856,7 +1856,7 @@ NtGdiCreateDIBSection(
 
     if (!bmi) return hbitmap; // Make sure.
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(&bmi->bmiHeader.biSize, sizeof(DWORD), 1);
         ProbeForRead(bmi, bmi->bmiHeader.biSize, 1);

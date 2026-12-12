@@ -191,7 +191,7 @@ ExpRaiseHardError(IN NTSTATUS ErrorStatus,
         PTEB Teb = PsGetCurrentThread()->Tcb.Teb;
         if (Teb)
         {
-            _SEH2_TRY
+            __try
             {
                 if (Teb->HardErrorMode & RTL_SEM_FAILCRITICALERRORS)
                 {
@@ -443,7 +443,7 @@ ExRaiseHardError(IN NTSTATUS ErrorStatus,
             BufferBase = UserParams->Buffer;
 
             /* Enter SEH block as we are writing to user-mode space */
-            _SEH2_TRY
+            __try
             {
                 /* Loop parameters again */
                 for (i = 0; i < NumberOfParameters; i++)
@@ -617,7 +617,7 @@ NtRaiseHardError(IN NTSTATUS ErrorStatus,
         }
 
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Validate the response pointer */
             ProbeForWriteUlong(Response);
@@ -681,7 +681,7 @@ NtRaiseHardError(IN NTSTATUS ErrorStatus,
         if (SafeParams) ExFreePoolWithTag(SafeParams, TAG_ERR);
 
         /* Enter SEH Block to return the response */
-        _SEH2_TRY
+        __try
         {
             /* Return the response */
             *Response = SafeResponse;

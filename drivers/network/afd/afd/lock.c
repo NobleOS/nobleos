@@ -44,7 +44,7 @@ PVOID LockRequest( PIRP Irp,
                           FALSE,
                           NULL );
             if( Irp->MdlAddress ) {
-                _SEH2_TRY {
+                __try {
                     MmProbeAndLockPages( Irp->MdlAddress, Irp->RequestorMode, IoModifyAccess );
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     LockFailed = TRUE;
@@ -115,7 +115,7 @@ PVOID LockRequest( PIRP Irp,
             if( Irp->MdlAddress ) {
                 PAFD_RECV_INFO AfdInfo;
 
-                _SEH2_TRY {
+                __try {
                     MmProbeAndLockPages( Irp->MdlAddress, Irp->RequestorMode, IoModifyAccess );
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     LockFailed = TRUE;
@@ -221,7 +221,7 @@ PAFD_WSABUF LockBuffers( PAFD_WSABUF Buf, UINT Count,
 
         MapBuf = (PAFD_MAPBUF)(NewBuf + Count + Lock);
 
-        _SEH2_TRY {
+        __try {
             RtlCopyMemory( NewBuf, Buf, sizeof(AFD_WSABUF) * Count );
             if( LockAddress ) {
                 if (AddressBuf && AddressLen) {
@@ -259,7 +259,7 @@ PAFD_WSABUF LockBuffers( PAFD_WSABUF Buf, UINT Count,
 
             if( MapBuf[i].Mdl ) {
                 AFD_DbgPrint(MID_TRACE,("Probe and lock pages\n"));
-                _SEH2_TRY {
+                __try {
                     MmProbeAndLockPages( MapBuf[i].Mdl, LockMode,
                                          Write ? IoModifyAccess : IoReadAccess );
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {

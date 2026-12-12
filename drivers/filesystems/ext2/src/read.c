@@ -86,7 +86,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
     PUCHAR              Buffer = NULL;
     EXT2_EXTENT         BlockArray;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -299,7 +299,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
 
 #define SafeZeroMemory(AT,BYTE_COUNT) {                                 \
-    _SEH2_TRY {                                                         \
+    __try {                                                         \
         if (AT)                                                         \
             RtlZeroMemory((AT), (BYTE_COUNT));                          \
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                         \
@@ -330,7 +330,7 @@ Ext2ReadInode (
         *BytesRead = 0;
     }
 
-    _SEH2_TRY {
+    __try {
 
         Ext2ReferMcb(Mcb);
 
@@ -495,7 +495,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
     PUCHAR              Buffer;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -835,7 +835,7 @@ Ext2ReadComplete (IN PEXT2_IRP_CONTEXT IrpContext)
     PFILE_OBJECT    FileObject;
     PIRP            Irp;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -874,7 +874,7 @@ Ext2Read (IN PEXT2_IRP_CONTEXT IrpContext)
     ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
            (IrpContext->Identifier.Size == sizeof(EXT2_IRP_CONTEXT)));
 
-    _SEH2_TRY {
+    __try {
 
         if (FlagOn(IrpContext->MinorFunction, IRP_MN_COMPLETE)) {
 

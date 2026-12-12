@@ -634,7 +634,7 @@ KsepWriteImportEntry(
     if (!Mdl)
         return STATUS_INSUFFICIENT_RESOURCES;
 
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages(Mdl, KernelMode, IoReadAccess);
     }

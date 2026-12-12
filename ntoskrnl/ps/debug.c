@@ -89,7 +89,7 @@ PsGetContextThread(IN PETHREAD Thread,
     NTSTATUS Status;
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Set default length */
         Size = sizeof(CONTEXT);
@@ -172,7 +172,7 @@ PsGetContextThread(IN PETHREAD Thread,
         }
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Copy the context */
         RtlCopyMemory(ThreadContext, &GetSetContext.Context, Size);
@@ -202,7 +202,7 @@ PsSetContextThread(IN PETHREAD Thread,
     NTSTATUS Status;
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Set default length */
         Size = sizeof(CONTEXT);

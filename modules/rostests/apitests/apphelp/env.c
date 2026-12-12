@@ -1430,7 +1430,7 @@ START_TEST(env)
     QueryOffset.dwSize_10_v2 = 3;
 
     g_ShimDataSize = g_WinVersion < WINVER_WIN8 ? 4096 : 8192;
-    _SEH2_TRY
+    __try
     {
         ShimDataType = pSdbGetAppCompatDataSize(&QueryOffset);
     }

@@ -330,7 +330,7 @@ CopyFileExW(IN LPCWSTR lpExistingFileName,
     ExistingHandle = INVALID_HANDLE_VALUE;
     NewHandle = INVALID_HANDLE_VALUE;
 
-    _SEH2_TRY
+    __try
     {
         Ret = BasepCopyFileExW(lpExistingFileName,
                                lpNewFileName,
@@ -402,7 +402,7 @@ PrivCopyFileExW(IN LPCWSTR lpExistingFileName,
         return FALSE;
     }
 
-    _SEH2_TRY
+    __try
     {
         Ret = BasepCopyFileExW(lpExistingFileName,
                                lpNewFileName,

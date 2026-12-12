@@ -65,7 +65,7 @@ KiInitializeUserApc(
     Context = &ApcFrame->Context;
 
     /* Protect with SEH */
-    _SEH2_TRY
+    __try
     {
         /* Probe the user mode APC frame */
         ProbeForWrite(ApcFrame, sizeof(*ApcFrame), 16);
@@ -248,7 +248,7 @@ KeUserModeCallback(
     OldStack = *UserStackPointer;
 
     /* Enter a SEH Block */
-    _SEH2_TRY
+    __try
     {
         /* Calculate and align the stack. This is unaligned by 8 bytes, since the following
            UCALLOUT_FRAME compensates for that and on entry we already have a full stack

@@ -795,7 +795,7 @@ public:
             hResult = CLASS_E_NOAGGREGATION;
         else if (m_hrCreate == S_OK && m_spObj == NULL)
         {
-            _SEH2_TRY
+            __try
             {
                 Lock();
                 if (m_hrCreate == S_OK && m_spObj == NULL)

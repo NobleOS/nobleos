@@ -178,7 +178,7 @@ NtGdiSetBrushOrg(
        if (pptOut != NULL)
        {
            /* Enter SEH for buffer transfer */
-           _SEH2_TRY
+           __try
            {
                /* Probe and copy the old origin */
                ProbeForWrite(pptOut, sizeof(POINT), 1);

@@ -48,7 +48,7 @@ UDFInitializeZones(VOID)
     uint32              SizeOfIrpContextZone = 0;
 //    uint32              SizeOfFileInfoZone = 0;
 
-    _SEH2_TRY {
+    __try {
 
         // initialize the spinlock protecting the zones
         KeInitializeSpinLock(&(UDFGlobalData.ZoneAllocationSpinLock));
@@ -178,7 +178,7 @@ VOID UDFDestroyZones(VOID)
 {
 //    BrutePoint();
 
-    _SEH2_TRY {
+    __try {
         // free up each of the pools
         if(UDFGlobalData.ObjectNameZone) {
             DbgFreePool(UDFGlobalData.ObjectNameZone);
@@ -557,7 +557,7 @@ UDFLogEvent(
     NTSTATUS UDFEventLogId,      // the UDF private message id
     NTSTATUS RC)                 // any NT error code we wish to log ...
 {
-    _SEH2_TRY {
+    __try {
 
         // Implement a call to IoAllocateErrorLogEntry() followed by a call
         // to IoWriteErrorLogEntry(). You should note that the call to IoWriteErrorLogEntry()
@@ -790,7 +790,7 @@ UDFCleanUpCCB(
     if(!Ccb) return; // probably, we havn't allocated it...
     ASSERT(Ccb->NodeIdentifier.NodeType == UDF_NODE_TYPE_CCB);
 
-    _SEH2_TRY {
+    __try {
         if(Ccb->Fcb) {
             UDFTouch(&(Ccb->Fcb->CcbListResource));
             UDFAcquireResourceExclusive(&(Ccb->Fcb->CcbListResource),TRUE);
@@ -895,7 +895,7 @@ UDFCleanUpFCB(
 
     ASSERT(Fcb->NodeIdentifier.NodeType == UDF_NODE_TYPE_FCB);
 
-    _SEH2_TRY {
+    __try {
         // Deinitialize FCBName field
         if (Fcb->FCBName) {
             if(Fcb->FCBName->ObjectName.Buffer) {
@@ -1239,7 +1239,7 @@ UDFCommonDispatch(
         // the context of this thread
         PtrIrpContext->IrpContextFlags |= UDF_IRP_CONTEXT_CAN_BLOCK;
 
-        _SEH2_TRY {
+        __try {
 
             // Pre-processing has been completed; check the Major Function code value
             // either in the IrpContext (copied from the IRP), or directly from the
@@ -1411,7 +1411,7 @@ UDFInitializeVCB(
 
     Vcb = (PVCB)(PtrVolumeDeviceObject->DeviceExtension);
 
-    _SEH2_TRY {
+    __try {
     // Zero it out (typically this has already been done by the I/O
     // Manager but it does not hurt to do it again)!
     RtlZeroMemory(Vcb, sizeof(VCB));
@@ -2130,7 +2130,7 @@ UDFReleaseVCB(
         delay.QuadPart -= 500000; // grow delay 0.05 sec
     }
 
-    _SEH2_TRY {
+    __try {
         UDFPrint(("UDF: Flushing buffers\n"));
         UDFVRelease(Vcb);
         WCacheFlushAll__(&(Vcb->FastCache),Vcb);
@@ -2141,7 +2141,7 @@ UDFReleaseVCB(
     } _SEH2_END;
 
 #ifdef UDF_DBG
-    _SEH2_TRY {
+    __try {
         if (!ExIsResourceAcquiredShared(&UDFGlobalData.GlobalDataResource)) {
             UDFPrint(("UDF: attempt to access to not protected data\n"));
             UDFPrint(("UDF: UDFGlobalData\n"));
@@ -2152,13 +2152,13 @@ UDFReleaseVCB(
     } _SEH2_END;
 #endif
 
-    _SEH2_TRY {
+    __try {
         RemoveEntryList(&(Vcb->NextVCB));
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } _SEH2_END;
 
-/*    _SEH2_TRY {
+/*    __try {
         if(Vcb->VCBFlags & UDF_VCB_FLAGS_STOP_WAITER_EVENT)
             KeWaitForSingleObject(&(Vcb->WaiterStopped), Executive, KernelMode, FALSE, NULL);
             Vcb->VCBFlags &= ~UDF_VCB_FLAGS_STOP_WAITER_EVENT;
@@ -2166,7 +2166,7 @@ UDFReleaseVCB(
         BrutePoint();
     }*/
 
-    _SEH2_TRY {
+    __try {
         UDFPrint(("UDF: Delete resources\n"));
         UDFDeleteResource(&(Vcb->VCBResource));
         UDFDeleteResource(&(Vcb->BitMapResource1));
@@ -2181,7 +2181,7 @@ UDFReleaseVCB(
         BrutePoint();
     } _SEH2_END;
 
-    _SEH2_TRY {
+    __try {
         UDFPrint(("UDF: Cleanup VCB\n"));
         ASSERT(IsListEmpty(&(Vcb->NextNotifyIRP)));
         FsRtlNotifyUninitializeSync(&(Vcb->NotifyIRPMutex));
@@ -2190,7 +2190,7 @@ UDFReleaseVCB(
         BrutePoint();
     } _SEH2_END;
 
-    _SEH2_TRY {
+    __try {
         UDFPrint(("UDF: Delete DO\n"));
         IoDeleteDevice(Vcb->VCBDeviceObject);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
@@ -2225,7 +2225,7 @@ UDFRegCheckParameterValue(
     UNICODE_STRING    paramDevPath;
     UNICODE_STRING    defaultParamPath;
 
-    _SEH2_TRY {
+    __try {
 
         paramPath.Buffer = NULL;
         paramDevPath.Buffer = NULL;

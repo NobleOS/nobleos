@@ -270,7 +270,7 @@ ShellDimScreen(void** pUnknown, HWND* hWindow)
         return E_FAIL;
     }
 
-    _SEH2_TRY
+    __try
     {
         hr = pWindow->QueryInterface(IID_IUnknown, pUnknown);
         *hWindow = pWindow->Wnd();

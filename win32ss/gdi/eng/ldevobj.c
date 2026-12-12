@@ -762,7 +762,7 @@ LDEVOBJ_bProbeAndCaptureDevmode(
 
     /* Override values with the new ones provided */
 
-    _SEH2_TRY
+    __try
     {
         bSearchClosestMode |= RequestedMode->dmFields == 0;
 
@@ -820,7 +820,7 @@ LDEVOBJ_bProbeAndCaptureDevmode(
         else
         {
             /* Only update not provided fields */
-            _SEH2_TRY
+            __try
             {
                 if (!(RequestedMode->dmFields & DM_BITSPERPEL) || RequestedMode->dmBitsPerPel == 0)
                     dmSearch.dmBitsPerPel = pdmSelected->dmBitsPerPel;

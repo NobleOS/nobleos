@@ -1332,7 +1332,7 @@ IntDefWindowProc(
 
                if (lParam)
                {
-                  _SEH2_TRY
+                  __try
                   {
                       ProbeForRead((PVOID)lParam,
                                    sizeof(RECT),

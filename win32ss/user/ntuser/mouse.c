@@ -554,7 +554,7 @@ NtUserTrackMouseEvent(
 
     TRACE("Enter NtUserTrackMouseEvent\n");
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(lpEventTrack, sizeof(TRACKMOUSEEVENT), 1);
         RtlCopyMemory(&SafeTME, lpEventTrack, sizeof(TRACKMOUSEEVENT));
@@ -583,7 +583,7 @@ NtUserTrackMouseEvent(
     if (SafeTME.dwFlags & TME_QUERY)
     {
         bRet = IntQueryTrackMouseEvent(&SafeTME);
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(lpEventTrack, sizeof(TRACKMOUSEEVENT), 1);
             RtlCopyMemory(lpEventTrack, &SafeTME, sizeof(TRACKMOUSEEVENT));
@@ -632,7 +632,7 @@ NtUserGetMouseMovePointsEx(
         return (DWORD)-1;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(lpptIn, cbSize, 1);
         RtlCopyMemory(&Safeppt, lpptIn, cbSize);
@@ -682,7 +682,7 @@ NtUserGetMouseMovePointsEx(
         case GMMP_USE_DISPLAY_POINTS:
             if (nBufPoints)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForWrite(lpptOut, cbSize, 1);
                 }

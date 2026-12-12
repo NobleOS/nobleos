@@ -4233,7 +4233,7 @@ retry:
             return STATUS_INSUFFICIENT_RESOURCES;
         }
 
-        _SEH2_TRY {
+        __try {
 
             //
             // the io manager unlocks these pages upon completion
@@ -10754,7 +10754,7 @@ ClassUpdateInformationInRegistry(
     NT_ASSERT(DeviceName);
     targetKey = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         //
         // Issue GET_ADDRESS Ioctl to determine path, target, and lun information.
@@ -11196,7 +11196,7 @@ ClassSendDeviceIoControlSynchronous(
                     return;
                 }
 
-                _SEH2_TRY
+                __try
                 {
                     MmProbeAndLockPages(irp->MdlAddress,
                                         KernelMode,

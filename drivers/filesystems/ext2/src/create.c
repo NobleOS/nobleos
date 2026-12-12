@@ -82,7 +82,7 @@ Ext2FollowLink (
 
     USHORT          i;
 
-    _SEH2_TRY {
+    __try {
 
         RtlZeroMemory(&UniName, sizeof(UNICODE_STRING));
         RtlZeroMemory(&OemName, sizeof(OEM_STRING));
@@ -292,7 +292,7 @@ Ext2LookupFile (
     BOOLEAN         LockAcquired = FALSE;
     BOOLEAN         bNotFollow = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ExAcquireResourceExclusiveLite(&Vcb->McbLock, TRUE);
         LockAcquired = TRUE;
@@ -584,7 +584,7 @@ Ext2ScanDir (
 
     DEBUG(DL_RES, ("Ext2ScanDir: %wZ\\%wZ\n", &Parent->FullName, FileName));
 
-    _SEH2_TRY {
+    __try {
 
         /* grab parent's reference first */
         Ext2ReferMcb(Parent);
@@ -700,7 +700,7 @@ Ext2OverwriteEa(
     PCHAR EaBuffer;
     ULONG EaBufferLength;
 
-    _SEH2_TRY {
+    __try {
 
         Irp = IrpContext->Irp;
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
@@ -917,7 +917,7 @@ Ext2CreateFile(
 
     *OpPostIrp = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         FileName.MaximumLength = IrpSp->FileObject->FileName.MaximumLength;
         FileName.Length = IrpSp->FileObject->FileName.Length;
@@ -1793,7 +1793,7 @@ Openit:
                 if (IsFlagOn(Fcb->Flags, FCB_ALLOC_IN_CREATE)) {
                     LARGE_INTEGER Size;
                     ExAcquireResourceExclusiveLite(&Fcb->PagingIoResource, TRUE);
-                    _SEH2_TRY {
+                    __try {
                         Size.QuadPart = 0;
                         Ext2TruncateFile(IrpContext, Vcb, Fcb->Mcb, &Size);
                     } _SEH2_FINALLY {
@@ -1977,7 +1977,7 @@ Ext2Create (IN PEXT2_IRP_CONTEXT IrpContext)
         return Status;
     }
 
-    _SEH2_TRY {
+    __try {
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
         ASSERT(Vcb->Identifier.Type == EXT2VCB);

@@ -1306,7 +1306,7 @@ NtGdiGetDeviceCapsAll(
     DC_UnlockDc(pdc);
 
     /* Copy data to caller */
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pDevCaps, sizeof(DEVCAPS), 1);
         RtlCopyMemory(pDevCaps, &devcaps, sizeof(DEVCAPS));

@@ -855,7 +855,7 @@ ConMsgPuts(
      * Retrieve the message string without appending extra newlines.
      * Wrap in SEH to protect from invalid string parameters.
      */
-    _SEH2_TRY
+    __try
     {
         dwLength = FormatMessageW(dwFlags,
                                   lpSource,
@@ -928,7 +928,7 @@ ConMsgPrintf2V(
      * Retrieve the message string without appending extra newlines.
      * Wrap in SEH to protect from invalid string parameters.
      */
-    _SEH2_TRY
+    __try
     {
         dwLength = FormatMessageW(dwFlags,
                                   lpSource,

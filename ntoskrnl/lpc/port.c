@@ -139,7 +139,7 @@ NtImpersonateClientOfPort(IN HANDLE PortHandle,
     /* Check if the call comes from user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(ClientMessage, sizeof(*ClientMessage), sizeof(PVOID));
             ClientId  = ((volatile PORT_MESSAGE*)ClientMessage)->ClientId;

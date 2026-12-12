@@ -359,7 +359,7 @@ NtfsFCBInitializeCache(PNTFS_VCB Vcb,
     Fcb->Vcb = Vcb;
 
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         CcInitializeCacheMap(FileObject,
                              (PCC_FILE_SIZES)(&Fcb->RFCB.AllocationSize),
@@ -557,7 +557,7 @@ NtfsAttachFCBToFileObject(PNTFS_VCB Vcb,
      * pages to fault in that we can never satisfy. */
     if (!(Fcb->Flags & FCB_CACHE_INITIALIZED) && !NtfsFCBIsDirectory(Fcb))
     {
-        _SEH2_TRY
+        __try
         {
             CcInitializeCacheMap(FileObject,
                                  (PCC_FILE_SIZES)(&Fcb->RFCB.AllocationSize),

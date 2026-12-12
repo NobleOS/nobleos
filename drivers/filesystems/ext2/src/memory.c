@@ -241,7 +241,7 @@ Ext2FreeFcb (IN PEXT2_FCB Fcb)
 {
     PEXT2_VCB   Vcb = Fcb->Vcb;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT((Fcb != NULL) && (Fcb->Identifier.Type == EXT2FCB) &&
                (Fcb->Identifier.Size == sizeof(EXT2_FCB)));
@@ -447,7 +447,7 @@ struct dentry *Ext2BuildEntry(PEXT2_VCB Vcb, PEXT2_MCB Dcb, PUNICODE_STRING File
     struct dentry  *de = NULL;
     NTSTATUS        Status = STATUS_INSUFFICIENT_RESOURCES;
 
-    _SEH2_TRY {
+    __try {
 
         de = Ext2AllocateEntry();
         if (!de) {
@@ -636,7 +636,7 @@ Ext2CheckExtent(
 VOID
 Ext2ClearAllExtents(PLARGE_MCB  Zone)
 {
-    _SEH2_TRY {
+    __try {
         FsRtlTruncateLargeMcb(Zone, (LONGLONG)0);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
@@ -668,7 +668,7 @@ Ext2AddVcbExtent (
 
 Again:
 
-    _SEH2_TRY {
+    __try {
         rc = FsRtlAddLargeMcbEntry(
                 &Vcb->Extents,
                 Offset,
@@ -718,7 +718,7 @@ Ext2RemoveVcbExtent (
 
 Again:
 
-    _SEH2_TRY {
+    __try {
         FsRtlRemoveLargeMcbEntry(
             &Vcb->Extents,
             Offset,
@@ -813,7 +813,7 @@ Ext2AddMcbExtent (
 
 Again:
 
-    _SEH2_TRY {
+    __try {
 
         rc = FsRtlAddLargeMcbEntry(
             &Mcb->Extents,
@@ -868,7 +868,7 @@ Ext2RemoveMcbExtent (
 
 Again:
 
-    _SEH2_TRY {
+    __try {
         FsRtlRemoveLargeMcbEntry(
             &Mcb->Extents,
             Vbn,
@@ -951,7 +951,7 @@ Ext2AddMcbMetaExts (
 
 Again:
 
-    _SEH2_TRY {
+    __try {
 
         rc = FsRtlAddLargeMcbEntry(
                 &Mcb->MetaExts,
@@ -995,7 +995,7 @@ Ext2RemoveMcbMetaExts (
 
 Again:
 
-    _SEH2_TRY {
+    __try {
 
         FsRtlRemoveLargeMcbEntry(
             &Mcb->MetaExts,
@@ -1495,7 +1495,7 @@ Ext2AllocateMcb (
     }
 
     /* initialize Mcb Extents, it will raise an expcetion if failed */
-    _SEH2_TRY {
+    __try {
         FsRtlInitializeLargeMcb(&(Mcb->Extents), NonPagedPool);
         FsRtlInitializeLargeMcb(&(Mcb->MetaExts), NonPagedPool);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
@@ -1604,7 +1604,7 @@ Ext2SearchMcb(
     BOOLEAN   LockAcquired = FALSE;
     PEXT2_MCB Mcb = NULL;
 
-    _SEH2_TRY {
+    __try {
         ExAcquireResourceSharedLite(&Vcb->McbLock, TRUE);
         LockAcquired = TRUE;
         Mcb = Ext2SearchMcbWithoutLock(Parent, FileName);
@@ -1628,7 +1628,7 @@ Ext2SearchMcbWithoutLock(
 
     DEBUG(DL_RES, ("Ext2SearchMcb: %wZ\n", FileName));
 
-    _SEH2_TRY {
+    __try {
 
         Ext2ReferMcb(Parent);
 
@@ -1692,7 +1692,7 @@ Ext2InsertMcb (
     BOOLEAN     LockAcquired = FALSE;
     PEXT2_MCB   Mcb = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         ExAcquireResourceExclusiveLite(
             &Vcb->McbLock,
@@ -1752,7 +1752,7 @@ Ext2RemoveMcb (
     BOOLEAN     LockAcquired = FALSE;
     BOOLEAN     bLinked = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ExAcquireResourceExclusiveLite(&Vcb->McbLock, TRUE);
         LockAcquired = TRUE;
@@ -1812,7 +1812,7 @@ Ext2CleanupAllMcbs(PEXT2_VCB Vcb)
     BOOLEAN   LockAcquired = FALSE;
     PEXT2_MCB Mcb = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         ExAcquireResourceExclusiveLite(
             &Vcb->McbLock,
@@ -2329,7 +2329,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
     BOOLEAN                     InodeLookasideInitialized = FALSE;
     BOOLEAN                     GroupLoaded = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         if (Vpb == NULL) {
             Status = STATUS_DEVICE_NOT_READY;
@@ -2533,7 +2533,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
 
         /* initialize disk block LargetMcb and entry Mcb,
            it will raise an expcetion if failed */
-        _SEH2_TRY {
+        __try {
             FsRtlInitializeLargeMcb(&(Vcb->Extents), PagedPool);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
@@ -3071,7 +3071,7 @@ Ext2McbReaperThread(
     BOOLEAN         LastState  = TRUE;
     BOOLEAN         WaitLock;
 
-    _SEH2_TRY {
+    __try {
 
         Reaper->Thread = PsGetCurrentThread();
 
@@ -3249,7 +3249,7 @@ Ext2bhReaperThread(
     BOOLEAN         DidNothing = FALSE;
     BOOLEAN         NonWait = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         Reaper->Thread = PsGetCurrentThread();
 
@@ -3401,7 +3401,7 @@ Ext2FcbReaperThread(
     BOOLEAN         DidNothing = FALSE;
     BOOLEAN         NonWait = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         Reaper->Thread = PsGetCurrentThread();
 

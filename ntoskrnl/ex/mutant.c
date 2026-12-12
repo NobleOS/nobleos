@@ -93,7 +93,7 @@ NtCreateMutant(OUT PHANDLE MutantHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Check handle pointer */
             ProbeForWriteHandle(MutantHandle);
@@ -136,7 +136,7 @@ NtCreateMutant(OUT PHANDLE MutantHandle,
         if (NT_SUCCESS(Status))
         {
             /* Enter SEH for return */
-            _SEH2_TRY
+            __try
             {
                 /* Return the handle to the caller */
                 *MutantHandle = hMutant;
@@ -174,7 +174,7 @@ NtOpenMutant(OUT PHANDLE MutantHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Check handle pointer */
             ProbeForWriteHandle(MutantHandle);
@@ -200,7 +200,7 @@ NtOpenMutant(OUT PHANDLE MutantHandle,
     if(NT_SUCCESS(Status))
     {
         /* Enter SEH for return */
-        _SEH2_TRY
+        __try
         {
             /* Return the handle to the caller */
             *MutantHandle = hMutant;
@@ -262,7 +262,7 @@ NtQueryMutant(IN HANDLE MutantHandle,
     if (NT_SUCCESS(Status))
     {
         /* Enter SEH Block for return */
-         _SEH2_TRY
+         __try
          {
             /* Fill out the Basic Information Requested */
             DPRINT("Returning Mutant Information\n");
@@ -308,7 +308,7 @@ NtReleaseMutant(IN HANDLE MutantHandle,
     if ((PreviousCount) && (PreviousMode != KernelMode))
     {
         /* Entry SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousCount);
@@ -336,7 +336,7 @@ NtReleaseMutant(IN HANDLE MutantHandle,
          * Release the mutant. doing so might raise an exception which we're
          * required to catch!
          */
-        _SEH2_TRY
+        __try
         {
             /* Release the mutant */
             LONG Prev = KeReleaseMutant(Mutant,

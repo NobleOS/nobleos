@@ -207,7 +207,7 @@ CcPerformReadAhead(
             goto Clear;
         }
 
-        _SEH2_TRY
+        __try
         {
             Success = CcRosEnsureVacbResident(Vacb, TRUE, FALSE,
                     CurrentOffset % VACB_MAPPING_GRANULARITY, PartialLength);
@@ -244,7 +244,7 @@ CcPerformReadAhead(
             goto Clear;
         }
 
-        _SEH2_TRY
+        __try
         {
             Success = CcRosEnsureVacbResident(Vacb, TRUE, FALSE, 0, PartialLength);
         }
@@ -524,7 +524,7 @@ CcCopyRead (
             return FALSE;
         }
 
-        _SEH2_TRY
+        __try
         {
             ULONG VacbOffset = CurrentOffset % VACB_MAPPING_GRANULARITY;
             ULONG VacbLength = min(Length, VACB_MAPPING_GRANULARITY - VacbOffset);
@@ -533,7 +533,7 @@ CcCopyRead (
             if (!CcRosEnsureVacbResident(Vacb, Wait, FALSE, VacbOffset, VacbLength))
                 return FALSE;
 
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory(Buffer, (PUCHAR)Vacb->BaseAddress + VacbOffset, CopyLength);
             }
@@ -632,14 +632,14 @@ CcCopyWrite (
             return FALSE;
         }
 
-        _SEH2_TRY
+        __try
         {
             if (!CcRosEnsureVacbResident(Vacb, Wait, FALSE, VacbOffset, VacbLength))
             {
                 return FALSE;
             }
 
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory((PVOID)((ULONG_PTR)Vacb->BaseAddress + VacbOffset), Buffer, VacbLength);
             }
@@ -902,7 +902,7 @@ CcZeroData (
             return FALSE;
         }
 
-        _SEH2_TRY
+        __try
         {
             if (!CcRosEnsureVacbResident(Vacb, Wait, FALSE, VacbOffset, VacbLength))
             {

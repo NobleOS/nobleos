@@ -36,7 +36,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
     FS_INFORMATION_CLASS    FsInformationClass;
     BOOLEAN                 VcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -299,7 +299,7 @@ Ext2SetVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
     FS_INFORMATION_CLASS    FsInformationClass;
     BOOLEAN                 VcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
 

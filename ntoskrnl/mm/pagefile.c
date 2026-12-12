@@ -387,7 +387,7 @@ NtCreatePagingFile(
             return STATUS_PRIVILEGE_NOT_HELD;
         }
 
-        _SEH2_TRY
+        __try
         {
             SafeMinimumSize = ProbeForReadLargeInteger(MinimumSize);
             SafeMaximumSize = ProbeForReadLargeInteger(MaximumSize);
@@ -443,7 +443,7 @@ NtCreatePagingFile(
     /* Copy the name */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(PageFileName.Buffer, PageFileName.Length, sizeof(WCHAR));
             RtlCopyMemory(Buffer, PageFileName.Buffer, PageFileName.Length);

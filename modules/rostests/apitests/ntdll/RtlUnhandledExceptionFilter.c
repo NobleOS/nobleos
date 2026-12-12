@@ -82,9 +82,9 @@ START_TEST(RtlUnhandledExceptionFilter)
         if (er.ExceptionCode == STATUS_STACK_BUFFER_OVERRUN)
             continue;
 
-        _SEH2_TRY
+        __try
         {
-            _SEH2_TRY
+            __try
             {
                 r = pRtlUnhandledExceptionFilter2(&ep, __FUNCTION__);
                 fail = FALSE;

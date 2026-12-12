@@ -73,7 +73,7 @@ Return Value:
 
         if (!NoOpCheck) {
 
-            _SEH2_TRY {
+            __try {
 
                 FatVerifyOperationIsLegal( IrpContext );
 
@@ -126,7 +126,7 @@ Return Value:
     if (ExAcquireResourceSharedLite( &Vcb->Resource,
                                      BooleanFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT))) {
 
-        _SEH2_TRY {
+        __try {
 
             FatVerifyOperationIsLegal( IrpContext );
 
@@ -206,7 +206,7 @@ RetryFcbExclusive:
             goto RetryFcbExclusive;
         }
 
-        _SEH2_TRY {
+        __try {
 
             FatVerifyOperationIsLegal( IrpContext );
 
@@ -284,7 +284,7 @@ RetryFcbShared:
             goto RetryFcbShared;
         }
 
-        _SEH2_TRY {
+        __try {
 
             FatVerifyOperationIsLegal( IrpContext );
 
@@ -365,7 +365,7 @@ RetryFcbSharedWaitEx:
             goto RetryFcbSharedWaitEx;
         }
 
-        _SEH2_TRY {
+        __try {
 
             FatVerifyOperationIsLegal( IrpContext );
 

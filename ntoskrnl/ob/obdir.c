@@ -402,7 +402,7 @@ NtOpenDirectoryObject(OUT PHANDLE DirectoryHandle,
     /* Check if we need to do any probing */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the return handle */
             ProbeForWriteHandle(DirectoryHandle);
@@ -425,7 +425,7 @@ NtOpenDirectoryObject(OUT PHANDLE DirectoryHandle,
                                 &Directory);
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             /* Write back the handle to the caller */
             *DirectoryHandle = Directory;
@@ -518,7 +518,7 @@ NtQueryDirectoryObject(IN HANDLE DirectoryHandle,
     /* Check if we need to do any probing */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the buffer (assuming it will hold Unicode characters) */
             ProbeForWrite(Buffer, BufferLength, sizeof(WCHAR));
@@ -711,7 +711,7 @@ Quickie:
         *Context = CurrentEntry;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Copy the buffer */
         RtlCopyMemory(Buffer,
@@ -775,7 +775,7 @@ NtCreateDirectoryObject(OUT PHANDLE DirectoryHandle,
     /* Check if we need to do any probing */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the return handle */
             ProbeForWriteHandle(DirectoryHandle);
@@ -814,7 +814,7 @@ NtCreateDirectoryObject(OUT PHANDLE DirectoryHandle,
                             &NewHandle);
 
     /* Enter SEH to protect write */
-    _SEH2_TRY
+    __try
     {
         /* Return the handle back to the caller */
         *DirectoryHandle = NewHandle;

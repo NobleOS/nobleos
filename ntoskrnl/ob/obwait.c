@@ -81,7 +81,7 @@ NtWaitForMultipleObjects(IN ULONG ObjectCount,
 
     /* Enter SEH */
     PreviousMode = ExGetPreviousMode();
-    _SEH2_TRY
+    __try
     {
         /* Probe for user mode */
         if (PreviousMode != KernelMode)
@@ -252,7 +252,7 @@ NtWaitForMultipleObjects(IN ULONG ObjectCount,
     }
 
     /* Now we can finally wait. Always use SEH since it can raise an exception */
-    _SEH2_TRY
+    __try
     {
         /* We're done playing with handles */
         LockInUse = FALSE;
@@ -380,7 +380,7 @@ NtWaitForSingleObject(IN HANDLE ObjectHandle,
     if ((TimeOut) && (PreviousMode != KernelMode))
     {
         /* Enter SEH for proving */
-        _SEH2_TRY
+        __try
         {
             /* Make a copy on the stack */
             SafeTimeOut = ProbeForReadLargeInteger(TimeOut);
@@ -415,7 +415,7 @@ NtWaitForSingleObject(IN HANDLE ObjectHandle,
         }
 
         /* SEH this since it can also raise an exception */
-        _SEH2_TRY
+        __try
         {
             /* Ask the kernel to do the wait */
             Status = KeWaitForSingleObject(WaitableObject,
@@ -487,7 +487,7 @@ NtSignalAndWaitForSingleObject(IN HANDLE ObjectHandleToSignal,
     if ((TimeOut) && (PreviousMode != KernelMode))
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Make a copy on the stack */
             SafeTimeOut = ProbeForReadLargeInteger(TimeOut);
@@ -554,7 +554,7 @@ NtSignalAndWaitForSingleObject(IN HANDLE ObjectHandleToSignal,
     else if (Type == ExMutantObjectType)
     {
         /* This can raise an exception */
-        _SEH2_TRY
+        __try
         {
             /* Release the mutant */
             KeReleaseMutant(SignalObj, MUTANT_INCREMENT, FALSE, TRUE);
@@ -581,7 +581,7 @@ NtSignalAndWaitForSingleObject(IN HANDLE ObjectHandleToSignal,
         }
 
         /* This can raise an exception*/
-        _SEH2_TRY
+        __try
         {
             /* Release the semaphore */
             KeReleaseSemaphore(SignalObj, SEMAPHORE_INCREMENT, 1, TRUE);
@@ -605,7 +605,7 @@ NtSignalAndWaitForSingleObject(IN HANDLE ObjectHandleToSignal,
     if (NT_SUCCESS(Status))
     {
         /* SEH this since it can also raise an exception */
-        _SEH2_TRY
+        __try
         {
             /* Perform the wait now */
             Status = KeWaitForSingleObject(WaitableObject,

@@ -1460,7 +1460,7 @@ RtlCreateHeap(ULONG Flags,
     /* Capture parameters */
     if (Parameters)
     {
-        _SEH2_TRY
+        __try
         {
             /* If size of structure correct, then copy it */
             if (Parameters->Length == sizeof(RTL_HEAP_PARAMETERS))
@@ -2312,7 +2312,7 @@ BOOLEAN NTAPI RtlFreeHeap(
     HeapEntry = (PHEAP_ENTRY)Ptr - 1;
 
     /* Protect with SEH in case the pointer is not valid */
-    _SEH2_TRY
+    __try
     {
         /* Check this entry, fail if it's invalid */
         if (!(HeapEntry->Flags & HEAP_ENTRY_BUSY) ||
@@ -4176,7 +4176,7 @@ RtlMultipleFreeHeap(IN PVOID HeapHandle,
         if (Array[Index] == NULL)
             continue;
 
-        _SEH2_TRY
+        __try
         {
             if (!RtlFreeHeap(HeapHandle, Flags, Array[Index]))
             {

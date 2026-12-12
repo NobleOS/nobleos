@@ -89,7 +89,7 @@ static void execute_test(void)
 {
     HMODULE mod;
     DWORD dwErr;
-    _SEH2_TRY
+    __try
     {
         g_TlsExcept = 0xffffff;
         g_DllMainExcept = 0xffffff;
@@ -119,7 +119,7 @@ static void execute_test(void)
     _SEH2_END;
 
 
-    _SEH2_TRY
+    __try
     {
         g_TlsExcept = 0xffffff;
         g_DllMainExcept = DLL_PROCESS_ATTACH;
@@ -152,7 +152,7 @@ static void execute_test(void)
     }
     _SEH2_END;
 
-    _SEH2_TRY
+    __try
     {
         g_TlsExcept = 0xffffff;
         g_DllMainExcept = DLL_PROCESS_DETACH;
@@ -179,7 +179,7 @@ static void execute_test(void)
     }
     _SEH2_END;
 
-    _SEH2_TRY
+    __try
     {
         g_TlsExcept = DLL_PROCESS_ATTACH;
         g_DllMainExcept = 0xffffff;
@@ -206,7 +206,7 @@ static void execute_test(void)
     }
     _SEH2_END;
 
-    _SEH2_TRY
+    __try
     {
         g_TlsExcept = DLL_PROCESS_DETACH;
         g_DllMainExcept = 0xffffff;
@@ -313,7 +313,7 @@ START_TEST(load_notifications)
 
     if (extract_resource(dllpath, (LPCWSTR)101))
     {
-        _SEH2_TRY
+        __try
         {
             execute_test();
         }

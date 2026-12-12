@@ -209,7 +209,7 @@ SetWindowRgn(
       return Ret;
    }
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.SetWindowRgn(hWnd, hRgn, bRedraw);
    }

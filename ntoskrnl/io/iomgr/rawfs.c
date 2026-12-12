@@ -430,7 +430,7 @@ RawMountVolume(IN PIO_STACK_LOCATION IoStackLocation)
     Volume->DeviceObject.Flags &= ~DO_DEVICE_INITIALIZING;
 
     /* Try to get associated FO (for notification) */
-    _SEH2_TRY
+    __try
     {
         FileObject = IoCreateStreamFileObjectLite(NULL,
                                                   &(Volume->DeviceObject));

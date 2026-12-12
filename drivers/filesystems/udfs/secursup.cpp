@@ -74,7 +74,7 @@ UDFGetSecurity(
     ASSERT(!UDFIsFSDevObj(DeviceObject));
     //  Call the common Lock Control routine, with blocking allowed if
     //  synchronous
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -139,7 +139,7 @@ UDFCommonGetSecurity(
 
     UDFPrint(("UDFCommonGetSecurity\n"));
 
-    _SEH2_TRY {
+    __try {
 
         // First, get a pointer to the current I/O stack location.
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
@@ -180,7 +180,7 @@ UDFCommonGetSecurity(
                 try_return(RC);
         }
 
-        _SEH2_TRY {
+        __try {
             RC = SeQuerySecurityDescriptorInfo(&(IrpSp->Parameters.QuerySecurity.SecurityInformation),
                                           (PSECURITY_DESCRIPTOR)PtrSystemBuffer,
                                           &BufferLength,
@@ -252,7 +252,7 @@ UDFSetSecurity(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     //  Call the common Lock Control routine, with blocking allowed if
     //  synchronous
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -316,7 +316,7 @@ UDFCommonSetSecurity(
 
     UDFPrint(("UDFCommonSetSecurity\n"));
 
-    _SEH2_TRY {
+    __try {
 
         // First, get a pointer to the current I/O stack location.
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
@@ -358,7 +358,7 @@ UDFCommonSetSecurity(
         if(IrpSp->Parameters.SetSecurity.SecurityInformation & SACL_SECURITY_INFORMATION)
             DesiredAccess |= ACCESS_SYSTEM_SECURITY;
 
-        _SEH2_TRY {
+        __try {
             UDFConvertToSelfRelative(&(NtReqFcb->SecurityDesc));
 
             KdDump(NtReqFcb->SecurityDesc, RtlLengthSecurityDescriptor(NtReqFcb->SecurityDesc));
@@ -433,7 +433,7 @@ UDFReadSecurity(
 
     UDFPrint(("UDFReadSecurity\n"));
 
-    _SEH2_TRY {
+    __try {
 
         FileInfo = Fcb->FileInfo;
         ASSERT(FileInfo);
@@ -543,7 +543,7 @@ UDFConvertToSelfRelative(
     NewSD = (PSECURITY_DESCRIPTOR)DbgAllocatePool(NonPagedPool, Len);
     if(!NewSD)
         return STATUS_INSUFFICIENT_RESOURCES;
-    _SEH2_TRY {
+    __try {
         RC = SeQuerySecurityDescriptorInfo(&SecurityInformation, NewSD, &Len, SecurityDesc);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         RC = STATUS_INSUFFICIENT_RESOURCES;
@@ -581,7 +581,7 @@ UDFInheritAcl(
     *SecurityDesc = (PSECURITY_DESCRIPTOR)DbgAllocatePool(NonPagedPool, Len);
     if(!(*SecurityDesc))
         return STATUS_INSUFFICIENT_RESOURCES;
-    _SEH2_TRY {
+    __try {
         RC = SeQuerySecurityDescriptorInfo(&SecurityInformation, *SecurityDesc, &Len, ParentSecurityDesc);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         RC = STATUS_INSUFFICIENT_RESOURCES;
@@ -821,7 +821,7 @@ UDFWriteSecurity(
 
 #if !defined(UDF_READ_ONLY_BUILD)
 
-    _SEH2_TRY {
+    __try {
 
         FileInfo = Fcb->FileInfo;
         ASSERT(FileInfo);

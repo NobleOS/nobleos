@@ -77,7 +77,7 @@ GdiFlushUserBatch(PDC dc, PGDIBATCHHDR pHdr)
      pdcattr = dc->pdcattr;
   }
 
-  _SEH2_TRY
+  __try
   {
      Cmd = pHdr->Cmd;
      Size = pHdr->Size; // Return the full size of the structure.

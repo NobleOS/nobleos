@@ -2373,7 +2373,7 @@ UDFProcessSequence(
     uint16  ident;
     int8*  Buf2 = NULL;
 
-    _SEH2_TRY {
+    __try {
         if(!Buf) try_return(RC = STATUS_INSUFFICIENT_RESOURCES);
         RtlZeroMemory(vds, sizeof(UDF_VDS_RECORD) * VDS_POS_LENGTH);
         if(!OS_SUCCESS(RC = UDFReadVDS(Vcb, block, lastblock, (PUDF_VDS_RECORD)&vds, Buf)))
@@ -2474,7 +2474,7 @@ UDFVerifySequence(
     uint16  ident;
     int8*  Buf2 = NULL;
 
-    _SEH2_TRY {
+    __try {
         if(!Buf) try_return(RC = STATUS_INSUFFICIENT_RESOURCES);
         if(!block) try_return (RC = STATUS_SUCCESS);
         RtlZeroMemory(vds, sizeof(UDF_VDS_RECORD) * VDS_POS_LENGTH);
@@ -2969,7 +2969,7 @@ UDFGetDiskInfoAndVerify(
     SIZE_T          ReadBytes;
 
     UDFPrint(("UDFGetDiskInfoAndVerify\n"));
-    _SEH2_TRY {
+    __try {
 
         if(!UDFFindAnchor(Vcb)) {
             if(Vcb->FsDeviceType == FILE_DEVICE_CD_ROM_FILE_SYSTEM) {

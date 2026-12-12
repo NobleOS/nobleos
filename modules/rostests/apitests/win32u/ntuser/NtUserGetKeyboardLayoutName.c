@@ -23,7 +23,7 @@ START_TEST(NtUserGetKeyboardLayoutName)
     /* Try szBuff */
     ret = bHung = FALSE;
     RtlZeroMemory(szBuff, sizeof(szBuff));
-    _SEH2_TRY
+    __try
     {
         ret = fn(szBuff);
     }
@@ -43,7 +43,7 @@ START_TEST(NtUserGetKeyboardLayoutName)
     ustr.Length = 0;
     ustr.MaximumLength = RTL_NUMBER_OF(szBuff) * sizeof(WCHAR);
     ret = bHung = FALSE;
-    _SEH2_TRY
+    __try
     {
         ret = fn(&ustr);
     }

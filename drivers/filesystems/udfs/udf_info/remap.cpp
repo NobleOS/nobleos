@@ -65,7 +65,7 @@ UDFVInit(
         return STATUS_SUCCESS;
     }
 
-    _SEH2_TRY {
+    __try {
         RtlZeroMemory(VerifyCtx, sizeof(UDF_VERIFY_CTX));
         if(!Vcb->VerifyOnWrite) {
             UDFPrint(("Verify is disabled\n"));

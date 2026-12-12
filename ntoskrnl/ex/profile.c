@@ -159,7 +159,7 @@ NtCreateProfile(OUT PHANDLE ProfileHandle,
     if(PreviousMode != KernelMode)
     {
         /* Entry SEH */
-        _SEH2_TRY
+        __try
         {
             /* Make sure that the handle pointer is valid */
             ProbeForWriteHandle(ProfileHandle);
@@ -258,7 +258,7 @@ NtCreateProfile(OUT PHANDLE ProfileHandle,
     }
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Copy the created handle back to the caller*/
         *ProfileHandle = hProfile;
@@ -286,7 +286,7 @@ NtQueryPerformanceCounter(OUT PLARGE_INTEGER PerformanceCounter,
     if (PreviousMode != KernelMode)
     {
         /* Entry SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Make sure the counter and frequency are valid */
             ProbeForWriteLargeInteger(PerformanceCounter);
@@ -304,7 +304,7 @@ NtQueryPerformanceCounter(OUT PLARGE_INTEGER PerformanceCounter,
     }
 
     /* Enter a new SEH Block */
-    _SEH2_TRY
+    __try
     {
         /* Query the Kernel */
         *PerformanceCounter = KeQueryPerformanceCounter(&PerfFrequency);
@@ -375,7 +375,7 @@ NtStartProfile(IN HANDLE ProfileHandle)
     Profile->Mdl = IoAllocateMdl(Profile->Buffer, Profile->BufferSize, FALSE, FALSE, NULL);
 
     /* Protect this in SEH as we might raise an exception */
-    _SEH2_TRY
+    __try
     {
         /* Probe and Lock for Write Access */
         MmProbeAndLockPages(Profile->Mdl, PreviousMode, IoWriteAccess);
@@ -480,7 +480,7 @@ NtQueryIntervalProfile(IN KPROFILE_SOURCE ProfileSource,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Validate interval */
             ProbeForWriteUlong(Interval);
@@ -497,7 +497,7 @@ NtQueryIntervalProfile(IN KPROFILE_SOURCE ProfileSource,
     ReturnInterval = (ULONG)KeQueryIntervalProfile(ProfileSource);
 
     /* Enter SEH block for return */
-    _SEH2_TRY
+    __try
     {
         /* Return the data */
         *Interval = ReturnInterval;

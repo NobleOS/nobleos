@@ -479,7 +479,7 @@ DbgkpPostFakeModuleMessages(IN PEPROCESS Process,
     if (!Peb) return STATUS_SUCCESS;
 
     /* Accessing user memory, need SEH */
-    _SEH2_TRY
+    __try
     {
         /* Get the Loader Data List */
         ProbeForRead(Peb, sizeof(*Peb), 1);
@@ -1583,7 +1583,7 @@ NtCreateDebugObject(OUT PHANDLE DebugHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the handle */
             ProbeForWriteHandle(DebugHandle);
@@ -1638,7 +1638,7 @@ NtCreateDebugObject(OUT PHANDLE DebugHandle,
         if (NT_SUCCESS(Status))
         {
             /* Enter SEH to protect the write */
-            _SEH2_TRY
+            __try
             {
                 /* Return the handle */
                 *DebugHandle = hDebug;
@@ -1681,7 +1681,7 @@ NtDebugContinue(IN HANDLE DebugHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the handle */
             ProbeForRead(AppClientId, sizeof(CLIENT_ID), sizeof(ULONG));
@@ -1944,7 +1944,7 @@ NtSetInformationDebugObject(IN HANDLE DebugHandle,
     if (ReturnLength)
     {
         /* Enter SEH for probe */
-        _SEH2_TRY
+        __try
         {
             /* Return required length to user-mode */
             ProbeForWriteUlong(ReturnLength);
@@ -2026,7 +2026,7 @@ NtWaitForDebugEvent(IN HANDLE DebugHandle,
     if (PreviousMode != KernelMode)
     {
         /* Protect probe in SEH */
-        _SEH2_TRY
+        __try
         {
             /* Check if we came with a timeout */
             if (Timeout)
@@ -2216,7 +2216,7 @@ NtWaitForDebugEvent(IN HANDLE DebugHandle,
     ObDereferenceObject(DebugObject);
 
     /* Protect write with SEH */
-    _SEH2_TRY
+    __try
     {
         /* Return our wait state change structure */
         *StateChange = WaitStateChange;

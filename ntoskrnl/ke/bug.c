@@ -346,7 +346,7 @@ KeGetBugMessageText(IN ULONG BugCheckCode,
      * Globally protect in SEH as we are trying to access data in
      * dire situations, and potentially going to patch it (see below).
      */
-    _SEH2_TRY
+    __try
     {
 
     /*
@@ -463,7 +463,7 @@ KiDoBugCheckCallbacks(VOID)
         {
             /* Call the routine */
             CurrentRecord->State = BufferStarted;
-            _SEH2_TRY
+            __try
             {
                 (CurrentRecord->CallbackRoutine)(CurrentRecord->Buffer,
                                                  CurrentRecord->Length);
@@ -491,7 +491,7 @@ KiBugCheckDebugBreak(IN ULONG StatusCode)
      * there is no debugger or if it disconnected
      */
 DoBreak:
-    _SEH2_TRY
+    __try
     {
         /* Breakpoint */
         DbgBreakPointWithStatus(StatusCode);

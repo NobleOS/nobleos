@@ -161,7 +161,7 @@ Test_CreateDIBitmap_Params(void)
     ok_err(0xbadbad00);
 
     SetLastError(0xbadbad00);
-    _SEH2_TRY
+    __try
     {
         hbmp = CreateDIBitmap(hdc, &bmi.bmiHeader, 0, ajBits, INVALID_POINTER, DIB_PAL_COLORS);
     }
@@ -217,7 +217,7 @@ Test_CreateDIBitmap_Params(void)
 
                                 bExpSuccess = GetExpected(&dwExpError, ahdc[i1], apbih[i2], afInitf[i3], apvBits[i4], apbmi[i5], aiUsage[i6]);
 
-                                _SEH2_TRY
+                                __try
                                 {
                                     hbmp = CreateDIBitmap(ahdc[i1], apbih[i2], afInitf[i3], apvBits[i4], apbmi[i5], aiUsage[i6]);
                                 }

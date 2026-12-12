@@ -1031,7 +1031,7 @@ BOOL UserExtTextOutW(HDC hdc,
 
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(ResultPointer, sizeof(BOOL), 1);
             bResult = *(LPBOOL)ResultPointer;

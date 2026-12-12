@@ -2207,7 +2207,7 @@ IntGdiAddFontResourceEx(
 
     while (cFiles--)
     {
-        _SEH2_TRY
+        __try
         {
             cchFile = wcslen(pchFile);
         }
@@ -2348,7 +2348,7 @@ IntGdiRemoveFontResource(
 
     while (cFiles--)
     {
-        _SEH2_TRY
+        __try
         {
             cchFile = wcslen(pchFile);
         }
@@ -7304,7 +7304,7 @@ NtGdiExtTextOutW(
         }
 
         /* Probe and copy user mode data to the buffer */
-        _SEH2_TRY
+        __try
         {
             /* Put the Dx before the String to assure alignment of 4 */
             SafeString = (LPCWSTR)(((ULONG_PTR)Buffer) + DxSize);
@@ -7336,7 +7336,7 @@ NtGdiExtTextOutW(
     /* If we have a rect, copy it */
     if (UnsafeRect)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(UnsafeRect, sizeof(RECT), 1);
             SafeRect = *UnsafeRect;

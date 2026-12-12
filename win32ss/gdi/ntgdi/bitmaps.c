@@ -241,7 +241,7 @@ NtGdiCreateBitmap(
     if (pUnsafeBits)
     {
         /* Protect with SEH and copy the bits */
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(pUnsafeBits, (SIZE_T)cjSize, 1);
             UnsafeSetBitmapBits(psurf, cjSize, pUnsafeBits);
@@ -487,7 +487,7 @@ NtGdiGetBitmapDimension(
         return FALSE;
 
     /* Use SEH to copy the data to the caller */
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(psizDim, sizeof(*psizDim), 1);
         *psizDim = dim;
@@ -593,7 +593,7 @@ NtGdiGetBitmapBits(
     cjBuffer = min(cjBuffer, cjSize);
 
     // FIXME: Use MmSecureVirtualMemory
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pUnsafeBits, cjBuffer, 1);
         ret = UnsafeGetBitmapBits(psurf, cjBuffer, pUnsafeBits);
@@ -647,7 +647,7 @@ NtGdiSetBitmapBits(
         return 0;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* NOTE: Win2k3 doesn't check WORD alignment here. */
         ProbeForWrite(pUnsafeBits, Bytes, 1);
@@ -686,7 +686,7 @@ NtGdiSetBitmapDimension(
 
     if (Size)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(Size, sizeof(SIZE), 1);
             *Size = psurf->sizlDim;

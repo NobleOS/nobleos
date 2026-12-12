@@ -763,7 +763,7 @@ static NTSTATUS prepare_raid0_write(_Pre_satisfies_(_Curr_->chunk_item->num_stri
             return STATUS_INSUFFICIENT_RESOURCES;
         }
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoReadAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -892,7 +892,7 @@ static NTSTATUS prepare_raid10_write(_Pre_satisfies_(_Curr_->chunk_item->sub_str
             return STATUS_INSUFFICIENT_RESOURCES;
         }
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoReadAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -1287,7 +1287,7 @@ static NTSTATUS prepare_raid5_write(device_extension* Vcb, chunk* c, uint64_t ad
 
         Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoReadAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -1704,7 +1704,7 @@ static NTSTATUS prepare_raid6_write(device_extension* Vcb, chunk* c, uint64_t ad
 
         Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoReadAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -1999,7 +1999,7 @@ NTSTATUS write_data(_In_ device_extension* Vcb, _In_ uint64_t address, _In_reads
 
                     Status = STATUS_SUCCESS;
 
-                    _SEH2_TRY {
+                    __try {
                         MmProbeAndLockPages(stripes[i].mdl, KernelMode, IoReadAccess);
                     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                         Status = _SEH2_GetExceptionCode();
@@ -2217,7 +2217,7 @@ NTSTATUS write_data_complete(device_extension* Vcb, uint64_t address, void* data
         chunk_lock_range(Vcb, c, lockaddr, locklen);
     }
 
-    _SEH2_TRY {
+    __try {
         Status = write_data(Vcb, address, data, length, &wtc, Irp, c, file_write, irp_offset, priority);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -4263,7 +4263,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
     if (!no_cache) {
         Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             if (!FileObject->PrivateCacheMap || changed_length) {
                 CC_FILE_SIZES ccfs;
 
@@ -4458,7 +4458,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
                 if (!locked) {
                     Status = STATUS_SUCCESS;
 
-                    _SEH2_TRY {
+                    __try {
                         MmProbeAndLockPages(Irp->MdlAddress, KernelMode, IoReadAccess);
                     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                         Status = _SEH2_GetExceptionCode();
@@ -4470,7 +4470,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
                     }
                 }
 
-                _SEH2_TRY {
+                __try {
                     Status = do_write_file(fcb, start_data, end_data, data, Irp, true, 0, rollback);
                 } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                     Status = _SEH2_GetExceptionCode();
@@ -4479,7 +4479,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
                 if (!locked)
                     MmUnlockPages(Irp->MdlAddress);
             } else {
-                _SEH2_TRY {
+                __try {
                     Status = do_write_file(fcb, start_data, end_data, data, Irp, false, 0, rollback);
                 } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                     Status = _SEH2_GetExceptionCode();
@@ -4550,7 +4550,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
         ccfs.FileSize = fcb->Header.FileSize;
         ccfs.ValidDataLength = fcb->Header.ValidDataLength;
 
-        _SEH2_TRY {
+        __try {
             CcSetFileSizes(FileObject, &ccfs);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -4728,7 +4728,7 @@ NTSTATUS __stdcall drv_write(IN PDEVICE_OBJECT DeviceObject, IN PIRP Irp) {
         goto end;
     }
 
-    _SEH2_TRY {
+    __try {
         if (IrpSp->MinorFunction & IRP_MN_COMPLETE) {
             CcMdlWriteComplete(IrpSp->FileObject, &IrpSp->Parameters.Write.ByteOffset, Irp->MdlAddress);
 

@@ -43,7 +43,7 @@ RegisterInfSection(
     _In_ PCWSTR Section,
     _In_ UINT Flags)
 {
-    _SEH2_TRY
+    __try
     {
         if (!SetupInstallFromInfSectionW(NULL,
                                          hInf,
@@ -183,7 +183,7 @@ RegisterTypeLibraries(
             continue;
         }
 
-        _SEH2_TRY
+        __try
         {
             __wine_register_resources(hModule);
         }

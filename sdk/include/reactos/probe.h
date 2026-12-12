@@ -150,7 +150,7 @@ ProbeAndCaptureUnicodeString(OUT PUNICODE_STRING Dest,
     /* Probe the structure and buffer*/
     if(CurrentMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
 #ifdef __cplusplus
             ProbeForRead(UnsafeSrc, sizeof(*UnsafeSrc), 1);

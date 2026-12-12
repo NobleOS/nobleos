@@ -292,7 +292,7 @@ getsockopt(IN SOCKET s,
         {
             /* Validate size */
             Status = ERROR_SUCCESS;
-            _SEH2_TRY
+            __try
             {
                 if (!(optlen) || (*optlen < sizeof(DWORD)))
                 {
@@ -324,7 +324,7 @@ getsockopt(IN SOCKET s,
             {
                 /* Validate size and pointers */
                 ErrorCode = NO_ERROR;
-                _SEH2_TRY
+                __try
                 {
                     if (!(optval) ||
                         !(optlen) ||
@@ -384,7 +384,7 @@ getsockopt(IN SOCKET s,
                                                          OldOptVal);
 
                 /* Return the length */
-                _SEH2_TRY
+                __try
                 {
                     *optlen = OldOptLen;
                 }
@@ -447,7 +447,7 @@ setsockopt(IN SOCKET s,
 
             /* Set the open type */
             Status = ERROR_SUCCESS;
-            _SEH2_TRY
+            __try
             {
                 Thread->OpenType = *(DWORD*)optval;
             }

@@ -1128,7 +1128,7 @@ ProbeMemory(
         return TRUE;
     if(!MemPtr || !Length)
         return FALSE;
-    _SEH2_TRY {
+    __try {
         a = ((PCHAR)MemPtr)[Length-1];
         if(ForWrite) {
             ((PCHAR)MemPtr)[Length-1] = a;

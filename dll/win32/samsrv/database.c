@@ -306,7 +306,7 @@ SampValidateDbObject(SAMPR_HANDLE Handle,
     PSAM_DB_OBJECT LocalObject = (PSAM_DB_OBJECT)Handle;
     BOOLEAN bValid = FALSE;
 
-    _SEH2_TRY
+    __try
     {
         if (LocalObject->Signature == SAMP_DB_SIGNATURE)
         {

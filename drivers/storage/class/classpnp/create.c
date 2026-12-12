@@ -509,7 +509,7 @@ ClasspEjectionControl(
                 LockTypeStrings[LockType]
                 ));
 
-    _SEH2_TRY {
+    __try {
         PCDB cdb = NULL;
 
         //

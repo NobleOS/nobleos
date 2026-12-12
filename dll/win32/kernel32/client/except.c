@@ -137,7 +137,7 @@ BasepCheckForReadOnlyResource(IN PVOID Ptr)
         /* Attempt to treat it as a resource section. We need to
            use SEH here because we don't know if it's actually a
            resource mapping */
-        _SEH2_TRY
+        __try
         {
             Data = RtlImageDirectoryEntryToData(mbi.AllocationBase,
                                                 TRUE,
@@ -771,7 +771,7 @@ IsBadReadPtr(IN LPCVOID lp,
     if (Last < Current) return TRUE;
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Do an initial probe */
         *Current;
@@ -849,7 +849,7 @@ IsBadWritePtr(IN LPVOID lp,
     if (Last < Current) return TRUE;
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Do an initial probe */
         *Current = *Current;
@@ -910,7 +910,7 @@ IsBadStringPtrW(IN LPCWSTR lpsz,
     Last = (PWCHAR)((ULONG_PTR)lpsz + (ucchMax * 2) - 2);
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Probe the entire range */
         Char = *Current++;
@@ -949,7 +949,7 @@ IsBadStringPtrA(IN LPCSTR lpsz,
     Last = (PCHAR)((ULONG_PTR)lpsz + ucchMax - 1);
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /* Probe the entire range */
         Char = *Current++;

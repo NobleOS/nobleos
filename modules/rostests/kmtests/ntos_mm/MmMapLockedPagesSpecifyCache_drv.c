@@ -62,7 +62,7 @@ TestCleanEverything(VOID)
     if (CurrentUser != NULL)
     {
         SehStatus = STATUS_SUCCESS;
-        _SEH2_TRY
+        __try
         {
             MmUnmapLockedPages(CurrentUser, CurrentMdl);
         }
@@ -76,7 +76,7 @@ TestCleanEverything(VOID)
     }
 
     SehStatus = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         MmUnlockPages(CurrentMdl);
     }
@@ -161,7 +161,7 @@ TestMessageHandler(
                             KIRQL Irql;
 
                             SehStatus = STATUS_SUCCESS;
-                            _SEH2_TRY
+                            __try
                             {
                                 MmProbeAndLockPages(CurrentMdl, KernelMode, IoWriteAccess);
                             }
@@ -176,7 +176,7 @@ TestMessageHandler(
                             ok(Irql <= APC_LEVEL, "IRQL > APC_LEVEL: %d\n", Irql);
 
                             SehStatus = STATUS_SUCCESS;
-                            _SEH2_TRY
+                            __try
                             {
                                 CurrentUser = MmMapLockedPagesSpecifyCache(CurrentMdl, UserMode, CacheType, QueryBuffer->Buffer, FALSE, NormalPagePriority);
                             }

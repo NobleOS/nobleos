@@ -419,7 +419,7 @@ SeCaptureSecurityDescriptor(
         return STATUS_SUCCESS;
     }
 
-    _SEH2_TRY
+    __try
     {
         if (CurrentMode != KernelMode)
         {
@@ -496,7 +496,7 @@ SeCaptureSecurityDescriptor(
     NewDescriptor->Sbz1 = DescriptorCopy.Sbz1;
     NewDescriptor->Control = DescriptorCopy.Control | SE_SELF_RELATIVE;
 
-    _SEH2_TRY
+    __try
     {
         /*
          * Setup the offsets and copy the SIDs and ACLs to the new

@@ -715,7 +715,7 @@ NtGdiOpenDCW(
         /* Initialize destination string */
         RtlInitEmptyUnicodeString(&ustrDevice, awcDevice, sizeof(awcDevice));
 
-        _SEH2_TRY
+        __try
         {
             /* Probe the UNICODE_STRING and the buffer */
             ProbeForRead(pustrDevice, sizeof(UNICODE_STRING), 1);
@@ -789,7 +789,7 @@ NtGdiOpenDCW(
     if (hdc && pUMdhpdev)
     {
         /* Copy dhpdev to caller */
-        _SEH2_TRY
+        __try
         {
             /* Pointer was already probed */
             *(HANDLE*)pUMdhpdev = dhpdev;

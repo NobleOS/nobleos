@@ -110,7 +110,7 @@ Return Value:
     //  Use a try to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         PDIRENT EaDirent;
         OEM_STRING ThisFilename;
@@ -259,7 +259,7 @@ Return Value:
     //  Use a try to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         PDIRENT EaDirent;
         OEM_STRING ThisFilename;
@@ -410,7 +410,7 @@ Return Value:
     //  Use 'try' to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         PDIRENT EaDirent;
 
@@ -708,7 +708,7 @@ Return Value:
     //  Use a try statement to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         PDIRENT EaDirent;
 
@@ -856,7 +856,7 @@ Return Value:
     //  Use a try to facilitate cleanup
     //
 
-    _SEH2_TRY {
+    __try {
 
         OEM_STRING EaFileName;
         LARGE_INTEGER SectionSize;
@@ -1399,7 +1399,7 @@ Return Value:
     //  Use a try statement to clean up on exit.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Pin down the EA file header.
@@ -1650,7 +1650,7 @@ Return Value:
     //  Use a try to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Pin down the EA file header.
@@ -2209,7 +2209,7 @@ Return Value:
     //  Use a try statement to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Pin down the file header.

@@ -76,7 +76,7 @@ Ext2DeviceControlNormal (IN PEXT2_IRP_CONTEXT IrpContext)
 
     PDEVICE_OBJECT  TargetDeviceObject;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
 
@@ -150,7 +150,7 @@ Ext2PrepareToUnload (IN PEXT2_IRP_CONTEXT IrpContext)
     NTSTATUS        Status = STATUS_UNSUCCESSFUL;
     BOOLEAN         GlobalDataResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
 
@@ -250,7 +250,7 @@ Ext2ProcessGlobalProperty(
     NTSTATUS        Status = STATUS_SUCCESS;
     BOOLEAN         GlobalDataResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         if (Length < 8 || !IsFlagOn(Property->Flags, EXT2_FLAG_VP_SET_GLOBAL)) {
             Status = STATUS_INVALID_PARAMETER;
@@ -377,7 +377,7 @@ Ext2ProcessVolumeProperty(
     NTSTATUS Status = STATUS_SUCCESS;
     BOOLEAN VcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ExAcquireResourceExclusiveLite(&Vcb->MainResource, TRUE);
         VcbResourceAcquired = TRUE;
@@ -598,7 +598,7 @@ Ext2ProcessUserProperty(
     PEXT2_VCB   Vcb = NULL;
     PDEVICE_OBJECT  DeviceObject = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -652,7 +652,7 @@ Ex2ProcessUserPerfStat(
     BOOLEAN     GlobalDataResourceAcquired = FALSE;
     NTSTATUS    Status = STATUS_SUCCESS;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -733,7 +733,7 @@ Ex2ProcessMountPoint(
 
     PDEVICE_OBJECT  DeviceObject = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&

@@ -60,7 +60,7 @@ IntTID2PTI(HANDLE id)
       return NULL;
    }
    // Validate and verify!
-   _SEH2_TRY
+   __try
    {
       if (pti->TIF_flags & TIF_INCLEANUP) pti = NULL;
       if (pti && !(pti->TIF_flags & TIF_GUITHREADINITIALIZED)) pti = NULL;

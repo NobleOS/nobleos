@@ -95,7 +95,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Create the internal stream.  The Vpb should be pointing at our volume

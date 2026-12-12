@@ -399,7 +399,7 @@ Return Value:
     //  Also unpin any repinned Bcbs, protected by the try {} except {} filter.
     //
 
-    _SEH2_TRY {
+    __try {
 
         SavedFlags = IrpContext->Flags;
 
@@ -707,7 +707,7 @@ Return Value:
 
             FatAcquireExclusiveVcbNoOpCheck( IrpContext, Vcb);
 
-            _SEH2_TRY {
+            __try {
 
                 if (VcbGood == Vcb->VcbCondition) {
 
@@ -1057,7 +1057,7 @@ Return Value:
         FcbAcquired = TRUE;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  If the Fcb is not in a good state, return FALSE.
@@ -1238,7 +1238,7 @@ Return Value:
         FcbAcquired = TRUE;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  If the Fcb is not in a good state, return FALSE.
@@ -1399,7 +1399,7 @@ Return Value:
         FcbAcquired = TRUE;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  If the Fcb is not in a good state, return FALSE.

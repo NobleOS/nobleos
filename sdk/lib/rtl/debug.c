@@ -74,7 +74,7 @@ vDbgPrintExWithPrefixInternal(IN PCCH Prefix,
     if (RtlpSetInDbgPrint()) return STATUS_SUCCESS;
 
     /* Guard against incorrect pointers */
-    _SEH2_TRY
+    __try
     {
         /* Get the length and normalize it */
         PrefixLength = strlen(Prefix);

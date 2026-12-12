@@ -213,7 +213,7 @@ RtlFlsFree(
        Windows 10 releases the lock and leaves the remaining values and the
        callback in place. We replicate Windows 10 behavior. */
     _SEH2_VOLATILE PLIST_ENTRY listEntry;
-    _SEH2_TRY
+    __try
     {
         /* Loop all thread FLS data structures */
         for (listEntry = peb->FlsListHead.Flink;

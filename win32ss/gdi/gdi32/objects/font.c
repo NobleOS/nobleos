@@ -2180,7 +2180,7 @@ AddFontResourceExA(
     PWSTR FilenameW;
     WCHAR szBuff[MAX_PATH];
 
-    _SEH2_TRY
+    __try
     {
         FilenameW = HEAP_strdupA2W_buf(lpszFilename, szBuff, _countof(szBuff));
     }
@@ -2253,7 +2253,7 @@ RemoveFontResourceExA(
     WCHAR szBuff[MAX_PATH];
     PWSTR FilenameW;
 
-    _SEH2_TRY
+    __try
     {
         FilenameW = HEAP_strdupA2W_buf(lpFileName, szBuff, _countof(szBuff));
     }

@@ -120,7 +120,7 @@ ExpDebuggerWorker(
     if (PageInAddress)
     {
         /* ... try to do it by attempting to read at this address */
-        _SEH2_TRY
+        __try
         {
             ProbeForReadUchar(PageInAddress);
         }
@@ -222,7 +222,7 @@ NtSystemDebugControl(
     if (!SeSinglePrivilegeCheck(SeDebugPrivilege, PreviousMode))
         return STATUS_ACCESS_DENIED;
 
-    _SEH2_TRY
+    __try
     {
         if (PreviousMode != KernelMode)
         {

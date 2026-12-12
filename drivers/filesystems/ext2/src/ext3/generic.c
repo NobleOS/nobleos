@@ -174,7 +174,7 @@ Ext2LoadGroupBH(IN PEXT2_VCB Vcb)
     unsigned long i;
     BOOLEAN rc = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ExAcquireResourceExclusiveLite(&Vcb->sbi.s_gd_lock, TRUE);
         ASSERT (NULL != sbi->s_gd);
@@ -212,7 +212,7 @@ Ext2LoadGroup(IN PEXT2_VCB Vcb)
     unsigned long i;
     BOOLEAN rc = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ExAcquireResourceExclusiveLite(&Vcb->sbi.s_gd_lock, TRUE);
 
@@ -271,7 +271,7 @@ Ext2DropBH(IN PEXT2_VCB Vcb)
     if (!IsFlagOn(Vcb->Flags, VCB_INITIALIZED))
         return;
 
-    _SEH2_TRY {
+    __try {
 
         /* acquire bd lock to avoid bh creation */
         ExAcquireResourceExclusiveLite(&Vcb->bd.bd_bh_lock, TRUE);
@@ -334,7 +334,7 @@ Ext2FlushVcb(IN PEXT2_VCB Vcb)
 
     ASSERT(ExIsResourceAcquiredExclusiveLite(&Vcb->MainResource));
 
-    _SEH2_TRY {
+    __try {
 
         /* acqurie gd block */
         ExAcquireResourceExclusiveLite(&Vcb->sbi.s_gd_lock, TRUE);
@@ -663,7 +663,7 @@ Ext2LoadBlock (IN PEXT2_VCB Vcb,
     struct buffer_head *bh = NULL;
     BOOLEAN             rc = 0;
 
-    _SEH2_TRY {
+    __try {
 
         bh = sb_getblk(&Vcb->sb, (sector_t)Index);
 
@@ -703,7 +703,7 @@ Ext2SaveBlock ( IN PEXT2_IRP_CONTEXT    IrpContext,
     struct buffer_head *bh = NULL;
     BOOLEAN             rc = 0;
 
-    _SEH2_TRY {
+    __try {
 
         bh = sb_getblk_zero(&Vcb->sb, (sector_t)Index);
 
@@ -739,7 +739,7 @@ Ext2LoadBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
     struct buffer_head *bh = NULL;
     BOOLEAN             rc;
 
-    _SEH2_TRY {
+    __try {
 
         while (size) {
 
@@ -767,7 +767,7 @@ Ext2LoadBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
 	            }
             }
 
-            _SEH2_TRY {
+            __try {
                 RtlCopyMemory(buf, bh->b_data + delta, len);
             } _SEH2_FINALLY {
                 fini_bh(&bh);
@@ -801,7 +801,7 @@ Ext2ZeroBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
     struct buffer_head *bh = NULL;
     BOOLEAN             rc = 0;
 
-    _SEH2_TRY {
+    __try {
 
         while (size) {
 
@@ -834,7 +834,7 @@ Ext2ZeroBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
 	            }
             }
 
-            _SEH2_TRY {
+            __try {
                 if (delta == 0 && len >= BLOCK_SIZE) {
                     /* bh (cache) was already cleaned as zero */
                 } else {
@@ -898,7 +898,7 @@ Ext2SaveBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
             return FALSE;
         }
 
-        _SEH2_TRY {
+        __try {
 
             RtlCopyMemory(Buffer, Buf, Length);
             CcSetDirtyPinnedData(Bcb, NULL );
@@ -1901,7 +1901,7 @@ Ext2AddEntry (
     ExAcquireResourceExclusiveLite(&Dcb->MainResource, TRUE);
     MainResourceAcquired = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
         Ext2ReferXcb(&Dcb->ReferenceCount);
         de = Ext2BuildEntry(Vcb, Dcb->Mcb, FileName);
@@ -1974,7 +1974,7 @@ Ext2SetFileType (
     ExAcquireResourceExclusiveLite(&Dcb->MainResource, TRUE);
     MainResourceAcquired = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
         Ext2ReferXcb(&Dcb->ReferenceCount);
 
@@ -2040,7 +2040,7 @@ Ext2RemoveEntry (
     ExAcquireResourceExclusiveLite(&Dcb->MainResource, TRUE);
     MainResourceAcquired = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
         Ext2ReferXcb(&Dcb->ReferenceCount);
 
@@ -2124,7 +2124,7 @@ Ext2SetParentEntry (
     MainResourceAcquired =
         ExAcquireResourceExclusiveLite(&Dcb->MainResource, TRUE);
 
-    _SEH2_TRY {
+    __try {
 
         Ext2ReferXcb(&Dcb->ReferenceCount);
 
@@ -2994,7 +2994,7 @@ struct ext4_group_desc * ext4_get_group_desc(struct super_block *sb,
         return NULL;
     }
 
-    _SEH2_TRY {
+    __try {
 
         group = block_group >> EXT4_DESC_PER_BLOCK_BITS(sb);
         offset = block_group & (EXT4_DESC_PER_BLOCK(sb) - 1);

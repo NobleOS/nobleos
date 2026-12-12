@@ -127,7 +127,7 @@ WmipCaptureGuidObjectAttributes(
 {
     ASSERT(AccessMode != KernelMode);
 
-    _SEH2_TRY
+    __try
     {
         /* Probe and copy the object attributes structure */
         ProbeForRead(GuidObjectAttributes,

@@ -128,7 +128,7 @@ MapAndLockUserBuffer(
             return NULL;
         }
 
-        _SEH2_TRY
+        __try
         {
             MmProbeAndLockPages(Mdl, Irp->RequestorMode, IoWriteAccess);
         }

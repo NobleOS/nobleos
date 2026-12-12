@@ -39,7 +39,7 @@ NTSTATUS do_read_job(PIRP Irp) {
         acquired_fcb_lock = true;
     }
 
-    _SEH2_TRY {
+    __try {
         Status = do_read(Irp, true, &bytes_read);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -69,7 +69,7 @@ NTSTATUS do_write_job(device_extension* Vcb, PIRP Irp) {
     bool top_level = is_top_level(Irp);
     NTSTATUS Status;
 
-    _SEH2_TRY {
+    __try {
         Status = write_file(Vcb, Irp, true, true);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -144,7 +144,7 @@ bool add_thread_job(device_extension* Vcb, PIRP Irp) {
             return false;
         }
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(Mdl, Irp->RequestorMode, op);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             ERR("MmProbeAndLockPages raised status %08lx\n", _SEH2_GetExceptionCode());

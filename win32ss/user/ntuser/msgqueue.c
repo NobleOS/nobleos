@@ -2597,7 +2597,7 @@ NtUserGetKeyboardState(LPBYTE lpKeyState)
    pti = PsGetCurrentThreadWin32Thread();
    MessageQueue = pti->MessageQueue;
 
-   _SEH2_TRY
+   __try
    {
        /* Probe and copy key state to an array */
        ProbeForWrite(lpKeyState, 256 * sizeof(BYTE), 1);
@@ -2636,7 +2636,7 @@ NtUserSetKeyboardState(LPBYTE pKeyState)
    pti = PsGetCurrentThreadWin32Thread();
    MessageQueue = pti->MessageQueue;
 
-   _SEH2_TRY
+   __try
    {
        ProbeForRead(pKeyState, 256 * sizeof(BYTE), 1);
        for (i = 0; i < 256; ++i)

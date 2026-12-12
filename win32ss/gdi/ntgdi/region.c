@@ -3821,7 +3821,7 @@ NtGdiExtCreateRegion(
     XFORMOBJ xo;
 
     DPRINT("NtGdiExtCreateRegion\n");
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(RgnData, Count, 1);
         nCount = RgnData->rdh.nCount;
@@ -3858,7 +3858,7 @@ NtGdiExtCreateRegion(
     }
     hRgn = Region->BaseObject.hHmgr;
 
-    _SEH2_TRY
+    __try
     {
         /* Insert the rectangles one by one */
         for(i=0; i<nCount; i++)
@@ -3941,7 +3941,7 @@ NtGdiGetRgnBox(
         return ret;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pRect, sizeof(RECT), 1);
         *pRect = SafeRect;
@@ -4030,7 +4030,7 @@ NtGdiRectInRegion(
     RECTL rcTemp;
 
     /* Probe and copy the rect */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(prclUnsafe, sizeof(RECT), 1);
         rcTemp = *prclUnsafe;
@@ -4113,7 +4113,7 @@ NtGdiGetRegionData(
         if (cjBuffer >= cjSize)
         {
             /* Probe the buffer and copy the data */
-            _SEH2_TRY
+            __try
             {
                 ProbeForWrite(lpRgnData, cjSize, sizeof(ULONG));
                 RtlCopyMemory(lpRgnData, &prgn->rdh, sizeof(RGNDATAHEADER));

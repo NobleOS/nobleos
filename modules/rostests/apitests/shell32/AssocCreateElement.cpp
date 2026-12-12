@@ -176,7 +176,7 @@ static void Test_QueryBeforeInit(void)
             return;
 
         PWSTR psz = NULL;
-        _SEH2_TRY
+        __try
         {
             hr = pElement->QueryString(ASSOCQUERY_SDEI, NULL, &psz);
         }

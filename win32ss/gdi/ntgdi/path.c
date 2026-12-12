@@ -2757,7 +2757,7 @@ NtGdiGetMiterLimit(
 
     worker.f = pDc->dclevel.laPath.eMiterLimit;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pdwOut, sizeof(DWORD), 1);
         *pdwOut = worker.l;
@@ -2786,7 +2786,7 @@ NtGdiGetPath(
     PPATH pPath;
     DC *dc;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(Points, nSize * sizeof(*Points), sizeof(ULONG));
         ProbeForWrite(Types, nSize, 1);
@@ -2831,7 +2831,7 @@ NtGdiGetPath(
     }
     else
     {
-        _SEH2_TRY
+        __try
         {
             memcpy(Points, pPath->pPoints, sizeof(POINT)*pPath->numEntriesUsed);
             memcpy(Types, pPath->pFlags, sizeof(BYTE)*pPath->numEntriesUsed);
@@ -2966,7 +2966,7 @@ NtGdiSetMiterLimit(
 
     if (pdwOut)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pdwOut, sizeof(DWORD), 1);
             *pdwOut = worker1.l;

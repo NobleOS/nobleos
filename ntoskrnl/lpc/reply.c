@@ -206,7 +206,7 @@ NtReplyPort(IN HANDLE PortHandle,
     /* Check if the call comes from user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(ReplyMessage, sizeof(*ReplyMessage), sizeof(ULONG));
             CapturedReplyMessage = *(volatile PORT_MESSAGE*)ReplyMessage;
@@ -290,7 +290,7 @@ NtReplyPort(IN HANDLE PortHandle,
     }
 
     /* Copy the message */
-    _SEH2_TRY
+    __try
     {
         LpcpMoveMessage(&Message->Request,
                         &CapturedReplyMessage,
@@ -384,7 +384,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
     /* Check if the call comes from user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             if (PortContext != NULL)
                 ProbeForWritePointer(PortContext);
@@ -535,7 +535,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
         }
 
         /* Copy the message */
-        _SEH2_TRY
+        __try
         {
             LpcpMoveMessage(&Message->Request,
                             &CapturedReplyMessage,
@@ -641,7 +641,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
     Thread->LpcReceivedMessageId = Message->Request.MessageId;
     Thread->LpcReceivedMsgIdValid = TRUE;
 
-    _SEH2_TRY
+    __try
     {
         /* Check if this was a connection request */
         if (LpcpGetMessageType(&Message->Request) == LPC_CONNECTION_REQUEST)
@@ -791,7 +791,7 @@ LpcpCopyRequestData(
     /* Check if the call comes from user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Message, sizeof(*Message), sizeof(PVOID));
             CapturedMessage = *(volatile PORT_MESSAGE*)Message;
@@ -929,7 +929,7 @@ LpcpCopyRequestData(
     /* Check if the caller asked to return the copied length */
     if (ReturnLength != NULL)
     {
-        _SEH2_TRY
+        __try
         {
             *ReturnLength = LocalReturnLength;
         }

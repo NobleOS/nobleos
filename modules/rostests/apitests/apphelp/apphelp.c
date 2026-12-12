@@ -1189,7 +1189,7 @@ static void test_SdbGetAppPatchDir(void)
     int n;
 
 
-    _SEH2_TRY
+    __try
     {
         hr = pSdbGetAppPatchDir(NULL, NULL, 0);
         if (g_WinVersion < WINVER_WIN10)

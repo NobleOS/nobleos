@@ -207,11 +207,11 @@ GuiConsoleShowConsoleProperties(PGUI_CONSOLE_DATA GuiData,
     }
 
     /* Start the console control panel applet */
-    _SEH2_TRY
+    __try
     {
         HANDLE Thread = NULL;
 
-        _SEH2_TRY
+        __try
         {
             Thread = CreateRemoteThread(ProcessData->Process->ProcessHandle, NULL, 0,
                                         ProcessData->PropRoutine,
@@ -299,7 +299,7 @@ GuiApplyUserSettings(PGUI_CONSOLE_DATA GuiData,
         goto Quit;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Check that the section is well-sized */
         if ( (ViewSize < sizeof(CONSOLE_STATE_INFO)) ||

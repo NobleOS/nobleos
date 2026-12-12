@@ -4768,7 +4768,7 @@ SetupDiGetDeviceInstallParamsW(
 
         ret = TRUE;
 
-        _SEH2_TRY
+        __try
         {
             memcpy(DeviceInstallParams, Source, Source->cbSize);
         }

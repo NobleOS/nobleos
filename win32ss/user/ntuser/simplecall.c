@@ -359,7 +359,7 @@ NtUserCallOneParam(
                 Result = FALSE;
                 break;
             }
-            _SEH2_TRY
+            __try
             {
                 ProbeForWrite((POINT*)Param,sizeof(POINT),1);
                pptl = (PPOINTL)Param;
@@ -402,7 +402,7 @@ NtUserCallOneParam(
             }
 
             ppi = PsGetCurrentProcessWin32Process();
-            _SEH2_TRY
+            __try
             {
                pdwLayout = (PDWORD)Param;
                *pdwLayout = ppi->dwLayout;

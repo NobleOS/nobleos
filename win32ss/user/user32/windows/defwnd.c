@@ -1241,7 +1241,7 @@ DefWindowProcA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
    if (!Hook || !msgOverride)
       return RealDefWindowProcA(hWnd, Msg, wParam, lParam);
 
-   _SEH2_TRY
+   __try
    {
       Result = guah.DefWindowProcA(hWnd, Msg, wParam, lParam);
    }
@@ -1278,7 +1278,7 @@ DefWindowProcW(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
    if (!Hook || !msgOverride)
       return RealDefWindowProcW(hWnd, Msg, wParam, lParam);
 
-   _SEH2_TRY
+   __try
    {
       Result = guah.DefWindowProcW(hWnd, Msg, wParam, lParam);
    }

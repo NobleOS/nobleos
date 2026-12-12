@@ -1494,7 +1494,7 @@ EnableScrollBar( HWND hwnd, UINT nBar, UINT flags )
       SCROLL_RefreshScrollBar( hwnd, nBar, TRUE, TRUE );
       return Ret;
    }
-   _SEH2_TRY
+   __try
    {
       Ret = guah.EnableScrollBar(hwnd, nBar, flags);
    }
@@ -1569,7 +1569,7 @@ GetScrollInfo(HWND Wnd, INT SBType, LPSCROLLINFO Info)
      /* Bypass SEH and go direct. */
    if (!Hook) return RealGetScrollInfo(Wnd, SBType, Info);
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.GetScrollInfo(Wnd, SBType, Info);
    }
@@ -1693,7 +1693,7 @@ SetScrollInfo(HWND Wnd, int SBType, LPCSCROLLINFO Info, BOOL bRedraw)
      /* Bypass SEH and go direct. */
    if (!Hook) return RealSetScrollInfo(Wnd, SBType, Info, bRedraw);
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.SetScrollInfo(Wnd, SBType, Info, bRedraw);
    }

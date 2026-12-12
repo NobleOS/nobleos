@@ -237,7 +237,7 @@ static void check_boot_options() {
     static const WCHAR namew[] = L"SystemStartOptions";
     static const WCHAR subvol[] = L"SUBVOL=";
 
-    _SEH2_TRY {
+    __try {
         HANDLE control;
         OBJECT_ATTRIBUTES oa;
         UNICODE_STRING path;

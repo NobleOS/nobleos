@@ -142,7 +142,7 @@ Return Value:
 
         MajorFunction = IrpContext->MajorFunction;
 
-        _SEH2_TRY {
+        __try {
 
             switch ( MajorFunction ) {
 

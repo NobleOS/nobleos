@@ -501,7 +501,7 @@ NtGdiAddFontResourceW(
     if (!SafeFileName.Buffer)
         return 0;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pwcFiles, cwc * sizeof(WCHAR), sizeof(WCHAR));
 
@@ -555,7 +555,7 @@ NtGdiRemoveFontResourceW(
     if (!SafeFileName.Buffer)
         return FALSE;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pwszFiles, cwc * sizeof(WCHAR), sizeof(WCHAR));
 
@@ -599,7 +599,7 @@ NtGdiAddFontMemResourceEx(
     if (!pvBuffer || !cjBuffer)
         return NULL;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pvBuffer, cjBuffer, sizeof(BYTE));
         Buffer = ExAllocatePoolWithQuotaTag(PagedPool, cjBuffer, TAG_FONT);
@@ -618,7 +618,7 @@ NtGdiAddFontMemResourceEx(
     Ret = IntGdiAddFontMemResource(Buffer, cjBuffer, &NumFonts);
     ExFreePoolWithTag(Buffer, TAG_FONT);
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pNumFonts, sizeof(NumFonts), 1);
         *pNumFonts = NumFonts;
@@ -688,7 +688,7 @@ NtGdiGetFontData(
 
   if (Buffer && Size)
   {
-     _SEH2_TRY
+     __try
      {
          ProbeForRead(Buffer, Size, 1);
      }
@@ -779,7 +779,7 @@ NtGdiGetFontUnicodeRanges(
 
      if (Size)
      {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pgs, Size, 1);
             RtlCopyMemory(pgs, pgsSafe, Size);
@@ -846,7 +846,7 @@ NtGdiGetGlyphOutline(
 
   if (pvBuf)
   {
-     _SEH2_TRY
+     __try
      {
          ProbeForWrite(UnsafeBuf, cjBuf, 1);
          RtlCopyMemory(UnsafeBuf, pvBuf, cjBuf);
@@ -862,7 +862,7 @@ NtGdiGetGlyphOutline(
 
   if (pgm)
   {
-     _SEH2_TRY
+     __try
      {
          ProbeForWrite(pgm, sizeof(GLYPHMETRICS), 1);
          RtlCopyMemory(pgm, &gm, sizeof(GLYPHMETRICS));
@@ -936,7 +936,7 @@ NtGdiGetKerningPairs(
         return 0;
      }
      ftGdiGetKerningPairs(FontGDI,Count,pKP);
-     _SEH2_TRY
+     __try
      {
         ProbeForWrite(krnpair, Count * sizeof(KERNINGPAIR), 1);
         RtlCopyMemory(krnpair, pKP, Count * sizeof(KERNINGPAIR));
@@ -1016,7 +1016,7 @@ NtGdiGetOutlineTextMetricsInternalW(
   RtlZeroMemory(potm, Size);
   IntGetOutlineTextMetrics(FontGDI, Size, potm, FALSE);
 
-  _SEH2_TRY
+  __try
   {
       ProbeForWrite(otm, Size, 1);
       RtlCopyMemory(otm, potm, Size);
@@ -1079,7 +1079,7 @@ NtGdiGetFontResourceInfoInternalW(
     RtlZeroMemory(SafeFileNames.Buffer, SafeFileNames.MaximumLength);
 
     /* Check buffers and copy pwszFiles to safe unicode string */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pwszFiles, cbStringSize, 1);
         ProbeForWrite(pdwBytes, sizeof(DWORD), 1);
@@ -1122,7 +1122,7 @@ NtGdiGetFontResourceInfoInternalW(
     if (bRet)
     {
         /* Copy the data back to caller */
-        _SEH2_TRY
+        __try
         {
             /* Buffers are already probed */
             if (pvBuf && dwBytesRequested > 0)
@@ -1184,7 +1184,7 @@ NtGdiGetRealizationInfo(
      if (pri)
      {
         NTSTATUS Status = STATUS_SUCCESS;
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pri, sizeof(REALIZATION_INFO), 1);
             RtlCopyMemory(pri, &ri, sizeof(REALIZATION_INFO));
@@ -1329,7 +1329,7 @@ NtGdiHfontCreate(
       return NULL;
   }
 
-  _SEH2_TRY
+  __try
   {
       ProbeForRead(pelfw, sizeof(ENUMLOGFONTEXDVW), 1);
       RtlCopyMemory(&SafeLogfont, pelfw, sizeof(ENUMLOGFONTEXDVW));

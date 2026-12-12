@@ -715,7 +715,7 @@ NTSTATUS marshal_nfs41_open(
     status = marshall_unicode_as_utf8(&tmp, &entry->u.Open.symlink);
     if (status) goto out;
 
-    _SEH2_TRY {
+    __try {
         if (entry->u.Open.EaMdl) {
             entry->u.Open.EaBuffer =
                 MmMapLockedPagesSpecifyCache(entry->u.Open.EaMdl,
@@ -776,7 +776,7 @@ NTSTATUS marshal_nfs41_rw(
     RtlCopyMemory(tmp, &entry->u.ReadWrite.offset,
         sizeof(entry->u.ReadWrite.offset));
     tmp += sizeof(entry->u.ReadWrite.offset);
-    _SEH2_TRY {
+    __try {
         entry->u.ReadWrite.MdlAddress->MdlFlags |= MDL_MAPPING_CAN_FAIL;
         entry->buf =
             MmMapLockedPagesSpecifyCache(entry->u.ReadWrite.MdlAddress,
@@ -963,7 +963,7 @@ NTSTATUS marshal_nfs41_dirquery(
     tmp += sizeof(BOOLEAN);
     RtlCopyMemory(tmp, &entry->u.QueryFile.return_single, sizeof(BOOLEAN));
     tmp += sizeof(BOOLEAN);
-    _SEH2_TRY {
+    __try {
         entry->u.QueryFile.mdl_buf =
             MmMapLockedPagesSpecifyCache(entry->u.QueryFile.mdl,
 #ifndef __REACTOS__
@@ -1641,7 +1641,7 @@ NTSTATUS unmarshal_nfs41_rw(
         * MmMapLockedPagesSpecifyCache() as the MDL passed to us
         * is already locked.
         */
-    _SEH2_TRY {
+    __try {
         MmUnmapLockedPages(cur->buf, cur->u.ReadWrite.MdlAddress);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         NTSTATUS code;
@@ -1660,7 +1660,7 @@ NTSTATUS unmarshal_nfs41_open(
 {
     NTSTATUS status = STATUS_SUCCESS;
 
-    _SEH2_TRY {
+    __try {
         if (cur->u.Open.EaBuffer)
             MmUnmapLockedPages(cur->u.Open.EaBuffer, cur->u.Open.EaMdl);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
@@ -1723,7 +1723,7 @@ NTSTATUS unmarshal_nfs41_dirquery(
     DbgP("unmarshal_nfs41_dirquery: reply size %d\n", buf_len);
 #endif
     *buf += sizeof(ULONG);
-    _SEH2_TRY {
+    __try {
         MmUnmapLockedPages(cur->u.QueryFile.mdl_buf, cur->u.QueryFile.mdl);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         NTSTATUS code;

@@ -2394,7 +2394,7 @@ RegisterDlls(
     if (FAILED(HrCoInit))
         DPRINT1("CoInitialize failed with 0x%08lx; COM-based registration will fail\n", HrCoInit);
 
-    _SEH2_TRY
+    __try
     {
         if (!SetupInstallFromInfSectionW(GetParent(RegistrationData.hwndDlg),
                                          hSysSetupInf,

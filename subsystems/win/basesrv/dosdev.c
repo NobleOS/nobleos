@@ -108,7 +108,7 @@ IsGlobalSymbolicLink(HANDLE LinkHandle,
     }
 
     PNameInfo = NULL;
-    _SEH2_TRY
+    __try
     {
         /* Query handle information */
         Status = NtQueryObject(LinkHandle,
@@ -563,7 +563,7 @@ CSR_API(BaseSrvDefineDosDevice)
     LinkHandle = 0;
     /* Does the caller wants to remove definition? */
     RemoveDefinition = !!(DefineDosDeviceRequest->Flags & DDD_REMOVE_DEFINITION);
-    _SEH2_TRY
+    __try
     {
         /* First of all, check if that's a drive letter device amongst LUID mappings */
         if (BaseStaticServerData->LUIDDeviceMapsEnabled && !(DefineDosDeviceRequest->Flags & DDD_NO_BROADCAST_SYSTEM))

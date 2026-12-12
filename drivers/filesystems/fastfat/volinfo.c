@@ -143,7 +143,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
@@ -224,7 +224,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
@@ -327,7 +327,7 @@ Return Value:
     NT_ASSERT( Vcb != NULL );
     _Analysis_assume_( Vcb != NULL );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Make sure the vcb is in a usable condition.  This will raise
@@ -522,7 +522,7 @@ Return Value:
         return Status;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Make sure the vcb is in a usable condition.  This will raise
@@ -1150,7 +1150,7 @@ Return Value:
 
     SetFlag( IrpContext->Flags, IRP_CONTEXT_FLAG_WRITE_THROUGH );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Are we setting or removing the label?  Note that shaving spaces could

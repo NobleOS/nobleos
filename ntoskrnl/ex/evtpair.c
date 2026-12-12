@@ -69,7 +69,7 @@ NtCreateEventPair(OUT PHANDLE EventPairHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Check handle pointer */
             ProbeForWriteHandle(EventPairHandle);
@@ -113,7 +113,7 @@ NtCreateEventPair(OUT PHANDLE EventPairHandle,
         if (NT_SUCCESS(Status))
         {
             /* Enter SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return the handle */
                 *EventPairHandle = hEventPair;
@@ -146,7 +146,7 @@ NtOpenEventPair(OUT PHANDLE EventPairHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Check handle pointer */
             ProbeForWriteHandle(EventPairHandle);
@@ -172,7 +172,7 @@ NtOpenEventPair(OUT PHANDLE EventPairHandle,
     if (NT_SUCCESS(Status))
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Return the handle */
             *EventPairHandle = hEventPair;

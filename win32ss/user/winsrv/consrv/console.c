@@ -1315,11 +1315,11 @@ ConSrvConsoleCtrlEventTimeout(IN ULONG CtrlEvent,
      */
     if (ProcessData->CtrlRoutine == NULL) return Status;
 
-    _SEH2_TRY
+    __try
     {
         HANDLE Thread = NULL;
 
-        _SEH2_TRY
+        __try
         {
             Thread = CreateRemoteThread(ProcessData->Process->ProcessHandle, NULL, 0,
                                         ProcessData->CtrlRoutine,

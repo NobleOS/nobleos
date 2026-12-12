@@ -726,7 +726,7 @@ SepAccessCheckAndAuditAlarm(
         SafeAccessStatusList = &AccessStatus;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Probe output buffers */
         ProbeForWrite(AccessStatusList,
@@ -886,7 +886,7 @@ SepAccessCheckAndAuditAlarm(
         goto Cleanup;
 
     /* Enter SEH to copy the data back to user mode */
-    _SEH2_TRY
+    __try
     {
         /* Loop all result entries (only 1 when no list was requested) */
         ASSERT(UseResultList || (ResultListLength == 1));
@@ -1709,7 +1709,7 @@ NtOpenObjectAuditAlarm(
         goto Cleanup;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Check if we have a privilege set */
         if (PrivilegeSet != NULL)
@@ -1810,7 +1810,7 @@ NtOpenObjectAuditAlarm(
     Status = STATUS_SUCCESS;
 
     /* Enter SEH to copy the data back to user mode */
-    _SEH2_TRY
+    __try
     {
         *GenerateOnClose = LocalGenerateOnClose;
     }
@@ -1965,7 +1965,7 @@ NtPrivilegedServiceAuditAlarm(
         }
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Probe the basic privilege set structure */
         ProbeForRead(Privileges, sizeof(PRIVILEGE_SET), sizeof(ULONG));

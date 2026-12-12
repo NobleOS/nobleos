@@ -106,8 +106,8 @@ DriverEntry(
 //    UDFPrint(("UDF: Entered " VER_STR_PRODUCT_NAME " UDF DriverEntry \n"));
 //    UDFPrint((KD_PREFIX "Build " VER_STR_PRODUCT "\n"));
 
-    _SEH2_TRY {
-        _SEH2_TRY {
+    __try {
+        __try {
 
 /*
             CrNtInit(DriverObject, RegistryPath);
@@ -642,7 +642,7 @@ UDFDismountDevice(
     NOTIFY_MEDIA_CHANGE_USER_IN buffer = { 0 };
     _SEH2_VOLATILE PFILE_FS_ATTRIBUTE_INFORMATION Buffer = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         Buffer = (PFILE_FS_ATTRIBUTE_INFORMATION)MyAllocatePool__(NonPagedPool,sizeof(FILE_FS_ATTRIBUTE_INFORMATION)+2*sizeof(UDF_FS_TITLE_DVDRAM));
         if (!Buffer) try_return(RC = STATUS_INSUFFICIENT_RESOURCES);

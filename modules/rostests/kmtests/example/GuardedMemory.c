@@ -19,7 +19,7 @@ START_TEST(GuardedMemory)
 
     /* access some invalid memory to test SEH */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         RtlFillMemory(NULL, 1, 0);
     }
@@ -37,7 +37,7 @@ START_TEST(GuardedMemory)
 
     /* access to guarded mem should be fine */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         RtlFillMemory(Buffer, Size, 0);
     }
@@ -49,7 +49,7 @@ START_TEST(GuardedMemory)
 
     /* access one byte behind guarded mem must cause an access violation! */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         RtlFillMemory(Buffer + Size, 1, 0);
     }

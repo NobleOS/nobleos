@@ -109,7 +109,7 @@ SptiCreateIrpContext(
             goto Cleanup;
         ASSERT(Irp->MdlAddress);
 
-        _SEH2_TRY
+        __try
         {
             MmProbeAndLockPages(Irp->MdlAddress,
                                 IsDirectMemoryAccess ? OriginalIrp->RequestorMode : KernelMode,

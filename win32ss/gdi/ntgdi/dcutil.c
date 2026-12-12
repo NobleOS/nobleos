@@ -531,7 +531,7 @@ NtGdiGetDCDword(
 
     if (Ret)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(Result, sizeof(DWORD), 1);
             *Result = SafeResult;
@@ -667,7 +667,7 @@ NtGdiGetAndSetDCDword(
 
     if (Ret)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pdwResult, sizeof(DWORD), 1);
             *pdwResult = SafeResult;
@@ -754,7 +754,7 @@ NtGdiGetBoundsRect(
     }
 
     /* Copy the rect to the caller */
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(prc, sizeof(RECT), 1);
         *prc = rc;
@@ -823,7 +823,7 @@ NtGdiSetBoundsRect(
     if (flags & DCB_ACCUMULATE && prc != NULL)
     {
         /* Capture the rect */
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(prc, sizeof(RECT), 1);
             rcl = *prc;

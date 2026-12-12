@@ -111,7 +111,7 @@ UDFEjectReqWaiter(
 
     // Wait for events
     while(TRUE) {
-        _SEH2_TRY {
+        __try {
 
             VcbAcquired = FALSE;
             delay.QuadPart = -10000000; // 1.0 sec
@@ -674,7 +674,7 @@ UDFStopEjectWaiter(PVCB Vcb) {
 
     UDFPrint(("    UDFStopEjectWaiter: try\n"));
     UDFAcquireResourceExclusive(&(Vcb->VCBResource), TRUE);
-    _SEH2_TRY {
+    __try {
         if(Vcb->EjectWaiter) {
             UDFPrint(("    UDFStopEjectWaiter: set flag\n"));
             KeSetEvent( &(Vcb->EjectWaiter->StopReq), 0, FALSE );
@@ -686,7 +686,7 @@ UDFStopEjectWaiter(PVCB Vcb) {
     } _SEH2_END;
     UDFReleaseResource(&(Vcb->VCBResource));
 
-    _SEH2_TRY {
+    __try {
         if(Vcb->VCBFlags & UDF_VCB_FLAGS_STOP_WAITER_EVENT) {
             UDFPrint(("    UDFStopEjectWaiter: wait\n"));
             KeWaitForSingleObject(&(Vcb->WaiterStopped), Executive, KernelMode, FALSE, NULL);

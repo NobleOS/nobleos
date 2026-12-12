@@ -111,7 +111,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
@@ -215,7 +215,7 @@ Return Value:
 
     Status = STATUS_SUCCESS;
 
-    _SEH2_TRY {
+    __try {
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
@@ -313,7 +313,7 @@ Return Value:
                     //  Make sure the Fcb is OK.
                     //
 
-                    _SEH2_TRY {
+                    __try {
 
                         FatVerifyFcb( IrpContext, NextFcb );
 
@@ -613,19 +613,19 @@ Return Value:
             //  should continue flushing the volume as much as possible.
             //
 
-            _SEH2_TRY {
+            __try {
 
                 //
                 //  Standard handler to release resources, etc.
                 //
 
-                _SEH2_TRY {
+                __try {
 
                     //
                     //  Make sure the Fcb is OK.
                     //
 
-                    _SEH2_TRY {
+                    __try {
 
                         FatVerifyFcb( IrpContext, Fcb );
 
@@ -749,7 +749,7 @@ Return Value:
             //  Make sure the Fcb is OK.
             //
 
-            _SEH2_TRY {
+            __try {
 
                 FatVerifyFcb( IrpContext, Fcb );
 
@@ -773,7 +773,7 @@ Return Value:
         Fcb = NextFcb;
     }
 
-    _SEH2_TRY {
+    __try {
 
         FatUnpinRepinnedBcbs( IrpContext );
 
@@ -844,7 +844,7 @@ Return Value:
     //  Make sure the Vcb is OK.
     //
 
-    _SEH2_TRY {
+    __try {
 
         FatVerifyVcb( IrpContext, Vcb );
 
@@ -894,7 +894,7 @@ Return Value:
               Page < NumberOfPages;
               Page++, Offset.LowPart += PAGE_SIZE ) {
 
-            _SEH2_TRY {
+            __try {
 
                 if (CcPinRead( Vcb->VirtualVolumeFile,
                                &Offset,
@@ -929,7 +929,7 @@ Return Value:
 
         Offset.QuadPart = FatReservedBytes( &Vcb->Bpb );
 
-        _SEH2_TRY {
+        __try {
 
             if (CcPinRead( Vcb->VirtualVolumeFile,
                            &Offset,

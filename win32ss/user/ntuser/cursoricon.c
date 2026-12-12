@@ -467,7 +467,7 @@ NtUserGetIconInfo(
         colorBpp = FrameCurIcon->bpp;
 
         /* Copy fields */
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(IconInfo, sizeof(ICONINFO), 1);
             RtlCopyMemory(IconInfo, &ii, sizeof(ICONINFO));
@@ -501,7 +501,7 @@ NtUserGetIconInfo(
 
         RtlQueryAtomInAtomTable(gAtomTable, CurIcon->atomModName, NULL, NULL, NULL, &BufLen);
         /* Get the module name from the atom table */
-        _SEH2_TRY
+        __try
         {
             BufLen += sizeof(WCHAR);
             if (BufLen > (lpModule->MaximumLength))
@@ -536,7 +536,7 @@ NtUserGetIconInfo(
             goto leave;
 
         /* Copy it */
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(lpResName, sizeof(UNICODE_STRING), 1);
             if (IS_INTRESOURCE(CurIcon->strName.Buffer))
@@ -614,7 +614,7 @@ NtUserGetIconSize(
         UserReferenceObject(CurIcon);
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(plcx, sizeof(LONG), 1);
         *plcx = CurIcon->cx;
@@ -667,7 +667,7 @@ NtUserGetCursorInfo(
 
     SafeCi.ptScreenPos = gpsi->ptCursor;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pci, sizeof(CURSORINFO), 1);
         
@@ -760,7 +760,7 @@ NtUserClipCursor(
 
     if (prcl)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe and copy rect */
             ProbeForRead(prcl, sizeof(RECTL), 1);
@@ -875,7 +875,7 @@ NtUserFindExistingCursorIcon(
 
     TRACE("Enter NtUserFindExistingCursorIcon\n");
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(param, sizeof(*param), 1);
         RtlCopyMemory(&paramSafe, param, sizeof(paramSafe));
@@ -1532,7 +1532,7 @@ NtUserSetCursorIconData(
     ustrModule.Buffer = NULL;
     pvBuffer = NULL;
 
-    _SEH2_TRY
+    __try
     {
         /* Probe and capture the cursor data structure */
         ProbeForRead(pCursorData, sizeof(*pCursorData), 1);
@@ -2167,7 +2167,7 @@ NtUserGetCursorFrameInfo(
         ret = UserHMGetHandle(AniCurIcon->aspcur[AniCurIcon->aicur[istep]]);
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(rate_jiffies, sizeof(INT), 1);
         ProbeForWrite(num_steps, sizeof(DWORD), 1);

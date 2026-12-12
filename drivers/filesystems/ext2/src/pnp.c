@@ -74,7 +74,7 @@ Ext2Pnp (IN PEXT2_IRP_CONTEXT IrpContext)
     PEXT2_VCB           Vcb = NULL;
     PDEVICE_OBJECT      DeviceObject;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
 
@@ -165,7 +165,7 @@ Ext2PnpQueryRemove (
     BOOLEAN  bDeleted = FALSE;
     BOOLEAN  VcbAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         CcWaitForCurrentLazyWriterActivity();
 
@@ -247,7 +247,7 @@ Ext2PnpRemove (
     KEVENT   Event;
     BOOLEAN  bDeleted;
 
-    _SEH2_TRY {
+    __try {
 
         DEBUG(DL_PNP, ("Ext2PnpRemove by Ext2Pnp ...\n"));
 
@@ -315,7 +315,7 @@ Ext2PnpSurpriseRemove (
     KEVENT   Event;
     BOOLEAN  bDeleted;
 
-    _SEH2_TRY {
+    __try {
 
         DEBUG(DL_PNP, ("Ext2PnpSupriseRemove by Ext2Pnp ...\n"));
 

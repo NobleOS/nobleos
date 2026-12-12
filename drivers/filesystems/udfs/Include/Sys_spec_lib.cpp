@@ -251,7 +251,7 @@ UDFFileDirInfoToNT(
     DosName.Buffer = (PWCHAR)&(NTFileInfo->ShortName);
     DosName.MaximumLength = sizeof(NTFileInfo->ShortName); // 12*sizeof(WCHAR)
 
-    _SEH2_TRY {
+    __try {
         UDFPrint(("  DirInfoToNT: %*.*S\n", FileDirNdx->FName.Length/sizeof(WCHAR), FileDirNdx->FName.Length/sizeof(WCHAR), FileDirNdx->FName));
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         UDFPrint(("  DirInfoToNT: exception when printing file name\n"));

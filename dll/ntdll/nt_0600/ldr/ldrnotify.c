@@ -134,7 +134,7 @@ LdrpSendDllNotifications(
 
     /* Send notification to all registered callbacks */
     RtlEnterCriticalSection(&LdrpDllNotificationLock);
-    _SEH2_TRY
+    __try
     {
         for (Entry = LdrpDllNotificationList.Flink;
              Entry != &LdrpDllNotificationList;

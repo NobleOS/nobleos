@@ -21,7 +21,7 @@ START_TEST(NtUserCreateAcceleratorTable)
 
     /* Try heap overflow */
     SetLastError(0xdeadbeef);
-    _SEH2_TRY
+    __try
     {
         hAccel = NtUserCreateAcceleratorTable(Entries, EntriesCount);
     }
@@ -39,7 +39,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     SetLastError(0xdeadbeef);
     bCrashed = FALSE;
     hAccel = NULL;
-    _SEH2_TRY
+    __try
     {
         hAccel = NtUserCreateAcceleratorTable(NULL, MIN_VALID_NUMBER);
     }
@@ -57,7 +57,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     SetLastError(0xdeadbeef);
     bCrashed = FALSE;
     hAccel = NULL;
-    _SEH2_TRY
+    __try
     {
         hAccel = NtUserCreateAcceleratorTable((LPACCEL)(ULONG_PTR)0xC0FEC0FE, MIN_VALID_NUMBER);
     }
@@ -75,7 +75,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     SetLastError(0xdeadbeef);
     bCrashed = FALSE;
     hAccel = NULL;
-    _SEH2_TRY
+    __try
     {
         hAccel = NtUserCreateAcceleratorTable(Entries, MIN_VALID_NUMBER - 1);
     }
@@ -93,7 +93,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     SetLastError(0xdeadbeef);
     bCrashed = FALSE;
     hAccel = NULL;
-    _SEH2_TRY
+    __try
     {
         hAccel = NtUserCreateAcceleratorTable(Entries, MIN_VALID_NUMBER);
     }
@@ -114,7 +114,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     SetLastError(0xdeadbeef);
     bCrashed = FALSE;
     hAccel = NULL;
-    _SEH2_TRY
+    __try
     {
         hAccel = NtUserCreateAcceleratorTable(Entries, _countof(Entries));
     }
@@ -142,7 +142,7 @@ START_TEST(NtUserCreateAcceleratorTable)
         SetLastError(0xdeadbeef);
         bCrashed = FALSE;
         hAccel = NULL;
-        _SEH2_TRY
+        __try
         {
             hAccel = NtUserCreateAcceleratorTable(pEntries, MAX_VALID_NUMBER);
         }
@@ -173,7 +173,7 @@ START_TEST(NtUserCreateAcceleratorTable)
         SetLastError(0xdeadbeef);
         bCrashed = FALSE;
         hAccel = NULL;
-        _SEH2_TRY
+        __try
         {
             hAccel = NtUserCreateAcceleratorTable(pEntries, MAX_VALID_NUMBER + 1);
         }

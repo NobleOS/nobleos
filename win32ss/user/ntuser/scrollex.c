@@ -489,7 +489,7 @@ NtUserScrollDC(
    TRACE("Enter NtUserScrollDC\n");
    UserEnterExclusive();
 
-   _SEH2_TRY
+   __try
    {
       if (prcUnsafeScroll)
       {
@@ -534,7 +534,7 @@ NtUserScrollDC(
 
    if (prcUnsafeUpdate)
    {
-      _SEH2_TRY
+      __try
       {
          *prcUnsafeUpdate = rcUpdate;
       }
@@ -595,7 +595,7 @@ NtUserScrollWindowEx(
    }
    UserRefObjectCo(Window, &Ref);
 
-   _SEH2_TRY
+   __try
    {
       if (prcUnsafeScroll)
       {
@@ -631,7 +631,7 @@ NtUserScrollWindowEx(
 
    if (prcUnsafeUpdate)
    {
-      _SEH2_TRY
+      __try
       {
          /* Probe here, to not fail on invalid pointer before scrolling */
          ProbeForWrite(prcUnsafeUpdate, sizeof(*prcUnsafeUpdate), 1);

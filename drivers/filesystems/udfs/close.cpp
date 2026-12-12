@@ -89,7 +89,7 @@ UDFClose(
     // set the top level context
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -162,7 +162,7 @@ UDFCommonClose(
 
     AdPrint(("UDFCommonClose: \n"));
 
-    _SEH2_TRY {
+    __try {
         if (Irp) {
 
             // If this is the first (IOManager) request
@@ -447,7 +447,7 @@ UDFCleanUpFcbChain(
         // acquire current file/dir
         // we must assure that no more threads try to re-use this object
 #ifdef UDF_DBG
-        _SEH2_TRY {
+        __try {
 #endif // UDF_DBG
             UDF_CHECK_PAGING_IO_RESOURCE(NtReqFcb);
             UDFAcquireResourceExclusive(&(NtReqFcb->MainResource),TRUE);
@@ -934,7 +934,7 @@ UDFCloseAllXXXDelayedInDir(
     PFE_LIST_ENTRY          CurListPtr;
     PFE_LIST_ENTRY*         ListPtrArray = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         UDFPrint(("    UDFCloseAllXXXDelayedInDir(): Acquire DelayedCloseResource\n"));
         // Acquire DelayedCloseResource
@@ -966,7 +966,7 @@ UDFCloseAllXXXDelayedInDir(
 
         for(i=0;i<FoundListSize;i++) {
 
-            _SEH2_TRY {
+            __try {
 
                 CurFileInfo = FoundList[i];
                 if(!CurFileInfo->ListPtr) {
@@ -1000,7 +1000,7 @@ UDFCloseAllXXXDelayedInDir(
             for(i=FoundListSize;i>0;i--) {
                 UDFAcquireResourceExclusive(&(Vcb->VCBResource), TRUE);
                 AcquiredVcb = TRUE;
-                _SEH2_TRY {
+                __try {
 
                     CurListPtr = ListPtrArray[i-1];
                     CurFileInfo = CurListPtr->FileInfo;
@@ -1115,7 +1115,7 @@ UDFQueueDelayedClose(
 
     AdPrint(("  UDFQueueDelayedClose\n"));
 
-    _SEH2_TRY {
+    __try {
         // Acquire DelayedCloseResource
         UDFAcquireResourceExclusive(&(UDFGlobalData.DelayedCloseResource), TRUE);
 

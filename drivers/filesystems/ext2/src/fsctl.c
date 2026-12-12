@@ -96,7 +96,7 @@ Ext2LockVcb (IN PEXT2_VCB    Vcb,
 {
     NTSTATUS Status = STATUS_SUCCESS;
 
-    _SEH2_TRY {
+    __try {
 
         if (FlagOn(Vcb->Flags, VCB_VOLUME_LOCKED)) {
             DEBUG(DL_INF, ( "Ext2LockVolume: Volume is already locked.\n"));
@@ -141,7 +141,7 @@ Ext2LockVolume (IN PEXT2_IRP_CONTEXT IrpContext)
     NTSTATUS        Status;
     BOOLEAN VcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
 
@@ -208,7 +208,7 @@ Ext2UnlockVcb ( IN PEXT2_VCB    Vcb,
 {
     NTSTATUS        Status;
 
-    _SEH2_TRY {
+    __try {
 
         if (FileObject && FileObject->FsContext != Vcb) {
             Status = STATUS_NOT_LOCKED;
@@ -248,7 +248,7 @@ Ext2UnlockVolume (
     NTSTATUS        Status;
     BOOLEAN         VcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -312,7 +312,7 @@ Ext2InvalidateVolumes ( IN PEXT2_IRP_CONTEXT IrpContext )
 
     LUID Privilege = {SE_TCB_PRIVILEGE, 0};
 
-    _SEH2_TRY {
+    __try {
 
         Irp   = IrpContext->Irp;
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
@@ -473,7 +473,7 @@ Ext2OplockRequest (
 
     ASSERT(IrpContext);
 
-    _SEH2_TRY {
+    __try {
 
         Irp = IrpContext->Irp;
         ASSERT(Irp);
@@ -624,7 +624,7 @@ Ext2IsVolumeDirty (
     PEXTENDED_IO_STACK_LOCATION IrpSp;
     PULONG VolumeState;
 
-    _SEH2_TRY {
+    __try {
 
         Irp = IrpContext->Irp;
         IrpSp = (PEXTENDED_IO_STACK_LOCATION)IoGetCurrentIrpStackLocation(Irp);
@@ -687,7 +687,7 @@ Ext2QueryExtentMappings(
 
     NTSTATUS            Status = STATUS_SUCCESS;
 
-    _SEH2_TRY {
+    __try {
 
         /* now building all the request extents */
         while (Vbn < RequestVbn->QuadPart) {
@@ -796,7 +796,7 @@ Ext2QueryRetrievalPointers (
 
     BOOLEAN FcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         Irp = IrpContext->Irp;
@@ -941,7 +941,7 @@ Ext2GetRetrievalPointers (
 
     BOOLEAN FcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         Irp = IrpContext->Irp;
@@ -1016,7 +1016,7 @@ Ext2GetRetrievalPointers (
 
         /* probe user buffer */
 
-        _SEH2_TRY {
+        __try {
             if (Irp->RequestorMode != KernelMode) {
                 ProbeForRead (SVIB, InputSize,  sizeof(UCHAR));
                 ProbeForWrite(RPSB, OutputSize, sizeof(UCHAR));
@@ -1180,7 +1180,7 @@ Ext2GetRetrievalPointerBase (
 
     BOOLEAN FcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         Irp = IrpContext->Irp;
@@ -1251,7 +1251,7 @@ Ext2GetRetrievalPointerBase (
 
         /* probe user buffer */
 
-        _SEH2_TRY {
+        __try {
             if (Irp->RequestorMode != KernelMode) {
                 ProbeForWrite(FileAreaOffset, OutputSize, sizeof(UCHAR));
             }
@@ -1420,7 +1420,7 @@ Ext2GetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
     Irp = IrpContext->Irp;
     IrpSp = IoGetCurrentIrpStackLocation(Irp);
 
-    _SEH2_TRY {
+    __try {
 
         if (!Mcb || !IsInodeSymLink(&Mcb->Inode) ||
             !IsFlagOn(Ccb->Flags, CCB_OPEN_REPARSE_POINT)) {
@@ -1601,7 +1601,7 @@ Ext2SetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
     BOOLEAN             MainResourceAcquired = FALSE;
     BOOLEAN             FcbLockAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         Ccb = IrpContext->Ccb;
         ASSERT(Ccb != NULL);
@@ -1801,7 +1801,7 @@ Ext2DeleteReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
     BOOLEAN             MainResourceAcquired = FALSE;
 
 
-    _SEH2_TRY {
+    __try {
 
         Ccb = IrpContext->Ccb;
         ASSERT(Ccb != NULL);
@@ -2062,7 +2062,7 @@ Ext2MountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
     ULONG                       dwBytes;
     DISK_GEOMETRY               DiskGeometry;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -2286,7 +2286,7 @@ Ext2VerifyVcb (IN PEXT2_IRP_CONTEXT IrpContext,
     PIRP                    Irp;
     PEXTENDED_IO_STACK_LOCATION      IrpSp;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
 
@@ -2386,7 +2386,7 @@ Ext2VerifyVolume (IN PEXT2_IRP_CONTEXT IrpContext)
     ULONG                   ChangeCount = 0;
     ULONG                   dwBytes;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -2525,7 +2525,7 @@ Ext2DismountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
     PEXT2_VCB       Vcb = NULL;
     BOOLEAN         VcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
 
@@ -2711,7 +2711,7 @@ Ext2PurgeVolume (IN PEXT2_VCB Vcb,
     BOOLEAN         FcbResourceAcquired = FALSE;
     BOOLEAN         gdResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(Vcb != NULL);
         ASSERT((Vcb->Identifier.Type == EXT2VCB) &&

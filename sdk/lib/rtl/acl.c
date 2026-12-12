@@ -844,7 +844,7 @@ RtlValidAcl(IN PACL Acl)
     ULONG GuidSize;
     PAGED_CODE_RTL();
 
-    _SEH2_TRY
+    __try
     {
         /* First, validate the revision */
         if ((Acl->AclRevision < MIN_ACL_REVISION) ||

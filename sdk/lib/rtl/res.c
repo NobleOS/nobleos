@@ -213,7 +213,7 @@ static NTSTATUS LdrpAccessResource( PVOID BaseAddress, IMAGE_RESOURCE_DATA_ENTRY
 {
     NTSTATUS status = STATUS_SUCCESS;
 
-    _SEH2_TRY
+    __try
     {
         ULONG dirsize;
 
@@ -254,7 +254,7 @@ LdrFindResource_U(PVOID BaseAddress,
     void *res;
     NTSTATUS status = STATUS_SUCCESS;
 
-    _SEH2_TRY
+    __try
     {
         if (ResourceInfo)
         {
@@ -300,7 +300,7 @@ LdrFindResourceDirectory_U(IN PVOID BaseAddress,
     void *res;
     NTSTATUS status = STATUS_SUCCESS;
 
-    _SEH2_TRY
+    __try
     {
         if (info)
         {

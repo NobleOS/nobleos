@@ -1015,7 +1015,7 @@ MmProbeAndLockPages(IN PMDL Mdl,
     // Now probe them
     //
     ProbeStatus = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         //
         // Enter probe loop
@@ -1903,7 +1903,7 @@ MmProbeAndLockProcessPages(
     }
 
     /* Protect in try/finally to ensure we detach even if MmProbeAndLockPages() throws an exception */
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages(MemoryDescriptorList, AccessMode, Operation);
     }

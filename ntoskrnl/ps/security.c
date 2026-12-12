@@ -380,7 +380,7 @@ NtOpenProcessTokenEx(IN HANDLE ProcessHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the token handle */
             ProbeForWriteHandle(TokenHandle);
@@ -414,7 +414,7 @@ NtOpenProcessTokenEx(IN HANDLE ProcessHandle,
         if (NT_SUCCESS(Status))
         {
             /* Enter SEH for write */
-            _SEH2_TRY
+            __try
             {
                 /* Return the handle */
                 *TokenHandle = hToken;
@@ -1051,7 +1051,7 @@ NtImpersonateThread(IN HANDLE ThreadHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe QoS */
             ProbeForRead(SecurityQualityOfService,

@@ -1257,7 +1257,7 @@ Return Value:
         //  OK, now do the I/O.
         //
 
-        _SEH2_TRY {
+        __try {
 
             DebugTrace( 0, Dbg, "Passing Multiple Irps on to Disk Driver\n", 0 );
 
@@ -1400,7 +1400,7 @@ Return Value:
     //  fill in the correct byte count in the Iosb.Information field.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  If the beginning of the request was not aligned correctly, read in
@@ -1577,7 +1577,7 @@ Return Value:
         //  Try to read in the pages.
         //
 
-        _SEH2_TRY {
+        __try {
 
             FatNonCachedIo( IrpContext,
                             Irp,
@@ -1731,7 +1731,7 @@ Return Value:
     Length = IrpSp->Parameters.Read.Length;
 #endif
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Itterate through the runs, doing everything that can fail
@@ -2254,7 +2254,7 @@ Return Value:
     //  Lock the new Mdl in memory.
     //
 
-    _SEH2_TRY {
+    __try {
 
         MmProbeAndLockPages( Mdl, KernelMode, IoWriteAccess );
 
@@ -2328,7 +2328,7 @@ Return Value:
     //  and dealt with as a normal IO error.
     //
 
-    _SEH2_TRY {
+    __try {
 
         (VOID)FatLowLevelReadWrite( IrpContext,
                                     Vcb->TargetDeviceObject,
@@ -2664,7 +2664,7 @@ Return Value:
 
             PIRP_CONTEXT IrpContext = NULL;
 
-            _SEH2_TRY {
+            __try {
 
                 IrpContext = FatCreateIrpContext(Irp, TRUE );
                 ClearFlag(IrpContext->Flags, IRP_CONTEXT_FLAG_RECURSIVE_CALL);
@@ -3245,7 +3245,7 @@ Return Value:
 
         PIRP_CONTEXT IrpContext = NULL;
 
-        _SEH2_TRY {
+        __try {
 
             IrpContext = FatCreateIrpContext(Irp, TRUE );
             ClearFlag(IrpContext->Flags, IRP_CONTEXT_FLAG_RECURSIVE_CALL);
@@ -3329,7 +3329,7 @@ Return Value:
         // deallocate the Mdl and return the appropriate "expected" status.
         //
 
-        _SEH2_TRY {
+        __try {
 
             MmProbeAndLockPages( Mdl,
                                  Irp->RequestorMode,
@@ -3471,7 +3471,7 @@ Return Value:
 
         Irp->Flags |= (IRP_BUFFERED_IO | IRP_DEALLOCATE_BUFFER);
 
-        _SEH2_TRY {
+        __try {
 
             RtlCopyMemory( Irp->AssociatedIrp.SystemBuffer,
                            UserBuffer,

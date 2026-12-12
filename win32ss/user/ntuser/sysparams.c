@@ -469,7 +469,7 @@ SpiMemCopy(PVOID pvDst, PVOID pvSrc, ULONG cbSize, BOOL bProtect)
 
     if (bProtect)
     {
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(pvDst, pvSrc, cbSize);
         }
@@ -2122,7 +2122,7 @@ SpiGetSetProbeBuffer(UINT uiAction, UINT uiParam, PVOID pvParam)
 
     if (cbSize)
     {
-        _SEH2_TRY
+        __try
         {
             if (bToUser)
             {

@@ -3462,7 +3462,7 @@ NtDuplicateObject(IN HANDLE SourceProcessHandle,
     if ((TargetHandle) && (PreviousMode != KernelMode))
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Probe the handle and assume failure */
             ProbeForWriteHandle(TargetHandle);
@@ -3527,7 +3527,7 @@ NtDuplicateObject(IN HANDLE SourceProcessHandle,
     if (TargetHandle)
     {
         /* Protect the write to user mode */
-        _SEH2_TRY
+        __try
         {
             /* Write the new handle */
             *TargetHandle = hTarget;

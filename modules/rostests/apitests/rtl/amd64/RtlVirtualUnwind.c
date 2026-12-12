@@ -517,7 +517,7 @@ static VOID Test_SpareCode(VOID)
     Info->UnwindCode[2].FrameOffset = 0;
     SetCode(Info, 3, 0, UWOP_PUSH_NONVOL, REG_RDI);
 
-    _SEH2_TRY
+    __try
     {
         RunUnwind(&Ctx, Stack, 0, NULL);
         ok_eq_hex64(Ctx.Rdi, 0xAAAAAAAAAAAAAAAAULL);

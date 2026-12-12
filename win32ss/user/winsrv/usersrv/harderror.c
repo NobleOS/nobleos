@@ -740,7 +740,7 @@ BuildMessage:
      */
     cszBuffer = 0;
     /* Wrap in SEH to protect from invalid string parameters */
-    _SEH2_TRY
+    __try
     {
         if (!FormatString)
         {
@@ -808,7 +808,7 @@ BuildMessage:
     TextStringU->Buffer[0] = UNICODE_NULL;
 
     /* Wrap in SEH to protect from invalid string parameters */
-    _SEH2_TRY
+    __try
     {
         /* Print the string into the buffer */
         pszBuffer = TextStringU->Buffer;

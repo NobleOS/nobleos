@@ -395,7 +395,7 @@ NtUserEnumDisplayDevices(
         /* Initialize destination string */
         RtlInitEmptyUnicodeString(&ustrDevice, awcDevice, sizeof(awcDevice));
 
-        _SEH2_TRY
+        __try
         {
             /* Probe the UNICODE_STRING and the buffer */
             ProbeForRead(pustrDevice, sizeof(UNICODE_STRING), 1);
@@ -430,7 +430,7 @@ NtUserEnumDisplayDevices(
     if (NT_SUCCESS(Status))
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* First probe the cb field */
             ProbeForWrite(&pDisplayDevice->cb, sizeof(DWORD), 1);
@@ -608,7 +608,7 @@ NtUserEnumDisplaySettings(
     TRACE("Enter NtUserEnumDisplaySettings(%wZ, %lu, %p, 0x%lx)\n",
           pustrDevice, iModeNum, lpDevMode, dwFlags);
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(lpDevMode, sizeof(DEVMODEW), sizeof(UCHAR));
 
@@ -633,7 +633,7 @@ NtUserEnumDisplaySettings(
         /* Initialize destination string */
         RtlInitEmptyUnicodeString(&ustrDevice, awcDevice, sizeof(awcDevice));
 
-        _SEH2_TRY
+        __try
         {
             /* Probe the UNICODE_STRING and the buffer */
             ustrDeviceUser = ProbeForReadUnicodeString(pustrDevice);
@@ -685,7 +685,7 @@ NtUserEnumDisplaySettings(
     if (NT_SUCCESS(Status))
     {
         /* Copy some information back */
-        _SEH2_TRY
+        __try
         {
             /* Output what we got */
             RtlCopyMemory(lpDevMode, pdm, min(cbSize, pdm->dmSize));
@@ -988,7 +988,7 @@ NtUserChangeDisplaySettings(
         /* Initialize destination string */
         RtlInitEmptyUnicodeString(&ustrDevice, awcDevice, sizeof(awcDevice));
 
-        _SEH2_TRY
+        __try
         {
             /* Probe the UNICODE_STRING and the buffer */
             ProbeForRead(pustrDevice, sizeof(UNICODE_STRING), 1);
@@ -1011,7 +1011,7 @@ NtUserChangeDisplaySettings(
     /* Copy devmode */
     if (lpDevMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the size field of the structure */
             ProbeForRead(lpDevMode, sizeof(dmLocal.dmSize), 1);

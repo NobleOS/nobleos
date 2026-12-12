@@ -33,7 +33,7 @@ static VOID PrintThreadState(INT lineno, HWND hWnd)
 
     for (i = 0; i < MAX_COUNT; ++i)
     {
-        _SEH2_TRY
+        __try
         {
             trace("ThreadState[%d]: %p\n", i, (LPVOID)NtUserGetThreadState(i));
         }
@@ -52,7 +52,7 @@ static VOID CheckThreadState(INT lineno, INT i, DWORD_PTR dwState)
 {
     DWORD_PTR dwValue;
 
-    _SEH2_TRY
+    __try
     {
         dwValue = (DWORD_PTR)NtUserGetThreadState(i);
     }

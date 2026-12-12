@@ -34,7 +34,7 @@ Ext2LockControl (IN PEXT2_IRP_CONTEXT IrpContext)
     BOOLEAN         CompleteIrp = TRUE;
     BOOLEAN         bFcbAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
 

@@ -18,7 +18,7 @@ void Test_AddFontResourceExW()
 	SetLastError(ERROR_SUCCESS);
 
 	/* Windows crashes, need SEH here */
-	_SEH2_TRY
+	__try
 	{
     	result = AddFontResourceExW(NULL, 0, 0);
 	}
