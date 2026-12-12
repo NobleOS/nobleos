@@ -279,7 +279,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (!(FcbOrVcb->Identifier.Type == EXT2VCB && (PVOID)FcbOrVcb == (PVOID)Vcb)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
@@ -303,27 +303,27 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         if (Length == 0) {
             Irp->IoStatus.Information = 0;
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Nocache &&
                 (ByteOffset.LowPart & (SECTOR_SIZE - 1) ||
                  Length & (SECTOR_SIZE - 1))) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (FlagOn(IrpContext->MinorFunction, IRP_MN_DPC)) {
             ClearFlag(IrpContext->MinorFunction, IRP_MN_DPC);
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (ByteOffset.QuadPart >=
                 Vcb->PartitionInformation.PartitionLength.QuadPart  ) {
             Irp->IoStatus.Information = 0;
             Status = STATUS_END_OF_FILE;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!Nocache) {
@@ -354,7 +354,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                     bDeferred = TRUE;
                     Status = STATUS_PENDING;
 
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
         }
@@ -395,7 +395,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (!NT_SUCCESS(Irp->IoStatus.Status))  {
                 Status = Irp->IoStatus.Status;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ExAcquireSharedStarveExclusive(&Vcb->PagingIoResource, TRUE);
@@ -434,7 +434,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                     DbgBreak();
 
                     Status = STATUS_INVALID_USER_BUFFER;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (!CcCopyWrite( Vcb->Volume,
@@ -443,7 +443,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                                   TRUE,
                                   Buffer )) {
                     Status = STATUS_PENDING;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 Status = Irp->IoStatus.Status;
@@ -468,7 +468,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
             Status = Ext2LockUserBuffer(IrpContext->Irp, Length, IoReadAccess);
             if (!NT_SUCCESS(Status)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             DirtyLba = ByteOffset.QuadPart;
@@ -503,7 +503,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                     if (!Extent) {
                         DEBUG(DL_ERR, ( "Ex2WriteVolume: failed to allocate Extent\n"));
                         Status = STATUS_INSUFFICIENT_RESOURCES;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     Extent->Irp = NULL;
@@ -564,14 +564,14 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                 }
 
                 if (!Irp) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
             } else {
 
                 Irp->IoStatus.Information = Length;
                 Status = STATUS_SUCCESS;
-                _SEH2_LEAVE;
+                __leave;
             }
 
         } else {
@@ -584,7 +584,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                          IoWriteAccess );
 
             if (!NT_SUCCESS(Status)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             BlockArray.Irp = NULL;
@@ -604,7 +604,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
             Irp = IrpContext->Irp;
             if (!Irp) {
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -696,12 +696,12 @@ Ext2WriteInode (
                  );
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Chain == NULL) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (bDirectIo) {
@@ -731,7 +731,7 @@ Ext2WriteInode (
                             Extent->Length,
                             (PVOID)((PUCHAR)Buffer + Extent->Offset)
                         )) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
 
@@ -834,19 +834,19 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (IsSpecialFile(Fcb) || IsInodeSymLink(Fcb->Inode) ) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (IsFileDeleted(Fcb->Mcb) ||
             (IsSymLink(Fcb) && IsFileDeleted(Fcb->Mcb->Target)) ) {
             Status = STATUS_FILE_DELETED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Length == 0) {
             Irp->IoStatus.Information = 0;
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (ByteOffset.LowPart == FILE_USE_FILE_POINTER_POSITION &&
@@ -860,13 +860,13 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
             ( (ByteOffset.LowPart & (SECTOR_SIZE - 1)) ||
                (Length & (SECTOR_SIZE - 1))) ) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (FlagOn(IrpContext->MinorFunction, IRP_MN_DPC)) {
             ClearFlag(IrpContext->MinorFunction, IRP_MN_DPC);
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!Nocache) {
@@ -896,14 +896,14 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
                                   bAgain );
                     bDeferred = TRUE;
                     Status = STATUS_PENDING;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
         }
 
         if (IsDirectory(Fcb) && !PagingIo) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (IsFlagOn(Irp->Flags, IRP_SYNCHRONOUS_PAGING_IO) && !IrpContext->IsTopLevel) {
@@ -933,7 +933,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (!ExAcquireResourceSharedLite(&Fcb->PagingIoResource, TRUE)) {
                 Status = STATUS_PENDING;
-                _SEH2_LEAVE;
+                __leave;
             }
             PagingIoResourceAcquired = TRUE;
 
@@ -943,7 +943,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
                     Status = STATUS_SUCCESS;
                     Irp->IoStatus.Information = 0;
-                    _SEH2_LEAVE;
+                    __leave;
 
                 } else {
 
@@ -961,16 +961,16 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (!Ext2CheckFileAccess(Vcb, Fcb->Mcb, Ext2FileCanWrite)) {
                 Status = STATUS_ACCESS_DENIED;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (IsDirectory(Fcb)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (!ExAcquireResourceExclusiveLite(&Fcb->MainResource, TRUE)) {
                 Status = STATUS_PENDING;
-                _SEH2_LEAVE;
+                __leave;
             }
             MainResourceAcquired = TRUE;
 
@@ -990,7 +990,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
                 if (!NT_SUCCESS(Irp->IoStatus.Status)) {
                     Status = Irp->IoStatus.Status;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 ExAcquireSharedStarveExclusive( &Fcb->PagingIoResource, TRUE);
@@ -1004,7 +1004,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (!FsRtlCheckLockForWriteAccess(&Fcb->FileLockAnchor, Irp)) {
                 Status = STATUS_FILE_LOCK_CONFLICT;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (Ccb != NULL) {
@@ -1016,7 +1016,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
                 if (Status != STATUS_SUCCESS) {
                     OpPostIrp = TRUE;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 //
@@ -1036,7 +1036,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
                 if (!ExAcquireResourceExclusiveLite(&Fcb->PagingIoResource, TRUE)) {
                     Status = STATUS_PENDING;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 PagingIoResourceAcquired = TRUE;
 
@@ -1066,7 +1066,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
                         DbgBreak();
                         Status = STATUS_UNSUCCESSFUL;
                     }
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (ByteOffset.QuadPart + Length > Fcb->Header.AllocationSize.QuadPart) {
@@ -1129,7 +1129,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
                 if (Buffer == NULL) {
                     DbgBreak();
                     Status = STATUS_INVALID_USER_BUFFER;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (ByteOffset.QuadPart > Fcb->Header.ValidDataLength.QuadPart) {
@@ -1142,7 +1142,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
                     if (!rc) {
                         Status = STATUS_PENDING;
                         DbgBreak();
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
 
@@ -1151,7 +1151,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
                         !CcCopyWrite(FileObject,  &ByteOffset, Length, TRUE, Buffer)) {
                         Status = STATUS_PENDING;
                         DbgBreak();
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
 
@@ -1192,7 +1192,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
                     if (!rc) {
                         Status = STATUS_PENDING;
                         DbgBreak();
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
             }
@@ -1203,7 +1203,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
                          IoReadAccess );
 
             if (!NT_SUCCESS(Status)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Irp->IoStatus.Status = STATUS_SUCCESS;
@@ -1378,7 +1378,7 @@ Ext2Write (IN PEXT2_IRP_CONTEXT IrpContext)
             DeviceObject = IrpContext->DeviceObject;
             if (IsExt2FsDevice(DeviceObject)) {
                 Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             }
             FileObject = IrpContext->FileObject;
 
@@ -1387,18 +1387,18 @@ Ext2Write (IN PEXT2_IRP_CONTEXT IrpContext)
             if (Vcb->Identifier.Type != EXT2VCB ||
                     Vcb->Identifier.Size != sizeof(EXT2_VCB) ) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (IsVcbReadOnly(Vcb)) {
                 Status = STATUS_MEDIA_WRITE_PROTECTED;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (FlagOn(Vcb->Flags, VCB_VOLUME_LOCKED) &&
                 Vcb->LockFile != FileObject ) {
                 Status = STATUS_ACCESS_DENIED;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FcbOrVcb = (PEXT2_FCBVCB) FileObject->FsContext;
@@ -1415,7 +1415,7 @@ Ext2Write (IN PEXT2_IRP_CONTEXT IrpContext)
 
                 if (IsFlagOn(Vcb->Flags, VCB_DISMOUNT_PENDING)) {
                     Status = STATUS_TOO_LATE;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 Status = Ext2WriteFile(IrpContext);

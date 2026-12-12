@@ -299,7 +299,7 @@ getsockopt(IN SOCKET s,
                     /* Fail */
                     Status = SOCKET_ERROR;
                     SetLastError(WSAEFAULT);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* Set the open type */
@@ -333,7 +333,7 @@ getsockopt(IN SOCKET s,
                         /* Set return size and error code */
                         *optlen = sizeof(WSAPROTOCOL_INFOA);
                         ErrorCode = WSAEFAULT;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     /* It worked. Save the values */

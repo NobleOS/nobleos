@@ -2515,7 +2515,7 @@ LdrpLoadDll(IN BOOLEAN Redirected,
                                 Redirected,
                                 &LdrEntry);
             if (!NT_SUCCESS(Status))
-                _SEH2_LEAVE;
+                __leave;
 
             /* FIXME: Need to mark the DLL range for the stack DB */
             //RtlpStkMarkDllRange(LdrEntry);
@@ -2565,7 +2565,7 @@ LdrpLoadDll(IN BOOLEAN Redirected,
                     LdrUnloadDll(LdrEntry->DllBase);
 
                     /* Return the error */
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
             else if (LdrEntry->LoadCount != 0xFFFF)

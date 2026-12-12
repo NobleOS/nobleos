@@ -5069,7 +5069,7 @@ static NTSTATUS get_retrieval_pointers(device_extension* Vcb, PFILE_OBJECT FileO
 
         if (!first_ext) {
             Status = STATUS_END_OF_FILE;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         out->ExtentCount = num_extents - first_extent_num;
@@ -5092,7 +5092,7 @@ static NTSTATUS get_retrieval_pointers(device_extension* Vcb, PFILE_OBJECT FileO
             if (ext->offset > last_off) {
                 if (outlen < sizeof(LARGE_INTEGER) + sizeof(LARGE_INTEGER)) {
                     Status = STATUS_BUFFER_OVERFLOW;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 out->Extents[i].NextVcn.QuadPart = ext->offset >> Vcb->sector_shift;
@@ -5105,7 +5105,7 @@ static NTSTATUS get_retrieval_pointers(device_extension* Vcb, PFILE_OBJECT FileO
 
             if (outlen < sizeof(LARGE_INTEGER) + sizeof(LARGE_INTEGER)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             out->Extents[i].NextVcn.QuadPart = (ext->offset + ext->extent_data.decoded_size) >> Vcb->sector_shift;
@@ -5127,7 +5127,7 @@ static NTSTATUS get_retrieval_pointers(device_extension* Vcb, PFILE_OBJECT FileO
         if (num_sectors << Vcb->sector_shift > last_off) {
             if (outlen < sizeof(LARGE_INTEGER) + sizeof(LARGE_INTEGER)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             out->Extents[i].NextVcn.QuadPart = num_sectors;
@@ -5246,17 +5246,17 @@ static NTSTATUS get_csum_info(device_extension* Vcb, PFILE_OBJECT FileObject, bt
 
         if (fcb->ads) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (fcb->type == BTRFS_TYPE_DIRECTORY) {
             Status = STATUS_FILE_IS_A_DIRECTORY;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (fcb->inode_item.flags & BTRFS_INODE_NODATASUM) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         buf->csum_type = Vcb->superblock.csum_type;
@@ -5275,7 +5275,7 @@ static NTSTATUS get_csum_info(device_extension* Vcb, PFILE_OBJECT FileObject, bt
                 buf->num_sectors = 0;
                 *retlen = offsetof(btrfs_csum_info, data[0]);
                 Status = STATUS_SUCCESS;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             le = le->Flink;
@@ -5286,7 +5286,7 @@ static NTSTATUS get_csum_info(device_extension* Vcb, PFILE_OBJECT FileObject, bt
         if (buflen < offsetof(btrfs_csum_info, data[0]) + (buf->csum_length * buf->num_sectors)) {
             Status = STATUS_BUFFER_OVERFLOW;
             *retlen = offsetof(btrfs_csum_info, data[0]);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ptr = buf->data;

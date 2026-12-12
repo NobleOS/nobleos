@@ -44,7 +44,7 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
         DeviceObject = IrpContext->DeviceObject;
         if (IsExt2FsDevice(DeviceObject))  {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Irp = IrpContext->Irp;
@@ -55,7 +55,7 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (!IsVcbInited(Vcb)) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         FileObject = IrpContext->FileObject;
@@ -63,14 +63,14 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!Fcb || (Fcb->Identifier.Type != EXT2VCB &&
                      Fcb->Identifier.Type != EXT2FCB)) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
         Mcb = Fcb->Mcb;
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
 
         if (IsFlagOn(FileObject->Flags, FO_CLEANUP_COMPLETE)) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Fcb->Identifier.Type == EXT2VCB) {
@@ -95,7 +95,7 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
             IoRemoveShareAccess(FileObject, &Vcb->ShareAccess);
 
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -113,12 +113,12 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
                     !IsVcbReadOnly(Vcb) ) {
                 Status = Ext2FlushFile(IrpContext, Fcb, Ccb);
             }
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Ccb == NULL) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (IsDirectory(Fcb)) {

@@ -3028,7 +3028,7 @@ __pragma(warning(pop))                                                          
 //
 
 #define try_return(S) { S; goto try_exit; }
-#define try_leave(S) { S; _SEH2_LEAVE; }
+#define try_leave(S) { S; __leave; }
 
 
 CLUSTER_TYPE

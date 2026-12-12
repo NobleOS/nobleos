@@ -2840,7 +2840,7 @@ NtGdiGetPath(
             if (!GdiPathDPtoLP(dc, Points, pPath->numEntriesUsed))
             {
                 EngSetLastError(ERROR_ARITHMETIC_OVERFLOW);
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ret = pPath->numEntriesUsed;

@@ -89,7 +89,7 @@ Ext2Pnp (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if ( !((Vcb->Identifier.Type == EXT2VCB) &&
                 (Vcb->Identifier.Size == sizeof(EXT2_VCB)))) {
-            _SEH2_LEAVE; // Status = STATUS_INVALID_PARAMETER
+            __leave; // Status = STATUS_INVALID_PARAMETER
         }
 
         Irp = IrpContext->Irp;
@@ -188,7 +188,7 @@ Ext2PnpQueryRemove (
         Ext2PurgeVolume(Vcb, TRUE);
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         IoCopyCurrentIrpStackLocationToNext(IrpContext->Irp);

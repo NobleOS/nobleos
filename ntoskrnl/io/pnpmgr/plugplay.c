@@ -278,7 +278,7 @@ IopCaptureUnicodeString(PUNICODE_STRING DstName, PUNICODE_STRING SrcName)
         if (Name.Length > Name.MaximumLength)
         {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Name.MaximumLength)
@@ -290,7 +290,7 @@ IopCaptureUnicodeString(PUNICODE_STRING DstName, PUNICODE_STRING SrcName)
             if (Name.Buffer == NULL)
             {
                 Status = STATUS_INSUFFICIENT_RESOURCES;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             memcpy(Name.Buffer, SrcName->Buffer, Name.MaximumLength);

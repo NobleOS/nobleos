@@ -74,14 +74,14 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         FileObject = IrpContext->FileObject;
         Fcb = (PEXT2_FCB) FileObject->FsContext;
         if (Fcb == NULL) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         //
@@ -89,13 +89,13 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (Fcb->Identifier.Type == EXT2VCB) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!((Fcb->Identifier.Type == EXT2FCB) &&
                 (Fcb->Identifier.Size == sizeof(EXT2_FCB)))) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = Fcb->Vcb;
@@ -107,7 +107,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                     )) {
 
                 Status = STATUS_PENDING;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FcbResourceAcquired = TRUE;
@@ -138,7 +138,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_BASIC_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FileBasicInformation = (PFILE_BASIC_INFORMATION) Buffer;
@@ -167,7 +167,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_STANDARD_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FSI = (PFILE_STANDARD_INFORMATION) Buffer;
@@ -204,7 +204,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_INTERNAL_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FileInternalInformation = (PFILE_INTERNAL_INFORMATION) Buffer;
@@ -225,7 +225,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_EA_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FileEaInformation = (PFILE_EA_INFORMATION) Buffer;
@@ -233,7 +233,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             Status = Ext2WinntError(ext4_fs_get_xattr_ref(IrpContext, Vcb, Fcb->Mcb, &xattr_ref));
             if (!NT_SUCCESS(Status))
-                _SEH2_LEAVE;
+                __leave;
 
             xattr_ref.iter_arg = &FileEaInformation->EaSize;
             ext4_fs_xattr_iterate(&xattr_ref, Ext2IterateAllEa);
@@ -280,7 +280,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_POSITION_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FilePositionInformation = (PFILE_POSITION_INFORMATION) Buffer;
@@ -304,7 +304,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_ALL_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FileAllInformation = (PFILE_ALL_INFORMATION) Buffer;
@@ -382,7 +382,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                     Length - FIELD_OFFSET(FILE_ALL_INFORMATION,
                                           NameInformation.FileName)
                 );
-                _SEH2_LEAVE;
+                __leave;
             }
 
             RtlCopyMemory(
@@ -419,7 +419,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_NETWORK_OPEN_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             PFNOI = (PFILE_NETWORK_OPEN_INFORMATION) Buffer;
@@ -461,7 +461,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_ATTRIBUTE_TAG_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FATI = (PFILE_ATTRIBUTE_TAG_INFORMATION) Buffer;
@@ -545,7 +545,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* check io stack location of irp stack */
@@ -563,12 +563,12 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                (Vcb->Identifier.Size == sizeof(EXT2_VCB)));
         if (!IsMounted(Vcb)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (FlagOn(Vcb->Flags, VCB_VOLUME_LOCKED)) {
             Status = STATUS_ACCESS_DENIED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         FileObject = IrpContext->FileObject;
@@ -577,14 +577,14 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
         // This request is issued to volumes, just return success
         if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
                (Fcb->Identifier.Size == sizeof(EXT2_FCB)));
 
         if (IsFlagOn(Fcb->Mcb->Flags, MCB_FILE_DELETED)) {
             Status = STATUS_FILE_DELETED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
@@ -595,7 +595,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
         if (Mcb) {
             if (IsFlagOn(Mcb->Flags, MCB_FILE_DELETED)) {
                 Status = STATUS_FILE_DELETED;
-                _SEH2_LEAVE;
+                __leave;
             }
         } else {
             Mcb = Fcb->Mcb;
@@ -604,11 +604,11 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
         if (FileInformationClass != FilePositionInformation) {
             if (IsVcbReadOnly(Vcb)) {
                 Status = STATUS_MEDIA_WRITE_PROTECTED;
-                _SEH2_LEAVE;
+                __leave;
             }
             if (!Ext2CheckFileAccess(Vcb, Mcb, Ext2FileCanWrite)) {
                 Status = STATUS_ACCESS_DENIED;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -624,7 +624,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                                        NULL );
 
             if (Status != STATUS_SUCCESS) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             //
@@ -644,7 +644,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                         &Fcb->MainResource,
                         IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
                 Status = STATUS_PENDING;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FcbMainResourceAcquired = TRUE;
@@ -658,7 +658,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                             IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
                     Status = STATUS_PENDING;
                     DbgBreak();
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 FcbPagingIoResourceAcquired = TRUE;
             }
@@ -737,7 +737,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (IsMcbDirectory(Mcb) || IsMcbSpecialFile(Mcb)) {
                 Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             } else {
                 Status = STATUS_SUCCESS;
             }
@@ -785,7 +785,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
                     Status = STATUS_USER_MAPPED_FILE;
                     DbgBreak();
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
 
@@ -816,7 +816,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (IsMcbDirectory(Mcb) || IsMcbSpecialFile(Mcb)) {
                 Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             } else {
                 Status = STATUS_SUCCESS;
             }
@@ -833,7 +833,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
             if (IoStackLocation->Parameters.SetFile.AdvanceOnly) {
 
                 if (IsFlagOn(Fcb->Flags, FCB_DELETE_PENDING)) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (EndOfFile.QuadPart > Fcb->Header.FileSize.QuadPart) {
@@ -845,7 +845,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                     NotifyFilter = FILE_NOTIFY_CHANGE_SIZE;
                 }
 
-                _SEH2_LEAVE;
+                __leave;
             }
 
             NewSize.QuadPart = CEILING_ALIGNED(ULONGLONG,
@@ -881,7 +881,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                     if (!MmCanFileBeTruncated(&(Fcb->SectionObject), &NewSize)) {
                         Status = STATUS_USER_MAPPED_FILE;
                         DbgBreak();
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     /* truncate file blocks */
@@ -947,7 +947,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (IsMcbDirectory(Mcb) || IsMcbSpecialFile(Mcb)) {
                 Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             } else {
                 Status = STATUS_SUCCESS;
             }
@@ -955,7 +955,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
             NewVDL = FVDL->ValidDataLength;
             if ((NewVDL.QuadPart < Fcb->Header.ValidDataLength.QuadPart)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
             if (NewVDL.QuadPart > Fcb->Header.FileSize.QuadPart)
                 NewVDL = Fcb->Header.FileSize;
@@ -963,7 +963,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
             if (!MmCanFileBeTruncated(FileObject->SectionObjectPointer,
                                       &NewVDL)) {
                 Status = STATUS_USER_MAPPED_FILE;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Fcb->Header.ValidDataLength = NewVDL;
@@ -1012,7 +1012,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_POSITION_INFORMATION)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FilePositionInformation = (PFILE_POSITION_INFORMATION) Buffer;
@@ -1021,14 +1021,14 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                     (FilePositionInformation->CurrentByteOffset.LowPart &
                      DeviceObject->AlignmentRequirement) ) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FileObject->CurrentByteOffset =
                 FilePositionInformation->CurrentByteOffset;
 
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         break;
@@ -2009,15 +2009,15 @@ Ext2DeleteFile(
             if (IsMcbSymLink(Mcb)) {
                 if (Mcb->Inode.i_nlink > 0) {
                     Status = STATUS_CANNOT_DELETE;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             } else if (!IsMcbDirectory(Mcb)) {
                 if (Mcb->Inode.i_nlink > 0) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             } else {
                 if (Mcb->Inode.i_nlink >= 2) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
 

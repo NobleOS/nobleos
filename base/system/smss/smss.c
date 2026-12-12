@@ -496,7 +496,7 @@ _main(IN INT argc,
             DPRINT1("SMSS: SmpInit return failure - Status == %x\n", Status);
             RtlInitUnicodeString(&DbgString, L"Session Manager Initialization");
             Parameters[1] = Status;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Get the global flags */
@@ -522,7 +522,7 @@ _main(IN INT argc,
             RtlInitUnicodeString(&DbgString,
                                  L"Session Manager ExecuteInitialCommand");
             Parameters[1] = Status;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /*  Check if we're already attached to a session */

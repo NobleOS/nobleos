@@ -2180,7 +2180,7 @@ CdCommonShutdown (                         //  Implemented in Shutdown.c
 #define try_leave(S) { S; leave; }
 #else
 #define try_return(S) { S; goto try_exit; }
-#define try_leave(S) { S; _SEH2_LEAVE; }
+#define try_leave(S) { S; __leave; }
 #endif
 
 //

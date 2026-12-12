@@ -274,7 +274,7 @@ PlaySoundRoutine(
             {
                 if (!bLogon)
                     Beep(440, 125);
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 

@@ -302,7 +302,7 @@ RtlCreateUserProcess(IN PUNICODE_STRING ImageFileName,
                                        DUPLICATE_SAME_ATTRIBUTES);
             if (!NT_SUCCESS(Status))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -318,7 +318,7 @@ RtlCreateUserProcess(IN PUNICODE_STRING ImageFileName,
                                        DUPLICATE_SAME_ATTRIBUTES);
             if (!NT_SUCCESS(Status))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -334,7 +334,7 @@ RtlCreateUserProcess(IN PUNICODE_STRING ImageFileName,
                                        DUPLICATE_SAME_ATTRIBUTES);
             if (!NT_SUCCESS(Status))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
         }
     }

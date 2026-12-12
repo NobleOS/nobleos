@@ -992,7 +992,7 @@ NtUserCreateWindowStation(
         {
             ERR("Invalid ObjectAttributes length!\n");
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /*
@@ -1020,7 +1020,7 @@ NtUserCreateWindowStation(
             if (!NT_SUCCESS(Status))
             {
                 ERR("BuildUserModeWindowStationName() failed, Status 0x%08lx\n", Status);
-                _SEH2_LEAVE;
+                __leave;
             }
             OwnerMode = KernelMode;
         }
@@ -1127,7 +1127,7 @@ NtUserOpenWindowStation(
         {
             ERR("Invalid ObjectAttributes length!\n");
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /*
@@ -1176,7 +1176,7 @@ NtUserOpenWindowStation(
             if (!NT_SUCCESS(Status))
             {
                 ERR("BuildUserModeWindowStationName() failed, Status 0x%08lx\n", Status);
-                _SEH2_LEAVE;
+                __leave;
             }
             OwnerMode = KernelMode;
         }

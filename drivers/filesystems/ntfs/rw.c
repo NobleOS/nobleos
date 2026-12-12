@@ -897,7 +897,7 @@ NtfsCachedWrite(
         {
             Status = NtfsGrowFileForWrite(FileObject, Fcb, WriteEnd, CaseSensitive);
             if (!NT_SUCCESS(Status))
-                _SEH2_LEAVE;
+                __leave;
         }
 
         /* Don't let Cc read from disk what we are about to overwrite, and
@@ -919,7 +919,7 @@ NtfsCachedWrite(
         if (!CcCopyWrite(FileObject, WriteOffset, Length, TRUE, Buffer))
         {
             Status = STATUS_UNSUCCESSFUL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         *LengthWritten = Length;

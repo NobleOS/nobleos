@@ -10776,7 +10776,7 @@ ClassUpdateInformationInRegistry(
             TracePrint((TRACE_LEVEL_WARNING, TRACE_FLAG_INIT,
                         "UpdateInformationInRegistry: Get Address failed %lx\n",
                         status));
-            _SEH2_LEAVE;
+            __leave;
 
         } else {
 
@@ -10798,7 +10798,7 @@ ClassUpdateInformationInRegistry(
                 scsiAddress.Lun);
 
         if (!NT_SUCCESS(status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         RtlInitString(&string, (PCSZ)buffer);
@@ -10808,7 +10808,7 @@ ClassUpdateInformationInRegistry(
                                               TRUE);
 
         if (!NT_SUCCESS(status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         //
@@ -10827,7 +10827,7 @@ ClassUpdateInformationInRegistry(
                            &objectAttributes);
 
         if (!NT_SUCCESS(status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         //
@@ -10840,7 +10840,7 @@ ClassUpdateInformationInRegistry(
 
         status = RtlStringCchPrintfA((NTSTRSAFE_PSTR)buffer, sizeof(buffer)-1, "%s%d", DeviceName, DeviceNumber);
         if (!NT_SUCCESS(status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         RtlInitString(&string, (PCSZ)buffer);

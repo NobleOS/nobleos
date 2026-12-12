@@ -830,7 +830,7 @@ Return Value:
 
                 if (Bcb == NULL) {
 
-                    _SEH2_LEAVE;
+                    __leave;
 
                 }
             }

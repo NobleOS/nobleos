@@ -47,7 +47,7 @@ Ext2ShutDown (IN PEXT2_IRP_CONTEXT IrpContext)
                     &Ext2Global->Resource,
                     IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         GlobalResourceAcquired = TRUE;

@@ -45,7 +45,7 @@ Ext2LockControl (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         FileObject = IrpContext->FileObject;
@@ -54,7 +54,7 @@ Ext2LockControl (IN PEXT2_IRP_CONTEXT IrpContext)
         ASSERT(Fcb != NULL);
         if (Fcb->Identifier.Type == EXT2VCB) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -62,7 +62,7 @@ Ext2LockControl (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (FlagOn(Fcb->Mcb->FileAttr, FILE_ATTRIBUTE_DIRECTORY)) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ExAcquireResourceSharedLite(&Fcb->MainResource, TRUE);
@@ -80,7 +80,7 @@ Ext2LockControl (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (Status != STATUS_SUCCESS) {
             CompleteContext = FALSE;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         //
