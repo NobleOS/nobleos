@@ -134,6 +134,24 @@ class ModuleDurationsTest(unittest.TestCase):
         self.assertEqual(regtest.load_module_files(path),
                          ["kernel32_winetest.exe"])
 
+    def test_gating_seconds_are_used_when_present(self):
+        path = self._write({"modules": {
+            "kernel32": {"seconds": 400.0, "gating_seconds": 50.0},
+            "ntdll": {"seconds": 180.0},
+            "old": {"seconds": 10.0},
+        }})
+        self.assertEqual(regtest.load_gating_durations(path),
+                         {"kernel32": 50.0, "ntdll": 180.0, "old": 10.0})
+
+    def test_gating_seconds_change_the_balance(self):
+        modules = ["kernel32", "user32", "ntdll", "gdi32"]
+        full = {"kernel32": 400.0, "user32": 440.0, "ntdll": 180.0,
+                "gdi32": 170.0}
+        gating = {"kernel32": 40.0, "user32": 440.0, "ntdll": 10.0,
+                  "gdi32": 170.0}
+        self.assertNotEqual(regtest.split_shards(modules, full, 2),
+                            regtest.split_shards(modules, gating, 2))
+
 
 if __name__ == "__main__":
     unittest.main()
