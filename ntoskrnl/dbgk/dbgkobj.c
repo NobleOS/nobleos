@@ -1591,7 +1591,7 @@ NtCreateDebugObject(OUT PHANDLE DebugHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         } 
     }
 
@@ -1691,7 +1691,7 @@ NtDebugContinue(IN HANDLE DebugHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         } 
     }
 
@@ -1953,7 +1953,7 @@ NtSetInformationDebugObject(IN HANDLE DebugHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -2045,7 +2045,7 @@ NtWaitForDebugEvent(IN HANDLE DebugHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }

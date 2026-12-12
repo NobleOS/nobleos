@@ -96,7 +96,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
                 if (CapturedServerView.Length != sizeof(CapturedServerView))
                 {
                     /* Invalid size */
-                    _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                    return STATUS_INVALID_PARAMETER;
                 }
             }
 
@@ -109,14 +109,14 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
                 if (((volatile REMOTE_PORT_VIEW*)ClientView)->Length != sizeof(*ClientView))
                 {
                     /* Invalid size */
-                    _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                    return STATUS_INVALID_PARAMETER;
                 }
             }
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* There was an exception, return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -223,7 +223,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
-        _SEH2_YIELD(goto Cleanup);
+        goto Cleanup;
     }
     
 
@@ -361,7 +361,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
         ObCloseHandle(Handle, PreviousMode);
         ObDereferenceObject(ServerPort);
         Status = _SEH2_GetExceptionCode();
-        _SEH2_YIELD(goto Cleanup);
+        goto Cleanup;
     }
     
 

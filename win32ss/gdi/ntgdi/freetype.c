@@ -2213,7 +2213,7 @@ IntGdiAddFontResourceEx(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         
 
@@ -2354,7 +2354,7 @@ IntGdiRemoveFontResource(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         
 

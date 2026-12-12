@@ -1265,7 +1265,7 @@ SetResidentAttributeDataLength(PDEVICE_EXTENSION Vcb,
                     if (AttribDataSize.QuadPart > 0)
                         ExFreePoolWithTag(AttribData, TAG_NTFS);
                     ExFreePoolWithTag(NewRecord, TAG_NTFS);
-                    _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                    return _SEH2_GetExceptionCode();
                 } 
 
                 // Mark the attribute as non-resident (we wait until after we know the LargeMcb was initialized)

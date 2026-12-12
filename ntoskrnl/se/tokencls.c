@@ -1180,7 +1180,7 @@ NtSetInformationToken(
                     __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         Status = _SEH2_GetExceptionCode();
-                        _SEH2_YIELD(goto Cleanup);
+                        goto Cleanup;
                     }
                     
 
@@ -1239,7 +1239,7 @@ NtSetInformationToken(
                     __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         Status = _SEH2_GetExceptionCode();
-                        _SEH2_YIELD(goto Cleanup);
+                        goto Cleanup;
                     }
                     
 
@@ -1356,7 +1356,7 @@ NtSetInformationToken(
                     __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         Status = _SEH2_GetExceptionCode();
-                        _SEH2_YIELD(goto Cleanup);
+                        goto Cleanup;
                     }
                     
 
@@ -1482,7 +1482,7 @@ NtSetInformationToken(
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
-                    _SEH2_YIELD(goto Cleanup);
+                    goto Cleanup;
                 }
                 
 
@@ -1517,7 +1517,7 @@ NtSetInformationToken(
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
-                    _SEH2_YIELD(goto Cleanup);
+                    goto Cleanup;
                 }
                 
 
@@ -1625,7 +1625,7 @@ NtSetInformationToken(
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
-                    _SEH2_YIELD(goto Cleanup);
+                    goto Cleanup;
                 }
                 
 
@@ -1661,7 +1661,7 @@ NtSetInformationToken(
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status = _SEH2_GetExceptionCode();
-                    _SEH2_YIELD(goto Cleanup);
+                    goto Cleanup;
                 }
                 
 

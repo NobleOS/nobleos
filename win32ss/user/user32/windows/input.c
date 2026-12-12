@@ -928,7 +928,7 @@ IntGetTableOffsets(
         if (MainOffset <= 0 || MainOffset > MAXWORD)
         {
             ERR("Invalid MainOffset: %p\n", (PVOID)MainOffset);
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
 
         /* Get the NLS table offset */
@@ -939,12 +939,12 @@ IntGetTableOffsets(
             if (NlsOffset <= 0 || NlsOffset > MAXWORD)
             {
                 ERR("Invalid NlsOffset: %p\n", (PVOID)NlsOffset);
-                _SEH2_YIELD(return FALSE);
+                return FALSE;
             }
         }
 
         *poffTable = MAKELONG(MainOffset, NlsOffset);
-        _SEH2_YIELD(return TRUE);
+        return TRUE;
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {

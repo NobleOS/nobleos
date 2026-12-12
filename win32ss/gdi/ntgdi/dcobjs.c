@@ -186,7 +186,7 @@ NtGdiSetBrushOrg(
            }
            __except(EXCEPTION_EXECUTE_HANDLER)
            {
-               _SEH2_YIELD(return FALSE);
+               return FALSE;
            }
            
        }

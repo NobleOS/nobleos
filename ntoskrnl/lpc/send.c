@@ -461,7 +461,7 @@ NtRequestPort(IN HANDLE PortHandle,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -533,7 +533,7 @@ NtRequestPort(IN HANDLE PortHandle,
         /* Cleanup and return the exception code */
         LpcpFreeToPortZone(Message, 0);
         ObDereferenceObject(Port);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -732,13 +732,13 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
             if (!NT_SUCCESS(Status))
             {
                 DPRINT1("LpcpVerifyMessageDataInfo failed\n");
-                _SEH2_YIELD(return Status);
+                return Status;
             }
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             DPRINT1("Got exception\n");
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -854,7 +854,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
                     ObDereferenceObject(Port);
                     DPRINT1("NumberOfEntries has changed: %u, %u\n",
                             DataInfo->NumberOfEntries, NumberOfDataEntries);
-                    _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                    return STATUS_INVALID_PARAMETER;
                 }
             }
 
@@ -871,7 +871,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
             DPRINT1("Got exception!\n");
             LpcpFreeToPortZone(Message, 0);
             ObDereferenceObject(Port);
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
 

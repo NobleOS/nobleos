@@ -334,7 +334,7 @@ SepCaptureSid(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
 
@@ -353,7 +353,7 @@ SepCaptureSid(
         {
             /* Free the SID and return the exception code */
             ExFreePoolWithTag(NewSid, TAG_SID);
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -786,7 +786,7 @@ SeCaptureSidAndAttributesArray(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
-            _SEH2_YIELD(goto Cleanup);
+            goto Cleanup;
         }
         
     }

@@ -135,7 +135,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                 if (CapturedClientView.Length != sizeof(CapturedClientView))
                 {
                     /* Invalid size */
-                    _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                    return STATUS_INVALID_PARAMETER;
                 }
             }
 
@@ -148,7 +148,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                 if (((volatile REMOTE_PORT_VIEW*)ServerView)->Length != sizeof(*ServerView))
                 {
                     /* Invalid size */
-                    _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                    return STATUS_INVALID_PARAMETER;
                 }
             }
 
@@ -178,14 +178,14 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                 if (!NT_SUCCESS(Status))
                 {
                     DPRINT1("Failed to capture ServerSid!\n");
-                    _SEH2_YIELD(return Status);
+                    return Status;
                 }
             }
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* There was an exception, return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -533,7 +533,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
             ObDereferenceObject(ClientPort);
 
             /* Return status */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -652,7 +652,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
             {
                 /* Cleanup and return the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(goto Failure);
+                goto Failure;
             }
             
         }

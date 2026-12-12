@@ -32,13 +32,13 @@ RtlValidSid(IN PSID Sid_)
              (Sid->SubAuthorityCount > SID_MAX_SUB_AUTHORITIES)))
         {
             /* It's not, fail */
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Access violation, SID is not valid */
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 

@@ -973,7 +973,7 @@ NTSTATUS TdiSend(
         IoFreeMdl(Mdl);
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
         *Irp = NULL;
-        _SEH2_YIELD(return STATUS_INSUFFICIENT_RESOURCES);
+        return STATUS_INSUFFICIENT_RESOURCES;
     } 
 
     DPRINT("AFD>>> Got an MDL: %p\n", Mdl);
@@ -1049,7 +1049,7 @@ NTSTATUS TdiReceive(
         IoFreeMdl(Mdl);
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
         *Irp = NULL;
-        _SEH2_YIELD(return STATUS_INSUFFICIENT_RESOURCES);
+        return STATUS_INSUFFICIENT_RESOURCES;
     } 
 
     DPRINT("AFD>>> Got an MDL: %p\n", Mdl);
@@ -1139,7 +1139,7 @@ NTSTATUS TdiReceiveDatagram(
         IoFreeMdl(Mdl);
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
         *Irp = NULL;
-        _SEH2_YIELD(return STATUS_INSUFFICIENT_RESOURCES);
+        return STATUS_INSUFFICIENT_RESOURCES;
     } 
 
     DPRINT("AFD>>> Got an MDL: %p\n", Mdl);
@@ -1238,7 +1238,7 @@ NTSTATUS TdiSendDatagram(
         IoFreeMdl(Mdl);
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
         *Irp = NULL;
-        _SEH2_YIELD(return STATUS_INSUFFICIENT_RESOURCES);
+        return STATUS_INSUFFICIENT_RESOURCES;
     } 
 
     DPRINT("AFD>>> Got an MDL: %p\n", Mdl);

@@ -295,7 +295,7 @@ KeUserModeCallback(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the SEH exception */
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 

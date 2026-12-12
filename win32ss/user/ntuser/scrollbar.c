@@ -1217,7 +1217,7 @@ NtUserSBGetParms(
    {
       ERR("NtUserGetScrollInfo Failed size\n");
       SetLastNtError(_SEH2_GetExceptionCode());
-      _SEH2_YIELD(goto Exit); // Return FALSE
+      goto Exit; // Return FALSE
    }
    
 
@@ -1240,7 +1240,7 @@ NtUserSBGetParms(
       ERR("NtUserGetScrollInfo Failed copy to user\n");
       SetLastNtError(_SEH2_GetExceptionCode());
       Ret = FALSE;
-      _SEH2_YIELD(goto Exit);
+      goto Exit;
    }
    
 

@@ -495,7 +495,7 @@ CopyMsgToKernelMem(MSG *KernelModeMsg, MSG *UserModeMsg, PMSGMEMORY MsgMemoryEnt
                 }
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
-                    _SEH2_YIELD(return STATUS_ACCESS_VIOLATION);
+                    return STATUS_ACCESS_VIOLATION;
                 }
                 
 
@@ -2440,7 +2440,7 @@ NtUserCallMsgFilter( LPMSG lpmsg, INT code)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -2476,7 +2476,7 @@ NtUserDispatchMessage(PMSG UnsafeMsgInfo)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -2503,7 +2503,7 @@ NtUserTranslateMessage(LPMSG lpMsg, UINT flags)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -2611,7 +2611,7 @@ NtUserMessageCall( HWND hWnd,
                 }
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
-                    _SEH2_YIELD(break);
+                    break;
                 }
                 
             }
@@ -2704,7 +2704,7 @@ NtUserMessageCall( HWND hWnd,
                         }
                         __except(EXCEPTION_EXECUTE_HANDLER)
                         {
-                           _SEH2_YIELD(break);
+                           break;
                         }
                         
                         if (!Ret) break; // Have a hit! Let everyone know!
@@ -2848,7 +2848,7 @@ NtUserMessageCall( HWND hWnd,
                      }
                      __except(EXCEPTION_EXECUTE_HANDLER)
                      {
-                        _SEH2_YIELD(break);
+                        break;
                      }
                      
                   }
@@ -2920,7 +2920,7 @@ NtUserMessageCall( HWND hWnd,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2952,7 +2952,7 @@ NtUserMessageCall( HWND hWnd,
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Ret = FALSE;
-                    _SEH2_YIELD(break);
+                    break;
                 }
                 
             }
@@ -2971,7 +2971,7 @@ NtUserMessageCall( HWND hWnd,
                 }
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
-                    _SEH2_YIELD(break);
+                    break;
                 }
                 
             }
@@ -2988,7 +2988,7 @@ NtUserMessageCall( HWND hWnd,
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Ret = FALSE;
-                    _SEH2_YIELD(break);
+                    break;
                 }
                 
             }

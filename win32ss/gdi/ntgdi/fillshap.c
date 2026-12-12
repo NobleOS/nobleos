@@ -1143,7 +1143,7 @@ NtGdiGradientFill(
     {
         ExFreePoolWithTag(SafeVertex, TAG_SHAPE);
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return FALSE;)
+        return FALSE;
     }
     
 

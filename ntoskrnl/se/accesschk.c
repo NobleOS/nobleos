@@ -1656,7 +1656,7 @@ SepAccessCheck(
             if (!ObjectTypeListLength)
             {
                 DPRINT1("The object type list is empty\n");
-                _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                return STATUS_INVALID_PARAMETER;
             }
 
             ProbeForWrite(GrantedAccess, sizeof(ACCESS_MASK) * ObjectTypeListLength, sizeof(ULONG));
@@ -1674,7 +1674,7 @@ SepAccessCheck(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 

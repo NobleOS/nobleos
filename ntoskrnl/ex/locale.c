@@ -672,7 +672,7 @@ NtQueryDefaultUILanguage(OUT LANGID* LanguageId)
     __except(ExSystemExceptionFilter())
     {
         /* Return exception code */
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 

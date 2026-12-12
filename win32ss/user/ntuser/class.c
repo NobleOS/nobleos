@@ -169,7 +169,7 @@ ProbeAndCaptureUnicodeStringOrAtom(
         if ((ustrCopy.Length & 1) || (ustrCopy.Buffer == NULL))
         {
             /* This is not legal */
-            _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+            return STATUS_INVALID_PARAMETER;
         }
 
         /* Check if this is an atom */
@@ -191,7 +191,7 @@ ProbeAndCaptureUnicodeStringOrAtom(
                                                      TAG_STRING);
             if (!pustrOut->Buffer)
             {
-                _SEH2_YIELD(return STATUS_INSUFFICIENT_RESOURCES);
+                return STATUS_INSUFFICIENT_RESOURCES;
             }
 
             /* Copy the string and zero terminate it */
@@ -369,7 +369,7 @@ IntRegisterClassAtom(IN PUNICODE_STRING ClassName,
             if (AtomName != szBuf)
                 ExFreePoolWithTag(AtomName, TAG_USTR);
             SetLastNtError(_SEH2_GetExceptionCode());
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         
         AtomName[ClassName->Length / sizeof(WCHAR)] = UNICODE_NULL;
@@ -1332,7 +1332,7 @@ IntGetAtomFromStringOrAtom(
             if (AtomName != szBuf)
                 ExFreePoolWithTag(AtomName, TAG_USTR);
             SetLastNtError(_SEH2_GetExceptionCode());
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         
         AtomName[ClassName->Length / sizeof(WCHAR)] = UNICODE_NULL;
@@ -2803,7 +2803,7 @@ NtUserGetClassInfo(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 

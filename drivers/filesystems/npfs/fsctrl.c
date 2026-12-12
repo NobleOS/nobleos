@@ -496,7 +496,7 @@ NpTransceive(IN PDEVICE_OBJECT DeviceObject,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -589,7 +589,7 @@ NpTransceive(IN PDEVICE_OBJECT DeviceObject,
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(goto Quickie);
+                goto Quickie;
             }
             
         }

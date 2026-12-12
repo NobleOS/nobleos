@@ -513,7 +513,7 @@ NtGdiAddFontResourceW(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(SafeFileName.Buffer, TAG_STRING);
-        _SEH2_YIELD(return 0);
+        return 0;
     }
     
 
@@ -567,7 +567,7 @@ NtGdiRemoveFontResourceW(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(SafeFileName.Buffer, TAG_STRING);
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -611,7 +611,7 @@ NtGdiAddFontMemResourceEx(
         {
             ExFreePoolWithTag(Buffer, TAG_FONT);
         }
-        _SEH2_YIELD(return NULL);
+        return NULL;
     }
     
 
@@ -626,7 +626,7 @@ NtGdiAddFontMemResourceEx(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Leak it? */
-        _SEH2_YIELD(return NULL);
+        return NULL;
     }
     
 

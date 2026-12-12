@@ -3095,7 +3095,7 @@ IntRegisterConsoleIME(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             BaseSetLastNTError(STATUS_ACCESS_VIOLATION);
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         
     }
@@ -3248,7 +3248,7 @@ IntGetConsoleKeyboardLayoutName(OUT PVOID pszLayoutName,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 

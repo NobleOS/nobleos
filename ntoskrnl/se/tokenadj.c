@@ -503,7 +503,7 @@ NtAdjustPrivilegesToken(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -591,7 +591,7 @@ NtAdjustPrivilegesToken(
         {
             /* Do cleanup and return the exception code */
             Status = _SEH2_GetExceptionCode();
-            _SEH2_YIELD(goto Cleanup);
+            goto Cleanup;
         }
         
 
@@ -621,7 +621,7 @@ NtAdjustPrivilegesToken(
         /* Do cleanup and return the exception code */
         Status = _SEH2_GetExceptionCode();
         ChangesMade = TRUE; // Force write.
-        _SEH2_YIELD(goto Cleanup);
+        goto Cleanup;
     }
     
 
@@ -753,7 +753,7 @@ NtAdjustGroupsToken(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -847,7 +847,7 @@ NtAdjustGroupsToken(
         {
             /* Bail out and return the exception code */
             Status = _SEH2_GetExceptionCode();
-            _SEH2_YIELD(goto Quit);
+            goto Quit;
         }
         
 
@@ -883,7 +883,7 @@ NtAdjustGroupsToken(
 
         /* Force the write as we touched the token still */
         ChangesMade = TRUE;
-        _SEH2_YIELD(goto Quit);
+        goto Quit;
     }
     
 

@@ -228,7 +228,7 @@ ExLockUserBuffer(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(Mdl, TAG_MDL);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -411,7 +411,7 @@ NtQuerySystemEnvironmentValue(IN PUNICODE_STRING VariableName,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -1981,12 +1981,12 @@ SSI_DEF(SystemExtendServiceTableInformation)
             /* Check if we have the correct name (nothing else is allowed!) */
             if (!RtlEqualUnicodeString(&ImageName, &Win32kName, FALSE))
             {
-                _SEH2_YIELD(return STATUS_PRIVILEGE_NOT_HELD);
+                return STATUS_PRIVILEGE_NOT_HELD;
             }
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
 
@@ -3124,7 +3124,7 @@ NtQuerySystemInformation(
         if (SystemInformationClass < MIN_SYSTEM_INFO_CLASS ||
             SystemInformationClass >= MAX_SYSTEM_INFO_CLASS)
         {
-            _SEH2_YIELD(return STATUS_INVALID_INFO_CLASS);
+            return STATUS_INVALID_INFO_CLASS;
         }
 #endif
 
@@ -3149,7 +3149,7 @@ NtQuerySystemInformation(
         if (SystemInformationClass < MIN_SYSTEM_INFO_CLASS ||
             SystemInformationClass >= MAX_SYSTEM_INFO_CLASS)
         {
-            _SEH2_YIELD(return STATUS_INVALID_INFO_CLASS);
+            return STATUS_INVALID_INFO_CLASS;
         }
 #endif
 

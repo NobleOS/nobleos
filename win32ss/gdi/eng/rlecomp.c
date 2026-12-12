@@ -76,7 +76,7 @@ VOID DecompressBitmap(SIZEL Size, BYTE *CompressedBits, BYTE *UncompressedBits,
                     y--;
                     break;
                 case RLE_END:
-                    _SEH2_YIELD(return);
+                    return;
                 case RLE_DELTA:
                     x += *bits++;
                     y -= *bits++;

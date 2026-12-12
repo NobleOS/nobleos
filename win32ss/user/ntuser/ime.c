@@ -446,7 +446,7 @@ NtUserGetImeHotKey(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserGetImeHotKey: %p, %p, %p\n", lpuModifiers, lpuVirtualKey, lphKL);
-        _SEH2_YIELD(goto Quit);
+        goto Quit;
     }
     
 
@@ -773,7 +773,7 @@ NtUserBuildHimcList(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserBuildHimcList: %p, %p\n", phList, pdwCount);
-        _SEH2_YIELD(goto Quit);
+        goto Quit;
     }
     
 
@@ -1091,7 +1091,7 @@ NtUserGetImeInfoEx(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserGetImeInfoEx: %p\n", pImeInfoEx);
-        _SEH2_YIELD(goto Quit);
+        goto Quit;
     }
     
 
@@ -1229,7 +1229,7 @@ NtUserSetImeInfoEx(_In_ const IMEINFOEX *pImeInfoEx)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserSetImeInfoEx: pImeInfoEx=%p\n", pImeInfoEx);
-        _SEH2_YIELD(goto Quit);
+        goto Quit;
     }
     
 
@@ -2385,7 +2385,7 @@ IntSendMessageToUI(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in IntSendMessageToUI: %p\n", pimeui);
-        _SEH2_YIELD(goto Quit);
+        goto Quit;
     }
     
 
@@ -2410,7 +2410,7 @@ IntSendMessageToUI(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in IntSendMessageToUI: %p\n", pimeui);
-        _SEH2_YIELD(goto Quit);
+        goto Quit;
     }
     
 
@@ -2495,7 +2495,7 @@ IntNotifyImeShowStatus(_In_ PWND pImeWnd)
         if (pti != ptiIME)
             KeDetachProcess();
 
-        _SEH2_YIELD(return);
+        return;
     }
     
 

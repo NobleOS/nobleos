@@ -146,7 +146,7 @@ MapAndLockUserBuffer(
         {
             IoFreeMdl(Mdl);
             Irp->MdlAddress = NULL;
-            _SEH2_YIELD(return NULL);
+            return NULL;
         }
         
     }

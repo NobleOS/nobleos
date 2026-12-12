@@ -2794,7 +2794,7 @@ NtGdiGetPath(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return -1);
+        return -1;
     }
     
 

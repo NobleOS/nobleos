@@ -183,7 +183,7 @@ NtGdiExtEscape(
       {
          Status = _SEH2_GetExceptionCode();
          SetLastNtError(Status);
-         _SEH2_YIELD(goto Exit);
+         goto Exit;
       }
       
    }
@@ -200,7 +200,7 @@ NtGdiExtEscape(
          {
             Status = _SEH2_GetExceptionCode();
             SetLastNtError(Status);
-            _SEH2_YIELD(goto Exit);
+            goto Exit;
          }
          
       }

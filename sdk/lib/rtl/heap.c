@@ -1468,7 +1468,7 @@ RtlCreateHeap(ULONG Flags,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return NULL);
+            return NULL;
         }
         
     }
@@ -2322,7 +2322,7 @@ BOOLEAN NTAPI RtlFreeHeap(
             /* This is an invalid block */
             DPRINT1("HEAP: Trying to free an invalid address %p!\n", Ptr);
             RtlSetLastWin32ErrorAndNtStatusFromNtStatus(STATUS_INVALID_PARAMETER);
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
@@ -2330,7 +2330,7 @@ BOOLEAN NTAPI RtlFreeHeap(
         /* The pointer was invalid */
         DPRINT1("HEAP: Trying to free an invalid address %p!\n", Ptr);
         RtlSetLastWin32ErrorAndNtStatusFromNtStatus(STATUS_INVALID_PARAMETER);
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 

@@ -153,7 +153,7 @@ bool add_thread_job(device_extension* Vcb, PIRP Irp) {
             Irp->MdlAddress = NULL;
             ExFreePool(ji);
 
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         } 
     }
 

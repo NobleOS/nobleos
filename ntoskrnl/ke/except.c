@@ -119,7 +119,7 @@ KiRaiseException(
                 EXCEPTION_MAXIMUM_PARAMETERS)
             {
                 /* Too large */
-                _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                return STATUS_INVALID_PARAMETER;
             }
 
             /* Probe the entire parameters now*/
@@ -142,7 +142,7 @@ KiRaiseException(
             DPRINT1("KiRaiseException: Failed to Probe\n");
 
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }

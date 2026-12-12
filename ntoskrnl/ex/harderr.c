@@ -665,7 +665,7 @@ NtRaiseHardError(IN NTSTATUS ErrorStatus,
             if (SafeParams) ExFreePoolWithTag(SafeParams, TAG_ERR);
 
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
 

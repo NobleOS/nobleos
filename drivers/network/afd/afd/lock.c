@@ -237,7 +237,7 @@ PAFD_WSABUF LockBuffers( PAFD_WSABUF Buf, UINT Count,
                                     "from userland (%p %p)\n",
                                     Buf, AddressLen));
             ExFreePoolWithTag(NewBuf, TAG_AFD_WSA_BUFFER);
-            _SEH2_YIELD(return NULL);
+            return NULL;
         } 
 
         for( i = 0; i < Count; i++ ) {

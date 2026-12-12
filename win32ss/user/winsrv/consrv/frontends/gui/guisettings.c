@@ -307,7 +307,7 @@ GuiApplyUserSettings(PGUI_CONSOLE_DATA GuiData,
         {
             DPRINT1("Error: section bad-sized: sizeof(Section) < sizeof(CONSOLE_STATE_INFO)\n");
             Status = STATUS_INVALID_VIEW_SIZE;
-            _SEH2_YIELD(goto Quit);
+            goto Quit;
         }
 
         // TODO: Check that GuiData->hWindow == pConInfo->hWnd

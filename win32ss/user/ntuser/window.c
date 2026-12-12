@@ -2628,7 +2628,7 @@ ProbeAndCaptureLargeString(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail */
-        _SEH2_YIELD(return _SEH2_GetExceptionCode();)
+        return _SEH2_GetExceptionCode(;)
     }
     
 
@@ -2651,7 +2651,7 @@ ProbeAndCaptureLargeString(
         {
             /* Cleanup and fail */
             ExFreePoolWithTag(pvBuffer, TAG_STRING);
-            _SEH2_YIELD(return _SEH2_GetExceptionCode();)
+            return _SEH2_GetExceptionCode(;)
         }
         
     }
@@ -3200,7 +3200,7 @@ NtUserFindWindowEx(HWND hwndParent,
        __except(EXCEPTION_EXECUTE_HANDLER)
        {
            SetLastNtError(_SEH2_GetExceptionCode());
-           _SEH2_YIELD(goto Exit); // Return NULL
+           goto Exit; // Return NULL
        }
        
 
@@ -3493,7 +3493,7 @@ NtUserGetComboBoxInfo(
    {
        SetLastNtError(_SEH2_GetExceptionCode());
        Ret = FALSE;
-       _SEH2_YIELD(goto Exit);
+       goto Exit;
    }
    
 

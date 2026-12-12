@@ -431,7 +431,7 @@ SeCaptureSecurityDescriptor(
         /* Check the descriptor version */
         if (OriginalDescriptor->Revision != SECURITY_DESCRIPTOR_REVISION1)
         {
-            _SEH2_YIELD(return STATUS_UNKNOWN_REVISION);
+            return STATUS_UNKNOWN_REVISION;
         }
 
         if (CurrentMode != KernelMode)
@@ -478,7 +478,7 @@ SeCaptureSecurityDescriptor(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -554,7 +554,7 @@ SeCaptureSecurityDescriptor(
     {
         /* We failed to copy the data to the new descriptor */
         ExFreePoolWithTag(NewDescriptor, TAG_SD);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 

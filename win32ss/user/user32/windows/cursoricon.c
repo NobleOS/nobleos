@@ -2630,7 +2630,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
         if(!(dir && !dir->idReserved && (dir->idType & 3)))
         {
             WARN("Invalid resource.\n");
-            _SEH2_YIELD(return 0);
+            return 0;
         }
 
         if(Flags & LR_MONOCHROME)
@@ -2640,7 +2640,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
             HDC icScreen;
             icScreen = CreateICW(DISPLAYW, NULL, NULL, NULL);
             if(!icScreen)
-                _SEH2_YIELD(return 0);
+                return 0;
 
             bppDesired = GetDeviceCaps(icScreen, BITSPIXEL);
             DeleteDC(icScreen);
@@ -2688,7 +2688,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
         if(numMatch == 1)
         {
             /* Only one entry fits the asked dimensions */
-            _SEH2_YIELD(return dir->idEntries[iIndex].wResId);
+            return dir->idEntries[iIndex].wResId;
         }
 
         /* Avoid paletted icons on non-paletted device */
@@ -2716,7 +2716,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
                 continue;
             /* Exact match? */
             if(entry->wBitCount == bppDesired)
-                _SEH2_YIELD(return entry->wResId);
+                return entry->wResId;
             /* We take the highest possible but smaller  than the display depth */
             if((entry->wBitCount > BitCount) && (entry->wBitCount < bppDesired))
             {
@@ -2729,7 +2729,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
         }
 
         if(iIndex >= 0)
-            _SEH2_YIELD(return dir->idEntries[iIndex].wResId);
+            return dir->idEntries[iIndex].wResId;
 
         /* No inferior or equal depth available. Get the smallest bigger one */
         BitCount = 0xFFFF;
@@ -2760,7 +2760,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
             }
         }
         if (iIndex >= 0)
-            _SEH2_YIELD(return dir->idEntries[iIndex].wResId);
+            return dir->idEntries[iIndex].wResId;
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
@@ -3078,7 +3078,7 @@ HCURSOR WINAPI CreateCursor(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         HeapFree(GetProcessHeap(), 0, pBuffer);
-        _SEH2_YIELD(return NULL;)
+        return NULL;
     }
     
 

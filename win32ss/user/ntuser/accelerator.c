@@ -393,7 +393,7 @@ NtUserTranslateAccelerator(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(goto Cleanup); // Return 0
+        goto Cleanup; // Return 0
     }
     
 

@@ -159,7 +159,7 @@ IntReadConsole(IN HANDLE hConsoleInput,
         // HACK
         if (CaptureBuffer) CsrFreeCaptureBuffer(CaptureBuffer);
         SetLastError(ERROR_INVALID_ACCESS);
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -366,7 +366,7 @@ IntReadConsoleOutput(IN HANDLE hConsoleOutput,
         if (SizeX <= 0 || SizeY <= 0)
         {
             SetLastError(ERROR_INVALID_PARAMETER);
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         lpReadRegion->Right  = lpReadRegion->Left + SizeX - 1;
         lpReadRegion->Bottom = lpReadRegion->Top  + SizeY - 1;
@@ -376,7 +376,7 @@ IntReadConsoleOutput(IN HANDLE hConsoleOutput,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -646,7 +646,7 @@ IntWriteConsole(IN HANDLE hConsoleOutput,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(ERROR_INVALID_ACCESS);
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         
     }
@@ -748,7 +748,7 @@ IntWriteConsoleInput(IN HANDLE hConsoleInput,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(ERROR_INVALID_ACCESS);
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         
     }
@@ -835,7 +835,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
         if (SizeX <= 0 || SizeY <= 0)
         {
             SetLastError(ERROR_INVALID_PARAMETER);
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         lpWriteRegion->Right  = lpWriteRegion->Left + SizeX - 1;
         lpWriteRegion->Bottom = lpWriteRegion->Top  + SizeY - 1;
@@ -845,7 +845,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -931,7 +931,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_ACCESS);
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -1045,7 +1045,7 @@ IntWriteConsoleOutputCode(IN HANDLE hConsoleOutput,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastError(ERROR_INVALID_ACCESS);
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
         
     }

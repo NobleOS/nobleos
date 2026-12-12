@@ -273,7 +273,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -391,7 +391,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                     IopCleanupAfterException(FileObject, NULL, EventObject, NULL);
 
                     /* Return the exception code */
-                    _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                    return _SEH2_GetExceptionCode();
                 }
                 
             }
@@ -557,7 +557,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
             {
                 /* Cleanup after exception and return */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
-                _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                return _SEH2_GetExceptionCode();
             }
             
             break;
@@ -613,7 +613,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
             {
                 /* Cleanup after exception and return */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
-                _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                return _SEH2_GetExceptionCode();
             }
             
             break;
@@ -1511,7 +1511,7 @@ NtFlushBuffersFile(IN HANDLE FileHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -1655,7 +1655,7 @@ NtNotifyChangeDirectoryFile(IN HANDLE FileHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
 
@@ -1831,7 +1831,7 @@ NtLockFile(IN HANDLE FileHandle,
         {
             /* Dereference the object and return exception code */
             ObDereferenceObject(FileObject);
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -2065,7 +2065,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
         {
             /* Free buffer and return the exception code */
             if (AuxBuffer) ExFreePoolWithTag(AuxBuffer, TAG_IOBUF);
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -2213,7 +2213,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
         {
             /* Allocating failed, clean up and return the exception code */
             IopCleanupAfterException(FileObject, Irp, Event, NULL);
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -2335,7 +2335,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -2523,7 +2523,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
     {
         /* Allocating failed, clean up and return the exception code */
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -2815,7 +2815,7 @@ NtReadFile(IN HANDLE FileHandle,
         {
             /* Release the file object and return the exception code */
             ObDereferenceObject(FileObject);
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -2915,7 +2915,7 @@ NtReadFile(IN HANDLE FileHandle,
                     if (EventObject) ObDereferenceObject(EventObject);
                     IopUnlockFileObject(FileObject);
                     ObDereferenceObject(FileObject);
-                    _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                    return _SEH2_GetExceptionCode();
                 }
                 
 
@@ -2991,7 +2991,7 @@ NtReadFile(IN HANDLE FileHandle,
             {
                 /* Allocating failed, clean up and return the exception code */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
-                _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                return _SEH2_GetExceptionCode();
             }
             
 
@@ -3024,7 +3024,7 @@ NtReadFile(IN HANDLE FileHandle,
             {
                 /* Allocating failed, clean up and return the exception code */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
-                _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                return _SEH2_GetExceptionCode();
             }
             
 
@@ -3153,7 +3153,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -3297,7 +3297,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
     {
         /* Allocating failed, clean up and return the exception code */
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -3606,7 +3606,7 @@ NtUnlockFile(IN HANDLE FileHandle,
         {
             /* Dereference the object and return exception code */
             ObDereferenceObject(FileObject);
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -3722,7 +3722,7 @@ NtUnlockFile(IN HANDLE FileHandle,
         if (LocalLength) ExFreePoolWithTag(LocalLength, TAG_LOCK);
 
         /* Return the exception code */
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -3878,7 +3878,7 @@ NtWriteFile(IN HANDLE FileHandle,
         {
             /* Release the file object and return the exception code */
             ObDereferenceObject(FileObject);
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -3986,7 +3986,7 @@ NtWriteFile(IN HANDLE FileHandle,
                     if (EventObject) ObDereferenceObject(EventObject);
                     IopUnlockFileObject(FileObject);
                     ObDereferenceObject(FileObject);
-                    _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                    return _SEH2_GetExceptionCode();
                 }
                 
 
@@ -4067,7 +4067,7 @@ NtWriteFile(IN HANDLE FileHandle,
             {
                 /* Allocating failed, clean up and return the exception code */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
-                _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                return _SEH2_GetExceptionCode();
             }
             
 
@@ -4097,7 +4097,7 @@ NtWriteFile(IN HANDLE FileHandle,
             {
                 /* Allocating failed, clean up and return the exception code */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
-                _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                return _SEH2_GetExceptionCode();
             }
             
         }
@@ -4197,7 +4197,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -4268,7 +4268,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
             /* Dereference the FO */
             ObDereferenceObject(FileObject);
 
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
 
@@ -4391,7 +4391,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
     {
         /* Allocating failed, clean up and return the exception code */
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -4485,7 +4485,7 @@ NtSetVolumeInformationFile(IN HANDLE FileHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -4576,7 +4576,7 @@ NtSetVolumeInformationFile(IN HANDLE FileHandle,
         /* Allocating failed, clean up and return the exception code */
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
         if (TargetDeviceObject) ObDereferenceObject(TargetDeviceObject);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
