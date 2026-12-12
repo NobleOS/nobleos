@@ -233,9 +233,9 @@ static NTSTATUS LdrpAccessResource( PVOID BaseAddress, IMAGE_RESOURCE_DATA_ENTRY
             if (size) *size = entry->Size;
         }
     }
-    __except(page_fault(_SEH2_GetExceptionCode()))
+    __except(page_fault(GetExceptionCode()))
     {
-        status = _SEH2_GetExceptionCode();
+        status = GetExceptionCode();
     }
     
     return status;
@@ -268,9 +268,9 @@ LdrFindResource_U(PVOID BaseAddress,
         if (NT_SUCCESS(status))
             *ResourceDataEntry = res;
     }
-    __except(page_fault(_SEH2_GetExceptionCode()))
+    __except(page_fault(GetExceptionCode()))
     {
-        status = _SEH2_GetExceptionCode();
+        status = GetExceptionCode();
     }
     
     return status;
@@ -314,9 +314,9 @@ LdrFindResourceDirectory_U(IN PVOID BaseAddress,
         if (NT_SUCCESS(status))
             *addr = res;
     }
-    __except(page_fault(_SEH2_GetExceptionCode()))
+    __except(page_fault(GetExceptionCode()))
     {
-        status = _SEH2_GetExceptionCode();
+        status = GetExceptionCode();
     }
     
     return status;

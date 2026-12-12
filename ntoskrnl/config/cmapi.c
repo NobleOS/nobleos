@@ -199,7 +199,7 @@ CmpSetValueKeyNew(IN PHHIVE Hive,
         /* Fail */
         DPRINT1("Invalid user data!\n");
         HvFreeCell(Hive, ValueCell);
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -813,7 +813,7 @@ DoAgain:
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return failure code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
             goto Quickie;
         }
         
@@ -1167,7 +1167,7 @@ DoAgain:
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -1337,7 +1337,7 @@ DoAgain:
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1553,7 +1553,7 @@ CmpQueryNameInformation(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -1596,7 +1596,7 @@ CmpQueryNameInformation(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -1714,7 +1714,7 @@ CmQueryKey(_In_ PCM_KEY_CONTROL_BLOCK Kcb,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail with exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         goto Quickie;
     }
     
@@ -1803,7 +1803,7 @@ CmEnumerateKey(IN PCM_KEY_CONTROL_BLOCK Kcb,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail with exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         goto Quickie;
     }
     

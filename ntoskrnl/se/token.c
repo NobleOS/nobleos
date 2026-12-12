@@ -2360,7 +2360,7 @@ NtOpenThreadTokenEx(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -2442,7 +2442,7 @@ NtOpenThreadTokenEx(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -2524,7 +2524,7 @@ NtCompareTokens(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -2576,7 +2576,7 @@ NtCompareTokens(
         }
         __except(ExSystemExceptionFilter())
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }

@@ -52,7 +52,7 @@ QueryFileInfo(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         ok(0, "Exception %lx querying class %d with length %Iu\n",
            Status, FileInformationClass, *Length);
     }

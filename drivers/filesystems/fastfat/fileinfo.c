@@ -249,7 +249,7 @@ Return Value:
 
         Status = FatCommonQueryInformation( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -258,7 +258,7 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
     } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
@@ -330,7 +330,7 @@ Return Value:
 
         Status = FatCommonSetInformation( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -339,7 +339,7 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
     } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
@@ -4303,7 +4303,7 @@ Return Value:
                     CcSetFileSizes( FileObject, (PCC_FILE_SIZES)&Fcb->Header.AllocationSize );
 
 #if DBG
-                } __except(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
+                } __except(FatBugCheckExceptionFilter( GetExceptionInformation() )) {
 
                       NOTHING;
                 } 
@@ -5053,7 +5053,7 @@ FatRenameEAs (
                 CcFlushCache( Vcb->VirtualEaFile->SectionObjectPointer, NULL, 0, NULL );
             }
 
-        } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+        } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
             //
             //  We catch all exceptions that Fat catches, but don't do

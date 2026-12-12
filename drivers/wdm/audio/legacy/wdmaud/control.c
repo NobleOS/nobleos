@@ -266,7 +266,7 @@ WdmAudGetDeviceInterface(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             FreeItem(Device);
-            return SetIrpIoStatus(Irp, _SEH2_GetExceptionCode(), 0);
+            return SetIrpIoStatus(Irp, GetExceptionCode(), 0);
         }
         
     }

@@ -94,7 +94,7 @@ START_TEST(fpEnumPrinters)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            dwReturned = _SEH2_GetExceptionCode();
+            dwReturned = GetExceptionCode();
         }
         
 
@@ -120,7 +120,7 @@ START_TEST(fpEnumPrinters)
         }
             __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            dwReturned = _SEH2_GetExceptionCode();
+            dwReturned = GetExceptionCode();
         }
         
 

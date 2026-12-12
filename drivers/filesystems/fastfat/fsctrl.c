@@ -623,7 +623,7 @@ FatRemoveMcbEntry (
                                   (LONGLONG) SectorCount);
 
 #if DBG
-    } __except(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
+    } __except(FatBugCheckExceptionFilter( GetExceptionInformation() )) {
 
           NOTHING;
     } 
@@ -720,7 +720,7 @@ Return Value:
             Status = FatCommonFileSystemControl( IrpContext, Irp );
         }
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -729,7 +729,7 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
     } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
@@ -1385,7 +1385,7 @@ Return Value:
 
             FatCreateRootDcb( IrpContext, Vcb );
 
-        } __except (_SEH2_GetExceptionCode() == STATUS_FILE_CORRUPT_ERROR ? EXCEPTION_EXECUTE_HANDLER :
+        } __except (GetExceptionCode() == STATUS_FILE_CORRUPT_ERROR ? EXCEPTION_EXECUTE_HANDLER :
                                                                     EXCEPTION_CONTINUE_SEARCH) {
 
             //
@@ -5119,7 +5119,7 @@ Return Value:
 
     } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-          Status = _SEH2_GetExceptionCode();
+          Status = GetExceptionCode();
 
           FatRaiseStatus( IrpContext,
                           FsRtlIsNtstatusExpected(Status) ?
@@ -5224,7 +5224,7 @@ Return Value:
 
         } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
 
             FatRaiseStatus( IrpContext,
                             FsRtlIsNtstatusExpected(Status) ?
@@ -5479,7 +5479,7 @@ Return Value:
 
         } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-              Status = _SEH2_GetExceptionCode();
+              Status = GetExceptionCode();
 
               FatRaiseStatus( IrpContext,
                               FsRtlIsNtstatusExpected(Status) ?
@@ -5543,7 +5543,7 @@ Return Value:
 
                 } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-                    Status = _SEH2_GetExceptionCode();
+                    Status = GetExceptionCode();
 
                     FatRaiseStatus( IrpContext,
                                     FsRtlIsNtstatusExpected(Status) ?
@@ -5586,7 +5586,7 @@ Return Value:
 
             } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
 
                 FatRaiseStatus( IrpContext,
                                 FsRtlIsNtstatusExpected(Status) ?

@@ -219,7 +219,7 @@ ProbeAndCaptureUnicodeString(OUT PUNICODE_STRING Dest,
             Dest->Buffer = NULL;
 
             /* Return the error code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }

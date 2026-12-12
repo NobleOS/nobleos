@@ -735,7 +735,7 @@ NtGdiPolyDraw(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         bResult = FALSE;
         goto Cleanup;
     }
@@ -782,7 +782,7 @@ NtGdiMoveTo(
        }
        __except(EXCEPTION_EXECUTE_HANDLER)
        {
-           SetLastNtError(_SEH2_GetExceptionCode());
+           SetLastNtError(GetExceptionCode());
            Ret = FALSE; // CHECKME: is this correct?
        }
        

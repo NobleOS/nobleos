@@ -107,7 +107,7 @@ TestCreateSection(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        ExceptionStatus = _SEH2_GetExceptionCode();
+        ExceptionStatus = GetExceptionCode();
     }
     
 
@@ -141,7 +141,7 @@ TestCreateSection(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        ExceptionStatus = _SEH2_GetExceptionCode();
+        ExceptionStatus = GetExceptionCode();
     }
     
 

@@ -259,7 +259,7 @@ KiSystemCallHandler(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        TrapFrame->Rax = _SEH2_GetExceptionCode();
+        TrapFrame->Rax = GetExceptionCode();
         return (PVOID)NtSyscallFailure;
     }
     

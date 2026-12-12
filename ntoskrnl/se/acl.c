@@ -385,7 +385,7 @@ SepCaptureAcl(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
 
@@ -407,7 +407,7 @@ SepCaptureAcl(
         {
             /* Free the ACL and return the exception code */
             ExFreePoolWithTag(NewAcl, TAG_ACL);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }

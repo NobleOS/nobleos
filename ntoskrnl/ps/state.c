@@ -65,10 +65,10 @@ PsSuspendThread(
             /* Do the suspend */
             OldCount = KeSuspendThread(&Thread->Tcb);
         }
-        __except(_SEH2_GetExceptionCode() == STATUS_SUSPEND_COUNT_EXCEEDED)
+        __except(GetExceptionCode() == STATUS_SUSPEND_COUNT_EXCEEDED)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -91,10 +91,10 @@ PsSuspendThread(
                     /* Do the suspend */
                     OldCount = KeSuspendThread(&Thread->Tcb);
                 }
-                __except(_SEH2_GetExceptionCode() == STATUS_SUSPEND_COUNT_EXCEEDED)
+                __except(GetExceptionCode() == STATUS_SUSPEND_COUNT_EXCEEDED)
                 {
                     /* Get the exception code */
-                    Status = _SEH2_GetExceptionCode();
+                    Status = GetExceptionCode();
                 }
                 
 
@@ -243,7 +243,7 @@ NtAlertResumeThread(IN HANDLE ThreadHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -275,7 +275,7 @@ NtAlertResumeThread(IN HANDLE ThreadHandle,
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -308,7 +308,7 @@ NtResumeThread(IN HANDLE ThreadHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -337,7 +337,7 @@ NtResumeThread(IN HANDLE ThreadHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -370,7 +370,7 @@ NtSuspendThread(IN HANDLE ThreadHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -398,7 +398,7 @@ NtSuspendThread(IN HANDLE ThreadHandle,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

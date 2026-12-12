@@ -508,7 +508,7 @@ NtUserScrollDC(
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-      Status = _SEH2_GetExceptionCode();
+      Status = GetExceptionCode();
    }
    
 
@@ -540,7 +540,7 @@ NtUserScrollDC(
       }
       __except(EXCEPTION_EXECUTE_HANDLER)
       {
-         Status = _SEH2_GetExceptionCode();
+         Status = GetExceptionCode();
       }
       
 
@@ -611,7 +611,7 @@ NtUserScrollWindowEx(
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-      Status = _SEH2_GetExceptionCode();
+      Status = GetExceptionCode();
    }
    
 
@@ -639,7 +639,7 @@ NtUserScrollWindowEx(
       }
       __except(EXCEPTION_EXECUTE_HANDLER)
       {
-         Status = _SEH2_GetExceptionCode();
+         Status = GetExceptionCode();
       }
       
 

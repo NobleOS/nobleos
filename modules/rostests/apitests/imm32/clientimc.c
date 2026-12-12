@@ -41,7 +41,7 @@ START_TEST(clientimc)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        dwCode = _SEH2_GetExceptionCode();
+        dwCode = GetExceptionCode();
     }
     
     ok_long(dwCode, STATUS_ACCESS_VIOLATION);

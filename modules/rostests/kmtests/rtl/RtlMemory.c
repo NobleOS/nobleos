@@ -204,7 +204,7 @@ START_TEST(RtlMemory)
     __try {
         RtlMoveMemory(NULL, NULL, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -224,7 +224,7 @@ START_TEST(RtlMemory)
     __try {
         RtlMoveMemory(NULL, NULL, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -243,7 +243,7 @@ START_TEST(RtlMemory)
     __try {
         RtlCopyMemory(NULL, NULL, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -260,7 +260,7 @@ START_TEST(RtlMemory)
     __try {
         RtlCopyMemoryNonTemporal(NULL, NULL, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -279,7 +279,7 @@ START_TEST(RtlMemory)
     __try {
         RtlCopyBytes(NULL, NULL, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -320,7 +320,7 @@ START_TEST(RtlMemory)
         RetSize = RtlCompareMemory(NULL, NULL, 0);
         ok_eq_size(RetSize, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -354,7 +354,7 @@ START_TEST(RtlMemory)
         RetSize = RtlCompareMemoryUlong(NULL, 0, 0x55555555LU);
         ok_eq_size(RetSize, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -372,7 +372,7 @@ START_TEST(RtlMemory)
     __try {
         RtlZeroMemory(NULL, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -390,7 +390,7 @@ START_TEST(RtlMemory)
     __try {
         RtlSecureZeroMemory(NULL, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -408,7 +408,7 @@ START_TEST(RtlMemory)
     __try {
         RtlZeroBytes(NULL, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -433,7 +433,7 @@ START_TEST(RtlMemory)
 #pragma GCC diagnostic pop
 #endif
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -452,7 +452,7 @@ START_TEST(RtlMemory)
     __try {
         RtlFillMemory(NULL, 0, 0x55);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -474,7 +474,7 @@ START_TEST(RtlMemory)
 
         RtlFillMemoryUlong(NULL, 0, 0x55555555LU);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -496,7 +496,7 @@ START_TEST(RtlMemory)
     __try {
         RtlFillBytes(NULL, 0, 0x55);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
@@ -509,7 +509,7 @@ START_TEST(RtlMemory)
     __try {
         RtlPrefetchMemoryNonTemporal(NULL, 0);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);

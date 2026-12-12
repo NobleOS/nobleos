@@ -924,7 +924,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -965,7 +965,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -991,7 +991,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -1023,7 +1023,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -1094,7 +1094,7 @@ NtSetThreadExecutionState(IN EXECUTION_STATE esFlags,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* It isn't -- fail */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -1114,7 +1114,7 @@ NtSetThreadExecutionState(IN EXECUTION_STATE esFlags,
     __except(ExSystemExceptionFilter())
     {
         /* Something's wrong, fail */
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

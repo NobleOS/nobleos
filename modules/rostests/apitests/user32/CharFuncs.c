@@ -683,7 +683,7 @@ static void testCharPrev(void)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
         ok(Status == pEntry->resStatus, "[%u] CharPrevW: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
@@ -697,7 +697,7 @@ static void testCharPrev(void)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
         ok(Status == pEntry->resStatus, "[%u] CharPrevA: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
@@ -710,7 +710,7 @@ static void testCharPrev(void)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
         ok(Status == pEntry->resStatus, "[%u] CharPrevExA: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
@@ -775,7 +775,7 @@ static void testCharNext(void)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
         ok(Status == pEntry->resStatus, "[%u] CharNextW: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
@@ -789,7 +789,7 @@ static void testCharNext(void)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
         ok(Status == pEntry->resStatus, "[%u] CharNextA: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
@@ -802,7 +802,7 @@ static void testCharNext(void)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
         ok(Status == pEntry->resStatus, "[%u] CharNextExA: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);

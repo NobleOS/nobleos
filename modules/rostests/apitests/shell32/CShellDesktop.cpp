@@ -27,8 +27,8 @@ compare_imp(IShellFolder* psf, LPCITEMIDLIST pidl1, LPCITEMIDLIST pidl2, HRESULT
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        winetest_ok(0, "Exception %lx!\n", _SEH2_GetExceptionCode());
-        hr = HRESULT_FROM_WIN32(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
+        winetest_ok(0, "Exception %lx!\n", GetExceptionCode());
+        hr = HRESULT_FROM_WIN32(RtlNtStatusToDosError(GetExceptionCode()));
     }
     
     if (expected == S_LESSTHAN)

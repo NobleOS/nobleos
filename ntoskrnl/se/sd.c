@@ -478,7 +478,7 @@ SeCaptureSecurityDescriptor(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -554,7 +554,7 @@ SeCaptureSecurityDescriptor(
     {
         /* We failed to copy the data to the new descriptor */
         ExFreePoolWithTag(NewDescriptor, TAG_SD);
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

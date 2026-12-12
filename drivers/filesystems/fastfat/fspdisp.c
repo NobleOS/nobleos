@@ -365,7 +365,7 @@ Return Value:
 
             }
 
-        } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+        } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
             //
             //  We had some trouble trying to perform the requested
@@ -374,7 +374,7 @@ Return Value:
             //  execption code.
             //
 
-            (VOID) FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+            (VOID) FatProcessException( IrpContext, Irp, GetExceptionCode() );
             ExceptionCompletedIrp = TRUE;
         } 
 

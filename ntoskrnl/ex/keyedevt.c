@@ -332,7 +332,7 @@ NtCreateKeyedEvent(
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
 
             /* Cleanup */
             ObCloseHandle(KeyedEventHandle, PreviousMode);
@@ -384,7 +384,7 @@ NtOpenKeyedEvent(
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
 
             /* Cleanup */
             ObCloseHandle(KeyedEventHandle, PreviousMode);
@@ -431,7 +431,7 @@ NtWaitForKeyedEvent(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -500,7 +500,7 @@ NtReleaseKeyedEvent(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }

@@ -1114,7 +1114,7 @@ PspSetQuotaLimits(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception while copying data\n");
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

@@ -540,7 +540,7 @@ NtfsMountVolume(PDEVICE_OBJECT DeviceObject,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         goto ByeBye;
     }
     
@@ -790,7 +790,7 @@ GetVolumeBitmap(PDEVICE_EXTENSION DeviceExt,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -842,7 +842,7 @@ GetVolumeBitmap(PDEVICE_EXTENSION DeviceExt,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
     ExReleaseResourceLite(&DeviceExt->BitmapResource);

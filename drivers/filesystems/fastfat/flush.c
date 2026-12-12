@@ -117,7 +117,7 @@ Return Value:
 
         Status = FatCommonFlushBuffers( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -126,7 +126,7 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
     } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
@@ -317,7 +317,7 @@ Return Value:
 
                         FatVerifyFcb( IrpContext, NextFcb );
 
-                    } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+                    } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                         FatResetExceptionState( IrpContext );
@@ -629,7 +629,7 @@ Return Value:
 
                         FatVerifyFcb( IrpContext, Fcb );
 
-                    } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+                    } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                         FatResetExceptionState( IrpContext );
@@ -722,7 +722,7 @@ Return Value:
                         FatReleaseFcb( (IRPCONTEXT), Fcb );
                     }
                 } 
-            } __except( (FsRtlIsNtstatusExpected( ReturnStatus = _SEH2_GetExceptionCode() ) != 0 ) ?
+            } __except( (FsRtlIsNtstatusExpected( ReturnStatus = GetExceptionCode() ) != 0 ) ?
                        EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
                    FatResetExceptionState( IrpContext );
              } 
@@ -753,7 +753,7 @@ Return Value:
 
                 FatVerifyFcb( IrpContext, Fcb );
 
-            } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+            } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
                       EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                 FatResetExceptionState( IrpContext );
@@ -777,7 +777,7 @@ Return Value:
 
         FatUnpinRepinnedBcbs( IrpContext );
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         ReturnStatus = IrpContext->ExceptionStatus;
     } 
@@ -848,7 +848,7 @@ Return Value:
 
         FatVerifyVcb( IrpContext, Vcb );
 
-    } __except( FsRtlIsNtstatusExpected(_SEH2_GetExceptionCode()) ?
+    } __except( FsRtlIsNtstatusExpected(GetExceptionCode()) ?
               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
         FatResetExceptionState( IrpContext );
@@ -914,7 +914,7 @@ Return Value:
                     }
                 }
 
-            } __except(FatExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
+            } __except(FatExceptionFilter(IrpContext, GetExceptionInformation())) {
 
                 ReturnStatus = IrpContext->ExceptionStatus;
                 continue;
@@ -949,7 +949,7 @@ Return Value:
                 }
             }
 
-        } __except(FatExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
+        } __except(FatExceptionFilter(IrpContext, GetExceptionInformation())) {
 
             ReturnStatus = IrpContext->ExceptionStatus;
         } 

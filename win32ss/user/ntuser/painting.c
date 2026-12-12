@@ -1682,7 +1682,7 @@ NtUserEndPaint(HWND hWnd, CONST PAINTSTRUCT* pUnsafePs)
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-      Status = _SEH2_GetExceptionCode();
+      Status = GetExceptionCode();
    }
    
    if (!NT_SUCCESS(Status))
@@ -1763,7 +1763,7 @@ NtUserFlashWindowEx(IN PFLASHWINFO pfwi)
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-      SetLastNtError(_SEH2_GetExceptionCode());
+      SetLastNtError(GetExceptionCode());
       goto Exit;
    }
    
@@ -2029,7 +2029,7 @@ NtUserRedrawWindow(
       }
       __except(EXCEPTION_EXECUTE_HANDLER)
       {
-         Status = _SEH2_GetExceptionCode();
+         Status = GetExceptionCode();
       }
       
       if (!NT_SUCCESS(Status))
@@ -2413,7 +2413,7 @@ NtUserDrawCaptionTemp(
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-      Status = _SEH2_GetExceptionCode();
+      Status = GetExceptionCode();
    }
    
 

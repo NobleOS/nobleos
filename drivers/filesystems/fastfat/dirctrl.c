@@ -119,7 +119,7 @@ Return Value:
 
         Status = FatCommonDirectoryControl( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -128,7 +128,7 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
     } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
@@ -1259,7 +1259,7 @@ Return Value:
 
                   Irp->IoStatus.Information = 0;
                   UpdateCcb = FALSE;
-                  try_return( Status = _SEH2_GetExceptionCode());
+                  try_return( Status = GetExceptionCode());
             } 
 
             //

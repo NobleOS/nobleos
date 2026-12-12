@@ -207,7 +207,7 @@ ProbeAndCaptureUnicodeStringOrAtom(
         {
             /* Free the buffer */
             ExFreePoolWithTag(pustrOut->Buffer, TAG_STRING);
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
     }
     
@@ -368,7 +368,7 @@ IntRegisterClassAtom(IN PUNICODE_STRING ClassName,
         {
             if (AtomName != szBuf)
                 ExFreePoolWithTag(AtomName, TAG_USTR);
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
             return FALSE;
         }
         
@@ -1220,7 +1220,7 @@ IntCreateClass(IN CONST WNDCLASSEXW* lpwcx,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -1331,7 +1331,7 @@ IntGetAtomFromStringOrAtom(
         {
             if (AtomName != szBuf)
                 ExFreePoolWithTag(AtomName, TAG_USTR);
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
             return FALSE;
         }
         
@@ -1751,7 +1751,7 @@ UserGetClassName(IN PCLS Class,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
     }
     
 
@@ -1808,7 +1808,7 @@ IntSetClassMenuName(IN PCLS Class,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                SetLastNtError(_SEH2_GetExceptionCode());
+                SetLastNtError(GetExceptionCode());
             }
             
 
@@ -2576,7 +2576,7 @@ InvalidParameter:
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("NtUserRegisterClassExWOW Exception Error!\n");
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         Exception = TRUE;
     }
     
@@ -2690,7 +2690,7 @@ InvalidParameter:
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
         }
         
     }
@@ -2802,7 +2802,7 @@ NtUserGetClassInfo(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return FALSE;
     }
     
@@ -2925,7 +2925,7 @@ NtUserGetClassName (IN HWND hWnd,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
         }
         
     }

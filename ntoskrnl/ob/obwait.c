@@ -119,7 +119,7 @@ NtWaitForMultipleObjects(IN ULONG ObjectCount,
         }
 
         /* Return the exception code */
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -268,12 +268,12 @@ NtWaitForMultipleObjects(IN ULONG ObjectCount,
                                           TimeOut,
                                           WaitBlockArray);
     }
-    __except((_SEH2_GetExceptionCode() == STATUS_MUTANT_LIMIT_EXCEEDED) ?
+    __except((GetExceptionCode() == STATUS_MUTANT_LIMIT_EXCEEDED) ?
                  EXCEPTION_EXECUTE_HANDLER :
                  EXCEPTION_CONTINUE_SEARCH)
     {
         /* Get the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -389,7 +389,7 @@ NtWaitForSingleObject(IN HANDLE ObjectHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -424,12 +424,12 @@ NtWaitForSingleObject(IN HANDLE ObjectHandle,
                                            Alertable,
                                            TimeOut);
         }
-        __except((_SEH2_GetExceptionCode() == STATUS_MUTANT_LIMIT_EXCEEDED) ?
+        __except((GetExceptionCode() == STATUS_MUTANT_LIMIT_EXCEEDED) ?
                      EXCEPTION_EXECUTE_HANDLER :
                      EXCEPTION_CONTINUE_SEARCH)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -496,7 +496,7 @@ NtSignalAndWaitForSingleObject(IN HANDLE ObjectHandleToSignal,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -559,13 +559,13 @@ NtSignalAndWaitForSingleObject(IN HANDLE ObjectHandleToSignal,
             /* Release the mutant */
             KeReleaseMutant(SignalObj, MUTANT_INCREMENT, FALSE, TRUE);
         }
-        __except(((_SEH2_GetExceptionCode() == STATUS_ABANDONED) ||
-                      (_SEH2_GetExceptionCode() == STATUS_MUTANT_NOT_OWNED)) ?
+        __except(((GetExceptionCode() == STATUS_ABANDONED) ||
+                      (GetExceptionCode() == STATUS_MUTANT_NOT_OWNED)) ?
                       EXCEPTION_EXECUTE_HANDLER :
                       EXCEPTION_CONTINUE_SEARCH)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -586,12 +586,12 @@ NtSignalAndWaitForSingleObject(IN HANDLE ObjectHandleToSignal,
             /* Release the semaphore */
             KeReleaseSemaphore(SignalObj, SEMAPHORE_INCREMENT, 1, TRUE);
         }
-        __except((_SEH2_GetExceptionCode() == STATUS_SEMAPHORE_LIMIT_EXCEEDED) ?
+        __except((GetExceptionCode() == STATUS_SEMAPHORE_LIMIT_EXCEEDED) ?
                      EXCEPTION_EXECUTE_HANDLER :
                      EXCEPTION_CONTINUE_SEARCH)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -614,12 +614,12 @@ NtSignalAndWaitForSingleObject(IN HANDLE ObjectHandleToSignal,
                                            Alertable,
                                            TimeOut);
         }
-        __except((_SEH2_GetExceptionCode() == STATUS_MUTANT_LIMIT_EXCEEDED) ?
+        __except((GetExceptionCode() == STATUS_MUTANT_LIMIT_EXCEEDED) ?
                      EXCEPTION_EXECUTE_HANDLER :
                      EXCEPTION_CONTINUE_SEARCH)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }

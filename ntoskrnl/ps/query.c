@@ -297,7 +297,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -386,7 +386,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -475,7 +475,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -515,7 +515,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -557,7 +557,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -598,7 +598,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -653,7 +653,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -693,7 +693,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -732,7 +732,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -757,7 +757,7 @@ NtQueryInformationProcess(
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Get the exception code */
-                    Status = _SEH2_GetExceptionCode();
+                    Status = GetExceptionCode();
                     break;
                 }
                 
@@ -838,7 +838,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -886,7 +886,7 @@ NtQueryInformationProcess(
                     __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         /* Get the exception code */
-                        Status = _SEH2_GetExceptionCode();
+                        Status = GetExceptionCode();
                     }
                     
                 }
@@ -961,7 +961,7 @@ NtQueryInformationProcess(
                 }
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
-                    Status = _SEH2_GetExceptionCode();
+                    Status = GetExceptionCode();
                 }
                 
             }
@@ -1004,7 +1004,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -1041,7 +1041,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -1098,7 +1098,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
             break;
@@ -1127,7 +1127,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
             break;
@@ -1173,7 +1173,7 @@ NtQueryInformationProcess(
 
                 /* Get the exception code.
                  * Note: This overwrites any previous failure status. */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
             break;
@@ -1207,7 +1207,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
             break;
@@ -1241,7 +1241,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -1326,7 +1326,7 @@ NtQueryInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
             break;
@@ -1364,7 +1364,7 @@ NtQueryInformationProcess(
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Get exception code */
-                    Status = _SEH2_GetExceptionCode();
+                    Status = GetExceptionCode();
                 }
                 
             }
@@ -1406,7 +1406,7 @@ NtQueryInformationProcess(
         {
             /* Get exception code.
              * Note: This overwrites any previous failure status. */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -1508,7 +1508,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1552,7 +1552,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1605,7 +1605,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1632,7 +1632,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1671,7 +1671,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1722,7 +1722,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1785,7 +1785,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1816,7 +1816,7 @@ NtSetInformationProcess(
             {
                 /* Get exception code */
                 Break = 0;
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1880,7 +1880,7 @@ NtSetInformationProcess(
             {
                 /* Get exception code */
                 Break = 0;
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1935,7 +1935,7 @@ NtSetInformationProcess(
             {
                 /* Get exception code */
                 Break = 0;
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -1978,7 +1978,7 @@ NtSetInformationProcess(
             {
                 /* Get exception code */
                 Break = 0;
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2044,7 +2044,7 @@ NtSetInformationProcess(
             {
                 /* Get exception code */
                 Break = 0;
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2101,7 +2101,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2144,7 +2144,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2214,7 +2214,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2241,7 +2241,7 @@ NtSetInformationProcess(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2349,7 +2349,7 @@ NtSetInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2414,7 +2414,7 @@ NtSetInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2476,7 +2476,7 @@ NtSetInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2558,7 +2558,7 @@ NtSetInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2601,7 +2601,7 @@ NtSetInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2644,7 +2644,7 @@ NtSetInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2707,7 +2707,7 @@ NtSetInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2751,7 +2751,7 @@ NtSetInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -2844,7 +2844,7 @@ NtSetInformationThread(
             {
                 /* Get exception code */
                 Break = 0;
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
                 break;
             }
             
@@ -3089,7 +3089,7 @@ NtQueryInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3143,7 +3143,7 @@ NtQueryInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3182,7 +3182,7 @@ NtQueryInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3221,7 +3221,7 @@ NtQueryInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3254,7 +3254,7 @@ NtQueryInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3296,7 +3296,7 @@ NtQueryInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3343,7 +3343,7 @@ NtQueryInformationThread(
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3382,7 +3382,7 @@ NtQueryInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3419,7 +3419,7 @@ NtQueryInformationThread(
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3459,7 +3459,7 @@ NtQueryInformationThread(
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3522,7 +3522,7 @@ NtQueryInformationThread(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
 
@@ -3552,7 +3552,7 @@ NtQueryInformationThread(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

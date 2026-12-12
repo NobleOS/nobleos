@@ -3379,7 +3379,7 @@ end:
         __try {
             CcSetFileSizes(FileObject, &ccfs);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         } 
 
         if (!NT_SUCCESS(Status))
@@ -3838,7 +3838,7 @@ end:
         __try {
             CcSetFileSizes(FileObject, &ccfs);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         } 
 
         if (!NT_SUCCESS(Status))

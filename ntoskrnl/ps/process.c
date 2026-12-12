@@ -902,7 +902,7 @@ PspCreateProcess(OUT PHANDLE ProcessHandle,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the exception code */
-       Status = _SEH2_GetExceptionCode();
+       Status = GetExceptionCode();
     }
     
 
@@ -1408,7 +1408,7 @@ NtCreateProcessEx(OUT PHANDLE ProcessHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -1529,7 +1529,7 @@ NtOpenProcess(OUT PHANDLE ProcessHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -1646,7 +1646,7 @@ NtOpenProcess(OUT PHANDLE ProcessHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -1724,7 +1724,7 @@ NtGetNextProcess(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception while accessing NewProcessHandle\n");
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -1797,7 +1797,7 @@ NtGetNextProcess(
     {
         DPRINT1("Exception while accessing NewProcessHandle\n");
         ObCloseHandle(NextProcessHandle, PreviousMode);
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -1831,7 +1831,7 @@ NtGetNextThread(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception while accessing NewThreadHandle\n");
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -1919,7 +1919,7 @@ NtGetNextThread(
     {
         DPRINT1("Exception while accessing NewThreadHandle\n");
         ObCloseHandle(NextThreadHandle, PreviousMode);
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

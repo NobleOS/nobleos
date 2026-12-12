@@ -116,7 +116,7 @@ UDFQueryVolInfo(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
@@ -641,7 +641,7 @@ UDFSetVolInfo(
 
         RC = UDFCommonSetVolInfo(PtrIrpContext, Irp);
 
-    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, GetExceptionInformation())) {
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 

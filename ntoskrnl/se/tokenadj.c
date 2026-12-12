@@ -503,7 +503,7 @@ NtAdjustPrivilegesToken(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -533,7 +533,7 @@ NtAdjustPrivilegesToken(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -590,7 +590,7 @@ NtAdjustPrivilegesToken(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do cleanup and return the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
             goto Cleanup;
         }
         
@@ -619,7 +619,7 @@ NtAdjustPrivilegesToken(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Do cleanup and return the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         ChangesMade = TRUE; // Force write.
         goto Cleanup;
     }
@@ -753,7 +753,7 @@ NtAdjustGroupsToken(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -786,7 +786,7 @@ NtAdjustGroupsToken(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -846,7 +846,7 @@ NtAdjustGroupsToken(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Bail out and return the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
             goto Quit;
         }
         
@@ -879,7 +879,7 @@ NtAdjustGroupsToken(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Bail out and return the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
 
         /* Force the write as we touched the token still */
         ChangesMade = TRUE;

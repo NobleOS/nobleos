@@ -214,7 +214,7 @@ void Test_exceptions(void)
         {
             native_fpcw = get_native_fpcw();
             statusfp = _clearfp();
-            status = _SEH2_GetExceptionCode();
+            status = GetExceptionCode();
         }
         
 

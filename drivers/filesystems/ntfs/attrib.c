@@ -628,7 +628,7 @@ AddRun(PNTFS_VCB Vcb,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Failed to add LargeMcb Entry!\n");
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -852,7 +852,7 @@ ConvertDataRunsToLargeMCB(PUCHAR DataRun,
     __try{
         FsRtlInitializeLargeMcb(DataRunsMCB, NonPagedPool);
     } __except(EXCEPTION_EXECUTE_HANDLER) {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     } 
 
     while (*DataRun != 0)
@@ -875,7 +875,7 @@ ConvertDataRunsToLargeMCB(PUCHAR DataRun,
                 }
             } __except(EXCEPTION_EXECUTE_HANDLER) {
                 FsRtlUninitializeLargeMcb(DataRunsMCB);
-                return _SEH2_GetExceptionCode();
+                return GetExceptionCode();
             } 
 
         }

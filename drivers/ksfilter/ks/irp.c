@@ -173,7 +173,7 @@ KsReadFile(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -284,7 +284,7 @@ KsWriteFile(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -498,7 +498,7 @@ KsSetInformationFile(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Exception, get the error code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -754,7 +754,7 @@ ProbeMdl:
                         __except(EXCEPTION_EXECUTE_HANDLER)
                         {
                             /* Exception, get the error code */
-                            Status = _SEH2_GetExceptionCode();
+                            Status = GetExceptionCode();
                         } 
                     }
                 }
@@ -814,7 +814,7 @@ ProbeMdl:
                     __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         /* Exception, get the error code */
-                        Status = _SEH2_GetExceptionCode();
+                        Status = GetExceptionCode();
                     } 
                 }
             }
@@ -927,7 +927,7 @@ ProbeMdl:
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
 
         /* now probe the allocated mdl's */
@@ -979,7 +979,7 @@ ProbeMdl:
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
 
         if (!NT_SUCCESS(Status))
@@ -1089,7 +1089,7 @@ ProbeMdl:
         }__except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
 
         /* now probe the allocated mdl's */
@@ -1151,7 +1151,7 @@ KsAllocateExtraData(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Exception, get the error code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

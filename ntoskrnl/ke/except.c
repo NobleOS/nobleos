@@ -74,7 +74,7 @@ KiContinue(IN PCONTEXT Context,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Save the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -142,7 +142,7 @@ KiRaiseException(
             DPRINT1("KiRaiseException: Failed to Probe\n");
 
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }

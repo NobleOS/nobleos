@@ -364,7 +364,7 @@ EnumDeviceDrivers(LPVOID *lpImageBase,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
+        SetLastError(RtlNtStatusToDosError(GetExceptionCode()));
         return FALSE;
     }
     
@@ -446,7 +446,7 @@ EnumProcesses(DWORD *lpidProcess,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
+        SetLastError(RtlNtStatusToDosError(GetExceptionCode()));
         LocalFree(ProcInfoArray);
         return FALSE;
     }
@@ -528,7 +528,7 @@ EnumProcessModules(HANDLE hProcess,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
+                SetLastError(RtlNtStatusToDosError(GetExceptionCode()));
                 return FALSE;
             }
             
@@ -551,7 +551,7 @@ EnumProcessModules(HANDLE hProcess,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
+        SetLastError(RtlNtStatusToDosError(GetExceptionCode()));
         return FALSE;
     }
     
@@ -1033,7 +1033,7 @@ GetModuleInformation(HANDLE hProcess,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
+        SetLastError(RtlNtStatusToDosError(GetExceptionCode()));
         return FALSE;
     }
     
@@ -1535,7 +1535,7 @@ GetProcessMemoryInfo(HANDLE Process,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
+        SetLastError(RtlNtStatusToDosError(GetExceptionCode()));
         return FALSE;
     }
     

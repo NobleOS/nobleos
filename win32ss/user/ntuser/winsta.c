@@ -947,7 +947,7 @@ BuildUserModeWindowStationName(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1027,7 +1027,7 @@ NtUserCreateWindowStation(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status =_SEH2_GetExceptionCode();
+        Status =GetExceptionCode();
         ERR("ObjectAttributes capture failed, Status 0x%08lx\n", Status);
     }
     
@@ -1183,7 +1183,7 @@ NtUserOpenWindowStation(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status =_SEH2_GetExceptionCode();
+        Status =GetExceptionCode();
         ERR("ObjectAttributes capture failed, Status 0x%08lx\n", Status);
     }
     
@@ -1356,7 +1356,7 @@ NtUserGetObjectInformation(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return FALSE;
     }
     
@@ -1519,7 +1519,7 @@ Exit:
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -2264,7 +2264,7 @@ NtUserSetWindowStationUser(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         goto Leave;
     }
     
@@ -2297,7 +2297,7 @@ NtUserSetWindowStationUser(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 

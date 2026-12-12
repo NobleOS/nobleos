@@ -127,7 +127,7 @@ KspEnableEvent(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 

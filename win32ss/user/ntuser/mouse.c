@@ -561,7 +561,7 @@ NtUserTrackMouseEvent(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return FALSE;
     }
     
@@ -590,7 +590,7 @@ NtUserTrackMouseEvent(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SetLastNtError(_SEH2_GetExceptionCode());
+            SetLastNtError(GetExceptionCode());
             bRet = FALSE;
         }
         
@@ -639,7 +639,7 @@ NtUserGetMouseMovePointsEx(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         return (DWORD-1);
     }
     
@@ -688,7 +688,7 @@ NtUserGetMouseMovePointsEx(
                 }
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
-                    SetLastNtError(_SEH2_GetExceptionCode());
+                    SetLastNtError(GetExceptionCode());
                     iRet = -1;
                     goto cleanup;
                 }

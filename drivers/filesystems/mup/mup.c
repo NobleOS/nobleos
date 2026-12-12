@@ -725,7 +725,7 @@ BuildAndSubmitIrp(PIRP Irp,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1283,7 +1283,7 @@ MupFsControl(PDEVICE_OBJECT DeviceObject,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1484,7 +1484,7 @@ BroadcastOpen(PIRP Irp)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -2233,7 +2233,7 @@ MupCreate(PDEVICE_OBJECT DeviceObject,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
 
         Irp->IoStatus.Status = Status;
         IoCompleteRequest(Irp, IO_DISK_INCREMENT);
@@ -2349,7 +2349,7 @@ MupCleanup(PDEVICE_OBJECT DeviceObject,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -2454,7 +2454,7 @@ MupClose(PDEVICE_OBJECT DeviceObject,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

@@ -68,7 +68,7 @@ UDFFSControl(
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
 
-    } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(PtrIrpContext, GetExceptionInformation())) {
 
         UDFPrintErr(("UDFFSControl: exception ***"));
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
@@ -2173,7 +2173,7 @@ UDFGetVolumeBitmap(
                 UDFSetFreeBit(FSBM, i);
         }
 
-    } __except(UDFExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
+    } __except(UDFExceptionFilter(IrpContext, GetExceptionInformation())) {
 
         BrutePoint();
         UDFPrintErr(("UDFGetVolumeBitmap: Exception\n"));
@@ -2286,7 +2286,7 @@ UDFGetRetrievalPointers(
 
         } __except(Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH) {
 
-            RC = _SEH2_GetExceptionCode();
+            RC = GetExceptionCode();
             RC = FsRtlIsNtstatusExpected(RC) ?
                               RC : STATUS_INVALID_USER_BUFFER;
             try_return(RC);

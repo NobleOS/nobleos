@@ -387,7 +387,7 @@ void Test_RtlFlsAllocFree(void)
     {
         pRtlFlsFree(g_SharedFlsIndex3);
     }
-    __except(FlsBadCallbackFilter(_SEH2_GetExceptionInformation()))
+    __except(FlsBadCallbackFilter(GetExceptionInformation()))
     {
         ok(FALSE, "Unexpected call to exception handler\n");
     }

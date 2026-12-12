@@ -58,7 +58,7 @@ START_TEST(RtlIsValidOemCharacter)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

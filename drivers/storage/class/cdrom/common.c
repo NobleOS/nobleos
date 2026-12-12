@@ -594,7 +594,7 @@ BufferLength and WriteToDevice to control the data direction of the device
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            status = _SEH2_GetExceptionCode();
+            status = GetExceptionCode();
 
             TracePrint((TRACE_LEVEL_ERROR, TRACE_FLAG_GENERAL,
                        "DeviceSendSrbSynchronously: Exception %lx locking buffer\n", status));

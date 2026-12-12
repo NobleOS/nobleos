@@ -157,7 +157,7 @@ LdrUnlockLoaderLock(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* We should use the LDR Filter instead */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -294,7 +294,7 @@ LdrLockLoaderLock(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* We should use the LDR Filter instead */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -1476,7 +1476,7 @@ LdrUnloadDll(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_PROCESS_DETACH) for %wZ\n",
-                        _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
+                        GetExceptionCode(), &LdrEntry->BaseDllName);
             }
             
 

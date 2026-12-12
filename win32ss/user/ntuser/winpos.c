@@ -3415,7 +3415,7 @@ NtUserGetInternalWindowPos( HWND hWnd,
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-       SetLastNtError(_SEH2_GetExceptionCode());
+       SetLastNtError(GetExceptionCode());
        Hit = TRUE;
    }
    
@@ -3438,7 +3438,7 @@ NtUserGetInternalWindowPos( HWND hWnd,
       }
       __except(EXCEPTION_EXECUTE_HANDLER)
       {
-          SetLastNtError(_SEH2_GetExceptionCode());
+          SetLastNtError(GetExceptionCode());
           Hit = TRUE;
       }
       
@@ -3728,7 +3728,7 @@ NtUserSetInternalWindowPos(
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-      SetLastNtError(_SEH2_GetExceptionCode());
+      SetLastNtError(GetExceptionCode());
       goto Exit; // Return FALSE
    }
    
@@ -3783,7 +3783,7 @@ NtUserSetWindowPlacement(HWND hWnd,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SetLastNtError(_SEH2_GetExceptionCode());
+        SetLastNtError(GetExceptionCode());
         goto Exit; // Return FALSE
     }
     

@@ -218,11 +218,11 @@ void Test_SingleInstruction(
     {
         Func();
     }
-    __except(ExcPtrs = _SEH2_GetExceptionInformation(),
+    __except(ExcPtrs = GetExceptionInformation(),
                  ExceptionRecord = *ExcPtrs->ExceptionRecord,
                  EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

@@ -77,7 +77,7 @@ NtCreateEventPair(OUT PHANDLE EventPairHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -121,7 +121,7 @@ NtCreateEventPair(OUT PHANDLE EventPairHandle,
             __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -154,7 +154,7 @@ NtOpenEventPair(OUT PHANDLE EventPairHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -180,7 +180,7 @@ NtOpenEventPair(OUT PHANDLE EventPairHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }

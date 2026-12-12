@@ -1039,7 +1039,7 @@ BOOL UserExtTextOutW(HDC hdc,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ERR("Failed to copy result from user mode!\n");
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }

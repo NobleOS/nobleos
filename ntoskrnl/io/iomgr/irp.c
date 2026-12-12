@@ -342,7 +342,7 @@ IopCompleteRequest(IN PKAPC Apc,
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Fail the IRP */
-                Irp->IoStatus.Status = _SEH2_GetExceptionCode();
+                Irp->IoStatus.Status = GetExceptionCode();
             }
             
         }

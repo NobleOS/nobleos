@@ -293,7 +293,7 @@ KspPropertyHandler(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
 
@@ -318,7 +318,7 @@ KspPropertyHandler(
                 }
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
-                    Status =  _SEH2_GetExceptionCode();
+                    Status =  GetExceptionCode();
                 }
                 
             }
@@ -467,7 +467,7 @@ KsFastPropertyHandler(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
 
         if (!NT_SUCCESS(Status))

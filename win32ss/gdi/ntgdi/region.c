@@ -3831,7 +3831,7 @@ NtGdiExtCreateRegion(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -3901,7 +3901,7 @@ NtGdiExtCreateRegion(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
     if (!NT_SUCCESS(Status))
@@ -3948,7 +3948,7 @@ NtGdiGetRgnBox(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
     if (!NT_SUCCESS(Status))

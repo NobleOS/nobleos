@@ -248,7 +248,7 @@ Return Value:
         Status = FatCommonRead( IrpContext, Irp );
 
     try_exit: NOTHING;
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -257,7 +257,7 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
     } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
@@ -478,7 +478,7 @@ Return Value:
 
         (VOID) FatCommonRead( IrpContext, IrpContext->OriginatingIrp );
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         NTSTATUS ExceptionCode;
 
@@ -489,7 +489,7 @@ Return Value:
         //  execption code
         //
 
-        ExceptionCode = _SEH2_GetExceptionCode();
+        ExceptionCode = GetExceptionCode();
 
         if (ExceptionCode == STATUS_FILE_DELETED) {
 

@@ -126,7 +126,7 @@ SepValidateObjectTypeList(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -357,7 +357,7 @@ SeCaptureObjectTypeList(
     {
         ExFreePoolWithTag(InternalTypeList, TAG_SEPA);
         InternalTypeList = NULL;
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

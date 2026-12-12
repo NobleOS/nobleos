@@ -2834,14 +2834,14 @@ Return Value:
 
             NOTHING;
 
-        } __except(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
+        } __except(FatExceptionFilter( NULL, GetExceptionInformation() )) {
 
             //
             // If we failed to zero for some reason, still go ahead and deallocate
             // the clusters. Otherwise we'll leak space from the volume.
             //
 
-            ZeroingStatus = _SEH2_GetExceptionCode();
+            ZeroingStatus = GetExceptionCode();
 
         } 
 

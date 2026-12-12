@@ -368,7 +368,7 @@ NtfsCachedRead(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Done = TRUE;
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -926,7 +926,7 @@ NtfsCachedWrite(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

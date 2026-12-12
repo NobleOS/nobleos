@@ -63,7 +63,7 @@ TestStackWalk4(VOID)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        ExceptionStatus = _SEH2_GetExceptionCode();
+        ExceptionStatus = GetExceptionCode();
     }
     
     if (GetNTVersion() == _WIN32_WINNT_WS03)

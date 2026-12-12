@@ -410,7 +410,7 @@ NtOpenDirectoryObject(OUT PHANDLE DirectoryHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -433,7 +433,7 @@ NtOpenDirectoryObject(OUT PHANDLE DirectoryHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -533,7 +533,7 @@ NtQueryDirectoryObject(IN HANDLE DirectoryHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -725,7 +725,7 @@ Quickie:
     __except(ExSystemExceptionFilter())
     {
         /* Get the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -783,7 +783,7 @@ NtCreateDirectoryObject(OUT PHANDLE DirectoryHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -822,7 +822,7 @@ NtCreateDirectoryObject(OUT PHANDLE DirectoryHandle,
     __except(ExSystemExceptionFilter())
     {
         /* Get the exception code */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

@@ -230,9 +230,9 @@ CsrLoadServerDll(IN PCHAR DllString,
         {
             Status = ServerDllInitProcedure(ServerDll);
         }
-        __except(CsrUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+        __except(CsrUnhandledExceptionFilter(GetExceptionInformation()))
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
 #ifdef CSR_DBG
             DPRINT1("CSRSS: Exception 0x%lx while calling Server DLL entrypoint %Z!%Z()\n",
                     Status, &DllName, &EntryPointString);

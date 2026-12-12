@@ -155,7 +155,7 @@ ProbeAndCaptureObjectAttributes(
     {
         /* Cleanup and return the exception code */
         ReleaseCapturedObjectAttributes(CapturedObjectAttributes, AccessMode);
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -288,7 +288,7 @@ NtCreateKey(OUT PHANDLE KeyHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -320,7 +320,7 @@ NtCreateKey(OUT PHANDLE KeyHandle,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the status */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -365,7 +365,7 @@ NtOpenKey(OUT PHANDLE KeyHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -390,7 +390,7 @@ NtOpenKey(OUT PHANDLE KeyHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the status */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -500,7 +500,7 @@ NtEnumerateKey(IN HANDLE KeyHandle,
         {
             /* Dereference and return status */
             ObDereferenceObject(KeyObject);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -589,7 +589,7 @@ NtEnumerateValueKey(IN HANDLE KeyHandle,
         {
             /* Dereference and return status */
             ObDereferenceObject(KeyObject);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -704,7 +704,7 @@ NtQueryKey(IN HANDLE KeyHandle,
         {
             /* Dereference and return status */
             ObDereferenceObject(KeyObject);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -793,7 +793,7 @@ NtQueryValueKey(IN HANDLE KeyHandle,
         {
             /* Dereference and return status */
             ObDereferenceObject(KeyObject);
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -897,7 +897,7 @@ NtSetValueKey(IN HANDLE KeyHandle,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -922,7 +922,7 @@ NtSetValueKey(IN HANDLE KeyHandle,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -1192,7 +1192,7 @@ NtLoadKeyEx(IN POBJECT_ATTRIBUTES TargetKey,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
             goto Quit;
         }
         
@@ -1436,7 +1436,7 @@ NtLockProductActivationKeys(IN PULONG pPrivateVer,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -1518,7 +1518,7 @@ NtQueryOpenSubKeys(IN POBJECT_ATTRIBUTES TargetKey,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -1579,7 +1579,7 @@ NtQueryOpenSubKeys(IN POBJECT_ATTRIBUTES TargetKey,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1837,7 +1837,7 @@ NtUnloadKey2(IN POBJECT_ATTRIBUTES TargetKey,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }

@@ -179,7 +179,7 @@ PspSystemThreadStartup(IN PKSTART_ROUTINE StartRoutine,
             StartRoutine(StartContext);
         }
     }
-    __except(PspUnhandledExceptionInSystemThread(_SEH2_GetExceptionInformation()))
+    __except(PspUnhandledExceptionInSystemThread(GetExceptionInformation()))
     {
         /* Bugcheck if we got here */
         KeBugCheck(KMODE_EXCEPTION_NOT_HANDLED);
@@ -348,7 +348,7 @@ PspCreateThread(OUT PHANDLE ThreadHandle,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -507,7 +507,7 @@ PspCreateThread(OUT PHANDLE ThreadHandle,
             ObCloseHandle(hThread, PreviousMode);
 
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -1005,7 +1005,7 @@ NtCreateThread(OUT PHANDLE ThreadHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -1085,7 +1085,7 @@ NtOpenThread(OUT PHANDLE ThreadHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -1196,7 +1196,7 @@ NtOpenThread(OUT PHANDLE ThreadHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }

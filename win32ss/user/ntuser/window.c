@@ -1581,7 +1581,7 @@ NtUserBuildHwndList(
                   }
                   __except(EXCEPTION_EXECUTE_HANDLER)
                   {
-                     Status = _SEH2_GetExceptionCode();
+                     Status = GetExceptionCode();
                   }
                   
                   if(!NT_SUCCESS(Status))
@@ -1659,7 +1659,7 @@ NtUserBuildHwndList(
                   }
                   __except(EXCEPTION_EXECUTE_HANDLER)
                   {
-                     Status = _SEH2_GetExceptionCode();
+                     Status = GetExceptionCode();
                   }
                   
                   if (!NT_SUCCESS(Status))
@@ -2628,7 +2628,7 @@ ProbeAndCaptureLargeString(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail */
-        return _SEH2_GetExceptionCode(;)
+        return GetExceptionCode(;)
     }
     
 
@@ -2651,7 +2651,7 @@ ProbeAndCaptureLargeString(
         {
             /* Cleanup and fail */
             ExFreePoolWithTag(pvBuffer, TAG_STRING);
-            return _SEH2_GetExceptionCode(;)
+            return GetExceptionCode(;)
         }
         
     }
@@ -3199,7 +3199,7 @@ NtUserFindWindowEx(HWND hwndParent,
        }
        __except(EXCEPTION_EXECUTE_HANDLER)
        {
-           SetLastNtError(_SEH2_GetExceptionCode());
+           SetLastNtError(GetExceptionCode());
            goto Exit; // Return NULL
        }
        
@@ -3327,7 +3327,7 @@ NtUserFindWindowEx(HWND hwndParent,
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-       SetLastNtError(_SEH2_GetExceptionCode());
+       SetLastNtError(GetExceptionCode());
        Ret = NULL;
    }
    
@@ -3491,7 +3491,7 @@ NtUserGetComboBoxInfo(
    }
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
-       SetLastNtError(_SEH2_GetExceptionCode());
+       SetLastNtError(GetExceptionCode());
        Ret = FALSE;
        goto Exit;
    }
@@ -3535,7 +3535,7 @@ NtUserGetComboBoxInfo(
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Ret = FALSE;
-      SetLastNtError(_SEH2_GetExceptionCode());
+      SetLastNtError(GetExceptionCode());
    }
    
 
@@ -3618,7 +3618,7 @@ NtUserGetListBoxInfo(
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Ret = 0;
-      SetLastNtError(_SEH2_GetExceptionCode());
+      SetLastNtError(GetExceptionCode());
    }
    
 
@@ -4473,7 +4473,7 @@ NtUserDefSetText(HWND hWnd, PLARGE_STRING WindowText)
       __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Ret = FALSE;
-         SetLastNtError(_SEH2_GetExceptionCode());
+         SetLastNtError(GetExceptionCode());
       }
       
 
@@ -4508,7 +4508,7 @@ NtUserDefSetText(HWND hWnd, PLARGE_STRING WindowText)
       __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Ret = FALSE;
-         SetLastNtError(_SEH2_GetExceptionCode());
+         SetLastNtError(GetExceptionCode());
       }
       
       if (!Ret) goto Exit;

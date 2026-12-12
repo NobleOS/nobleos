@@ -140,7 +140,7 @@ KiDispatchExceptionToUser(
         UserStack->MachineFrame.Rsp = Context->Rsp;
         UserStack->MachineFrame.SegSs = Context->SegSs;
     }
-    __except((LocalExceptRecord = *_SEH2_GetExceptionInformation()->ExceptionRecord),
+    __except((LocalExceptRecord = *GetExceptionInformation()->ExceptionRecord),
                  EXCEPTION_EXECUTE_HANDLER)
     {
         // FIXME: handle stack overflow
@@ -613,7 +613,7 @@ KiGeneralProtectionFaultUserMode(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

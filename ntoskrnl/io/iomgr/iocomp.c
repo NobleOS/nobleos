@@ -273,7 +273,7 @@ NtCreateIoCompletion(OUT PHANDLE IoCompletionHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -311,7 +311,7 @@ NtCreateIoCompletion(OUT PHANDLE IoCompletionHandle,
             __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -344,7 +344,7 @@ NtOpenIoCompletion(OUT PHANDLE IoCompletionHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -368,7 +368,7 @@ NtOpenIoCompletion(OUT PHANDLE IoCompletionHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -428,7 +428,7 @@ NtQueryIoCompletion(IN  HANDLE IoCompletionHandle,
         __except(ExSystemExceptionFilter())
         {
             /* Get exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
 
@@ -483,7 +483,7 @@ NtRemoveIoCompletion(IN HANDLE IoCompletionHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -553,7 +553,7 @@ NtRemoveIoCompletion(IN HANDLE IoCompletionHandle,
             __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }

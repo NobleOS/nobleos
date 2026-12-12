@@ -296,7 +296,7 @@ VOID KmtFreeGuarded(PVOID Pointer);
     }                                               \
     __except(EXCEPTION_EXECUTE_HANDLER)         \
     {                                               \
-        ExceptionStatus = _SEH2_GetExceptionCode(); \
+        ExceptionStatus = GetExceptionCode(); \
     }                                               \
                                           \
     ok_eq_hex(ExceptionStatus, (ExpectedStatus));   \

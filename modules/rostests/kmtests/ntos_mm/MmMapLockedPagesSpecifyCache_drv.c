@@ -68,7 +68,7 @@ TestCleanEverything(VOID)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            SehStatus = _SEH2_GetExceptionCode();
+            SehStatus = GetExceptionCode();
         }
         
         ok_eq_hex(SehStatus, STATUS_SUCCESS);
@@ -82,7 +82,7 @@ TestCleanEverything(VOID)
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        SehStatus = _SEH2_GetExceptionCode();
+        SehStatus = GetExceptionCode();
     }
     
     ok_eq_hex(SehStatus, STATUS_SUCCESS);
@@ -167,7 +167,7 @@ TestMessageHandler(
                             }
                             __except(EXCEPTION_EXECUTE_HANDLER)
                             {
-                                SehStatus = _SEH2_GetExceptionCode();
+                                SehStatus = GetExceptionCode();
                             }
                             
                             ok_eq_hex(SehStatus, STATUS_SUCCESS);
@@ -182,7 +182,7 @@ TestMessageHandler(
                             }
                             __except(EXCEPTION_EXECUTE_HANDLER)
                             {
-                                SehStatus = _SEH2_GetExceptionCode();
+                                SehStatus = GetExceptionCode();
                             }
                             
                             if (QueryBuffer->Status != -1)

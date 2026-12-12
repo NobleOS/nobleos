@@ -742,7 +742,7 @@ SepAccessCheckAndAuditAlarm(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         DPRINT1("Exception while probing parameters: 0x%lx\n", Status);
         goto Cleanup;
     }
@@ -900,7 +900,7 @@ SepAccessCheckAndAuditAlarm(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         DPRINT1("Exception while copying back data: 0x%lx\n", Status);
     }
     
@@ -1756,7 +1756,7 @@ NtOpenObjectAuditAlarm(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         DPRINT1("Exception while probing parameters: 0x%lx\n", Status);
         goto Cleanup;
     }
@@ -1816,7 +1816,7 @@ NtOpenObjectAuditAlarm(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         DPRINT1("Exception while copying back data: 0x%lx\n", Status);
     }
     
@@ -2000,7 +2000,7 @@ NtPrivilegedServiceAuditAlarm(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
         DPRINT1("Got exception 0x%lx\n", Status);
         goto Cleanup;
     }

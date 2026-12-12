@@ -437,9 +437,9 @@ Return Value:
                 CdCompleteRequest( IrpContext, Irp, Status );
             }
 
-        } __except( CdExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+        } __except( CdExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
-            Status = CdProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+            Status = CdProcessException( IrpContext, Irp, GetExceptionCode() );
         } 
 
     } while (Status == STATUS_CANT_WAIT);
@@ -705,9 +705,9 @@ Return Value:
             ExceptionCode = CdFsdPostRequest( IrpContext, Irp );
         }
     }
-    __except( CdExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() ))  {
+    __except( CdExceptionFilter( IrpContext, GetExceptionInformation() ))  {
 
-        ExceptionCode = _SEH2_GetExceptionCode();
+        ExceptionCode = GetExceptionCode();
     } 
     //
     //  If we posted the request or our caller will retry then just return here.

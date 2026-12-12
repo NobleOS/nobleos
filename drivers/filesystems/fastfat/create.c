@@ -352,7 +352,7 @@ Return Value:
         Status = FatCommonCreate( IrpContext, Irp );
 #endif
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -361,7 +361,7 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
         ExceptionCompletedIrp = TRUE;
     } 
 
@@ -1236,7 +1236,7 @@ Return Value:
 
                 FatVerifyFcb( IrpContext, Fcb );
 
-            } __except( (_SEH2_GetExceptionCode() == STATUS_FILE_INVALID) ?
+            } __except( (GetExceptionCode() == STATUS_FILE_INVALID) ?
                       EXCEPTION_EXECUTE_HANDLER :
                       EXCEPTION_CONTINUE_SEARCH ) {
 
@@ -5338,7 +5338,7 @@ Return Value:
         Iosb.Status = STATUS_SUCCESS;
         Iosb.Information = FILE_CREATED;
 
-    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
         //
         //  We'll catch all exceptions and handle them below.
@@ -5514,7 +5514,7 @@ Return Value:
 
                     FatTruncateFileAllocation( IrpContext, Dcb, 0 );
 
-                } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+                } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
                     //
                     //  We catch all exceptions that Fat catches, but don't do
@@ -5544,7 +5544,7 @@ Return Value:
 
                 FatUnpinRepinnedBcbs( IrpContext );
 
-            } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+            } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
 
                 //
                 //  We catch all exceptions that Fat catches, but don't do

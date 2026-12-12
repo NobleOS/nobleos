@@ -102,7 +102,7 @@ static inline ULONG GetNTDDIVersion(VOID)
     }                                               \
     __except(EXCEPTION_EXECUTE_HANDLER)         \
     {                                               \
-        ExceptionStatus = _SEH2_GetExceptionCode(); \
+        ExceptionStatus = GetExceptionCode(); \
     }                                               \
                                           \
     ok(ExceptionStatus == (ExpectedStatus),         \

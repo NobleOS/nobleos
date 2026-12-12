@@ -4248,7 +4248,7 @@ retry:
         #pragma warning(suppress: 6320) // We want to handle any exception that MmProbeAndLockPages might throw
 #endif
         } __except(EXCEPTION_EXECUTE_HANDLER) {
-            status = _SEH2_GetExceptionCode();
+            status = GetExceptionCode();
 
             FREE_POOL(senseInfoBuffer);
             SrbSetSenseInfoBuffer(Srb, NULL);
@@ -11211,7 +11211,7 @@ ClassSendDeviceIoControlSynchronous(
                     IoFreeIrp(irp);
 
                     IoStatus->Information = 0;
-                    IoStatus->Status = _SEH2_GetExceptionCode();
+                    IoStatus->Status = GetExceptionCode();
                     return;
                 } 
             }

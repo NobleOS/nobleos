@@ -1791,7 +1791,7 @@ MiQueryMemorySectionName(IN HANDLE ProcessHandle,
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                Status = _SEH2_GetExceptionCode();
+                Status = GetExceptionCode();
             }
             
         }
@@ -3154,7 +3154,7 @@ NtCreateSection(OUT PHANDLE SectionHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -3226,7 +3226,7 @@ NtOpenSection(OUT PHANDLE SectionHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -3341,7 +3341,7 @@ NtMapViewOfSection(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 
@@ -3539,7 +3539,7 @@ NtExtendSection(IN HANDLE SectionHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -3572,7 +3572,7 @@ NtExtendSection(IN HANDLE SectionHandle,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }

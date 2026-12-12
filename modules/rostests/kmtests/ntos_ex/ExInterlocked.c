@@ -102,7 +102,7 @@ Large(
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
     } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
-        Status = _SEH2_GetExceptionCode();                                  \
+        Status = GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
     ok_eq_print(Ret##Type, ExpectedRet, Print);                             \
@@ -124,7 +124,7 @@ Large(
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
     } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
-        Status = _SEH2_GetExceptionCode();                                  \
+        Status = GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
     ok_eq_print(Ret##Type, ExpectedRet, Print);                             \
@@ -145,7 +145,7 @@ Large(
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
     } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
-        Status = _SEH2_GetExceptionCode();                                  \
+        Status = GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
     ok_eq_print(Ret##Type, ExpectedRet, Print);                             \
@@ -164,7 +164,7 @@ Large(
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
     } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
-        Status = _SEH2_GetExceptionCode();                                  \
+        Status = GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
     ok_eq_print(Ret##Type, ExpectedRet, Print);                             \
@@ -183,7 +183,7 @@ Large(
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
     } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
-        Status = _SEH2_GetExceptionCode();                                  \
+        Status = GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
     ok_eq_print(Ret##Type.QuadPart, ExpectedRet, Print);                    \
@@ -201,7 +201,7 @@ Large(
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
     } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
-        Status = _SEH2_GetExceptionCode();                                  \
+        Status = GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
     ok_eq_print(Value##Type.QuadPart, ExpectedValue, Print);                \

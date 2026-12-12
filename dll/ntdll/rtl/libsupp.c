@@ -539,7 +539,7 @@ RtlImageNtHeaderEx(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail with the SEH error */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 
@@ -1207,7 +1207,7 @@ RtlpSafeCopyMemory(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        return _SEH2_GetExceptionCode();
+        return GetExceptionCode();
     }
     
 

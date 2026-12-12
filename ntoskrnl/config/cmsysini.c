@@ -273,7 +273,7 @@ CmpQueryKeyName(IN PVOID ObjectBody,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the status */
-        Status = _SEH2_GetExceptionCode();
+        Status = GetExceptionCode();
     }
     
 

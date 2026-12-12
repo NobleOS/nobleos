@@ -900,7 +900,7 @@ IntPrepareLayoutModule(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        ERR("Exception caught! Status: 0x%lx\n", _SEH2_GetExceptionCode());
+        ERR("Exception caught! Status: 0x%lx\n", GetExceptionCode());
     }
     
 
@@ -948,7 +948,7 @@ IntGetTableOffsets(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        ERR("Exception caught! Status: 0x%x\n", _SEH2_GetExceptionCode());
+        ERR("Exception caught! Status: 0x%x\n", GetExceptionCode());
     }
     
 

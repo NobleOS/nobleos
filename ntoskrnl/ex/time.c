@@ -483,7 +483,7 @@ NtSetSystemTime(IN PLARGE_INTEGER SystemTime,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -522,7 +522,7 @@ NtSetSystemTime(IN PLARGE_INTEGER SystemTime,
         __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
-            Status = _SEH2_GetExceptionCode();
+            Status = GetExceptionCode();
         }
         
     }
@@ -583,7 +583,7 @@ NtQuerySystemTime(OUT PLARGE_INTEGER SystemTime)
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -654,7 +654,7 @@ NtQueryTimerResolution(OUT PULONG MinimumResolution,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -695,7 +695,7 @@ NtSetTimerResolution(IN ULONG DesiredResolution,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
@@ -712,7 +712,7 @@ NtSetTimerResolution(IN ULONG DesiredResolution,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            return _SEH2_GetExceptionCode();
+            return GetExceptionCode();
         }
         
     }
