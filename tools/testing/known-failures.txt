@@ -577,17 +577,10 @@ user32:LoadImageGCC
 userenv:LoadUserProfile
 userenv:userenv
 wininet:urlcache
-# reason: live image: registry or environment values that setup writes on an installed system (ComputerName, ProgramFiles, Shell Folders) are missing from the live hives
-kernel32:GetComputerNameEx
-kernel32:SetComputerNameExW
-msi:action
+# reason: live image: msi installs and package opens fail against the live layout (ProgramFilesFolder is on the read-only CD, X:)
 msi:automation
 msi:install
 msi:msi
-shcore:shcore
-shlwapi:PathUnExpandEnvStrings
-shlwapi:PathUnExpandEnvStringsForUser
-shlwapi:shreg
 # reason: live image: MiniNT differences (object root ACL, SYSTEM token with TCB, no domain role or BITS service)
 kmtest:ObSecurity
 netapi32:DsRoleGetPrimaryDomainInformation
