@@ -164,7 +164,7 @@ These rules apply to all new and changed C code. The CI lint tests and `.clang-t
 **Errors and invariants**
 - `ASSERT` is for invariants inside NobleOS, never for checking input: it compiles out in release builds.
 - Bug checks are for corruption the kernel can't recover from. Bad input from user mode fails with a status code.
-- Use native SEH (`__try`/`__except`/`__finally`). The `_SEH2_*` macros remain only in old code until a scripted commit replaces them.
+- Use native SEH (`__try`/`__except`/`__finally`).
 
 **Security-relevant changes** (system calls, IOCTLs, parsers, object security, the loader) need a test for the failure path as well as the success path, and, for parsers, a fuzzer.
 
