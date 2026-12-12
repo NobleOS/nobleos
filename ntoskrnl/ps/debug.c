@@ -110,7 +110,7 @@ PsGetContextThread(IN PETHREAD Thread,
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Initialize the wait event */
     KeInitializeEvent(&GetSetContext.Event, NotificationEvent, FALSE);
@@ -182,7 +182,7 @@ PsGetContextThread(IN PETHREAD Thread,
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return status */
     return Status;
@@ -226,7 +226,7 @@ PsSetContextThread(IN PETHREAD Thread,
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Initialize the wait event */
     KeInitializeEvent(&GetSetContext.Event, NotificationEvent, FALSE);

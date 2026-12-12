@@ -387,7 +387,7 @@ SepCaptureAcl(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         /* Validate the minimal size an ACL can have */
         if (AclSize < sizeof(ACL))
@@ -409,7 +409,7 @@ SepCaptureAcl(
             ExFreePoolWithTag(NewAcl, TAG_ACL);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {

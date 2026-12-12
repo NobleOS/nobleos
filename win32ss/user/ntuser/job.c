@@ -132,7 +132,7 @@ IntSetProcessRestricted(
             /* Do nothing, the kernel side copy still stands */
            NOTHING;
         }
-        _SEH2_END;
+        
     }
 
     if (bAttached)

@@ -427,7 +427,7 @@ DriverIoControl(
                 IoFreeMdl(DeviceExtension->Mdl);
                 DeviceExtension->Mdl = NULL;
                 break;
-            } _SEH2_END;
+            } 
 
             ResultBuffer = DeviceExtension->ResultBuffer = MmGetSystemAddressForMdlSafe(DeviceExtension->Mdl, NormalPagePriority);
             IoStackLocation->FileObject->FsContext = DeviceExtension->Mdl;

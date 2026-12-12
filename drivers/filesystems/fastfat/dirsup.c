@@ -419,7 +419,7 @@ Return Value:
             } __finally {
 
                 FatUnpinBcb( IrpContext, Bcb );
-            } _SEH2_END;
+            } 
         }
     }
 
@@ -485,7 +485,7 @@ Return Value:
         } __finally {
 
             FatUnpinBcb( IrpContext, Bcb );
-        } _SEH2_END;
+        } 
     }
 
     //
@@ -519,7 +519,7 @@ Return Value:
     } __finally {
 
         FatUnpinBcb( IrpContext, Bcb );
-    } _SEH2_END;
+    } 
 
     //
     //  Set the Bits in the bitmap and move the Unused Dirent Vbo.
@@ -641,7 +641,7 @@ Return Value:
     } __finally {
 
         FatUnpinBcb( IrpContext, Bcb );
-    } _SEH2_END;
+    } 
 
     DebugTrace(-1, Dbg, "FatInitializeDirectoryDirent -> (VOID)\n", 0);
     return;
@@ -938,7 +938,7 @@ Return Value:
                 //  We catch all exceptions that Fat catches, but don't do
                 //  anything with them.
                 //
-            } _SEH2_END;
+            } 
         }
 
         //
@@ -991,7 +991,7 @@ Return Value:
         //
 
         ExReleaseResourceLite( FcbOrDcb->ParentDcb->Header.Resource );
-    } _SEH2_END;
+    } 
 
     DebugTrace(-1, Dbg, "FatDeleteDirent -> (VOID)\n", 0);
     return;
@@ -1066,7 +1066,7 @@ Retrn Value:
         }
 
         FatUnpinBcb(IrpContext, DirentBcb);
-    } _SEH2_END;
+    } 
 
     return Result;
 }
@@ -1706,7 +1706,7 @@ GetNextDirent:
         FatFreeStringBuffer( &UpcasedLfn );
 
 
-    } _SEH2_END;
+    } 
 
     DebugTrace(-1, Dbg, "FatLocateDirent -> (VOID)\n", 0);
 
@@ -2156,7 +2156,7 @@ Return Value:
     } __finally {
 
         FatUnpinBcb( IrpContext, Bcb );
-    } _SEH2_END;
+    } 
 
     DebugTrace(-1, Dbg, "FatIsDirectoryEmpty -> %ld\n", IsDirectoryEmpty);
 
@@ -2546,7 +2546,7 @@ Return Value:
     } __finally {
 
         FatUnpinBcb( IrpContext, DirentBcb );
-    } _SEH2_END;
+    } 
 }
 
 _Requires_lock_held_(_Global_critical_region_)
@@ -2586,7 +2586,7 @@ Return Value:
     } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         NOTHING;
-    } _SEH2_END;
+    } 
 }
 
 
@@ -2859,12 +2859,12 @@ Return Value:
                       EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                   FatResetExceptionState( IrpContext );
-            } _SEH2_END;
+            } 
 
         } __finally {
 
             FatUnpinBcb( IrpContext, DirentBcb );
-        } _SEH2_END;
+        } 
     }
 
 }
@@ -3279,7 +3279,7 @@ Return Value:
     } __finally {
 
         FatUnpinBcb( IrpContext, Bcb );
-    } _SEH2_END;
+    } 
 
     //
     //  If there weren't any DELETED entries, set the index to our current
@@ -3675,7 +3675,7 @@ Return Value:
                  EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH) {
 
               InvalidateFcbs = TRUE;
-        } _SEH2_END;
+        } 
 
         //
         //  OK, now nothing can go wrong.  We have two more things to do.
@@ -3721,7 +3721,7 @@ Return Value:
                          EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH) {
 
                       InvalidateFcbs = TRUE;
-                } _SEH2_END;
+                } 
             }
 
             if (TmpBcb == NULL || InvalidateFcbs) {
@@ -3783,7 +3783,7 @@ Return Value:
         }
 
         IrpContext->Flags = SavedIrpContextFlag;
-    } _SEH2_END;
+    } 
 
     //
     //  Now return the offset of the first free dirent to the caller.

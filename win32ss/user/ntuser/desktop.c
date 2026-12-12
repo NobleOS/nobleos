@@ -2995,7 +2995,7 @@ NtUserResolveDesktop(
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
     /* Capture the user desktop path string */
     Status = ProbeAndCaptureUnicodeString(&CapturedDesktopPath,
@@ -3031,7 +3031,7 @@ NtUserResolveDesktop(
         hDesktop = NULL;
         if (hWinSta) ObCloseHandle(hWinSta, UserMode);
     }
-    _SEH2_END;
+    
 
     /* Free the captured string */
     ReleaseCapturedUnicodeString(&CapturedDesktopPath, UserMode);

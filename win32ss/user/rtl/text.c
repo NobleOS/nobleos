@@ -1041,7 +1041,7 @@ BOOL UserExtTextOutW(HDC hdc,
             ERR("Failed to copy result from user mode!\n");
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     if (!NT_SUCCESS(Status))

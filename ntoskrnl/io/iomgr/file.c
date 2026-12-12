@@ -1912,7 +1912,7 @@ IopGetSetSecurityObject(IN PVOID ObjectBody,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return Status */
@@ -2167,7 +2167,7 @@ IopQueryNameInternal(IN PVOID ObjectBody,
     {
         /* Free buffer and return */
         ExFreePoolWithTag(LocalInfo, TAG_IO);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2369,7 +2369,7 @@ IopQueryAttributesFile(IN POBJECT_ATTRIBUTES ObjectAttributes,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Check if this is a basic or full request */
@@ -2437,7 +2437,7 @@ IopQueryAttributesFile(IN POBJECT_ATTRIBUTES ObjectAttributes,
             /* Get exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return status */
@@ -2785,7 +2785,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
             ExFreePool(OpenPacket);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -2915,7 +2915,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
                     /* Get exception code */
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
             }
         }
         else if ((OpenPacket->FileObject) && (OpenPacket->ParseCheck == FALSE))
@@ -2958,7 +2958,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
             /* Get the exception status */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Check if we were 100% successful */
@@ -3814,7 +3814,7 @@ NtCreateMailslotFile(OUT PHANDLE FileHandle,
                 /* Return the exception code */
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -3890,7 +3890,7 @@ NtCreateNamedPipeFile(OUT PHANDLE FileHandle,
                 /* Return the exception code */
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -4044,7 +4044,7 @@ NtCancelIoFile(IN HANDLE FileHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Reference the file object */
@@ -4135,7 +4135,7 @@ NtCancelIoFile(IN HANDLE FileHandle,
     {
         /* Ignore exception */
     }
-    _SEH2_END;
+    
 
     /* Dereference the file object and return success */
     ObDereferenceObject(FileObject);

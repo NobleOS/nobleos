@@ -44,7 +44,7 @@ void Test_ExtCreatePen_Params()
     {
         SetLastError(0xdeadc0de);
     }
-    _SEH2_END;
+    
     ok_lasterror(0xdeadc0de);
 
     logbrush.lbStyle = BS_SOLID;
@@ -423,7 +423,7 @@ Test_ExtCreatePen_Helper(
     {
         bGotException = TRUE;
     }
-    _SEH2_END;
+    
 
 #define ok2(expression, text, expected, got) \
     ok(expression, text \

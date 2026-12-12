@@ -1470,7 +1470,7 @@ RtlCreateHeap(ULONG Flags,
         {
             _SEH2_YIELD(return NULL);
         }
-        _SEH2_END;
+        
     }
 
     Parameters = &SafeParams;
@@ -2332,7 +2332,7 @@ BOOLEAN NTAPI RtlFreeHeap(
         RtlSetLastWin32ErrorAndNtStatusFromNtStatus(STATUS_INVALID_PARAMETER);
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     /* Lock if necessary */
     if (!(Flags & HEAP_NO_SERIALIZE))
@@ -4191,7 +4191,7 @@ RtlMultipleFreeHeap(IN PVOID HeapHandle,
             RtlSetLastWin32ErrorAndNtStatusFromNtStatus(STATUS_INVALID_PARAMETER);
             break;
         }
-        _SEH2_END;
+        
     }
 
     return Index;

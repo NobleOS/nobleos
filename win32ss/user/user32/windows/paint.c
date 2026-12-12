@@ -216,7 +216,7 @@ SetWindowRgn(
    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
    {
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 

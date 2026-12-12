@@ -505,7 +505,7 @@ NtAdjustPrivilegesToken(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -535,7 +535,7 @@ NtAdjustPrivilegesToken(
             /* Return the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
             return Status;
@@ -593,7 +593,7 @@ NtAdjustPrivilegesToken(
             Status = _SEH2_GetExceptionCode();
             _SEH2_YIELD(goto Cleanup);
         }
-        _SEH2_END;
+        
 
         /* Fail, if the buffer length is smaller than the required length */
         if (BufferLength < RequiredLength)
@@ -623,7 +623,7 @@ NtAdjustPrivilegesToken(
         ChangesMade = TRUE; // Force write.
         _SEH2_YIELD(goto Cleanup);
     }
-    _SEH2_END;
+    
 
 Cleanup:
     /* Touch the token if we made changes */
@@ -755,7 +755,7 @@ NtAdjustGroupsToken(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -788,7 +788,7 @@ NtAdjustGroupsToken(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -849,7 +849,7 @@ NtAdjustGroupsToken(
             Status = _SEH2_GetExceptionCode();
             _SEH2_YIELD(goto Quit);
         }
-        _SEH2_END;
+        
 
         /* The buffer length provided is smaller than the required length, bail out */
         if (BufferLength < RequiredLength)
@@ -885,7 +885,7 @@ NtAdjustGroupsToken(
         ChangesMade = TRUE;
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
 Quit:
     /* Allocate a new ID for the token as we made changes */

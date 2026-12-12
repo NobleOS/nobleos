@@ -153,12 +153,12 @@ Ext2FastIoCheckIfPossible (
 
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             bPossible = FastIoIsNotPossible;
-        } _SEH2_END;
+        } 
 
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     return bPossible;
 }
@@ -264,7 +264,7 @@ Ext2FastIoWrite (
         }
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     DEBUG(DL_IO, ("Ext2FastIoWrite: %wZ Offset: %I64xh Length: %xh Key: %xh Status=%d\n",
                   &Fcb->Mcb->ShortName,  FileOffset->QuadPart, Length, LockKey, Status));
@@ -355,7 +355,7 @@ Ext2FastIoQueryBasicInfo (
 
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             IoStatus->Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
     } __finally {
 
@@ -364,7 +364,7 @@ Ext2FastIoQueryBasicInfo (
         }
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
 #if EXT2_DEBUG
 
@@ -480,7 +480,7 @@ Ext2FastIoQueryStandardInfo (
 
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             IoStatus->Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
     } __finally {
 
@@ -489,7 +489,7 @@ Ext2FastIoQueryStandardInfo (
         }
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
 #if EXT2_DEBUG
     if (Status == FALSE) {
@@ -593,12 +593,12 @@ Ext2FastIoLock (
 
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             IoStatus->Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
 #if EXT2_DEBUG
     if (Status == FALSE) {
@@ -701,12 +701,12 @@ Ext2FastIoUnlockSingle (
 
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             IoStatus->Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
 #if EXT2_DEBUG
     if (Status == FALSE) {
@@ -794,12 +794,12 @@ Ext2FastIoUnlockAll (
 
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             IoStatus->Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
 #if EXT2_DEBUG
     if (Status == FALSE) {
@@ -903,12 +903,12 @@ Ext2FastIoUnlockAllByKey (
 
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             IoStatus->Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
 #if EXT2_DEBUG
     if (Status == FALSE) {
@@ -1029,7 +1029,7 @@ Ext2FastIoQueryNetworkOpenInfo (
         }
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     return bResult;
 }

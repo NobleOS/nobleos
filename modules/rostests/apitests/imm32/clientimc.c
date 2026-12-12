@@ -43,7 +43,7 @@ START_TEST(clientimc)
     {
         dwCode = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_long(dwCode, STATUS_ACCESS_VIOLATION);
 
     ok_long(pClientImc->cLockObj, 0);

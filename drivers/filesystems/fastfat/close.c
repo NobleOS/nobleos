@@ -303,7 +303,7 @@ Return Value:
         //
 
         Status = FatProcessException( NULL, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -515,7 +515,7 @@ Return Value:
             //
 
             NOTHING;
-        } _SEH2_END;
+        } 
 
         //
         //  Drop the context if it came from pool.
@@ -1282,7 +1282,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonClose -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }

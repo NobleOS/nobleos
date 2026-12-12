@@ -162,7 +162,7 @@ static void TEST_TrickyPointers(void)
     {
         hr = 0xDEADFACE;
     }
-    _SEH2_END;
+    
 
     if (bVistaPlus)
         ok_long(hr, 0xDEADFACE);
@@ -179,7 +179,7 @@ static void TEST_TrickyPointers(void)
     {
         hr = 0xDEADFACE;
     }
-    _SEH2_END;
+    
 
     if (bVistaPlus)
         ok_long(hr, 0xDEADFACE);

@@ -164,7 +164,7 @@ Return Value:
         DebugUnwind( FatCheckFileAccess );
 
         DebugTrace(-1, Dbg, "FatCheckFileAccess -> %08lx\n", Result);
-    } _SEH2_END;
+    } 
 
     UNREFERENCED_PARAMETER( IrpContext );
 

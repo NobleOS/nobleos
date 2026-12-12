@@ -769,7 +769,7 @@ ClasspEjectionControl(
             ClassFreeOrReuseSrb(FdoExtension, srb);
         }
 
-    } _SEH2_END;
+    } 
     return status;
 }
 

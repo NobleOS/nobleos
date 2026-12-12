@@ -463,7 +463,7 @@ NtRequestPort(IN HANDLE PortHandle,
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -535,7 +535,7 @@ NtRequestPort(IN HANDLE PortHandle,
         ObDereferenceObject(Port);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Acquire the LPC lock */
     KeAcquireGuardedMutex(&LpcpLock);
@@ -740,7 +740,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
             DPRINT1("Got exception\n");
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -873,7 +873,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
             ObDereferenceObject(Port);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         /* Acquire the LPC lock */
         KeAcquireGuardedMutex(&LpcpLock);
@@ -1010,7 +1010,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
                 DPRINT1("Got exception!\n");
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Check if this is an LPC request with data information */
             if ((LpcpGetMessageType(&Message->Request) == LPC_REQUEST) &&

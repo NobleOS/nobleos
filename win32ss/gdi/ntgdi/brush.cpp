@@ -469,7 +469,7 @@ NtGdiCreateDIBBrush(
         ERR("Got exception, pv = %p, cj = %lu\n", pv, cj);
         goto cleanup;
     }
-    _SEH2_END;
+    
 
     flAttrs = BR_IS_BITMAP | BR_IS_DIB;
 
@@ -542,7 +542,7 @@ NtGdiGetObjectBitmapHandle(
         ERR("Got exception! piUsage = %p\n", piUsage);
         hbm = NULL;
     }
-    _SEH2_END;
+    
 
     return hbm;
 }

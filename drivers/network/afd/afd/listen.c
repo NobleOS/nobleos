@@ -138,7 +138,7 @@ static NTSTATUS SatisfySuperAccept(PAFD_FCB FCB, PIRP Irp, PAFD_TDI_OBJECT_QELT 
         ExFreePool(Buffer);
         goto end;
     }
-    _SEH2_END;
+    
 
     Status = TdiQueryInformation(
         Qelt->Object.Object, TDI_QUERY_ADDRESS_INFO, Mdl);
@@ -568,7 +568,7 @@ NTSTATUS AfdSuperAccept( PDEVICE_OBJECT DeviceObject, PIRP Irp,
         Status = _SEH2_GetExceptionCode();
         return UnlockAndMaybeComplete(Fcb, Status, Irp, 0);
     }
-    _SEH2_END;
+    
 
     /* Validate that accepting socket is valid, and has not been bound or connected */
     Status = ObReferenceObjectByHandle(

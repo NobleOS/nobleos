@@ -342,7 +342,7 @@ KdpPrompt(
             /* Bad string pointer, bail out */
             _SEH2_YIELD(return 0);
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -389,7 +389,7 @@ KdpPrompt(
             /* String became invalid after we exited, fail */
             _SEH2_YIELD(return 0);
         }
-        _SEH2_END;
+        
     }
 
     /* Return the number of characters received */
@@ -427,7 +427,7 @@ KdpPrintFromUser(
         /* Bad string pointer, bail out */
         _SEH2_YIELD(return STATUS_ACCESS_VIOLATION);
     }
-    _SEH2_END;
+    
 
     /* Now go through the kernel-mode code path */
     return KdpPrint(ComponentId,

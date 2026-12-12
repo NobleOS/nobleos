@@ -571,7 +571,7 @@ SetupMoveFile(
         if (SourceHandle)
             NtClose(SourceHandle);
     }
-    _SEH2_END;
+    
 
     return Status;
 }

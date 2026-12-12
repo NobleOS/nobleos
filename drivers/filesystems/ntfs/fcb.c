@@ -375,7 +375,7 @@ NtfsFCBInitializeCache(PNTFS_VCB Vcb,
         Fcb->FileObject = NULL;
         return _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* The FCB keeps its reference, tearing down the cache map would otherwise free the stream */
     Fcb->Flags |= FCB_CACHE_INITIALIZED;
@@ -571,7 +571,7 @@ NtfsAttachFCBToFileObject(PNTFS_VCB Vcb,
             ExFreePoolWithTag(newCCB, TAG_CCB);
             return _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         Fcb->Flags |= FCB_CACHE_INITIALIZED;
     }

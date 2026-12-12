@@ -165,7 +165,7 @@ BasepCheckForReadOnlyResource(IN PVOID Ptr)
         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
         {
         }
-        _SEH2_END;
+        
     }
 
     return Ret;
@@ -792,7 +792,7 @@ IsBadReadPtr(IN LPCVOID lp,
         /* We hit an exception, so return true */
         Result = TRUE;
     }
-    _SEH2_END
+    
 
     /* Return exception status */
     return Result;
@@ -870,7 +870,7 @@ IsBadWritePtr(IN LPVOID lp,
         /* We hit an exception, so return true */
         Result = TRUE;
     }
-    _SEH2_END
+    
 
     /* Return exception status */
     return Result;
@@ -921,7 +921,7 @@ IsBadStringPtrW(IN LPCWSTR lpsz,
         /* We hit an exception, so return true */
         Result = TRUE;
     }
-    _SEH2_END
+    
 
     /* Return exception status */
     return Result;
@@ -960,7 +960,7 @@ IsBadStringPtrA(IN LPCSTR lpsz,
         /* We hit an exception, so return true */
         Result = TRUE;
     }
-    _SEH2_END
+    
 
     /* Return exception status */
     return Result;

@@ -128,7 +128,7 @@ NtCreateEvent(OUT PHANDLE EventHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Create the Object */
@@ -175,7 +175,7 @@ NtCreateEvent(OUT PHANDLE EventHandle,
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return Status */
     return Status;
@@ -211,7 +211,7 @@ NtOpenEvent(OUT PHANDLE EventHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -237,7 +237,7 @@ NtOpenEvent(OUT PHANDLE EventHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return status */
@@ -273,7 +273,7 @@ NtPulseEvent(IN HANDLE EventHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -305,7 +305,7 @@ NtPulseEvent(IN HANDLE EventHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
    }
 
@@ -376,7 +376,7 @@ NtQueryEvent(IN HANDLE EventHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Dereference the Object */
         ObDereferenceObject(Event);
@@ -415,7 +415,7 @@ NtResetEvent(IN HANDLE EventHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -447,7 +447,7 @@ NtResetEvent(IN HANDLE EventHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
    }
 
@@ -484,7 +484,7 @@ NtSetEvent(IN HANDLE EventHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -513,7 +513,7 @@ NtSetEvent(IN HANDLE EventHandle,
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
     }
 

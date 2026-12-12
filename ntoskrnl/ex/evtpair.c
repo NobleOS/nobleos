@@ -79,7 +79,7 @@ NtCreateEventPair(OUT PHANDLE EventPairHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Create the Object */
@@ -123,7 +123,7 @@ NtCreateEventPair(OUT PHANDLE EventPairHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -156,7 +156,7 @@ NtOpenEventPair(OUT PHANDLE EventPairHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -182,7 +182,7 @@ NtOpenEventPair(OUT PHANDLE EventPairHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return status */

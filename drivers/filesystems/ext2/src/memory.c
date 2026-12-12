@@ -269,7 +269,7 @@ Ext2FreeFcb (IN PEXT2_FCB Fcb)
         }
 
     } __finally {
-    } _SEH2_END;
+    } 
 }
 
 VOID
@@ -479,7 +479,7 @@ struct dentry *Ext2BuildEntry(PEXT2_VCB Vcb, PEXT2_MCB Dcb, PUNICODE_STRING File
             if (de)
                 Ext2FreeEntry(de);
         }
-    } _SEH2_END;
+    } 
 
     return de;
 }
@@ -640,7 +640,7 @@ Ext2ClearAllExtents(PLARGE_MCB  Zone)
         FsRtlTruncateLargeMcb(Zone, (LONGLONG)0);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
-    } _SEH2_END;
+    } 
 }
 
 
@@ -678,7 +678,7 @@ Again:
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
         rc = FALSE;
-    } _SEH2_END;
+    } 
 
     if (!rc && ++TriedTimes < 10) {
         Ext2Sleep(TriedTimes * 100);
@@ -727,7 +727,7 @@ Again:
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
         rc = FALSE;
-    } _SEH2_END;
+    } 
 
     if (!rc && ++TriedTimes < 10) {
         Ext2Sleep(TriedTimes * 100);
@@ -826,7 +826,7 @@ Again:
 
         DbgBreak();
         rc = FALSE;
-    } _SEH2_END;
+    } 
 
     if (!rc && ++TriedTimes < 10) {
         Ext2Sleep(TriedTimes * 100);
@@ -877,7 +877,7 @@ Again:
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
         rc = FALSE;
-    } _SEH2_END;
+    } 
 
     if (!rc && ++TriedTimes < 10) {
         Ext2Sleep(TriedTimes * 100);
@@ -964,7 +964,7 @@ Again:
 
         DbgBreak();
         rc = FALSE;
-    } _SEH2_END;
+    } 
 
     if (!rc && ++TriedTimes < 10) {
         Ext2Sleep(TriedTimes * 100);
@@ -1006,7 +1006,7 @@ Again:
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
         rc = FALSE;
-    } _SEH2_END;
+    } 
 
     if (!rc && ++TriedTimes < 10) {
         Ext2Sleep(TriedTimes * 100);
@@ -1501,7 +1501,7 @@ Ext2AllocateMcb (
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = STATUS_INSUFFICIENT_RESOURCES;
         DbgBreak();
-    } _SEH2_END;
+    } 
 
     if (!NT_SUCCESS(Status)) {
         goto errorout;
@@ -1612,7 +1612,7 @@ Ext2SearchMcb(
         if (LockAcquired) {
             ExReleaseResourceLite(&Vcb->McbLock);
         }
-    } _SEH2_END;
+    } 
 
     return Mcb;
 }
@@ -1677,7 +1677,7 @@ Ext2SearchMcbWithoutLock(
     } __finally {
 
         Ext2DerefMcb(Parent);
-    } _SEH2_END;
+    } 
 
     return TmpMcb;
 }
@@ -1739,7 +1739,7 @@ Ext2InsertMcb (
         if (LockAcquired) {
             ExReleaseResourceLite(&Vcb->McbLock);
         }
-    } _SEH2_END;
+    } 
 }
 
 BOOLEAN
@@ -1801,7 +1801,7 @@ Ext2RemoveMcb (
         if (LockAcquired) {
             ExReleaseResourceLite(&Vcb->McbLock);
         }
-    } _SEH2_END;
+    } 
 
     return TRUE;
 }
@@ -1841,7 +1841,7 @@ Ext2CleanupAllMcbs(PEXT2_VCB Vcb)
         if (LockAcquired) {
             ExReleaseResourceLite(&Vcb->McbLock);
         }
-    } _SEH2_END;
+    } 
 }
 
 BOOLEAN
@@ -2538,7 +2538,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
             DbgBreak();
-        } _SEH2_END;
+        } 
         if (!NT_SUCCESS(Status)) {
             _SEH2_LEAVE;
         }
@@ -2788,7 +2788,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
                 ExDeleteResourceLite(&Vcb->PagingIoResource);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -3174,7 +3174,7 @@ Ext2McbReaperThread(
         }
 
         KeSetEvent(&Reaper->Engine, 0, FALSE);
-    } _SEH2_END;
+    } 
 
     PsTerminateSystemThread(STATUS_SUCCESS);
 }
@@ -3317,7 +3317,7 @@ Ext2bhReaperThread(
         }
 
         KeSetEvent(&Reaper->Engine, 0, FALSE);
-    } _SEH2_END;
+    } 
 
     PsTerminateSystemThread(STATUS_SUCCESS);
 }
@@ -3469,7 +3469,7 @@ Ext2FcbReaperThread(
         }
 
         KeSetEvent(&Reaper->Engine, 0, FALSE);
-    } _SEH2_END;
+    } 
 
     PsTerminateSystemThread(STATUS_SUCCESS);
 }

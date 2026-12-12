@@ -115,7 +115,7 @@ UDFDeviceControl(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -1034,7 +1034,7 @@ try_exit: NOTHING;
             // Release the IRP context
             UDFReleaseIrpContext(PtrIrpContext);
         }
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end UDFCommonDeviceControl()

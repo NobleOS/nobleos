@@ -109,7 +109,7 @@ TestCreateSection(
     {
         ExceptionStatus = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (GetNTVersion() < _WIN32_WINNT_WIN10)
     {
@@ -143,7 +143,7 @@ TestCreateSection(
     {
         ExceptionStatus = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (GetNTVersion() < _WIN32_WINNT_WIN10)
     {

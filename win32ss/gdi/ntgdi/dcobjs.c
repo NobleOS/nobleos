@@ -188,7 +188,7 @@ NtGdiSetBrushOrg(
            {
                _SEH2_YIELD(return FALSE);
            }
-           _SEH2_END;
+           
        }
     }
     return Ret;

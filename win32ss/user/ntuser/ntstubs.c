@@ -131,7 +131,7 @@ NtUserInitializeClientPfnArrays(
    {
       Status =_SEH2_GetExceptionCode();
    }
-   _SEH2_END
+   
 
    if (!NT_SUCCESS(Status))
    {
@@ -317,7 +317,7 @@ NtUserSetSysColors(
       SetLastNtError(_SEH2_GetExceptionCode());
       Ret = FALSE;
    }
-   _SEH2_END;
+   
 
    if (Ret)
    {
@@ -485,7 +485,7 @@ NtUserProcessConnect(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
         SetLastNtError(Status);
@@ -637,7 +637,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             Status = UserInitiateShutdown(Thread, &CapturedFlags);
 
@@ -650,7 +650,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             break;
         }
@@ -679,7 +679,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             Status = UserEndShutdown(Thread, ShutdownStatus);
             break;
@@ -709,7 +709,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             Status = InitCsrApiPort(CsrPortHandle);
             break;

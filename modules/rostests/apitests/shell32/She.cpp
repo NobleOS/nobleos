@@ -29,7 +29,7 @@ static void test_SheRemoveQuotesA(void)
     {
         bGotException = TRUE;
     }
-    _SEH2_END;
+    
     ok_int(bGotException, TRUE);
 
     ok_ptr(pSheRemoveQuotesA(sz0), sz0);
@@ -57,7 +57,7 @@ static void test_SheRemoveQuotesW(void)
     {
         bGotException = TRUE;
     }
-    _SEH2_END;
+    
     ok_int(bGotException, TRUE);
 
     ok_ptr(pSheRemoveQuotesW(sz0), sz0);

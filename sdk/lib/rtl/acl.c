@@ -1022,7 +1022,7 @@ RtlValidAcl(IN PACL Acl)
         /* Something was invalid, fail */
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     /* The ACL looks ok */
     return TRUE;

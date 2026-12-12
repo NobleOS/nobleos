@@ -62,7 +62,7 @@ START_TEST(SHAreIconsEqual)
         Continue = FALSE;
         trace("SHAreIconsEqual not implemented?\n");
     }
-    _SEH2_END;
+    
 
     if (!Continue)
     {

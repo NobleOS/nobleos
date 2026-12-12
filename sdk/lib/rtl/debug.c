@@ -96,7 +96,7 @@ vDbgPrintExWithPrefixInternal(IN PCCH Prefix,
         /* Fail */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Check if we went past the buffer */
     if (Length == MAXULONG)

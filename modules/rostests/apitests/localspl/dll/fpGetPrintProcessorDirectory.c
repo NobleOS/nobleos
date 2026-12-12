@@ -62,7 +62,7 @@ START_TEST(fpGetPrintProcessorDirectory)
     {
         dwReturned = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     ok(dwReturned == EXCEPTION_ACCESS_VIOLATION, "dwReturned is %lu!\n", dwReturned);
 #endif
@@ -88,7 +88,7 @@ START_TEST(fpGetPrintProcessorDirectory)
     {
         dwReturned = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     ok(dwReturned == EXCEPTION_ACCESS_VIOLATION, "dwReturned is %lu!\n", dwReturned);
 #endif

@@ -299,7 +299,7 @@ NtQueryInformationProcess(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -388,7 +388,7 @@ NtQueryInformationProcess(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -428,7 +428,7 @@ NtQueryInformationProcess(
             {
                 /* Ignore exception */
             }
-            _SEH2_END;
+            
 
             /* Set status to success in any case */
             Status = STATUS_SUCCESS;
@@ -477,7 +477,7 @@ NtQueryInformationProcess(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -517,7 +517,7 @@ NtQueryInformationProcess(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -559,7 +559,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -600,7 +600,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -655,7 +655,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -695,7 +695,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -734,7 +734,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -760,7 +760,7 @@ NtQueryInformationProcess(
                     Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(break);
                 }
-                _SEH2_END;
+                
 
                 /* Only one flag is supported and it needs LUID mappings */
                 if ((Flags & ~PROCESS_LUID_DOSDEVICES_ONLY) != 0 ||
@@ -840,7 +840,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -888,7 +888,7 @@ NtQueryInformationProcess(
                         /* Get the exception code */
                         Status = _SEH2_GetExceptionCode();
                     }
-                    _SEH2_END;
+                    
                 }
                 else
                 {
@@ -963,7 +963,7 @@ NtQueryInformationProcess(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
             }
             else
             {
@@ -1006,7 +1006,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -1043,7 +1043,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -1100,7 +1100,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
             break;
         }
 
@@ -1129,7 +1129,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
             break;
 
         case ProcessDebugObjectHandle:
@@ -1175,7 +1175,7 @@ NtQueryInformationProcess(
                  * Note: This overwrites any previous failure status. */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
             break;
         }
 
@@ -1209,7 +1209,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
             break;
 
         case ProcessWx86Information:
@@ -1243,7 +1243,7 @@ NtQueryInformationProcess(
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the process */
             ObDereferenceObject(Process);
@@ -1328,7 +1328,7 @@ NtQueryInformationProcess(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
             break;
         }
 
@@ -1366,7 +1366,7 @@ NtQueryInformationProcess(
                     /* Get exception code */
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
             }
             break;
         }
@@ -1408,7 +1408,7 @@ NtQueryInformationProcess(
              * Note: This overwrites any previous failure status. */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     return Status;
@@ -1511,7 +1511,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Getting VDM powers requires the SeTcbPrivilege */
             if (!SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode))
@@ -1555,7 +1555,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Setting the error port requires the SeTcbPrivilege */
             if (!SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode))
@@ -1608,7 +1608,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Assign the actual token */
             Status = PspSetPrimaryToken(Process, TokenHandle, NULL);
@@ -1635,7 +1635,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Set the mode */
             Process->DefaultHardErrorProcessing = DefaultHardErrorMode;
@@ -1674,7 +1674,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Setting the session id requires the SeTcbPrivilege */
             if (!SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode))
@@ -1725,7 +1725,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Check for invalid PriorityClass value */
             if (PriorityClass.PriorityClass > PROCESS_PRIORITY_CLASS_ABOVE_NORMAL)
@@ -1788,7 +1788,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Set process priority mode (foreground or background) */
             PsSetProcessPriorityByClass(Process,
@@ -1819,7 +1819,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Extract the memory priority out of there */
             if (BasePriority & 0x80000000)
@@ -1883,7 +1883,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Make sure the process isn't dying */
             if (ExAcquireRundownProtection(&Process->RundownProtect))
@@ -1938,7 +1938,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Setting 'break on termination' requires the SeDebugPrivilege */
             if (!SeSinglePrivilegeCheck(SeDebugPrivilege, PreviousMode))
@@ -1981,7 +1981,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Make sure it's valid for the CPUs present */
             ValidAffinity = Affinity & KeActiveProcessors;
@@ -2047,7 +2047,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Make sure the process isn't dying */
             if (ExAcquireRundownProtection(&Process->RundownProtect))
@@ -2104,7 +2104,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Set the mode */
             if (DebugFlags & ~1)
@@ -2147,7 +2147,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Set the mode */
             if (EnableFixup)
@@ -2217,7 +2217,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Call Mm for the update */
             Status = MmSetExecuteOptions(NoExecute);
@@ -2244,7 +2244,7 @@ NtSetInformationProcess(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Call Ob to set the device map */
             Status = ObSetDeviceMap(Process, DirectoryHandle);
@@ -2352,7 +2352,7 @@ NtSetInformationThread(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Validate it */
             if ((Priority > HIGH_PRIORITY) ||
@@ -2417,7 +2417,7 @@ NtSetInformationThread(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Validate it */
             if ((Priority > THREAD_BASE_PRIORITY_MAX) ||
@@ -2479,7 +2479,7 @@ NtSetInformationThread(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Validate it */
             if (!Affinity)
@@ -2561,7 +2561,7 @@ NtSetInformationThread(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Reference the thread */
             Status = ObReferenceObjectByHandle(ThreadHandle,
@@ -2604,7 +2604,7 @@ NtSetInformationThread(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Reference the thread */
             Status = ObReferenceObjectByHandle(ThreadHandle,
@@ -2647,7 +2647,7 @@ NtSetInformationThread(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Validate it */
             if (IdealProcessor > MAXIMUM_PROCESSORS)
@@ -2710,7 +2710,7 @@ NtSetInformationThread(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Reference the thread */
             Status = ObReferenceObjectByHandle(ThreadHandle,
@@ -2754,7 +2754,7 @@ NtSetInformationThread(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Reference the thread */
             Status = ObReferenceObjectByHandle(ThreadHandle,
@@ -2847,7 +2847,7 @@ NtSetInformationThread(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Setting 'break on termination' requires the SeDebugPrivilege */
             if (!SeSinglePrivilegeCheck(SeDebugPrivilege, PreviousMode))
@@ -3091,7 +3091,7 @@ NtQueryInformationThread(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the thread */
             ObDereferenceObject(Thread);
@@ -3145,7 +3145,7 @@ NtQueryInformationThread(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the thread */
             ObDereferenceObject(Thread);
@@ -3184,7 +3184,7 @@ NtQueryInformationThread(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the thread */
             ObDereferenceObject(Thread);
@@ -3223,7 +3223,7 @@ NtQueryInformationThread(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the thread */
             ObDereferenceObject(Thread);
@@ -3256,7 +3256,7 @@ NtQueryInformationThread(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             break;
         }
@@ -3298,7 +3298,7 @@ NtQueryInformationThread(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Lower IRQL back */
             KeLowerIrql(OldIrql);
@@ -3345,7 +3345,7 @@ NtQueryInformationThread(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the thread */
             ObDereferenceObject(Thread);
@@ -3384,7 +3384,7 @@ NtQueryInformationThread(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the thread */
             ObDereferenceObject(Thread);
@@ -3421,7 +3421,7 @@ NtQueryInformationThread(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the thread */
             ObDereferenceObject(Thread);
@@ -3461,7 +3461,7 @@ NtQueryInformationThread(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Dereference the thread */
             ObDereferenceObject(Thread);
@@ -3524,7 +3524,7 @@ NtQueryInformationThread(
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             PspUnlockThreadSecurityShared(Thread);
 
@@ -3554,7 +3554,7 @@ NtQueryInformationThread(
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return Status;
 }

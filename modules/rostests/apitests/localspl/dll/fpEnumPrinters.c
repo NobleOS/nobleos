@@ -96,7 +96,7 @@ START_TEST(fpEnumPrinters)
         {
             dwReturned = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         ok(dwReturned == EXCEPTION_ACCESS_VIOLATION, "dwReturned is %lu for Level %lu!\n", dwReturned, i);
 
@@ -122,7 +122,7 @@ START_TEST(fpEnumPrinters)
         {
             dwReturned = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         ok(dwReturned == EXCEPTION_ACCESS_VIOLATION, "dwReturned is %lu for Level %lu!\n", dwReturned, i);
         ok(cbNeeded == cbTemp, "cbNeeded is %lu, cbTemp is %lu for Level %lu!\n", cbNeeded, cbTemp, i);

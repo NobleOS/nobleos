@@ -230,7 +230,7 @@ ExLockUserBuffer(
         ExFreePoolWithTag(Mdl, TAG_MDL);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Return the safe kernel mode buffer */
     *MappedSystemVa = MmGetSystemAddressForMdlSafe(Mdl, NormalPagePriority);
@@ -413,7 +413,7 @@ NtQuerySystemEnvironmentValue(IN PUNICODE_STRING VariableName,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* According to NTInternals the SeSystemEnvironmentName privilege is required! */
@@ -468,7 +468,7 @@ NtQuerySystemEnvironmentValue(IN PUNICODE_STRING VariableName,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1142,7 +1142,7 @@ Skip:
 
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END
+    
 
     if (Overflow)
         Status = STATUS_INFO_LENGTH_MISMATCH;
@@ -1988,7 +1988,7 @@ SSI_DEF(SystemExtendServiceTableInformation)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         /* Recursively call the function, so that we are from kernel mode */
         return ZwSetSystemInformation(SystemExtendServiceTableInformation,
@@ -3169,7 +3169,7 @@ NtQuerySystemInformation(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -3217,7 +3217,7 @@ NtSetSystemInformation(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return Status;
 }

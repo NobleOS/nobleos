@@ -68,7 +68,7 @@ NtGdiCreateColorSpace(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -166,7 +166,7 @@ NtGdiGetDeviceGammaRamp(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     DC_UnlockDc(dc);
     ExFreePoolWithTag(SafeRamp, GDITAG_ICM);
@@ -397,7 +397,7 @@ NtGdiSetDeviceGammaRamp(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {

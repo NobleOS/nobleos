@@ -23,7 +23,7 @@ void Test_Set(ULONG ulLine, HDC hdc, INT x, INT y, LPPOINT ppt, BOOL bExp, DWORD
     {
         bResult = -1;
     }
-    _SEH2_END;
+    
 
     ok(bResult == bExp, "line %ld: Wrong result, expected %d, got %d\n",
        ulLine, bExp, bResult);

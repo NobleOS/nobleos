@@ -908,7 +908,7 @@ NtDelayExecution(IN BOOLEAN Alertable,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
    }
 
    /* Call the Kernel Function */

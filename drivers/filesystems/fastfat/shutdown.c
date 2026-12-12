@@ -95,7 +95,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -236,7 +236,7 @@ Return Value:
             } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {
 
                   FatResetExceptionState( IrpContext );
-            } _SEH2_END;
+            } 
 
             //
             //  Sometimes we take an excepion while flushing the volume, such
@@ -272,7 +272,7 @@ Return Value:
             } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {
 
                   FatResetExceptionState( IrpContext );
-            } _SEH2_END;
+            } 
 
             SetFlag( Vcb->VcbState, VCB_STATE_FLAG_SHUTDOWN );
 
@@ -305,7 +305,7 @@ Return Value:
         IoDeleteDevice( FatCdromFileSystemDeviceObject);
 
         FatCompleteRequest( IrpContext, Irp, STATUS_SUCCESS );
-    } _SEH2_END;
+    } 
 
     //
     //  And return to our caller

@@ -89,7 +89,7 @@ NpReadDataQueue(IN PNP_DATA_QUEUE DataQueue,
             {
                 ASSERT(FALSE);
             }
-            _SEH2_END;
+            
 
 
             RemainingSize -= DataLength;

@@ -191,7 +191,7 @@ KiSystemCallHandler(
         {
             GdiBatchCount = 0;
         }
-        _SEH2_END;
+        
 
         /* Flush batch, if there are entries */
         if (GdiBatchCount != 0)
@@ -262,7 +262,7 @@ KiSystemCallHandler(
         TrapFrame->Rax = _SEH2_GetExceptionCode();
         return (PVOID)NtSyscallFailure;
     }
-    _SEH2_END;
+    
 
     return (PVOID)DescriptorTable->Base[ServiceNumber];
 }

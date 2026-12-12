@@ -321,7 +321,7 @@ Return Value:
 
             FsRtlNotifyVolumeEvent( FileObject, FSRTL_VOLUME_UNLOCK );
         }
-    } _SEH2_END;
+    } 
 
     //
     //  If appropriate, try to spark teardown by purging the volume.  Should
@@ -351,7 +351,7 @@ Return Value:
             if (VcbAcquired) { CdReleaseVcb( IrpContext, Vcb ); }
 
             CdReleaseCdData( IrpContext);
-        } _SEH2_END;
+        } 
     }
 
     //

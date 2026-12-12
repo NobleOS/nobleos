@@ -485,7 +485,7 @@ NtSetSystemTime(IN PLARGE_INTEGER SystemTime,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -524,7 +524,7 @@ NtSetSystemTime(IN PLARGE_INTEGER SystemTime,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Read time zone information from the registry and set the clock */
@@ -585,7 +585,7 @@ NtQuerySystemTime(OUT PLARGE_INTEGER SystemTime)
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -656,7 +656,7 @@ NtQueryTimerResolution(OUT PULONG MinimumResolution,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -697,7 +697,7 @@ NtSetTimerResolution(IN ULONG DesiredResolution,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Set and return the new resolution */
@@ -714,7 +714,7 @@ NtSetTimerResolution(IN ULONG DesiredResolution,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {

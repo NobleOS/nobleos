@@ -440,7 +440,7 @@ RawMountVolume(IN PIO_STACK_LOCATION IoStackLocation)
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* If failed, delete devive */
     if (!NT_SUCCESS(Status))

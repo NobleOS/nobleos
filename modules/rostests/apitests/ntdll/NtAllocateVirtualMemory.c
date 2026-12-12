@@ -353,7 +353,7 @@ CheckAlignment()
     {
         ok(0, "Got exception\n");
     }
-    _SEH2_END;
+    
 
     /* Release the memory */
     Status = NtFreeVirtualMemory(NtCurrentProcess(), &BaseAddress, &Size, MEM_RELEASE);
@@ -454,7 +454,7 @@ CheckAdjacentVADs()
     {
         ok(0, "Got exception\n");
     }
-    _SEH2_END;
+    
 
     __try
     {
@@ -464,7 +464,7 @@ CheckAdjacentVADs()
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
 
     /* Allocate 3 pages, on top of the previous 2 */
@@ -486,7 +486,7 @@ CheckAdjacentVADs()
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
 
     /* Commit a page at the end of the first region */

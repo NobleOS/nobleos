@@ -486,7 +486,7 @@ SeCaptureLuidAndAttributesArray(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* allocate enough memory or check if the provided buffer is
@@ -522,7 +522,7 @@ SeCaptureLuidAndAttributesArray(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status) && AllocatedMem == NULL)
     {
@@ -917,7 +917,7 @@ NtPrivilegeCheck(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -982,7 +982,7 @@ NtPrivilegeCheck(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     SeReleaseLuidAndAttributesArray(Privileges,
                                     PreviousMode,

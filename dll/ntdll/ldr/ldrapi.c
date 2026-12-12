@@ -159,7 +159,7 @@ LdrUnlockLoaderLock(
             /* We should use the LDR Filter instead */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* All done */
@@ -296,7 +296,7 @@ LdrLockLoaderLock(
             /* We should use the LDR Filter instead */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return status */
@@ -407,7 +407,7 @@ LdrLoadDll(
         /* Release the lock */
         LdrUnlockLoaderLock(LDR_UNLOCK_LOADER_LOCK_FLAG_RAISE_ON_ERRORS, Cookie);
     }
-    _SEH2_END;
+    
 
     /* Do we have a redirect string? */
     if (DynamicString.Buffer)
@@ -946,7 +946,7 @@ LdrVerifyImageMatchesChecksum(
         /* Fail the request returning STATUS_IMAGE_CHECKSUM_MISMATCH */
         Result = FALSE;
     }
-    _SEH2_END;
+    
 
     /* Unmap file and close handle */
     NtUnmapViewOfSection(NtCurrentProcess(), ViewBase);
@@ -1072,7 +1072,7 @@ LdrQueryProcessModuleInformationEx(
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Ignoring the exception */
-    } _SEH2_END;
+    } 
 
     /* Release the lock */
     RtlLeaveCriticalSection(NtCurrentPeb()->LoaderLock);
@@ -1135,7 +1135,7 @@ LdrEnumerateLoadedModules(
         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Ignoring the exception */
-        } _SEH2_END;
+        } 
 
         /* Break if we were asked to stop enumeration */
         if (Stop)
@@ -1478,7 +1478,7 @@ LdrUnloadDll(
                 DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_PROCESS_DETACH) for %wZ\n",
                         _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
             }
-            _SEH2_END;
+            
 
             /* Release the context */
             RtlDeactivateActivationContextUnsafeFast(&ActCtx);

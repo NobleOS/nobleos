@@ -182,14 +182,14 @@ __try {                               \
     RtlMoveMemory(d, s, l);               \
 } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {  \
     BrutePoint();                         \
-} _SEH2_END;
+} 
 
 #define DbgCopyMemory(d, s, l)   \
 __try {                               \
     RtlCopyMemory(d, s, l);               \
 } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {  \
     BrutePoint();                         \
-} _SEH2_END;
+} 
 
 __inline
 ULONG
@@ -198,7 +198,7 @@ DbgCompareMemory(PVOID d, PVOID s, ULONG l) {
         return RtlCompareMemory(d, s, l);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
     return -1;
 }
 

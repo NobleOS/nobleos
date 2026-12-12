@@ -79,7 +79,7 @@ UDFRead(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -146,7 +146,7 @@ UDFPostStackOverflowRead(
 
         UDFReleaseResource( Resource );
         MyFreePool__( Event );
-    } _SEH2_END;
+    } 
 
     return STATUS_PENDING;
 
@@ -192,7 +192,7 @@ UDFStackOverflowRead(
     } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
         RC = UDFExceptionHandler(PtrIrpContext, PtrIrpContext->Irp);
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     //  Set the stack overflow item's event to tell the original
     //  thread that we're done.
@@ -834,7 +834,7 @@ try_exit:   NOTHING;
                 IoCompleteRequest(Irp, IO_DISK_INCREMENT);
             }
         } // can we complete the IRP ?
-    } _SEH2_END; // end of "__finally" processing
+    }  // end of "__finally" processing
 
     return(RC);
 } // end UDFCommonRead()
@@ -897,7 +897,7 @@ UDFGetCallersBuffer(
                 //RC = STATUS_INVALID_USER_BUFFER;
                 BrutePoint();
                 return NULL;
-            } _SEH2_END;
+            } 
 
             MmPrint(("    MmGetSystemAddressForMdlSafer()\n"));
         ReturnedBuffer = MmGetSystemAddressForMdlSafer(PtrIrpContext->PtrMdl);
@@ -955,7 +955,7 @@ UDFLockCallersBuffer(
                     RtlCopyMemory(PtrIrpContext->TransitionBuffer, Irp->UserBuffer, Length);
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     RC = STATUS_INVALID_USER_BUFFER;
-                } _SEH2_END;
+                } 
             } else*/ {
 
                 MmPrint(("  IoAllocateMdl()\n"));
@@ -984,7 +984,7 @@ UDFLockCallersBuffer(
                 MmPrint(("    MmProbeAndLockPages() failed\n"));
                 Irp->MdlAddress = NULL;
                 RC = STATUS_INVALID_USER_BUFFER;
-            } _SEH2_END;
+            } 
 #endif //POST_LOCK_PAGES
 
             if(NT_SUCCESS(RC)) {
@@ -1003,7 +1003,7 @@ try_exit:   NOTHING;
             MmPrint(("    Free MDL=%x\n", PtrMdl));
             IoFreeMdl(PtrMdl);
         }
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end UDFLockCallersBuffer()
@@ -1087,7 +1087,7 @@ try_exit:   NOTHING;
 
     } __finally {
         NOTHING;
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end UDFUnlockCallersBuffer()

@@ -3314,7 +3314,7 @@ wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR lpCmdLine, INT nCmd
         ERR("Exception\n");
         msg.wParam = -1;
     }
-    _SEH2_END;
+    
 
     IntFreeConsoleEntries();
     DeleteCriticalSection(&g_csLock);

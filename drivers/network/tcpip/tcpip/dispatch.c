@@ -1403,7 +1403,7 @@ NTSTATUS DispTdiQueryInformationEx(
                     Status = STATUS_INSUFFICIENT_RESOURCES;
             } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                 Status = _SEH2_GetExceptionCode();
-            } _SEH2_END;
+            } 
 
             if (NT_SUCCESS(Status)) {
                 Size = MmGetMdlByteCount(OutputMdl);
@@ -1467,7 +1467,7 @@ NTSTATUS DispTdiQueryInformationEx(
 	} _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
 	    TI_DbgPrint(MAX_TRACE, ("Failed to acquire client buffer\n"));
 	    Status = _SEH2_GetExceptionCode();
-	} _SEH2_END;
+	} 
 
 	if( !NT_SUCCESS(Status) || !InputMdl ) {
 	    if( InputMdl ) IoFreeMdl( InputMdl );

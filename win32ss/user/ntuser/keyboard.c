@@ -1831,7 +1831,7 @@ NtUserToUnicodeEx(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return 0);
     }
-    _SEH2_END;
+    
 
     pwszBuff = ExAllocatePoolWithTag(NonPagedPool, sizeof(WCHAR) * cchBuff, TAG_STRING);
     if (!pwszBuff)
@@ -1974,7 +1974,7 @@ NtUserGetKeyNameText(LONG lParam, LPWSTR lpString, int cchSize)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {

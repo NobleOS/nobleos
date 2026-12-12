@@ -137,7 +137,7 @@ CopyDeviceFindData(OUT LPWIN32_FIND_DATAW lpFindFileData,
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     return;
 }
@@ -205,7 +205,7 @@ do { \
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     return;
 }
@@ -247,7 +247,7 @@ CopyStreamData(IN OUT PFIND_STREAM_DATA FindStreamData,
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     return;
 }
@@ -555,7 +555,7 @@ FindClose(HANDLE hFindFile)
         BaseSetLastNTError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     return TRUE;
 }

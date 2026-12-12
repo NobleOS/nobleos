@@ -184,7 +184,7 @@ PspSystemThreadStartup(IN PKSTART_ROUTINE StartRoutine,
         /* Bugcheck if we got here */
         KeBugCheck(KMODE_EXCEPTION_NOT_HANDLED);
     }
-    _SEH2_END;
+    
 
     /* Exit the thread */
     PspTerminateThreadByPointer(Thread, STATUS_SUCCESS, TRUE);
@@ -350,7 +350,7 @@ PspCreateThread(OUT PHANDLE ThreadHandle,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Let the kernel intialize the Thread */
         if (NT_SUCCESS(Status))
@@ -509,7 +509,7 @@ PspCreateThread(OUT PHANDLE ThreadHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1007,7 +1007,7 @@ NtCreateThread(OUT PHANDLE ThreadHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1087,7 +1087,7 @@ NtOpenThread(OUT PHANDLE ThreadHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1198,7 +1198,7 @@ NtOpenThread(OUT PHANDLE ThreadHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return status */

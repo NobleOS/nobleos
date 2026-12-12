@@ -585,7 +585,7 @@ Return Value:
 
             FatReleaseFcb( (IRPCONTEXT), Fcb );
         }
-    } _SEH2_END;
+    } 
 }
 
 

@@ -630,7 +630,7 @@ AddRun(PNTFS_VCB Vcb,
         DPRINT1("Failed to add LargeMcb Entry!\n");
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     RunBuffer = ExAllocatePoolWithTag(NonPagedPool, Vcb->NtfsInfo.BytesPerFileRecord, TAG_NTFS);
     if (!RunBuffer)
@@ -853,7 +853,7 @@ ConvertDataRunsToLargeMCB(PUCHAR DataRun,
         FsRtlInitializeLargeMcb(DataRunsMCB, NonPagedPool);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
-    } _SEH2_END;
+    } 
 
     while (*DataRun != 0)
     {
@@ -876,7 +876,7 @@ ConvertDataRunsToLargeMCB(PUCHAR DataRun,
             } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                 FsRtlUninitializeLargeMcb(DataRunsMCB);
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
-            } _SEH2_END;
+            } 
 
         }
 

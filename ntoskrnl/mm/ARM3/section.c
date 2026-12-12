@@ -1793,7 +1793,7 @@ MiQueryMemorySectionName(IN HANDLE ProcessHandle,
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -3156,7 +3156,7 @@ NtCreateSection(OUT PHANDLE SectionHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else if (!MaximumSize) MaximumSize = &SafeMaximumSize;
 
@@ -3196,7 +3196,7 @@ NtCreateSection(OUT PHANDLE SectionHandle,
         {
             /* Nothing here */
         }
-        _SEH2_END;
+        
     }
 
     /* Return the status */
@@ -3228,7 +3228,7 @@ NtOpenSection(OUT PHANDLE SectionHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Try opening the object */
@@ -3250,7 +3250,7 @@ NtOpenSection(OUT PHANDLE SectionHandle,
     {
         /* Nothing here */
     }
-    _SEH2_END;
+    
 
     /* Return the status */
     return Status;
@@ -3343,7 +3343,7 @@ NtMapViewOfSection(
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Check for kernel-mode address */
     if (SafeBaseAddress > MM_HIGHEST_VAD_ADDRESS)
@@ -3474,7 +3474,7 @@ NtMapViewOfSection(
         {
             /* Nothing to do */
         }
-        _SEH2_END;
+        
     }
 
     /* Dereference all objects and return status */
@@ -3541,7 +3541,7 @@ NtExtendSection(IN HANDLE SectionHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -3574,7 +3574,7 @@ NtExtendSection(IN HANDLE SectionHandle,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return the status */

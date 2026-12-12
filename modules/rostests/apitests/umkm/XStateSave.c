@@ -169,7 +169,7 @@ void Test_SSE(void)
         ok(FALSE, "Failed to set SSE state\n");
         return;
     }
-    _SEH2_END;
+    
 
     // Run a different thread that uses SSE
     HANDLE hThread = CreateThread(NULL, 0, Thread_SSE, NULL, 0, NULL);
@@ -237,7 +237,7 @@ void Test_AVX(void)
         ok(FALSE, "Failed to set AVX state\n");
         return;
     }
-    _SEH2_END;
+    
 
     // Run a different thread that uses AVX
     HANDLE hThread = CreateThread(NULL, 0, Thread_AVX, NULL, 0, NULL);
@@ -305,7 +305,7 @@ void Test_AVX512(void)
         ok(FALSE, "Failed to set AVX512 state\n");
         return;
     }
-    _SEH2_END;
+    
 
     // Run a different thread that uses AVX512
     HANDLE hThread = CreateThread(NULL, 0, Thread_AVX512, NULL, 0, NULL);

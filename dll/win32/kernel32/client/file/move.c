@@ -658,7 +658,7 @@ BasepOpenFileForMove(IN LPCWSTR File,
             RtlReleaseRelativeName(&RelativeName);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -1045,7 +1045,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
         RtlFreeHeap(RtlGetProcessHeap(), 0, ExistingPathU.Buffer);
         RtlFreeHeap(RtlGetProcessHeap(), 0, NewPathU.Buffer);
     }
-    _SEH2_END;
+    
 
     return Ret;
 }
@@ -1439,7 +1439,7 @@ PrivMoveFileIdentityW(IN LPCWSTR lpSource, IN LPCWSTR lpDestination, IN DWORD dw
         if (RelativeDestination)
             RtlFreeHeap(RtlGetProcessHeap(), 0, RelativeDestination);
     }
-    _SEH2_END;
+    
 
     /* If caller asked for source deletion, if everything succeed, proceed */
     if (NT_SUCCESS(Status) && dwFlags & PRIV_DELETE_ON_SUCCESS)

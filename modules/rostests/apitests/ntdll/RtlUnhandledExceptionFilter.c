@@ -92,12 +92,12 @@ START_TEST(RtlUnhandledExceptionFilter)
             _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
             {
             }
-            _SEH2_END;
+            
         }
         __finally
         {
         }
-        _SEH2_END;
+        
 
         // trace("%#x ret %lu\n", er.ExceptionCode, r);
         if (er.ExceptionCode == STATUS_POSSIBLE_DEADLOCK)

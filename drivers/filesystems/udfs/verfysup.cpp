@@ -441,7 +441,7 @@ try_exit: NOTHING;
         }
         UDFReleaseResource(&(Vcb->VCBResource));
         UDFReleaseResource(&(UDFGlobalData.GlobalDataResource));
-    } _SEH2_END;
+    } 
 
     // Complete the request if no exception.
     Irp->IoStatus.Information = 0;
@@ -597,7 +597,7 @@ UDFPerformVerify(
         //  an error ourselves.  So we'll abort the I/O request with
         //  the error status that we get back from the execption code.
         RC = UDFExceptionHandler( IrpContext, Irp);
-    } _SEH2_END;
+    } 
 
     UDFPrint(("UDFPerformVerify: RC = %x\n", RC));
 

@@ -596,7 +596,7 @@ GlobalFlags(HGLOBAL hMem)
         /* Set the exception code */
         BaseSetLastNTError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* All done! Unlock heap and return Win32 Flags */
     RtlUnlockHeap(BaseHeap);
@@ -690,7 +690,7 @@ GlobalFree(HGLOBAL hMem)
         /* Set the exception code */
         BaseSetLastNTError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* We're done, so unlock the heap and return the handle */
     RtlUnlockHeap(BaseHeap);
@@ -740,7 +740,7 @@ GlobalHandle(LPCVOID pMem)
         /* Set the exception code */
         BaseSetLastNTError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* All done, unlock the heap and return the handle */
     RtlUnlockHeap(BaseHeap);
@@ -813,7 +813,7 @@ GlobalLock(HGLOBAL hMem)
         SetLastError(ERROR_INVALID_HANDLE);
         Ptr = NULL;
     }
-    _SEH2_END;
+    
 
     /* All done. Unlock the heap and return the pointer */
     RtlUnlockHeap(BaseHeap);
@@ -1155,7 +1155,7 @@ GlobalSize(HGLOBAL hMem)
         /* Set failure for later */
         dwSize = MAXULONG_PTR;
     }
-    _SEH2_END;
+    
 
     /* Check if by now, we still haven't gotten any useful size */
     if (dwSize == MAXULONG_PTR)
@@ -1235,7 +1235,7 @@ GlobalUnlock(HGLOBAL hMem)
         SetLastError(ERROR_INVALID_PARAMETER);
         RetVal = FALSE;
     }
-    _SEH2_END;
+    
 
     /* All done. Unlock the heap and return the pointer */
     RtlUnlockHeap(BaseHeap);
@@ -1854,7 +1854,7 @@ LocalUnlock(HLOCAL hMem)
         SetLastError(ERROR_INVALID_PARAMETER);
         RetVal = FALSE;
     }
-    _SEH2_END;
+    
 
     /* All done. Unlock the heap and return the pointer */
     RtlUnlockHeap(BaseHeap);

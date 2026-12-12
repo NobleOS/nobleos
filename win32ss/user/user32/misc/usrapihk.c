@@ -334,7 +334,7 @@ MDIRedrawFrame(HWND hWnd, DWORD flags)
    {
        ERR("Got exception in hooked MDIRedrawFrame!\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 

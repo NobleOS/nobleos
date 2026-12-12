@@ -539,7 +539,7 @@ Arguments:
 
             FatTearDownAllocationSupport( IrpContext, Vcb );
         }
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -1072,7 +1072,7 @@ Arguments:
         FatUnpinBcb( IrpContext, Context.Bcb );
 
         DebugTrace(-1, Dbg, "FatLookupFileAllocation -> (VOID)\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -1405,11 +1405,11 @@ Arguments:
                         FsRtlTruncateLargeMcb( McbToCleanup, 0 );
                     }
                 }
-            } _SEH2_END;
+            } 
         }
 
         DebugTrace(-1, Dbg, "FatAddFileAllocation -> (VOID)\n", 0);
-    } _SEH2_END;
+    } 
 
     //
     //  Non-exceptional cleanup we always want to do.  In handling the re-raise possibilities
@@ -1676,7 +1676,7 @@ Return Value:
         SetFlag(FcbOrDcb->FcbState, FCB_STATE_FLUSH_FAT);
 
         DebugTrace(-1, Dbg, "FatTruncateFileAllocation -> (VOID)\n", 0);
-    } _SEH2_END;
+    } 
 }
 
 
@@ -1975,7 +1975,7 @@ Arguments:
                             FatUnlockFreeClusterBitMap( Vcb );
                             ExReleaseResourceLite(&Vcb->ChangeBitMapResource);
                         }
-                    } _SEH2_END;
+                    } 
                 }
             }
 
@@ -2121,7 +2121,7 @@ Arguments:
             }
 
             ExReleaseResourceLite(&Vcb->ChangeBitMapResource);
-        } _SEH2_END;
+        } 
 
     } else {
 
@@ -2582,12 +2582,12 @@ Arguments:
                     //
 
                     FatRemoveMcbEntry( Vcb, Mcb, 0, 0xFFFFFFFF );
-                } _SEH2_END;
+                } 
             }
 
             DebugTrace(-1, Dbg, "FatAllocateDiskSpace -> (VOID)\n", 0);
 
-        } _SEH2_END; // finally
+        }  // finally
     }
 
     return;
@@ -2826,7 +2826,7 @@ Return Value:
                         MmUnmapLockedPages( Mdl->MappedSystemVa, Mdl );
                     }
                     IoFreeMdl( Mdl );
-                } _SEH2_END;
+                } 
 
             }
 
@@ -2843,7 +2843,7 @@ Return Value:
 
             ZeroingStatus = _SEH2_GetExceptionCode();
 
-        } _SEH2_END;
+        } 
 
     }
 
@@ -3150,7 +3150,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatDeallocateDiskSpace -> (VOID)\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -3336,7 +3336,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSplitAllocation -> (VOID)\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -3459,7 +3459,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatMergeAllocation -> (VOID)\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -4125,7 +4125,7 @@ Arguments:
         }
 
         DebugTrace(-1, Dbg, "FatSetFatEntry -> (VOID)\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -4641,7 +4641,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSetFatRun -> (VOID)\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -5288,6 +5288,6 @@ Return Value:
 
             ExFreePool( NewBitMapBuffer );
         }
-    } _SEH2_END;
+    } 
 }
 

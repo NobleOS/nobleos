@@ -48,7 +48,7 @@ PVOID LockRequest( PIRP Irp,
                     MmProbeAndLockPages( Irp->MdlAddress, Irp->RequestorMode, IoModifyAccess );
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     LockFailed = TRUE;
-                } _SEH2_END;
+                } 
 
                 if( LockFailed ) {
                     AFD_DbgPrint(MIN_TRACE,("Failed to lock pages\n"));
@@ -119,7 +119,7 @@ PVOID LockRequest( PIRP Irp,
                     MmProbeAndLockPages( Irp->MdlAddress, Irp->RequestorMode, IoModifyAccess );
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     LockFailed = TRUE;
-                } _SEH2_END;
+                } 
 
                 if( LockFailed ) {
                     AFD_DbgPrint(MIN_TRACE,("Failed to lock pages\n"));
@@ -238,7 +238,7 @@ PAFD_WSABUF LockBuffers( PAFD_WSABUF Buf, UINT Count,
                                     Buf, AddressLen));
             ExFreePoolWithTag(NewBuf, TAG_AFD_WSA_BUFFER);
             _SEH2_YIELD(return NULL);
-        } _SEH2_END;
+        } 
 
         for( i = 0; i < Count; i++ ) {
             AFD_DbgPrint(MID_TRACE,("Locking buffer %u (%p:%u)\n",
@@ -264,7 +264,7 @@ PAFD_WSABUF LockBuffers( PAFD_WSABUF Buf, UINT Count,
                                          Write ? IoModifyAccess : IoReadAccess );
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     LockFailed = TRUE;
-                } _SEH2_END;
+                } 
                 AFD_DbgPrint(MID_TRACE,("MmProbeAndLock finished\n"));
 
                 if( LockFailed ) {

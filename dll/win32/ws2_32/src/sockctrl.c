@@ -311,7 +311,7 @@ getsockopt(IN SOCKET s,
                 Status = SOCKET_ERROR;
                 SetLastError(WSAEFAULT);
             }
-            _SEH2_END;
+            
 
             return Status;
         }
@@ -349,7 +349,7 @@ getsockopt(IN SOCKET s,
                 {
                     ErrorCode = WSAEFAULT;
                 }
-                _SEH2_END;
+                
 
                 /* Did we encounter invalid parameters? */
                 if (ErrorCode != NO_ERROR)
@@ -392,7 +392,7 @@ getsockopt(IN SOCKET s,
                 {
                     ErrorCode = WSAEFAULT;
                 }
-                _SEH2_END;
+                
 
                 /* Return success if this worked */
                 if (ErrorCode == ERROR_SUCCESS) return Status;
@@ -456,7 +456,7 @@ setsockopt(IN SOCKET s,
                 Status = SOCKET_ERROR;
                 SetLastError(WSAEFAULT);
             }
-            _SEH2_END;
+            
 
             return Status;
         }

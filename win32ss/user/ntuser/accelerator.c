@@ -212,7 +212,7 @@ NtUserCopyAcceleratorTable(
         SetLastNtError(_SEH2_GetExceptionCode());
         Ret = 0;
     }
-    _SEH2_END;
+    
 
 Exit:
     TRACE("Leave NtUserCopyAcceleratorTable, ret=%lu\n", Ret);
@@ -295,7 +295,7 @@ NtUserCreateAcceleratorTable(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -395,7 +395,7 @@ NtUserTranslateAccelerator(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(goto Cleanup); // Return 0
     }
-    _SEH2_END;
+    
 
     if ((Message.message != WM_KEYDOWN) &&
         (Message.message != WM_SYSKEYDOWN) &&

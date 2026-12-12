@@ -1316,7 +1316,7 @@ NtGdiGetDeviceCapsAll(
         SetLastNtError(_SEH2_GetExceptionCode());
         bResult = FALSE;
     }
-    _SEH2_END;
+    
 
     return bResult;
 }

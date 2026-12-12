@@ -92,7 +92,7 @@ NtCreateSemaphore(OUT PHANDLE SemaphoreHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Make sure the counts make sense */
@@ -145,7 +145,7 @@ NtCreateSemaphore(OUT PHANDLE SemaphoreHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -181,7 +181,7 @@ NtOpenSemaphore(OUT PHANDLE SemaphoreHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -207,7 +207,7 @@ NtOpenSemaphore(OUT PHANDLE SemaphoreHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return Status */
@@ -277,7 +277,7 @@ NtQuerySemaphore(IN HANDLE SemaphoreHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Dereference the Object */
         ObDereferenceObject(Semaphore);
@@ -315,7 +315,7 @@ NtReleaseSemaphore(IN HANDLE SemaphoreHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Make sure count makes sense */
@@ -353,7 +353,7 @@ NtReleaseSemaphore(IN HANDLE SemaphoreHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Dereference the Semaphore */
         ObDereferenceObject(Semaphore);

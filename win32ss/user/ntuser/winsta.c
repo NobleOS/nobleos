@@ -828,7 +828,7 @@ FreeUserModeWindowStationName(
         {
             NOTHING;
         }
-        _SEH2_END;
+        
     }
 
     /* Free the user-mode memory */
@@ -949,7 +949,7 @@ BuildUserModeWindowStationName(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
 Quit:
     if (!NT_SUCCESS(Status))
@@ -1030,7 +1030,7 @@ NtUserCreateWindowStation(
         Status =_SEH2_GetExceptionCode();
         ERR("ObjectAttributes capture failed, Status 0x%08lx\n", Status);
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -1186,7 +1186,7 @@ NtUserOpenWindowStation(
         Status =_SEH2_GetExceptionCode();
         ERR("ObjectAttributes capture failed, Status 0x%08lx\n", Status);
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -1359,7 +1359,7 @@ NtUserGetObjectInformation(
         SetLastNtError(_SEH2_GetExceptionCode());
         return FALSE;
     }
-    _SEH2_END;
+    
 
     /* Try window station */
     TRACE("Trying to open window station 0x%p\n", hObject);
@@ -1521,7 +1521,7 @@ Exit:
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Release objects */
     if (DesktopObject != NULL)
@@ -2267,7 +2267,7 @@ NtUserSetWindowStationUser(
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Leave);
     }
-    _SEH2_END;
+    
 
     /* Reset the window station user LUID */
     RtlZeroMemory(&WindowStation->luidUser, sizeof(LUID));
@@ -2299,7 +2299,7 @@ NtUserSetWindowStationUser(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {

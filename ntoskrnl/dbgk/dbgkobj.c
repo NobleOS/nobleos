@@ -583,7 +583,7 @@ DbgkpPostFakeModuleMessages(IN PEPROCESS Process,
     {
         NOTHING;
     }
-    _SEH2_END;
+    
 
     /* Return success */
     return STATUS_SUCCESS;
@@ -1592,7 +1592,7 @@ NtCreateDebugObject(OUT PHANDLE DebugHandle,
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
-        } _SEH2_END;
+        } 
     }
 
     /* Check for invalid flags */
@@ -1647,7 +1647,7 @@ NtCreateDebugObject(OUT PHANDLE DebugHandle,
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-            } _SEH2_END;
+            } 
         }
     }
 
@@ -1692,7 +1692,7 @@ NtDebugContinue(IN HANDLE DebugHandle,
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
-        } _SEH2_END;
+        } 
     }
 
     /* Make sure that the status is valid */
@@ -1955,7 +1955,7 @@ NtSetInformationDebugObject(IN HANDLE DebugHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -2047,7 +2047,7 @@ NtWaitForDebugEvent(IN HANDLE DebugHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -2226,7 +2226,7 @@ NtWaitForDebugEvent(IN HANDLE DebugHandle,
         /* Get SEH Exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return status */
     return Status;

@@ -868,7 +868,7 @@ ConMsgPuts(
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     Len = (INT)dwLength;
 
@@ -941,7 +941,7 @@ ConMsgPrintf2V(
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     Len = (INT)dwLength;
 

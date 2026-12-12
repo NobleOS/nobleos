@@ -215,7 +215,7 @@ NtReplyPort(IN HANDLE PortHandle,
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -306,7 +306,7 @@ NtReplyPort(IN HANDLE PortHandle,
         ObDereferenceObject(Port);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Reference the thread while we use it */
     ObReferenceObject(WakeupThread);
@@ -406,7 +406,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -552,7 +552,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
             ObDereferenceObject(Port);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         /* Reference the thread while we use it */
         ObReferenceObject(WakeupThread);
@@ -710,7 +710,7 @@ NtReplyWaitReceivePortEx(IN HANDLE PortHandle,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Check if we have a message pointer here */
     if (Message)
@@ -800,7 +800,7 @@ LpcpCopyRequestData(
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -938,7 +938,7 @@ LpcpCopyRequestData(
             /* Ignore */
             DPRINT1("Exception writing ReturnLength, ignoring\n");
         }
-        _SEH2_END;
+        
     }
 
 Cleanup:

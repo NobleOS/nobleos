@@ -1340,14 +1340,14 @@ ConSrvConsoleCtrlEventTimeout(IN ULONG CtrlEvent,
         {
             CloseHandle(Thread);
         }
-        _SEH2_END;
+        
     }
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("ConSrvConsoleCtrlEventTimeout - Caught an exception, Status = 0x%08lx\n", Status);
     }
-    _SEH2_END;
+    
 
     return Status;
 }

@@ -41,7 +41,7 @@ static VOID PrintThreadState(INT lineno, HWND hWnd)
         {
             trace("ThreadState[%d]: exception\n", i);
         }
-        _SEH2_END;
+        
     }
 
     ImmReleaseContext(hWnd, hIMC);
@@ -60,7 +60,7 @@ static VOID CheckThreadState(INT lineno, INT i, DWORD_PTR dwState)
     {
         dwValue = RAISED;
     }
-    _SEH2_END;
+    
 
     if (dwState != IGNORED)
     {

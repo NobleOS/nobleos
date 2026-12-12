@@ -337,7 +337,7 @@ NtCreateKeyedEvent(
             /* Cleanup */
             ObCloseHandle(KeyedEventHandle, PreviousMode);
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -389,7 +389,7 @@ NtOpenKeyedEvent(
             /* Cleanup */
             ObCloseHandle(KeyedEventHandle, PreviousMode);
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -433,7 +433,7 @@ NtWaitForKeyedEvent(
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Check if the caller provided a handle */
@@ -502,7 +502,7 @@ NtReleaseKeyedEvent(
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Check if the caller provided a handle */

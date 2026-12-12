@@ -92,7 +92,7 @@ UDFDirControl(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -192,7 +192,7 @@ UDFCommonDirControl(
             UDFReleaseResource(&(Vcb->VCBResource));
             AcquiredVcb = FALSE;
         }
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFCommonDirControl()
 
@@ -611,7 +611,7 @@ try_exit:   NOTHING;
 
         if(SearchPattern.Buffer) RtlFreeUnicodeString(&SearchPattern);
         if(DirInformation) MyFreePool__(DirInformation);
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end UDFQueryDirectory()
@@ -788,7 +788,7 @@ UDFNotifyChangeDirectory(
             AcquiredFCB = FALSE;
         }
 
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end UDFNotifyChangeDirectory()

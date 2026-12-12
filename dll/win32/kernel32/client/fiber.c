@@ -487,7 +487,7 @@ FlsFree(DWORD dwFlsIndex)
     {
         RtlReleasePebLock();
     }
-    _SEH2_END;
+    
 
     return ret;
 #endif

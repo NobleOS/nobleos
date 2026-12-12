@@ -46,7 +46,7 @@ FxProbeAndLockForRead(
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }
@@ -65,7 +65,7 @@ FxProbeAndLockForWrite(
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }
@@ -85,7 +85,7 @@ FxProbeAndLockWithAccess(
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }

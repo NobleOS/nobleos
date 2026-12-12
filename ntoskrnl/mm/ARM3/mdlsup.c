@@ -1069,7 +1069,7 @@ MmProbeAndLockPages(IN PMDL Mdl,
         //
         ProbeStatus = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     //
     // So how did that go?
@@ -1912,7 +1912,7 @@ MmProbeAndLockProcessPages(
         if (IsAttached)
             KeUnstackDetachProcess(&ApcState);
     }
-    _SEH2_END;
+    
 }
 
 /*

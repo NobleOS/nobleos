@@ -148,7 +148,7 @@ NtAddAtom(IN PWSTR AtomName,
                 /* Return the exception code */
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -172,7 +172,7 @@ NtAddAtom(IN PWSTR AtomName,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* If we captured anything, free it */
@@ -302,7 +302,7 @@ NtFindAtom(IN PWSTR AtomName,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Call the runtime function */
@@ -319,7 +319,7 @@ NtFindAtom(IN PWSTR AtomName,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* If we captured anything, free it */
@@ -479,7 +479,7 @@ NtQueryInformationAtom(RTL_ATOM Atom,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return to caller */
     return Status;

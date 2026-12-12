@@ -296,7 +296,7 @@ restart:
             RtlpExpectSListFault = FALSE;
             goto restart;
         }
-        _SEH2_END;
+        
 
         /* We are done */
         RtlpExpectSListFault = FALSE;

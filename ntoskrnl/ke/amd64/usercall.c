@@ -94,7 +94,7 @@ KiInitializeUserApc(
                             UserMode,
                             TRUE);
     }
-    _SEH2_END;
+    
 
     /* Set the stack pointer to the context record */
     TrapFrame->Rsp = (ULONG64)Context;
@@ -297,7 +297,7 @@ KeUserModeCallback(
         /* Get the SEH exception */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Check if we have GDI Batch operations */
     if (GdiBatchCount)

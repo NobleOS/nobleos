@@ -116,7 +116,7 @@ UcxLockTransferBuffer(
         IoFreeMdl(Mdl);
         Mdl = NULL;
     }
-    _SEH2_END;
+    
 
     if (Mdl == NULL)
         return;

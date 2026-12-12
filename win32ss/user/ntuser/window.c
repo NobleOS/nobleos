@@ -1583,7 +1583,7 @@ NtUserBuildHwndList(
                   {
                      Status = _SEH2_GetExceptionCode();
                   }
-                  _SEH2_END
+                  
                   if(!NT_SUCCESS(Status))
                   {
                      break;
@@ -1661,7 +1661,7 @@ NtUserBuildHwndList(
                   {
                      Status = _SEH2_GetExceptionCode();
                   }
-                  _SEH2_END
+                  
                   if (!NT_SUCCESS(Status))
                   {
                      ERR("Failure to build window list!\n");
@@ -2630,7 +2630,7 @@ ProbeAndCaptureLargeString(
         /* Fail */
         _SEH2_YIELD(return _SEH2_GetExceptionCode();)
     }
-    _SEH2_END
+    
 
     if (lstrTemp.Length != 0)
     {
@@ -2653,7 +2653,7 @@ ProbeAndCaptureLargeString(
             ExFreePoolWithTag(pvBuffer, TAG_STRING);
             _SEH2_YIELD(return _SEH2_GetExceptionCode();)
         }
-        _SEH2_END
+        
     }
 
     /* Set the output string */
@@ -3202,7 +3202,7 @@ NtUserFindWindowEx(HWND hwndParent,
            SetLastNtError(_SEH2_GetExceptionCode());
            _SEH2_YIELD(goto Exit); // Return NULL
        }
-       _SEH2_END;
+       
 
        if (ucClassName != NULL)
        {
@@ -3330,7 +3330,7 @@ NtUserFindWindowEx(HWND hwndParent,
        SetLastNtError(_SEH2_GetExceptionCode());
        Ret = NULL;
    }
-   _SEH2_END;
+   
 
 Exit:
    TRACE("Leave NtUserFindWindowEx, ret %p\n", Ret);
@@ -3495,7 +3495,7 @@ NtUserGetComboBoxInfo(
        Ret = FALSE;
        _SEH2_YIELD(goto Exit);
    }
-   _SEH2_END;
+   
 
    if (pcbi->cbSize < sizeof(COMBOBOXINFO))
    {
@@ -3537,7 +3537,7 @@ NtUserGetComboBoxInfo(
       Ret = FALSE;
       SetLastNtError(_SEH2_GetExceptionCode());
    }
-   _SEH2_END;
+   
 
 Exit:
    if (NotSameppi) KeDetachProcess();
@@ -3620,7 +3620,7 @@ NtUserGetListBoxInfo(
       Ret = 0;
       SetLastNtError(_SEH2_GetExceptionCode());
    }
-   _SEH2_END;
+   
 
 Exit:
    if (NotSameppi) KeDetachProcess();
@@ -4475,7 +4475,7 @@ NtUserDefSetText(HWND hWnd, PLARGE_STRING WindowText)
          Ret = FALSE;
          SetLastNtError(_SEH2_GetExceptionCode());
       }
-      _SEH2_END;
+      
 
       if (!Ret)
          return FALSE;
@@ -4510,7 +4510,7 @@ NtUserDefSetText(HWND hWnd, PLARGE_STRING WindowText)
          Ret = FALSE;
          SetLastNtError(_SEH2_GetExceptionCode());
       }
-      _SEH2_END;
+      
       if (!Ret) goto Exit;
    }
 

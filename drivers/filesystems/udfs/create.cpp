@@ -101,7 +101,7 @@ UDFCreate(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -827,7 +827,7 @@ op_vol_accs_dnd:
                     AdPrint(("    Name %S\n", PtrRelatedFCB->FCBName->ObjectName.Buffer));
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     AdPrint(("    exception when printing name\n"));
-                } _SEH2_END;
+                } 
                 try_return(RC);
             }
 
@@ -978,7 +978,7 @@ op_vol_accs_dnd:
             AdPrint(("    Opening file %ws %8.8x\n",AbsolutePathName.Buffer, PtrNewFileObject));
         } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
             AdPrint(("    Exception when printing FN\n"));
-        } _SEH2_END;
+        } 
         // ****************
         // Check if we have DuplicateHandle (or Reopen) request
         // ****************
@@ -2258,7 +2258,7 @@ try_exit:   NOTHING;
             MyFreePool__(LocalPath.Buffer);
         if(TailNameBuffer)
             MyFreePool__(TailNameBuffer);
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end UDFCommonCreate()
@@ -2492,7 +2492,7 @@ UDFOpenFile(
 try_exit:   NOTHING;
     } __finally {
         NOTHING;
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end UDFOpenFile()

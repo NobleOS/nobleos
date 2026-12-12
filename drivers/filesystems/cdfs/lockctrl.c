@@ -283,7 +283,7 @@ Return Value:
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     return Results;
 }
@@ -426,7 +426,7 @@ Return Value:
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     return Results;
 }
@@ -551,7 +551,7 @@ Return Value:
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     return Results;
 }
@@ -680,7 +680,7 @@ Return Value:
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     return Results;
 }

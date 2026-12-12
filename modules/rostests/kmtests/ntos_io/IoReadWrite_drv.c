@@ -178,7 +178,7 @@ TestFastIoRead(
         IoStatus->Status = _SEH2_GetExceptionCode();
         return FALSE;
     }
-    _SEH2_END;
+    
 
     if (Status == STATUS_PENDING)
         return FALSE;
@@ -247,7 +247,7 @@ TestFastIoWrite(
         IoStatus->Status = _SEH2_GetExceptionCode();
         return FALSE;
     }
-    _SEH2_END;
+    
 
     if (Status == STATUS_PENDING)
         return FALSE;

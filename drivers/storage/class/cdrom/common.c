@@ -601,7 +601,7 @@ BufferLength and WriteToDevice to control the data direction of the device
 
             _SEH2_YIELD(goto Exit);
         }
-        _SEH2_END;
+        
 
         memoryLocked = TRUE;
     }

@@ -364,7 +364,7 @@ NtAllocateLocallyUniqueId(OUT LUID *LocallyUniqueId)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Do the allocation */
@@ -495,7 +495,7 @@ NtAllocateUuids(OUT PULARGE_INTEGER Time,
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* During allocation we must be alone */
@@ -533,7 +533,7 @@ NtAllocateUuids(OUT PULARGE_INTEGER Time,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -597,7 +597,7 @@ NtSetUuidSeed(IN PUCHAR Seed)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Release context if required */
     if (GotContext)

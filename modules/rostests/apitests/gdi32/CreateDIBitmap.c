@@ -169,7 +169,7 @@ Test_CreateDIBitmap_Params(void)
     {
         hbmp = (HBITMAP)-1;
     }
-    _SEH2_END;
+    
     ok(hbmp == (HBITMAP)-1, "\n");
     ok_err(0xbadbad00);
 
@@ -225,7 +225,7 @@ Test_CreateDIBitmap_Params(void)
                                 {
                                     hbmp = (HBITMAP)0;
                                 }
-                                _SEH2_END;
+                                
 
                                 if (bExpSuccess)
                                 {

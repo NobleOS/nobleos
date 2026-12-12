@@ -4259,7 +4259,7 @@ retry:
             TracePrint((TRACE_LEVEL_ERROR, TRACE_FLAG_GENERAL,  "ClassSendSrbSynchronous: Exception %lx "
                            "locking buffer\n", status));
             _SEH2_YIELD(return status);
-        } _SEH2_END;
+        } 
     }
 
     //
@@ -10894,7 +10894,7 @@ ClassUpdateInformationInRegistry(
             ZwClose(targetKey);
         }
 
-    } _SEH2_END;
+    } 
 
 } // end ClassUpdateInformationInRegistry()
 
@@ -11213,7 +11213,7 @@ ClassSendDeviceIoControlSynchronous(
                     IoStatus->Information = 0;
                     IoStatus->Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(return);
-                } _SEH2_END;
+                } 
             }
 
             break;

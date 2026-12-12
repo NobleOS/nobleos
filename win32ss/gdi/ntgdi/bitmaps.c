@@ -251,7 +251,7 @@ NtGdiCreateBitmap(
             GDIOBJ_vDeleteObject(&psurf->BaseObject);
             _SEH2_YIELD(return NULL;)
         }
-        _SEH2_END
+        
     }
     else
     {
@@ -496,7 +496,7 @@ NtGdiGetBitmapDimension(
     {
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END
+    
 
     return TRUE;
 }
@@ -602,7 +602,7 @@ NtGdiGetBitmapBits(
     {
         ret = 0;
     }
-    _SEH2_END
+    
 
     SURFACE_ShareUnlockSurface(psurf);
 
@@ -657,7 +657,7 @@ NtGdiSetBitmapBits(
     {
         ret = 0;
     }
-    _SEH2_END
+    
 
     SURFACE_ShareUnlockSurface(psurf);
 
@@ -695,7 +695,7 @@ NtGdiSetBitmapDimension(
         {
             Ret = FALSE;
         }
-        _SEH2_END
+        
     }
 
     /* The dimension is changed even if writing the old value failed */

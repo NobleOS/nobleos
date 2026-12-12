@@ -784,7 +784,7 @@ BuildMessage:
                                Parameters[2], Parameters[3]);
         cszBuffer *= sizeof(WCHAR);
     }
-    _SEH2_END;
+    
 
     cszBuffer += SizeOfStrings + sizeof(UNICODE_NULL);
 
@@ -868,7 +868,7 @@ BuildMessage:
                            Parameters[0], Parameters[1],
                            Parameters[2], Parameters[3]);
     }
-    _SEH2_END;
+    
 
     TextStringU->Length = (USHORT)(wcslen(TextStringU->Buffer) * sizeof(WCHAR));
 

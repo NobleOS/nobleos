@@ -998,7 +998,7 @@ static LRESULT LISTBOX_GetText( LB_DESCR *descr, INT index, LPWSTR buffer, BOOL 
             SetLastError( ERROR_INVALID_PARAMETER );
             len = LB_ERR;
         }
-        _SEH2_END
+        
     } else
     {
         if (buffer)

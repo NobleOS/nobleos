@@ -1469,7 +1469,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
          {
             ERR("Got exception in hooked PreWndProc, dlg:%d!\n", DlgOverride);
          }
-         _SEH2_END;
+         
       }
 
       if (PreResult) goto Exit;
@@ -1486,7 +1486,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
       {
          ERR("Exception Dialog Ansi %p Msg %d pti %p Wndpti %p\n",WndProc,Msg,GetW32ThreadInfo(),pWnd->head.pti);
       }
-      _SEH2_END;
+      
       }
 
       if (Hook && (MsgOverride || DlgOverride))
@@ -1502,7 +1502,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
          {
             ERR("Got exception in hooked PostWndProc, dlg:%d!\n", DlgOverride);
          }
-         _SEH2_END;
+         
       }
 
       if (! MsgiUnicodeToAnsiReply(&AnsiMsg, &UnicodeMsg, &Result))
@@ -1525,7 +1525,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
          {
             ERR("Got exception in hooked PreWndProc, dlg:%d!\n", DlgOverride);
          }
-         _SEH2_END;
+         
       }
 
       if (PreResult) goto Exit;
@@ -1542,7 +1542,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
       {
          ERR("Exception Dialog unicode %p Msg %d pti %p Wndpti %p\n",WndProc, Msg,GetW32ThreadInfo(),pWnd->head.pti);
       }
-      _SEH2_END;
+      
       }
 
       if (Hook && (MsgOverride || DlgOverride))
@@ -1558,7 +1558,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
          {
             ERR("Got exception in hooked PostWndProc, dlg:%d!\n", DlgOverride);
          }
-         _SEH2_END;
+         
       }
   }
 
@@ -1619,7 +1619,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
          {
             ERR("Got exception in hooked PreWndProc, dlg:%d!\n", DlgOverride);
          }
-         _SEH2_END;
+         
       }
 
       if (PreResult) goto Exit;
@@ -1636,7 +1636,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
       {
          ERR("Exception Dialog Ansi %p Msg %d pti %p Wndpti %p\n",WndProc,Msg,GetW32ThreadInfo(),pWnd->head.pti);
       }
-      _SEH2_END;
+      
       }
 
       if (Hook && (MsgOverride || DlgOverride))
@@ -1652,7 +1652,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
          {
             ERR("Got exception in hooked PostWndProc, dlg:%d!\n", DlgOverride);
          }
-         _SEH2_END;
+         
       }
   }
   else
@@ -1682,7 +1682,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
          {
             ERR("Got exception in hooked PreWndProc, dlg:%d!\n", DlgOverride);
          }
-         _SEH2_END;
+         
       }
 
       if (PreResult) goto Exit;
@@ -1699,7 +1699,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
       {
          ERR("Exception Dialog unicode %p Msg %d pti %p Wndpti %p\n",WndProc, Msg,GetW32ThreadInfo(),pWnd->head.pti);
       }
-      _SEH2_END;
+      
       }
 
       if (Hook && (MsgOverride || DlgOverride))
@@ -1715,7 +1715,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
          {
             ERR("Got exception in hooked PostWndProc, dlg:%d!\n", DlgOverride);
          }
-         _SEH2_END;
+         
       }
 
       if (! MsgiAnsiToUnicodeReply(&UnicodeMsg, &AnsiMsg, &Result))
@@ -1935,7 +1935,7 @@ DispatchMessageA(CONST MSG *lpmsg)
        {
            ERR("Exception in Timer Callback!\n");
        }
-       _SEH2_END;
+       
     }
     else if (Wnd != NULL)
     {
@@ -2024,7 +2024,7 @@ DispatchMessageW(CONST MSG *lpmsg)
        {
           Hit = TRUE;
        }
-       _SEH2_END;
+       
     }
     else if (Wnd != NULL)
     {

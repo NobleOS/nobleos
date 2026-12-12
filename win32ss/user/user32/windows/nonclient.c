@@ -141,7 +141,7 @@ AdjustWindowRectEx(LPRECT lpRect,
    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
    {
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 
@@ -200,7 +200,7 @@ DrawCaption(HWND hWnd, HDC hDC, LPCRECT lprc, UINT uFlags)
    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
    {
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 

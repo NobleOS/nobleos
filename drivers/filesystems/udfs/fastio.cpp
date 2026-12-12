@@ -208,7 +208,7 @@ UDFFastIoQueryBasicInfo(
 
             UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
 
-        } _SEH2_END;
+        } 
 try_exit: NOTHING;
     } __finally {
         if (MainResourceAcquired) {
@@ -222,7 +222,7 @@ try_exit: NOTHING;
         } else {
             IoStatus->Information = 0;
         }
-    } _SEH2_END;
+    } 
 
     FsRtlExitFileSystem();
 
@@ -299,7 +299,7 @@ UDFFastIoQueryStdInfo(
 
             UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
 
-        } _SEH2_END;
+        } 
 //try_exit: NOTHING;
     } __finally {
 /*
@@ -314,7 +314,7 @@ UDFFastIoQueryStdInfo(
         } else {
             IoStatus->Information = 0;
         }
-    } _SEH2_END;
+    } 
 
     FsRtlExitFileSystem();
 
@@ -649,7 +649,7 @@ UDFFastIoQueryNetInfo(
 
             UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
 
-        } _SEH2_END;
+        } 
 try_exit: NOTHING;
     } __finally {
         if (MainResourceAcquired) {
@@ -663,7 +663,7 @@ try_exit: NOTHING;
         } else {
             IoStatus->Information = 0;
         }
-    } _SEH2_END;
+    } 
 
     FsRtlExitFileSystem();
 

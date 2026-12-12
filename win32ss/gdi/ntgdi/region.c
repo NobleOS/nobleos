@@ -3833,7 +3833,7 @@ NtGdiExtCreateRegion(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -3903,7 +3903,7 @@ NtGdiExtCreateRegion(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     if (!NT_SUCCESS(Status))
     {
         EngSetLastError(ERROR_INVALID_PARAMETER);
@@ -3950,7 +3950,7 @@ NtGdiGetRgnBox(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     if (!NT_SUCCESS(Status))
     {
         return ERROR;
@@ -4040,7 +4040,7 @@ NtGdiRectInRegion(
         DPRINT1("NtGdiRectInRegion: Exception accessing the rect\n");
         return FALSE;
     }
-    _SEH2_END;
+    
 
     /* Call the internal function */
     return IntRectInRegion(hrgn, &rcTemp);
@@ -4126,7 +4126,7 @@ NtGdiGetRegionData(
                 EngSetLastError(ERROR_INVALID_PARAMETER);
                 cjSize = 0;
             }
-            _SEH2_END;
+            
         }
         else
         {

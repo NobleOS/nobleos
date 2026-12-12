@@ -540,7 +540,7 @@ SmpApiLoop(
                         ReplyMsg = NULL;
                         _SEH2_YIELD(break);
                     }
-                    _SEH2_END;
+                    
                 }
 
                 /* Write the result value and return the message back */

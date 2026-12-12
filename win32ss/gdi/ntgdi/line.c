@@ -739,7 +739,7 @@ NtGdiPolyDraw(
         bResult = FALSE;
         goto Cleanup;
     }
-    _SEH2_END;
+    
 
     /* Call the internal function */
     bResult = GdiPolyDraw(hdc, pptSafe, pjSafe, cpt);
@@ -785,7 +785,7 @@ NtGdiMoveTo(
            SetLastNtError(_SEH2_GetExceptionCode());
            Ret = FALSE; // CHECKME: is this correct?
        }
-       _SEH2_END;
+       
     }
 
     DC_UnlockDc(pdc);

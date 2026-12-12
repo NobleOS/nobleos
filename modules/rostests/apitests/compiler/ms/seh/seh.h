@@ -21,7 +21,7 @@
 #define except  _SEH2_EXCEPT
 #define finally __finally
 #define leave   _SEH2_LEAVE
-#define endtry  _SEH2_END
+#define endtry  
 #define abnormal_termination _abnormal_termination
 #define gcc_volatile volatile
 

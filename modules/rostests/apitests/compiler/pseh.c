@@ -71,49 +71,49 @@ extern void set_positive(int *);
 /* Empty statements *///{{{
 DEFINE_TEST(test_empty_1)
 {
-	__try { } _SEH2_EXCEPT(0) { } _SEH2_END;
+	__try { } _SEH2_EXCEPT(0) { } 
 	return 1;
 }
 
 DEFINE_TEST(test_empty_2)
 {
-	__try { } _SEH2_EXCEPT(-1) { } _SEH2_END;
+	__try { } _SEH2_EXCEPT(-1) { } 
 	return 1;
 }
 
 DEFINE_TEST(test_empty_3)
 {
-	__try { } _SEH2_EXCEPT(1) { } _SEH2_END;
+	__try { } _SEH2_EXCEPT(1) { } 
 	return 1;
 }
 
 DEFINE_TEST(test_empty_4)
 {
-	__try { } __finally { } _SEH2_END;
+	__try { } __finally { } 
 	return 1;
 }
 
 DEFINE_TEST(test_empty_5)
 {
-	__try { __try { } _SEH2_EXCEPT(0) { } _SEH2_END; } __finally { } _SEH2_END;
+	__try { __try { } _SEH2_EXCEPT(0) { }  } __finally { } 
 	return 1;
 }
 
 DEFINE_TEST(test_empty_6)
 {
-	__try { __try { } _SEH2_EXCEPT(-1) { } _SEH2_END; } __finally { } _SEH2_END;
+	__try { __try { } _SEH2_EXCEPT(-1) { }  } __finally { } 
 	return 1;
 }
 
 DEFINE_TEST(test_empty_7)
 {
-	__try { __try { } _SEH2_EXCEPT(1) { } _SEH2_END; } __finally { } _SEH2_END;
+	__try { __try { } _SEH2_EXCEPT(1) { }  } __finally { } 
 	return 1;
 }
 
 DEFINE_TEST(test_empty_8)
 {
-	__try { __try { } __finally { } _SEH2_END; } __finally { } _SEH2_END;
+	__try { __try { } __finally { }  } __finally { } 
 	return 1;
 }
 //}}}
@@ -134,7 +134,7 @@ DEFINE_TEST(test_execute_handler_1)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -154,7 +154,7 @@ DEFINE_TEST(test_continue_execution_1)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -176,13 +176,13 @@ DEFINE_TEST(test_continue_search_1)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -202,7 +202,7 @@ DEFINE_TEST(test_execute_handler_2)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -222,7 +222,7 @@ DEFINE_TEST(test_continue_execution_2)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -244,7 +244,7 @@ DEFINE_TEST(test_execute_handler_3)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -264,7 +264,7 @@ DEFINE_TEST(test_continue_execution_3)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -286,13 +286,13 @@ DEFINE_TEST(test_continue_search_2)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -312,7 +312,7 @@ DEFINE_TEST(test_execute_handler_4)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -332,7 +332,7 @@ DEFINE_TEST(test_continue_execution_4)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -354,7 +354,7 @@ DEFINE_TEST(test_execute_handler_5)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -374,7 +374,7 @@ DEFINE_TEST(test_continue_execution_5)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -396,13 +396,13 @@ DEFINE_TEST(test_continue_search_3)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -422,7 +422,7 @@ DEFINE_TEST(test_execute_handler_6)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -442,7 +442,7 @@ DEFINE_TEST(test_continue_execution_6)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -464,7 +464,7 @@ DEFINE_TEST(test_execute_handler_7)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -484,7 +484,7 @@ DEFINE_TEST(test_continue_execution_7)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -506,13 +506,13 @@ DEFINE_TEST(test_continue_search_4)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -532,7 +532,7 @@ DEFINE_TEST(test_execute_handler_8)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -552,7 +552,7 @@ DEFINE_TEST(test_continue_execution_8)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -574,7 +574,7 @@ DEFINE_TEST(test_execute_handler_9)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -594,7 +594,7 @@ DEFINE_TEST(test_continue_execution_9)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -616,13 +616,13 @@ DEFINE_TEST(test_continue_search_5)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -642,7 +642,7 @@ DEFINE_TEST(test_execute_handler_10)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -662,7 +662,7 @@ DEFINE_TEST(test_continue_execution_10)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -684,7 +684,7 @@ DEFINE_TEST(test_execute_handler_11)
 	{
 		ret = ret ? return_positive() : return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -704,7 +704,7 @@ DEFINE_TEST(test_continue_execution_11)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -730,14 +730,14 @@ DEFINE_TEST(test_continue_search_6)
 			ret = return_zero();
 			ret2 = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(set_positive(&ret2), EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 		ret2 = return_arg(ret2);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() && ret2 == return_positive();
 }
@@ -757,7 +757,7 @@ DEFINE_TEST(test_execute_handler_12)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -777,7 +777,7 @@ DEFINE_TEST(test_continue_execution_12)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -800,7 +800,7 @@ DEFINE_TEST(test_leave_1)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -823,7 +823,7 @@ DEFINE_TEST(test_leave_2)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -847,7 +847,7 @@ DEFINE_TEST(test_leave_3)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -878,7 +878,7 @@ DEFINE_TEST(test_leave_4)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -904,7 +904,7 @@ DEFINE_TEST(test_leave_5)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -925,7 +925,7 @@ DEFINE_TEST(test_leave_6)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 
 		ret = return_positive();
 	}
@@ -933,7 +933,7 @@ DEFINE_TEST(test_leave_6)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -951,7 +951,7 @@ int test_yield_1_helper(void)
 	{
 		_SEH2_YIELD(return return_zero());
 	}
-	_SEH2_END;
+	
 
 	return return_zero();
 }
@@ -973,7 +973,7 @@ int test_yield_2_helper(void)
 	{
 		_SEH2_YIELD(return return_positive());
 	}
-	_SEH2_END;
+	
 
 	return return_zero();
 }
@@ -996,7 +996,7 @@ int test_yield_3_helper(void)
 		{
 			_SEH2_YIELD(return return_zero());
 		}
-		_SEH2_END;
+		
 
 		_SEH2_YIELD(return return_zero());
 	}
@@ -1004,7 +1004,7 @@ int test_yield_3_helper(void)
 	{
 		_SEH2_YIELD(return return_zero());
 	}
-	_SEH2_END;
+	
 
 	return return_zero();
 }
@@ -1028,7 +1028,7 @@ int test_yield_4_helper(void)
 		{
 			_SEH2_YIELD(return return_positive());
 		}
-		_SEH2_END;
+		
 
 		_SEH2_YIELD(return return_zero());
 	}
@@ -1036,7 +1036,7 @@ int test_yield_4_helper(void)
 	{
 		_SEH2_YIELD(return return_zero());
 	}
-	_SEH2_END;
+	
 
 	return return_zero();
 }
@@ -1061,7 +1061,7 @@ int test_yield_5_helper(void)
 	{
 		test_yield_5_ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return return_zero();
 }
@@ -1088,13 +1088,13 @@ int test_yield_6_helper(void)
 		{
 			test_yield_6_ret = return_positive();
 		}
-		_SEH2_END;
+		
 	}
 	__finally
 	{
 		test_yield_6_ret += return_one();
 	}
-	_SEH2_END;
+	
 
 	return return_zero();
 }
@@ -1120,7 +1120,7 @@ DEFINE_TEST(test_finally_1)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1140,7 +1140,7 @@ DEFINE_TEST(test_finally_2)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1160,7 +1160,7 @@ DEFINE_TEST(test_finally_3)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 leave:
 	return ret == return_positive();
@@ -1181,7 +1181,7 @@ static int test_finally_4_helper(void)
 	{
 		test_finally_4_ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return return_zero();
 }
@@ -1208,13 +1208,13 @@ DEFINE_TEST(test_finally_5)
 		{
 			ret = return_positive();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1236,14 +1236,14 @@ DEFINE_TEST(test_finally_6)
 			if(ret == return_zero())
 				ret = return_positive();
 		}
-		_SEH2_END;
+		
 	}
 	__finally
 	{
 		if(ret == return_positive())
 			ret = return_positive() + return_one();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() + return_one();
 }
@@ -1266,14 +1266,14 @@ DEFINE_TEST(test_finally_7)
 			if(ret == return_zero())
 				ret = return_positive();
 		}
-		_SEH2_END;
+		
 	}
 	__finally
 	{
 		if(ret == return_positive())
 			ret = return_positive() + return_one();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() + return_one();
 }
@@ -1296,14 +1296,14 @@ DEFINE_TEST(test_finally_8)
 			if(ret == return_zero())
 				ret = return_positive();
 		}
-		_SEH2_END;
+		
 	}
 	__finally
 	{
 		if(ret == return_positive())
 			ret = return_positive() + return_one();
 	}
-	_SEH2_END;
+	
 
 leave:
 	return ret == return_positive() + return_one();
@@ -1327,14 +1327,14 @@ static int test_finally_9_helper(void)
 			if(test_finally_9_ret == return_zero())
 				test_finally_9_ret = return_positive();
 		}
-		_SEH2_END;
+		
 	}
 	__finally
 	{
 		if(test_finally_9_ret == return_positive())
 			test_finally_9_ret = return_positive() + return_one();
 	}
-	_SEH2_END;
+	
 
 	return return_zero();
 }
@@ -1364,20 +1364,20 @@ DEFINE_TEST(test_finally_10)
 				if(ret == return_zero())
 					ret = return_positive();
 			}
-			_SEH2_END;
+			
 		}
 		__finally
 		{
 			if(ret == return_positive())
 				ret = return_positive() + return_one();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() + return_one();
 }
@@ -1400,7 +1400,7 @@ DEFINE_TEST(test_finally_11)
 			{
 				ret = return_zero();
 			}
-			_SEH2_END;
+			
 		}
 		__finally
 		{
@@ -1408,14 +1408,14 @@ DEFINE_TEST(test_finally_11)
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		if(ret == return_positive())
 			ret += return_one();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() + return_one();
 }
@@ -1440,21 +1440,21 @@ DEFINE_TEST(test_finally_12)
 				RaiseException(0xE00DEAD0, 0, 0, NULL);
 				ret = return_zero();
 			}
-			_SEH2_END;
+			
 		}
 		__finally
 		{
 			if(ret == return_positive())
 				ret += return_one();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		if(ret == return_positive() + return_one())
 			ret += return_one();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() + return_one() + return_one();
 }
@@ -1479,7 +1479,7 @@ void test_finally_13_helper(void)
 			if(test_finally_13_ret == return_positive())
 				test_finally_13_ret += return_one();
 		}
-		_SEH2_END;
+		
 	}
 	__finally
 	{
@@ -1489,7 +1489,7 @@ void test_finally_13_helper(void)
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		test_finally_13_ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	test_finally_13_ret = return_zero();
 }
@@ -1510,7 +1510,7 @@ DEFINE_TEST(test_finally_13)
 	{
 		ret = return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() && test_finally_13_ret == return_positive() + return_one() + return_one();
 }
@@ -1537,7 +1537,7 @@ void test_finally_14_helper(void)
 				if(test_finally_14_ret == return_positive())
 					test_finally_14_ret += return_one();
 			}
-			_SEH2_END;
+			
 		}
 		__finally
 		{
@@ -1547,14 +1547,14 @@ void test_finally_14_helper(void)
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			test_finally_14_ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		if(test_finally_14_ret == return_positive() + return_one() + return_one())
 			test_finally_14_ret += return_one();
 	}
-	_SEH2_END;
+	
 
 	test_finally_14_ret = return_arg(test_finally_14_ret);
 }
@@ -1575,7 +1575,7 @@ DEFINE_TEST(test_finally_14)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() && test_finally_14_ret == return_positive() + return_one() + return_one() + return_one();
 }
@@ -1615,7 +1615,7 @@ DEFINE_TEST(test_xpointers_1)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1634,7 +1634,7 @@ DEFINE_TEST(test_xpointers_2)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1654,7 +1654,7 @@ DEFINE_TEST(test_xpointers_3)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1674,7 +1674,7 @@ DEFINE_TEST(test_xpointers_4)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1694,7 +1694,7 @@ DEFINE_TEST(test_xpointers_5)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1714,7 +1714,7 @@ DEFINE_TEST(test_xpointers_6)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1734,7 +1734,7 @@ DEFINE_TEST(test_xpointers_7)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1755,7 +1755,7 @@ DEFINE_TEST(test_xpointers_8)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1776,7 +1776,7 @@ DEFINE_TEST(test_xpointers_9)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1797,7 +1797,7 @@ DEFINE_TEST(test_xpointers_10)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1818,7 +1818,7 @@ DEFINE_TEST(test_xpointers_11)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1839,13 +1839,13 @@ DEFINE_TEST(test_xpointers_12)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1867,13 +1867,13 @@ DEFINE_TEST(test_xpointers_13)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1895,13 +1895,13 @@ DEFINE_TEST(test_xpointers_14)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1923,13 +1923,13 @@ DEFINE_TEST(test_xpointers_15)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1951,13 +1951,13 @@ DEFINE_TEST(test_xpointers_16)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -1990,7 +1990,7 @@ DEFINE_TEST(test_xcode_1)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -2010,7 +2010,7 @@ DEFINE_TEST(test_xcode_2)
 	{
 		ret = return_zero();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -2032,13 +2032,13 @@ DEFINE_TEST(test_xcode_3)
 		{
 			ret = return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -2059,7 +2059,7 @@ DEFINE_TEST(test_abnorm_1)
 	{
 		ret = _SEH2_AbnormalTermination() ? return_zero() : return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -2078,7 +2078,7 @@ DEFINE_TEST(test_abnorm_2)
 	{
 		ret = _SEH2_AbnormalTermination() ? return_zero() : return_positive();
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -2097,7 +2097,7 @@ DEFINE_TEST(test_abnorm_3)
 	{
 		ret = _SEH2_AbnormalTermination() ? return_positive() : return_zero();
 	}
-	_SEH2_END;
+	
 
 leave:
 	return ret == return_positive();
@@ -2120,13 +2120,13 @@ DEFINE_TEST(test_abnorm_4)
 		{
 			ret = _SEH2_AbnormalTermination() ? return_positive() : return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive();
 }
@@ -2147,13 +2147,13 @@ DEFINE_TEST(test_abnorm_5)
 		{
 			ret = _SEH2_AbnormalTermination() ? return_zero() : return_positive();
 		}
-		_SEH2_END;
+		
 	}
 	__finally
 	{
 		ret = ret == return_positive() && !_SEH2_AbnormalTermination() ? return_positive() + return_one() : ret;
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() + return_one();
 }
@@ -2174,13 +2174,13 @@ DEFINE_TEST(test_abnorm_6)
 		{
 			ret = _SEH2_AbnormalTermination() ? return_zero() : return_positive();
 		}
-		_SEH2_END;
+		
 	}
 	__finally
 	{
 		ret = ret == return_positive() && !_SEH2_AbnormalTermination() ? return_positive() + return_one() : ret;
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() + return_one();
 }
@@ -2201,13 +2201,13 @@ DEFINE_TEST(test_abnorm_7)
 		{
 			ret = _SEH2_AbnormalTermination() ? return_positive() : return_zero();
 		}
-		_SEH2_END;
+		
 	}
 	__finally
 	{
 		ret = ret == return_positive() && _SEH2_AbnormalTermination() ? return_positive() + return_one() : ret;
 	}
-	_SEH2_END;
+	
 
 leave:
 	return ret == return_positive() + return_one();
@@ -2232,19 +2232,19 @@ DEFINE_TEST(test_abnorm_8)
 			{
 				ret = _SEH2_AbnormalTermination() ? return_positive() : return_zero();
 			}
-			_SEH2_END;
+			
 		}
 		__finally
 		{
 			ret = ret == return_positive() && _SEH2_AbnormalTermination() ? return_positive() + return_one() : ret;
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		ret = return_arg(ret);
 	}
-	_SEH2_END;
+	
 
 	return ret == return_positive() + return_one();
 }
@@ -2264,7 +2264,7 @@ DEFINE_TEST(test_nested_locals_1)
 		if(var1 == return_positive())
 			var1 = return_positive() + 1;
 	}
-	_SEH2_END;
+	
 
 	return var1 == return_positive() + 1;
 }
@@ -2281,7 +2281,7 @@ DEFINE_TEST(test_nested_locals_2)
 		if(var1 == return_positive())
 			var1 = return_positive() + 1;
 	}
-	_SEH2_END;
+	
 
 	return var1 == return_positive() + 1;
 }
@@ -2302,14 +2302,14 @@ DEFINE_TEST(test_nested_locals_3)
 			if(var1 == return_one())
 				var1 = return_positive();
 		}
-		_SEH2_END;
+		
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 		if(var1 == return_positive())
 			var1 = return_positive() + 1;
 	}
-	_SEH2_END;
+	
 
 	return var1 == return_positive() + 1;
 }
@@ -2342,7 +2342,7 @@ void test_bug_4004_helper_1(void)
 	__finally
 	{
 	}
-	_SEH2_END;
+	
 }
 
 static
@@ -2355,7 +2355,7 @@ void test_bug_4004_helper_2(void)
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 	{
 	}
-	_SEH2_END;
+	
 }
 
 DEFINE_TEST(test_bug_4004)
@@ -2393,7 +2393,7 @@ DEFINE_TEST(test_bug_4663)
 				i1 = return_positive() + 1;
 			}
 		}
-		_SEH2_END;
+		
 
 		if (i1 == return_positive() + 1)
 		{
@@ -2405,7 +2405,7 @@ DEFINE_TEST(test_bug_4663)
 	{
 		i2 = return_negative();
 	}
-	_SEH2_END;
+	
 
 	return ((i1 == return_negative()) && (i2 == return_negative()));
 }
@@ -2425,7 +2425,7 @@ DEFINE_TEST(test_unvolatile)
     {
         val = val + 3;
     }
-    _SEH2_END;
+    
 
     /* This works with a proper SEH implementation, but not with our hacked PSEH */
 #ifdef _USE_NATIVE_SEH
@@ -2449,7 +2449,7 @@ DEFINE_TEST(test_unvolatile_2)
     {
         val = val + 3;
     }
-    _SEH2_END;
+    
 
     return (val == 3) || (val == 4) || (val == 5);
 }
@@ -2481,7 +2481,7 @@ DEFINE_TEST(test_unvolatile_3)
         {
             val2 |= 4;
         }
-        _SEH2_END;
+        
 
         val1 = 2;
         *((int*)(intptr_t)0xc0000000) = 1;
@@ -2491,7 +2491,7 @@ DEFINE_TEST(test_unvolatile_3)
     {
         val1 = val1 * val2;
     }
-    _SEH2_END;
+    
 
     /* The expected case */
     if ((val1 == 10) && (val2 == 5))
@@ -2524,7 +2524,7 @@ DEFINE_TEST(test_unvolatile_4)
     {
         result = 2;
     }
-    _SEH2_END;
+    
 
     result = (result == 0xdeadbeef) ? 0 : result + 1;
 
@@ -2549,7 +2549,7 @@ DEFINE_TEST(test_finally_goto)
             *((char*)(intptr_t)0xdeadc0de) = 0;
             val |= 8;
         }
-        _SEH2_END;
+        
 
         val |= 16;
 next:
@@ -2561,7 +2561,7 @@ next:
     {
         val |= 128;
     }
-    _SEH2_END;
+    
 
     return (val == (128|4|2|1));
 }
@@ -2585,7 +2585,7 @@ DEFINE_TEST(test_nested_exception)
             *((char*)(intptr_t)0xdeadc0de) = 0;
             val |= 16;
         }
-        _SEH2_END;
+        
 
         val |= 32;
         *((char*)(intptr_t)0xdeadc0de) = 0;
@@ -2595,7 +2595,7 @@ DEFINE_TEST(test_nested_exception)
     {
         val |= 128;
     }
-    _SEH2_END;
+    
 
     return (val == (1|2|8|128));
 }
@@ -2667,7 +2667,7 @@ DEFINE_TEST(test_PSEH3_bug)
     {
         dummy = 0;
     }
-    _SEH2_END;
+    
 
     (void)dummy;
     return (count == 1);
@@ -2695,7 +2695,7 @@ DEFINE_TEST(test_PSEH3_bug2)
         use_lots_of_stack();
         status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return (status == STATUS_ACCESS_VIOLATION);
 }
@@ -2738,20 +2738,20 @@ void Test_collided_unwind(void)
                         longjmp(JumpBuffer, 1);
                     Flags |= 4;
                 }
-                _SEH2_END;
+                
             }
             __finally
             {
                 Count++;
                 Flags |= 8;
             }
-            _SEH2_END;
+            
         }
         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
         {
             Flags |= 16;
         }
-        _SEH2_END;
+        
     }
 
     ok(Flags == (1 | 2 | 8), "Flags = %x\n", Flags);
@@ -2778,15 +2778,15 @@ void Do_nested_from_except(void)
             {
                 Flags |= 2;
             }
-            _SEH2_END;
+            
         }
         __finally
         {
             Flags |= 4;
         }
-        _SEH2_END;
+        
     }
-    _SEH2_END;
+    
 
     ok(Flags == (1 | 4), "Flags = %x\n", Flags);
 }

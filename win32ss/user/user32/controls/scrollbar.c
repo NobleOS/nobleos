@@ -1502,7 +1502,7 @@ EnableScrollBar( HWND hwnd, UINT nBar, UINT flags )
    {
        ERR("Got exception in hooked EnableScrollBar!\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 
@@ -1577,7 +1577,7 @@ GetScrollInfo(HWND Wnd, INT SBType, LPSCROLLINFO Info)
    {
        ERR("Got exception in hooked GetScrollInfo!\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 
@@ -1701,7 +1701,7 @@ SetScrollInfo(HWND Wnd, int SBType, LPCSCROLLINFO Info, BOOL bRedraw)
    {
        ERR("Got exception in hooked SetScrollInfo!\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 

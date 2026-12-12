@@ -370,7 +370,7 @@ LoadLibraryExW(LPCWSTR lpLibFileName,
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
 
 
 done:
@@ -654,7 +654,7 @@ GetModuleFileNameW(HINSTANCE hModule,
     {
         BaseSetLastNTError(_SEH2_GetExceptionCode());
         Length = 0;
-    } _SEH2_END
+    } 
 
     /* Release the loader lock */
     LdrUnlockLoaderLock(LDR_UNLOCK_LOADER_LOCK_FLAG_RAISE_ON_ERRORS, Cookie);
@@ -693,7 +693,7 @@ GetModuleHandleForUnicodeString(PUNICODE_STRING ModuleName)
             /* Fail with the SEH error */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Free the DllPath */

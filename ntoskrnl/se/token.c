@@ -2362,7 +2362,7 @@ NtOpenThreadTokenEx(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Validate object attributes */
@@ -2444,7 +2444,7 @@ NtOpenThreadTokenEx(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -2526,7 +2526,7 @@ NtCompareTokens(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     Status = ObReferenceObjectByHandle(FirstTokenHandle,
@@ -2578,7 +2578,7 @@ NtCompareTokens(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     return Status;

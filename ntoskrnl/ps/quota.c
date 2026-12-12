@@ -1116,7 +1116,7 @@ PspSetQuotaLimits(
         DPRINT1("Exception while copying data\n");
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Check the caller changes the working set size limits */
     if ((CapturedQuotaLimits.MinimumWorkingSetSize != 0) &&

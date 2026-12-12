@@ -731,7 +731,7 @@ static void DoEntry(INT SectionNumber, INT LineNumber, const TEST_ENTRY *pEntry)
         Ret = RAISED;
         Error = ERR_DEAD;
     }
-    _SEH2_END;
+    
 
     if (pEntry->EF_ & EF_APP_PATH)
     {

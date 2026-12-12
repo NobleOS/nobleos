@@ -112,7 +112,7 @@ NtGdiDescribePixelFormat(
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
 Exit:

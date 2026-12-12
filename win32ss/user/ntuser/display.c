@@ -409,7 +409,7 @@ NtUserEnumDisplayDevices(
 //            _SEH2_YIELD(return _SEH2_GetExceptionCode());
             _SEH2_YIELD(return NT_SUCCESS(_SEH2_GetExceptionCode()));
         }
-        _SEH2_END
+        
 
         if (ustrDevice.Length > 0)
             pustrDevice = &ustrDevice;
@@ -450,7 +450,7 @@ NtUserEnumDisplayDevices(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
     }
 
     TRACE("Leave NtUserEnumDisplayDevices, Status = 0x%lx\n", Status);
@@ -621,7 +621,7 @@ NtUserEnumDisplaySettings(
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     if (cbSize != sizeof(DEVMODEW))
     {
@@ -652,7 +652,7 @@ NtUserEnumDisplaySettings(
         {
             _SEH2_YIELD(return STATUS_INVALID_PARAMETER_1);
         }
-        _SEH2_END;
+        
 
         pustrDevice = &ustrDevice;
     }
@@ -702,7 +702,7 @@ NtUserEnumDisplaySettings(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     return Status;
@@ -1003,7 +1003,7 @@ NtUserChangeDisplaySettings(
             SetLastNtError(_SEH2_GetExceptionCode());
             _SEH2_YIELD(return DISP_CHANGE_BADPARAM);
         }
-        _SEH2_END
+        
 
         pustrDevice = &ustrDevice;
    }
@@ -1029,7 +1029,7 @@ NtUserChangeDisplaySettings(
             SetLastNtError(_SEH2_GetExceptionCode());
             _SEH2_YIELD(return DISP_CHANGE_BADPARAM);
         }
-        _SEH2_END
+        
 
         /* Check for extra parameters */
         if (dmLocal.dmDriverExtra > 0)

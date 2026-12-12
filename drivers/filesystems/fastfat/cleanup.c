@@ -122,7 +122,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -385,7 +385,7 @@ Return Value:
                       EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                   FatResetExceptionState( IrpContext );
-            } _SEH2_END;
+            } 
 
         } __finally {
 
@@ -398,7 +398,7 @@ Return Value:
                 if (AcquiredFcb) { FatReleaseFcb( IrpContext, Fcb ); }
                 if (AcquiredVcb) { FatReleaseVcb( IrpContext, Vcb ); }
             }
-        } _SEH2_END;
+        } 
     }
 
     __try {
@@ -635,7 +635,7 @@ Return Value:
                                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                               FatResetExceptionState( IrpContext );
-                        } _SEH2_END;
+                        } 
 
                         //
                         //  Remove the entry from the name table.
@@ -788,7 +788,7 @@ Return Value:
                                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                               FatResetExceptionState( IrpContext );
-                        } _SEH2_END;
+                        } 
 
                         Fcb->FcbState |= FCB_STATE_TRUNCATE_ON_CLOSE;
 
@@ -854,7 +854,7 @@ Return Value:
                                           EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                                       FatResetExceptionState( IrpContext );
-                                } _SEH2_END;
+                                } 
                             }
                         }
                     }
@@ -930,7 +930,7 @@ Return Value:
                               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                           FatResetExceptionState( IrpContext );
-                    } _SEH2_END;
+                    } 
 
                     if (FlagOn(Fcb->FcbState, FCB_STATE_DELETE_ON_CLOSE)) {
 
@@ -1157,7 +1157,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonCleanup -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }

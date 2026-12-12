@@ -91,7 +91,7 @@ AfdGetInfo( PDEVICE_OBJECT DeviceObject, PIRP Irp,
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         AFD_DbgPrint(MIN_TRACE,("Exception executing GetInfo\n"));
         Status = STATUS_INVALID_PARAMETER;
-    } _SEH2_END;
+    } 
 
     AFD_DbgPrint(MID_TRACE,("Returning %x\n", Status));
 
@@ -221,7 +221,7 @@ AfdSetInfo( PDEVICE_OBJECT DeviceObject, PIRP Irp,
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         AFD_DbgPrint(MIN_TRACE,("Exception executing SetInfo\n"));
         Status = STATUS_INVALID_PARAMETER;
-    } _SEH2_END;
+    } 
 
     AFD_DbgPrint(MID_TRACE,("Returning %x\n", Status));
 
@@ -257,7 +257,7 @@ AfdGetSockName( PDEVICE_OBJECT DeviceObject, PIRP Irp,
         } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
             AFD_DbgPrint(MIN_TRACE, ("MmProbeAndLockPages() failed.\n"));
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if( NT_SUCCESS(Status) ) {
                 Status = TdiQueryInformation( FCB->Connection.Object

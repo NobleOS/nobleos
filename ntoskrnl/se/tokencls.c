@@ -552,7 +552,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -594,7 +594,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -627,7 +627,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -661,7 +661,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -695,7 +695,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -737,7 +737,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -766,7 +766,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -795,7 +795,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -832,7 +832,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -870,7 +870,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -899,7 +899,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -978,7 +978,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -1020,7 +1020,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -1042,7 +1042,7 @@ NtQueryInformationToken(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 break;
             }
@@ -1066,7 +1066,7 @@ NtQueryInformationToken(
                     {
                         Status = _SEH2_GetExceptionCode();
                     }
-                    _SEH2_END;
+                    
                 }
 
                 break;
@@ -1182,7 +1182,7 @@ NtSetInformationToken(
                         Status = _SEH2_GetExceptionCode();
                         _SEH2_YIELD(goto Cleanup);
                     }
-                    _SEH2_END;
+                    
 
                     Status = SepCaptureSid(InputSid,
                                            PreviousMode,
@@ -1241,7 +1241,7 @@ NtSetInformationToken(
                         Status = _SEH2_GetExceptionCode();
                         _SEH2_YIELD(goto Cleanup);
                     }
-                    _SEH2_END;
+                    
 
                     Status = SepCaptureSid(InputSid,
                                            PreviousMode,
@@ -1358,7 +1358,7 @@ NtSetInformationToken(
                         Status = _SEH2_GetExceptionCode();
                         _SEH2_YIELD(goto Cleanup);
                     }
-                    _SEH2_END;
+                    
 
                     if (InputAcl != NULL)
                     {
@@ -1484,7 +1484,7 @@ NtSetInformationToken(
                     Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(goto Cleanup);
                 }
-                _SEH2_END;
+                
 
                 /* Check for TCB privilege */
                 if (!SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode))
@@ -1519,7 +1519,7 @@ NtSetInformationToken(
                     Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(goto Cleanup);
                 }
-                _SEH2_END;
+                
 
                 /* Check for TCB privilege */
                 if (!SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode))
@@ -1627,7 +1627,7 @@ NtSetInformationToken(
                     Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(goto Cleanup);
                 }
-                _SEH2_END;
+                
 
                 /* Check for TCB privilege */
                 if (!SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode))
@@ -1663,7 +1663,7 @@ NtSetInformationToken(
                     Status = _SEH2_GetExceptionCode();
                     _SEH2_YIELD(goto Cleanup);
                 }
-                _SEH2_END;
+                
 
                 /* Check for TCB privilege */
                 if (!SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode))

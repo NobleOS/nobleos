@@ -205,7 +205,7 @@ START_TEST(RtlMemory)
         RtlMoveMemory(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -225,7 +225,7 @@ START_TEST(RtlMemory)
         RtlMoveMemory(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -244,7 +244,7 @@ START_TEST(RtlMemory)
         RtlCopyMemory(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -261,7 +261,7 @@ START_TEST(RtlMemory)
         RtlCopyMemoryNonTemporal(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -280,7 +280,7 @@ START_TEST(RtlMemory)
         RtlCopyBytes(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -321,7 +321,7 @@ START_TEST(RtlMemory)
         ok_eq_size(RetSize, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -355,7 +355,7 @@ START_TEST(RtlMemory)
         ok_eq_size(RetSize, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -373,7 +373,7 @@ START_TEST(RtlMemory)
         RtlZeroMemory(NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -391,7 +391,7 @@ START_TEST(RtlMemory)
         RtlSecureZeroMemory(NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -409,7 +409,7 @@ START_TEST(RtlMemory)
         RtlZeroBytes(NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -434,7 +434,7 @@ START_TEST(RtlMemory)
 #endif
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -453,7 +453,7 @@ START_TEST(RtlMemory)
         RtlFillMemory(NULL, 0, 0x55);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -475,7 +475,7 @@ START_TEST(RtlMemory)
         RtlFillMemoryUlong(NULL, 0, 0x55555555LU);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 #endif
@@ -497,7 +497,7 @@ START_TEST(RtlMemory)
         RtlFillBytes(NULL, 0, 0x55);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 
@@ -510,7 +510,7 @@ START_TEST(RtlMemory)
         RtlPrefetchMemoryNonTemporal(NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
     KeRaiseIrql(HIGH_LEVEL, &Irql);
 

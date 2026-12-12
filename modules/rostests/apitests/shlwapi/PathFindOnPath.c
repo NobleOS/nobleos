@@ -275,7 +275,7 @@ static void DoEntry(INT EntryNumber, const ENTRY *pEntry, const WCHAR *PathVar)
         Ret = RAISED;
         Error = DEAD;
     }
-    _SEH2_END;
+    
 
     if (PathVar)
     {

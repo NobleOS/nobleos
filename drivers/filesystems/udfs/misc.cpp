@@ -153,7 +153,7 @@ try_exit:   NOTHING;
             // mark the fact that we have allocated zones ...
             UDFSetFlag(UDFGlobalData.UDFFlags, UDF_DATA_FLAGS_ZONES_INITIALIZED);
         }
-    } _SEH2_END;
+    } 
 
     return(RC);
 }
@@ -197,7 +197,7 @@ VOID UDFDestroyZones(VOID)
 
     } __finally {
         UDFGlobalData.UDFFlags &= ~UDF_DATA_FLAGS_ZONES_INITIALIZED;
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -567,7 +567,7 @@ UDFLogEvent(
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         // nothing really we can do here, just do not wish to crash ...
         NOTHING;
-    } _SEH2_END;
+    } 
 
     return;
 } // end UDFLogEvent()
@@ -813,7 +813,7 @@ UDFCleanUpCCB(
         UDFReleaseCCB(Ccb);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 } // end UDFCleanUpCCB()
 
 /*************************************************************************
@@ -938,7 +938,7 @@ UDFCleanUpFCB(
         UDFReleaseFCB(Fcb);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 } // end UDFCleanUpFCB()
 
 #ifdef UDF_DBG
@@ -1333,7 +1333,7 @@ UDFCommonDispatch(
             RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
             UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-        }  _SEH2_END;
+        }  
 
         // Enable preemption
         FsRtlExitFileSystem();
@@ -1666,7 +1666,7 @@ try_exit:   NOTHING;
             if(IoResourceInit)
                 UDFDeleteResource(&(Vcb->IoResource));
         }
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFInitializeVCB()
@@ -2138,7 +2138,7 @@ UDFReleaseVCB(
 
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
 #ifdef UDF_DBG
     __try {
@@ -2149,14 +2149,14 @@ UDFReleaseVCB(
         }
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 #endif
 
     __try {
         RemoveEntryList(&(Vcb->NextVCB));
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
 /*    __try {
         if(Vcb->VCBFlags & UDF_VCB_FLAGS_STOP_WAITER_EVENT)
@@ -2179,7 +2179,7 @@ UDFReleaseVCB(
         UDFDeleteResource(&(Vcb->IoResource));
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
     __try {
         UDFPrint(("UDF: Cleanup VCB\n"));
@@ -2188,14 +2188,14 @@ UDFReleaseVCB(
         UDFCleanupVCB(Vcb);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
     __try {
         UDFPrint(("UDF: Delete DO\n"));
         IoDeleteDevice(Vcb->VCBDeviceObject);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
 } // end UDFReleaseVCB()
 
@@ -2373,7 +2373,7 @@ try_exit:   NOTHING;
         if(paramPathUnknown.Buffer) {
             MyFreePool__(paramPathUnknown.Buffer);
         }
-    } _SEH2_END;
+    } 
 
     UDFPrint(( "UDFCheckRegValue: %ws for drive %s is %x\n\n", Name, PtrVolumePath, val));
     return val;

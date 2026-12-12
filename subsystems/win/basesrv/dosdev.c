@@ -153,7 +153,7 @@ IsGlobalSymbolicLink(HANDLE LinkHandle,
             RtlFreeHeap(BaseSrvHeap, 0, PNameInfo);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -1104,7 +1104,7 @@ CSR_API(BaseSrvDefineDosDevice)
         /* Done! */
         RtlLeaveCriticalSection(&BaseDefineDosDeviceCritSec);
     }
-    _SEH2_END;
+    
 
     return Status;
 }

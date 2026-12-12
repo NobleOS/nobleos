@@ -767,7 +767,7 @@ static NTSTATUS prepare_raid0_write(_Pre_satisfies_(_Curr_->chunk_item->num_stri
             MmProbeAndLockPages(master_mdl, KernelMode, IoReadAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -896,7 +896,7 @@ static NTSTATUS prepare_raid10_write(_Pre_satisfies_(_Curr_->chunk_item->sub_str
             MmProbeAndLockPages(master_mdl, KernelMode, IoReadAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -1291,7 +1291,7 @@ static NTSTATUS prepare_raid5_write(device_extension* Vcb, chunk* c, uint64_t ad
             MmProbeAndLockPages(master_mdl, KernelMode, IoReadAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -1708,7 +1708,7 @@ static NTSTATUS prepare_raid6_write(device_extension* Vcb, chunk* c, uint64_t ad
             MmProbeAndLockPages(master_mdl, KernelMode, IoReadAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -2003,7 +2003,7 @@ NTSTATUS write_data(_In_ device_extension* Vcb, _In_ uint64_t address, _In_reads
                         MmProbeAndLockPages(stripes[i].mdl, KernelMode, IoReadAccess);
                     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                         Status = _SEH2_GetExceptionCode();
-                    } _SEH2_END;
+                    } 
 
                     if (!NT_SUCCESS(Status)) {
                         ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -2221,7 +2221,7 @@ NTSTATUS write_data_complete(device_extension* Vcb, uint64_t address, void* data
         Status = write_data(Vcb, address, data, length, &wtc, Irp, c, file_write, irp_offset, priority);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
 
     if (!NT_SUCCESS(Status)) {
         ERR("write_data returned %08lx\n", Status);
@@ -4306,7 +4306,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
             }
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (changed_length) {
             queue_notification_fcb(fcb->ads ? fileref->parent : fileref, fcb->ads ? FILE_NOTIFY_CHANGE_STREAM_SIZE : FILE_NOTIFY_CHANGE_SIZE,
@@ -4462,7 +4462,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
                         MmProbeAndLockPages(Irp->MdlAddress, KernelMode, IoReadAccess);
                     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                         Status = _SEH2_GetExceptionCode();
-                    } _SEH2_END;
+                    } 
 
                     if (!NT_SUCCESS(Status)) {
                         ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -4474,7 +4474,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
                     Status = do_write_file(fcb, start_data, end_data, data, Irp, true, 0, rollback);
                 } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                     Status = _SEH2_GetExceptionCode();
-                } _SEH2_END;
+                } 
 
                 if (!locked)
                     MmUnlockPages(Irp->MdlAddress);
@@ -4483,7 +4483,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
                     Status = do_write_file(fcb, start_data, end_data, data, Irp, false, 0, rollback);
                 } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                     Status = _SEH2_GetExceptionCode();
-                } _SEH2_END;
+                } 
             }
 
             if (!NT_SUCCESS(Status)) {
@@ -4555,7 +4555,7 @@ NTSTATUS write_file2(device_extension* Vcb, PIRP Irp, LARGE_INTEGER offset, void
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
             goto end;
-        } _SEH2_END;
+        } 
     }
 
     fcb->subvol->root_item.ctransid = Vcb->superblock.generation;
@@ -4747,7 +4747,7 @@ NTSTATUS __stdcall drv_write(IN PDEVICE_OBJECT DeviceObject, IN PIRP Irp) {
         }
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
 
 end:
     Irp->IoStatus.Status = Status;

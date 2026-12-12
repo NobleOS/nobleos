@@ -275,7 +275,7 @@ CmpQueryKeyName(IN PVOID ObjectBody,
         /* Get the status */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Free the buffer allocated by CmpConstructName */
     ExFreePoolWithTag(KeyName, TAG_CM);

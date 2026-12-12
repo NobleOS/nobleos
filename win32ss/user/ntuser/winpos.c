@@ -3418,7 +3418,7 @@ NtUserGetInternalWindowPos( HWND hWnd,
        SetLastNtError(_SEH2_GetExceptionCode());
        Hit = TRUE;
    }
-   _SEH2_END;
+   
 
    wndpl.length = sizeof(WINDOWPLACEMENT);
 
@@ -3441,7 +3441,7 @@ NtUserGetInternalWindowPos( HWND hWnd,
           SetLastNtError(_SEH2_GetExceptionCode());
           Hit = TRUE;
       }
-      _SEH2_END;
+      
 
       if (!Hit) Ret = wndpl.showCmd;
    }
@@ -3731,7 +3731,7 @@ NtUserSetInternalWindowPos(
       SetLastNtError(_SEH2_GetExceptionCode());
       _SEH2_YIELD(goto Exit); // Return FALSE
    }
-   _SEH2_END
+   
 
    wndpl.length  = sizeof(wndpl);
    wndpl.showCmd = showCmd;
@@ -3786,7 +3786,7 @@ NtUserSetWindowPlacement(HWND hWnd,
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(goto Exit); // Return FALSE
     }
-    _SEH2_END
+    
 
     /* Backwards-compatibility: Win 3.x doesn't check the length */
     if (LOWORD(gptiCurrent->dwExpWinVer) < WINVER_WINNT4)

@@ -275,7 +275,7 @@ IopWriteAsyncUserIosb(PIRP Irp)
         {
             /* Ignore any error */
         }
-        _SEH2_END;
+        
     }
 }
 
@@ -344,7 +344,7 @@ IopCompleteRequest(IN PKAPC Apc,
                 /* Fail the IRP */
                 Irp->IoStatus.Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
 
         /* Also check if we should de-allocate it */
@@ -867,7 +867,7 @@ IoBuildAsynchronousFsdRequest(IN ULONG MajorFunction,
                 /* Fail */
                 _SEH2_YIELD(return NULL);
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -1062,7 +1062,7 @@ IoBuildDeviceIoControlRequest(IN ULONG IoControlCode,
                     /* Fail */
                     _SEH2_YIELD(return NULL);
                 }
-                _SEH2_END;
+                
             }
             break;
 

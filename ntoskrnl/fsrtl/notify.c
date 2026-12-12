@@ -196,7 +196,7 @@ FsRtlCancelNotify(IN PDEVICE_OBJECT DeviceObject,
                        /* And notify immediately */
                        NotifyChange->Flags |= NOTIFY_IMMEDIATELY;
                    }
-                   _SEH2_END;
+                   
                }
            }
 
@@ -249,7 +249,7 @@ FsRtlCancelNotify(IN PDEVICE_OBJECT DeviceObject,
             ExFreePool(SubjectContext);
         }
     }
-    _SEH2_END;
+    
 }
 
 /*
@@ -386,7 +386,7 @@ CopyAndComplete:
     {
         /* Do nothing */
     }
-    _SEH2_END;
+    
 
 ReleaseAndComplete:
     PsReturnProcessPagedPoolQuota(NotifyChange->OwningProcess, NotifyChange->ThisBufferLength);
@@ -571,7 +571,7 @@ FsRtlNotifyUpdateBuffer(OUT PFILE_NOTIFY_INFORMATION OutputBuffer,
     {
         Succeed = FALSE;
     }
-    _SEH2_END;
+    
 
     return Succeed;
 }
@@ -721,7 +721,7 @@ FsRtlNotifyCleanup(IN PNOTIFY_SYNC NotifySync,
             ExFreePool(SubjectContext);
         }
     }
-    _SEH2_END;
+    
 }
 
 /*++
@@ -948,7 +948,7 @@ HandleIRP:
             ExFreePool(SubjectContext);
         }
     }
-    _SEH2_END;
+    
 }
 
 /*++
@@ -1370,7 +1370,7 @@ FsRtlNotifyFilterReportChange(IN PNOTIFY_SYNC NotifySync,
                                 }
                                 NotifyChange->Flags |= NOTIFY_IMMEDIATELY;
                             }
-                            _SEH2_END;
+                            
                         }
 
                         /* Finally, if we have a buffer, fill it in! */
@@ -1435,7 +1435,7 @@ FsRtlNotifyFilterReportChange(IN PNOTIFY_SYNC NotifySync,
     {
         FsRtlNotifyReleaseFastMutex(RealNotifySync);
     }
-    _SEH2_END;
+    
 }
 
 /*++

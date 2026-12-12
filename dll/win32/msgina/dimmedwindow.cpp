@@ -283,7 +283,7 @@ ShellDimScreen(void** pUnknown, HWND* hWindow)
         while (refcount)
             refcount = pWindow->Release();
     }
-    _SEH2_END
+    
 
     return hr;
 }

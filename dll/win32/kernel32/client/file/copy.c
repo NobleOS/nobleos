@@ -354,7 +354,7 @@ CopyFileExW(IN LPCWSTR lpExistingFileName,
             CloseHandle(NewHandle);
         }
     }
-    _SEH2_END;
+    
 
     return Ret;
 }
@@ -426,7 +426,7 @@ PrivCopyFileExW(IN LPCWSTR lpExistingFileName,
             CloseHandle(NewHandle);
         }
     }
-    _SEH2_END;
+    
 
     return Ret;
 }

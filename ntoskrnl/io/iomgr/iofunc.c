@@ -107,7 +107,7 @@ IopFinalizeAsynchronousIo(IN NTSTATUS SynchStatus,
         /* Get the exception code */
         FinalStatus = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Free the event and return status */
     ExFreePool(Event);
@@ -275,7 +275,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Don't check for access rights right now, KernelMode can do anything */
@@ -393,7 +393,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                     /* Return the exception code */
                     _SEH2_YIELD(return _SEH2_GetExceptionCode());
                 }
-                _SEH2_END;
+                
             }
 
             /* If we are dismounting a volume, increase the dismount count */
@@ -425,7 +425,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                 {
                     KernelIosb.Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 /* Backup our complete context in case it exists */
                 if (FileObject->CompletionContext)
@@ -559,7 +559,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
             break;
 
         /* Direct I/O */
@@ -615,7 +615,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
             break;
 
         case METHOD_NEITHER:
@@ -1513,7 +1513,7 @@ NtFlushBuffersFile(IN HANDLE FileHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Get the File Object */
@@ -1657,7 +1657,7 @@ NtNotifyChangeDirectoryFile(IN HANDLE FileHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         /* Check if CompletionFilter is valid */
         if (!CompletionFilter || (CompletionFilter & ~FILE_NOTIFY_VALID_MASK))
@@ -1833,7 +1833,7 @@ NtLockFile(IN HANDLE FileHandle,
             ObDereferenceObject(FileObject);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1884,7 +1884,7 @@ NtLockFile(IN HANDLE FileHandle,
             {
                 KernelIosb.Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* If we had an event, signal it */
             if (EventHandle)
@@ -2067,7 +2067,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
             if (AuxBuffer) ExFreePoolWithTag(AuxBuffer, TAG_IOBUF);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Check input parameters */
@@ -2192,7 +2192,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
             /* Return the exception code */
             return _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Set the buffer and flags */
         Irp->UserBuffer = FileInformation;
@@ -2215,7 +2215,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
             IopCleanupAfterException(FileObject, Irp, Event, NULL);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -2337,7 +2337,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 #if DBG
     else
@@ -2412,7 +2412,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Release the file lock, dereference the file and return */
             IopUnlockFileObject(FileObject);
@@ -2468,7 +2468,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
             {
                 KernelIosb.Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Free the event if we had one */
             if (LocalEvent)
@@ -2525,7 +2525,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Set the flags */
     Irp->Flags |= (IRP_BUFFERED_IO |
@@ -2619,7 +2619,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Free the event */
             ExFreePoolWithTag(Event, TAG_IO);
@@ -2817,7 +2817,7 @@ NtReadFile(IN HANDLE FileHandle,
             ObDereferenceObject(FileObject);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -2917,7 +2917,7 @@ NtReadFile(IN HANDLE FileHandle,
                     ObDereferenceObject(FileObject);
                     _SEH2_YIELD(return _SEH2_GetExceptionCode());
                 }
-                _SEH2_END;
+                
 
                 /* Signal the completion event */
                 if (EventObject)
@@ -2993,7 +2993,7 @@ NtReadFile(IN HANDLE FileHandle,
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
 
             /* Set the buffer and flags */
             Irp->UserBuffer = Buffer;
@@ -3026,7 +3026,7 @@ NtReadFile(IN HANDLE FileHandle,
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
 
         }
 
@@ -3155,7 +3155,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -3232,7 +3232,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Update transfer count */
             IopUpdateTransferCount(IopOtherTransfer, Length);
@@ -3299,7 +3299,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Set the flags */
     Irp->Flags |= (IRP_BUFFERED_IO |
@@ -3465,7 +3465,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* Free the event */
             ExFreePoolWithTag(Event, TAG_IO);
@@ -3608,7 +3608,7 @@ NtUnlockFile(IN HANDLE FileHandle,
             ObDereferenceObject(FileObject);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -3648,7 +3648,7 @@ NtUnlockFile(IN HANDLE FileHandle,
             {
                 KernelIosb.Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             /* We're done with FastIO! */
             ObDereferenceObject(FileObject);
@@ -3724,7 +3724,7 @@ NtUnlockFile(IN HANDLE FileHandle,
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Set Parameters */
     StackPtr->Parameters.LockControl.ByteOffset = CapturedByteOffset;
@@ -3880,7 +3880,7 @@ NtWriteFile(IN HANDLE FileHandle,
             ObDereferenceObject(FileObject);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -3988,7 +3988,7 @@ NtWriteFile(IN HANDLE FileHandle,
                     ObDereferenceObject(FileObject);
                     _SEH2_YIELD(return _SEH2_GetExceptionCode());
                 }
-                _SEH2_END;
+                
 
                 /* Signal the completion event */
                 if (EventObject)
@@ -4069,7 +4069,7 @@ NtWriteFile(IN HANDLE FileHandle,
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
 
             /* Set the flags */
             Irp->Flags = (IRP_BUFFERED_IO | IRP_DEALLOCATE_BUFFER);
@@ -4099,7 +4099,7 @@ NtWriteFile(IN HANDLE FileHandle,
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
         }
 
         /* No allocation flags */
@@ -4199,7 +4199,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Get File Object */
@@ -4270,7 +4270,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
 
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         /* Check if we had a file lock */
         if (BooleanFlagOn(FileObject->Flags, FO_SYNCHRONOUS_IO))
@@ -4319,7 +4319,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Don't leak */
         if (DriverPathInfo != NULL)
@@ -4393,7 +4393,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Set the flags for this buffered + deferred I/O */
     Irp->Flags |= (IRP_BUFFERED_IO |
@@ -4487,7 +4487,7 @@ NtSetVolumeInformationFile(IN HANDLE FileHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Get File Object */
@@ -4578,7 +4578,7 @@ NtSetVolumeInformationFile(IN HANDLE FileHandle,
         if (TargetDeviceObject) ObDereferenceObject(TargetDeviceObject);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Set the flags for this buffered + deferred I/O */
     Irp->Flags |= (IRP_BUFFERED_IO | IRP_DEALLOCATE_BUFFER);

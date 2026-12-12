@@ -3473,7 +3473,7 @@ NtDuplicateObject(IN HANDLE SourceProcessHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Now reference the input handle */
@@ -3537,7 +3537,7 @@ NtDuplicateObject(IN HANDLE SourceProcessHandle,
             /* Otherwise, get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Dereference the processes */

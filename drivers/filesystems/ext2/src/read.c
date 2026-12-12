@@ -292,7 +292,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2FreeIrpContext(IrpContext);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -304,7 +304,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
             RtlZeroMemory((AT), (BYTE_COUNT));                          \
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                         \
          Ext2RaiseStatus( IrpContext, STATUS_INVALID_USER_BUFFER );     \
-    } _SEH2_END;                                                        \
+    }                                                         \
 }
 
 NTSTATUS
@@ -457,7 +457,7 @@ Ext2ReadInode (
         }
 
         Ext2DerefMcb(Mcb);
-    } _SEH2_END;
+    } 
 
     if (NT_SUCCESS(Status)) {
         if (BytesRead)
@@ -820,7 +820,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2FreeIrpContext(IrpContext);
             }
         }
-    } _SEH2_END;
+    } 
 
     DEBUG(DL_IO, ("Ext2ReadFile: %wZ fetch at Off=%I64xh Len=%xh Paging=%xh Nocache=%xh Returned=%xh Status=%xh\n",
                   &Fcb->Mcb->ShortName, ByteOffset.QuadPart, Length, PagingIo, Nocache, ReturnedLength, Status));
@@ -853,7 +853,7 @@ Ext2ReadComplete (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -941,7 +941,7 @@ Ext2Read (IN PEXT2_IRP_CONTEXT IrpContext)
         if (bCompleteRequest) {
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

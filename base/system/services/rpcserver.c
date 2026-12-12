@@ -212,7 +212,7 @@ ScmGetServiceManagerFromHandle(SC_RPC_HANDLE Handle)
     {
         DPRINT1("Exception: Invalid Service Manager handle\n");
     }
-    _SEH2_END;
+    
 
     return pManager;
 }
@@ -232,7 +232,7 @@ ScmGetServiceFromHandle(SC_RPC_HANDLE Handle)
     {
         DPRINT1("Exception: Invalid Service handle\n");
     }
-    _SEH2_END;
+    
 
     return pService;
 }

@@ -119,7 +119,7 @@ SptiCreateIrpContext(
         {
             _SEH2_YIELD(goto Cleanup);
         }
-        _SEH2_END;
+        
     }
 
     IrpContext->Srb.Function = SRB_FUNCTION_EXECUTE_SCSI;

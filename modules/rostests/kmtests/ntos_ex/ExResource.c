@@ -615,7 +615,7 @@ START_TEST(ExResource)
         ExInitializeResourceLite(NULL);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_ACCESS_VIOLATION);
 
     /* these bugcheck

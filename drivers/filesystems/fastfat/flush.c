@@ -127,7 +127,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -321,7 +321,7 @@ Return Value:
                               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                         FatResetExceptionState( IrpContext );
-                    } _SEH2_END;
+                    } 
 
                     if (NextFcb->FcbCondition == FcbGood) {
 
@@ -518,7 +518,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonFlushBuffers -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -633,7 +633,7 @@ Return Value:
                               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                         FatResetExceptionState( IrpContext );
-                    } _SEH2_END;
+                    } 
 
                     //
                     //  If this Fcb is not good skip it.  Note that a 'continue'
@@ -721,11 +721,11 @@ Return Value:
 
                         FatReleaseFcb( (IRPCONTEXT), Fcb );
                     }
-                } _SEH2_END;
+                } 
             } _SEH2_EXCEPT( (FsRtlIsNtstatusExpected( ReturnStatus = _SEH2_GetExceptionCode() ) != 0 ) ?
                        EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
                    FatResetExceptionState( IrpContext );
-             } _SEH2_END;
+             } 
 
         }
 
@@ -757,7 +757,7 @@ Return Value:
                       EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                 FatResetExceptionState( IrpContext );
-            } _SEH2_END;
+            } 
 
             if (Fcb->FcbCondition == FcbGood) {
 
@@ -780,7 +780,7 @@ Return Value:
     } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         ReturnStatus = IrpContext->ExceptionStatus;
-    } _SEH2_END;
+    } 
 
     if (ClearWriteThroughOnExit) {
 
@@ -852,7 +852,7 @@ Return Value:
               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
         FatResetExceptionState( IrpContext );
-    } _SEH2_END;
+    } 
 
     if (Vcb->VcbCondition != VcbGood) {
 
@@ -918,7 +918,7 @@ Return Value:
 
                 ReturnStatus = IrpContext->ExceptionStatus;
                 continue;
-            } _SEH2_END;
+            } 
         }
 
     } else {
@@ -952,7 +952,7 @@ Return Value:
         } _SEH2_EXCEPT(FatExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
             ReturnStatus = IrpContext->ExceptionStatus;
-        } _SEH2_END;
+        } 
     }
 
     return ReturnStatus;

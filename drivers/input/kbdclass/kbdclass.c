@@ -502,7 +502,7 @@ FillEntries(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     return Status;

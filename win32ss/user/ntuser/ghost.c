@@ -128,7 +128,7 @@ HWND FASTCALL IntHungWindowFromGhostWindow(PWND pGhostWnd)
             DPRINT1("Exception!\n");
             hwndTarget = NULL;
         }
-        _SEH2_END;
+        
     }
     else
     {

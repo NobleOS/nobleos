@@ -22,7 +22,7 @@ _MmCopyFromCaller(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -49,7 +49,7 @@ _MmCopyToCaller(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return Status;
 }

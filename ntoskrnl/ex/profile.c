@@ -174,7 +174,7 @@ NtCreateProfile(OUT PHANDLE ProfileHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Check if a process was specified */
@@ -267,7 +267,7 @@ NtCreateProfile(OUT PHANDLE ProfileHandle,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return Status */
     return Status;
@@ -300,7 +300,7 @@ NtQueryPerformanceCounter(OUT PLARGE_INTEGER PerformanceCounter,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Enter a new SEH Block */
@@ -317,7 +317,7 @@ NtQueryPerformanceCounter(OUT PLARGE_INTEGER PerformanceCounter,
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return status to caller */
     return Status;
@@ -388,7 +388,7 @@ NtStartProfile(IN HANDLE ProfileHandle)
         ExFreePoolWithTag(ProfileObject, TAG_PROFILE);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Map the pages */
     TempLockedBufferAddress = MmMapLockedPages(Profile->Mdl, KernelMode);
@@ -490,7 +490,7 @@ NtQueryIntervalProfile(IN KPROFILE_SOURCE ProfileSource,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Query the Interval */
@@ -507,7 +507,7 @@ NtQueryIntervalProfile(IN KPROFILE_SOURCE ProfileSource,
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return Success */
     return Status;

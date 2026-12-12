@@ -2215,7 +2215,7 @@ IntGdiAddFontResourceEx(
         {
             _SEH2_YIELD(return FALSE);
         }
-        _SEH2_END;
+        
 
         UNICODE_STRING ustrPathName;
         ustrPathName.Length = (USHORT)(cchFile * sizeof(WCHAR));
@@ -2356,7 +2356,7 @@ IntGdiRemoveFontResource(
         {
             _SEH2_YIELD(return FALSE);
         }
-        _SEH2_END;
+        
 
         UNICODE_STRING ustrPathName;
         ustrPathName.Length = (USHORT)(cchFile * sizeof(WCHAR));
@@ -7326,7 +7326,7 @@ NtGdiExtTextOutW(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
         if (!NT_SUCCESS(Status))
         {
             goto cleanup;
@@ -7345,7 +7345,7 @@ NtGdiExtTextOutW(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
         if (!NT_SUCCESS(Status))
         {
             goto cleanup;

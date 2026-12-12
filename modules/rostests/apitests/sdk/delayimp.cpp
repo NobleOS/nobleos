@@ -498,7 +498,7 @@ START_TEST(delayimp_runtimehook)
     {
         err = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok(err == MMSYSERR_INVALHANDLE, "Expected err to be MMSYSERR_INVALHANDLE, was 0x%lx\n", err);
     CheckDliDone();
 
@@ -515,7 +515,7 @@ START_TEST(delayimp_runtimehook)
     {
         err = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok(err == MMSYSERR_INVALHANDLE, "Expected err to be MMSYSERR_INVALHANDLE, was 0x%lx\n", err);
     CheckDliDone();
 #if (DELAYIMP_TEST == DELAYIMP_NOHOOK)
@@ -605,7 +605,7 @@ START_TEST(delayimp_runtimehook)
         {
             ;
         }
-        _SEH2_END;
+        
         g_ExceptionIsModule = false;
         ok(ret == FALSE, "Expected ret to be FALSE, was %u\n", ret);
         CheckDliDone();

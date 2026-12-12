@@ -282,7 +282,7 @@ KbdBuildImage(
     {
         ERR("Exception in KbdBuildImage! Status: 0x%lx\n", _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     if (pbImage)
         ExFreePoolWithTag(pbImage, KBDIMG_TAG);
@@ -1060,7 +1060,7 @@ UserLoadKbdDll(
         KbdUnloadImage(hModule);
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     *phModule = hModule;
     *pcbImage = cbImage;
@@ -1931,7 +1931,7 @@ NtUserGetKeyboardLayoutList(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
     pWinSta = IntGetProcessWindowStation(NULL);
 
@@ -1944,7 +1944,7 @@ NtUserGetKeyboardLayoutList(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
 Quit:
     UserLeave();
@@ -2009,7 +2009,7 @@ NtUserGetKeyboardLayoutName(
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
 cleanup:
     UserLeave();
@@ -2070,7 +2070,7 @@ NtUserLoadKeyboardLayoutEx(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return NULL);
     }
-    _SEH2_END;
+    
 
     UserEnterExclusive();
 

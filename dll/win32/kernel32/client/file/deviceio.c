@@ -210,7 +210,7 @@ DeviceIoControl(IN HANDLE hDevice,
                 /* Return zero bytes */
                 *lpBytesReturned = 0;
             }
-            _SEH2_END;
+            
         }
 
         /* Now check for any kind of failure except pending*/

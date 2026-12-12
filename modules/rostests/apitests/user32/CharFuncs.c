@@ -685,7 +685,7 @@ static void testCharPrev(void)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok(Status == pEntry->resStatus, "[%u] CharPrevW: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
         ok(pchW == pEntry->wszResult, "[%u] CharPrevW: pchW is 0x%p, expected 0x%p\n", i, pchW, pEntry->wszResult);
 
@@ -699,7 +699,7 @@ static void testCharPrev(void)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok(Status == pEntry->resStatus, "[%u] CharPrevA: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
         ok(pchA == pEntry->szResult, "[%u] CharPrevA: pchA is 0x%p, expected 0x%p\n", i, pchA, pEntry->szResult);
 
@@ -712,7 +712,7 @@ static void testCharPrev(void)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok(Status == pEntry->resStatus, "[%u] CharPrevExA: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
         ok(pchA == pEntry->szExResult, "[%u] CharPrevExA: pchA is 0x%p, expected 0x%p\n", i, pchA, pEntry->szExResult);
     }
@@ -777,7 +777,7 @@ static void testCharNext(void)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok(Status == pEntry->resStatus, "[%u] CharNextW: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
         ok(pchW == pEntry->wszResult, "[%u] CharNextW: pchW is 0x%p, expected 0x%p\n", i, pchW, pEntry->wszResult);
 
@@ -791,7 +791,7 @@ static void testCharNext(void)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok(Status == pEntry->resStatus, "[%u] CharNextA: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
         ok(pchA == pEntry->szResult, "[%u] CharNextA: pchA is 0x%p, expected 0x%p\n", i, pchA, pEntry->szResult);
 
@@ -804,7 +804,7 @@ static void testCharNext(void)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok(Status == pEntry->resStatus, "[%u] CharNextExA: Status is 0x%lX, expected 0x%lX\n", i, Status, pEntry->resStatus);
         ok(pchA == pEntry->szResult, "[%u] CharNextExA: pchA is 0x%p, expected 0x%p\n", i, pchA, pEntry->szResult);
     }

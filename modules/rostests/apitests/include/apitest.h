@@ -104,7 +104,7 @@ static inline ULONG GetNTDDIVersion(VOID)
     {                                               \
         ExceptionStatus = _SEH2_GetExceptionCode(); \
     }                                               \
-    _SEH2_END;                                      \
+                                          \
     ok(ExceptionStatus == (ExpectedStatus),         \
        "Exception 0x%08lx, expected 0x%08lx\n",     \
        ExceptionStatus, (ExpectedStatus));          \

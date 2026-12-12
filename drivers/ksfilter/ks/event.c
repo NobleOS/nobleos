@@ -129,7 +129,7 @@ KspEnableEvent(
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* check for success */
         if (!NT_SUCCESS(Status))

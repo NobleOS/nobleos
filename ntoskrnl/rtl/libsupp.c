@@ -488,7 +488,7 @@ RtlWalkFrameChain(OUT PVOID *Callers,
         /* No index */
         i = 0;
     }
-    _SEH2_END;
+    
 
     /* Return frames parsed */
     return i;
@@ -717,7 +717,7 @@ RtlImageNtHeaderEx(
         /* Fail with the SEH error */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -788,7 +788,7 @@ RtlpSafeCopyMemory(
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }

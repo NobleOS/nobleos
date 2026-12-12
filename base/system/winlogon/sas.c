@@ -286,7 +286,7 @@ PlaySoundRoutine(
         ERR("WL: Exception while playing sound '%S', Status 0x%08lx\n",
             FileName ? FileName : L"(n/a)", _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     FreeLibrary(hLibrary);
 

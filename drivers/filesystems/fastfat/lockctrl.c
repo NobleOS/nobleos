@@ -95,7 +95,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -247,7 +247,7 @@ Return Value:
         FsRtlExitFileSystem();
 
         DebugTrace(-1, Dbg, "FatFastLock -> %08lx\n", Results);
-    } _SEH2_END;
+    } 
 
     return Results;
 }
@@ -369,7 +369,7 @@ Return Value:
         FsRtlExitFileSystem();
 
         DebugTrace(-1, Dbg, "FatFastUnlockSingle -> %08lx\n", Results);
-    } _SEH2_END;
+    } 
 
     return Results;
 }
@@ -482,7 +482,7 @@ Return Value:
         FsRtlExitFileSystem();
 
         DebugTrace(-1, Dbg, "FatFastUnlockAll -> %08lx\n", Results);
-    } _SEH2_END;
+    } 
 
     return Results;
 }
@@ -599,7 +599,7 @@ Return Value:
         FsRtlExitFileSystem();
 
         DebugTrace(-1, Dbg, "FatFastUnlockAllByKey -> %08lx\n", Results);
-    } _SEH2_END;
+    } 
 
     return Results;
 }
@@ -763,7 +763,7 @@ Return Value:
         FatReleaseFcb( IrpContext, Fcb );
 
         DebugTrace(-1, Dbg, "FatCommonLockControl -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }

@@ -118,7 +118,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
             /* There was an exception, return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -225,7 +225,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Cleanup);
     }
-    _SEH2_END;
+    
 
     /* At this point, if the caller refused the connection, go to cleanup */
     if (!AcceptConnection)
@@ -363,7 +363,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Cleanup);
     }
-    _SEH2_END;
+    
 
     LPCTRACE(LPC_COMPLETE_DEBUG,
              "Handle: %p. Messages: %p/%p. Ports: %p/%p/%p\n",

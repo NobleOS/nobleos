@@ -447,7 +447,7 @@ NtGdiPolyPolyDraw( IN HDC hDC,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -492,7 +492,7 @@ NtGdiPolyPolyDraw( IN HDC hDC,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -1145,7 +1145,7 @@ NtGdiGradientFill(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE;)
     }
-    _SEH2_END;
+    
 
     /* Call the internal function */
     bRet = GreGradientFill(hdc, SafeVertex, nVertex, SafeMesh, nMesh, ulMode);

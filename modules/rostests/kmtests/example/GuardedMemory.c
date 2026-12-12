@@ -26,7 +26,7 @@ START_TEST(GuardedMemory)
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_ACCESS_VIOLATION);
 
     /* get guarded mem */
@@ -44,7 +44,7 @@ START_TEST(GuardedMemory)
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
 
     /* access one byte behind guarded mem must cause an access violation! */
@@ -56,7 +56,7 @@ START_TEST(GuardedMemory)
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_ACCESS_VIOLATION);
 
     KmtFreeGuarded(Buffer);

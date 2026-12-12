@@ -86,7 +86,7 @@ PropertyLengthAsVariant(IN PSERIALIZEDPROPERTYVALUE pProp,
             LdrUnloadDll(BaseAddress);
         }
     }
-    _SEH2_END;
+    
 
     return Length;
 }
@@ -120,7 +120,7 @@ RtlConvertPropertyToVariant(IN PSERIALIZEDPROPERTYVALUE prop,
             LdrUnloadDll(BaseAddress);
         }
     }
-    _SEH2_END;
+    
 
     return Success;
 }
@@ -158,7 +158,7 @@ RtlConvertVariantToProperty(IN const PROPVARIANT * pvar,
             LdrUnloadDll(BaseAddress);
         }
     }
-    _SEH2_END;
+    
 
     return Serialized;
 }

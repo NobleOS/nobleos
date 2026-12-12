@@ -1057,7 +1057,7 @@ static void test_GetDatabaseInformation(PDB pdb)
     {
         ok(0, "SdbFreeDatabaseInformation did not handle a NULL pointer very gracefully.\n");
     }
-    _SEH2_END;
+    
 
 
     pInfo = (PDB_INFORMATION)malloc(sizeof(*pInfo) * 4);

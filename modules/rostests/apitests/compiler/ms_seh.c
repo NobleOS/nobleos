@@ -77,7 +77,7 @@ int seh0058();
     { \
         ok(0, "Exception while running test " #test "\n"); \
     } \
-    _SEH2_END
+    
 
 #if defined(_MSC_VER) && !defined(_USE_NATIVE_SEH)
 #define _USE_NATIVE_SEH

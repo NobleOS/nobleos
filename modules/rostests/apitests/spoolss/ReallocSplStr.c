@@ -35,7 +35,7 @@ START_TEST(ReallocSplStr)
     {
         dwResult = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     ok(dwResult == EXCEPTION_ACCESS_VIOLATION, "dwResult is %lx!\n", dwResult);
 
@@ -64,7 +64,7 @@ START_TEST(ReallocSplStr)
     {
         dwResult = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     ok(dwResult == EXCEPTION_ACCESS_VIOLATION, "dwResult is %lx!\n", dwResult);
 }

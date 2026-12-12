@@ -180,7 +180,7 @@ MapAndLockUserBuffer(
             Irp->MdlAddress = NULL;
             _SEH2_YIELD(return NULL);
         }
-        _SEH2_END;
+        
     }
 
     return MmGetSystemAddressForMdlSafe(Irp->MdlAddress, NormalPagePriority);

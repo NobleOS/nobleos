@@ -51,7 +51,7 @@ NtListenPort(IN HANDLE PortHandle,
             Status = _SEH2_GetExceptionCode();
             _SEH2_YIELD(break);
         }
-        _SEH2_END;
+        
     }
 
     /* Return status */

@@ -409,7 +409,7 @@ IsValidRangeList(
     {
         bValid = FALSE;
     }
-    _SEH2_END;
+    
 
     return bValid;
 }
@@ -433,7 +433,7 @@ IsValidLogConf(
     {
         bValid = FALSE;
     }
-    _SEH2_END;
+    
 
     return bValid;
 }
@@ -457,7 +457,7 @@ IsValidResDes(
     {
         bValid = FALSE;
     }
-    _SEH2_END;
+    
 
     return bValid;
 }
@@ -481,7 +481,7 @@ IsValidConflictData(
     {
         bValid = FALSE;
     }
-    _SEH2_END;
+    
 
     return bValid;
 }

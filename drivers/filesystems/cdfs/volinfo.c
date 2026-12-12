@@ -210,7 +210,7 @@ Return Value:
         //
 
         CdReleaseVcb( IrpContext, Fcb->Vcb );
-    } _SEH2_END;
+    } 
 
     //
     //  Complete the request if we didn't raise.

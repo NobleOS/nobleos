@@ -756,7 +756,7 @@ NtGdiOpenDCW(
             SetLastNtError(_SEH2_GetExceptionCode());
             _SEH2_YIELD(return NULL);
         }
-        _SEH2_END
+        
     }
     else
     {
@@ -799,7 +799,7 @@ NtGdiOpenDCW(
             /* Ignore error */
             (void)0;
         }
-        _SEH2_END
+        
     }
 
     /* Free the allocated */

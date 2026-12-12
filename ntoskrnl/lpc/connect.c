@@ -187,7 +187,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
             /* There was an exception, return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -535,7 +535,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
             /* Return status */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Reset the status code */
@@ -654,7 +654,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(goto Failure);
             }
-            _SEH2_END;
+            
         }
 
         /* Make sure we had a connected port */
@@ -710,7 +710,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                     ObCloseHandle(Handle, PreviousMode);
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
             }
         }
         else

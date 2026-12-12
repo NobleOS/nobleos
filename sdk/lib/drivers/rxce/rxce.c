@@ -913,7 +913,7 @@ RxChangeBufferingState(
             ClearFlag(Fcb->FcbState, FCB_STATE_TIME_AND_SIZE_ALREADY_SET);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -2040,7 +2040,7 @@ RxCreateSrvOpen(
             DPRINT("SrvOpen %p for FCB %p\n", SrvOpen, SrvOpen->pFcb);
         }
     }
-    _SEH2_END;
+    
 
     return SrvOpen;
 }
@@ -2799,7 +2799,7 @@ RxFinalizeConnection(
             RxReleasePrefixTableLock(PrefixTable);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -4016,7 +4016,7 @@ RetryLookup:
             }
         }
     }
-    _SEH2_END;
+    
 
     DPRINT("RxFindOrCreateConnections() = Status: %x\n", Status);
     return Status;
@@ -5305,7 +5305,7 @@ RxLockUserBuffer(
         RxContext->IoStatusBlock.Status = Status;
         ExRaiseStatus(Status);
     }
-    _SEH2_END;
+    
 }
 
 /*
@@ -5869,7 +5869,7 @@ RxOrphanSrvOpens(
     {
         RxReleaseFcbTableLock(FcbTable);
     }
-    _SEH2_END;
+    
 }
 
 VOID
@@ -9108,7 +9108,7 @@ __RxAcquireFcb(
             Status = STATUS_LOCK_NOT_GRANTED;
         }
     }
-    _SEH2_END;
+    
 
     if (NT_SUCCESS(Status))
     {

@@ -5140,7 +5140,7 @@ static NTSTATUS get_retrieval_pointers(device_extension* Vcb, PFILE_OBJECT FileO
         Status = STATUS_SUCCESS;
     } __finally {
         ExReleaseResourceLite(fcb->Header.Resource);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -5337,7 +5337,7 @@ static NTSTATUS get_csum_info(device_extension* Vcb, PFILE_OBJECT FileObject, bt
         Status = STATUS_SUCCESS;
     } __finally {
         ExReleaseResourceLite(fcb->Header.Resource);
-    } _SEH2_END;
+    } 
 
     return Status;
 }

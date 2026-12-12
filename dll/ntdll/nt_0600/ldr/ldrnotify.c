@@ -150,5 +150,5 @@ LdrpSendDllNotifications(
     {
         RtlLeaveCriticalSection(&LdrpDllNotificationLock);
     }
-    _SEH2_END;
+    
 }

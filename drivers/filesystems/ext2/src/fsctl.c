@@ -126,7 +126,7 @@ Ext2LockVcb (IN PEXT2_VCB    Vcb,
 
     } __finally {
         // Nothing
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -197,7 +197,7 @@ Ext2LockVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext,  Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -232,7 +232,7 @@ Ext2UnlockVcb ( IN PEXT2_VCB    Vcb,
 
     } __finally {
         // Nothing
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -286,7 +286,7 @@ Ext2UnlockVolume (
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext,  Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -398,7 +398,7 @@ Ext2InvalidateVolumes ( IN PEXT2_IRP_CONTEXT IrpContext )
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext,  Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -609,7 +609,7 @@ Ext2OplockRequest (
         if (!_SEH2_AbnormalTermination()) {
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -660,7 +660,7 @@ Ext2IsVolumeDirty (
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext,  status);
         }
-    } _SEH2_END;
+    } 
 
     return status;
 }
@@ -765,7 +765,7 @@ Ext2QueryExtentMappings(
         if (Chain) {
             Ext2DestroyExtentChain(Chain);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -901,7 +901,7 @@ Ext2QueryRetrievalPointers (
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1023,7 +1023,7 @@ Ext2GetRetrievalPointers (
             }
         } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
             Status = STATUS_INVALID_USER_BUFFER;
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             _SEH2_LEAVE;
@@ -1151,7 +1151,7 @@ exit_to_get_rps:
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1259,7 +1259,7 @@ Ext2GetRetrievalPointerBase (
         } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
 
             Status = STATUS_INVALID_USER_BUFFER;
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             _SEH2_LEAVE;
@@ -1284,7 +1284,7 @@ Ext2GetRetrievalPointerBase (
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1509,7 +1509,7 @@ Ext2GetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1742,7 +1742,7 @@ Ext2SetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         if (ParentDcb) {
             Ext2ReleaseFcb(ParentDcb);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1894,7 +1894,7 @@ Ext2DeleteReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         if (Fcb) {
             Ext2ReleaseFcb(Fcb);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2268,7 +2268,7 @@ Ext2MountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext,  Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2369,7 +2369,7 @@ Ext2VerifyVcb (IN PEXT2_IRP_CONTEXT IrpContext,
 
     } __finally {
 
-    } _SEH2_END;
+    } 
 
 }
 
@@ -2484,7 +2484,7 @@ Ext2VerifyVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext,  Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2583,7 +2583,7 @@ Ext2DismountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext,  Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2802,7 +2802,7 @@ Ext2PurgeVolume (IN PEXT2_VCB Vcb,
         if (VcbResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
         }
-    } _SEH2_END;
+    } 
 
     return STATUS_SUCCESS;
 }

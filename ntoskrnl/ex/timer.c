@@ -274,7 +274,7 @@ NtCancelTimer(IN HANDLE TimerHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Get the Timer Object */
@@ -359,7 +359,7 @@ NtCancelTimer(IN HANDLE TimerHandle,
                 /* Do nothing */
                 (void)0;
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -401,7 +401,7 @@ NtCreateTimer(OUT PHANDLE TimerHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Create the Object */
@@ -450,7 +450,7 @@ NtCreateTimer(OUT PHANDLE TimerHandle,
                 /* Do nothing */
                 (void)0;
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -482,7 +482,7 @@ NtOpenTimer(OUT PHANDLE TimerHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Timer */
@@ -506,7 +506,7 @@ NtOpenTimer(OUT PHANDLE TimerHandle,
             /* Do nothing */
             (void)0;
         }
-        _SEH2_END;
+        
     }
 
     /* Return to Caller */
@@ -568,7 +568,7 @@ NtQueryTimer(IN HANDLE TimerHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Dereference Object */
         ObDereferenceObject(Timer);
@@ -618,7 +618,7 @@ NtSetTimer(IN HANDLE TimerHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -751,7 +751,7 @@ NtSetTimer(IN HANDLE TimerHandle,
                 /* Do nothing */
                 (void)0;
             }
-            _SEH2_END;
+            
         }
     }
 

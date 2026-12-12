@@ -138,7 +138,7 @@ HackSecureVirtualMemory(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -185,7 +185,7 @@ EngSecureMem(PVOID Address, ULONG Length)
         {
             _SEH2_YIELD(return NULL);
         }
-        _SEH2_END;
+        
         return (HANDLE)-1;
     }
     return MmSecureVirtualMemory(Address, Length, PAGE_READWRITE);
@@ -215,7 +215,7 @@ EngSecureMemForRead(PVOID Address, ULONG Length)
         {
             _SEH2_YIELD(return NULL);
         }
-        _SEH2_END;
+        
         return (HANDLE)-1;
     }
     return MmSecureVirtualMemory(Address, Length, PAGE_READONLY);

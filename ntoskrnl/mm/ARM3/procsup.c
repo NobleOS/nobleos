@@ -687,7 +687,7 @@ MmCreatePeb(IN PEPROCESS Process,
         KeDetachProcess();
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     //
     // Use SEH in case we can't load the image
@@ -708,7 +708,7 @@ MmCreatePeb(IN PEPROCESS Process,
         KeDetachProcess();
         _SEH2_YIELD(return STATUS_INVALID_IMAGE_PROTECT);
     }
-    _SEH2_END;
+    
 
     //
     // Parse the headers
@@ -793,7 +793,7 @@ MmCreatePeb(IN PEPROCESS Process,
             KeDetachProcess();
             _SEH2_YIELD(return STATUS_INVALID_IMAGE_PROTECT);
         }
-        _SEH2_END;
+        
     }
 
     //
@@ -899,7 +899,7 @@ MmCreateTeb(IN PEPROCESS Process,
         //
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     //
     // Return

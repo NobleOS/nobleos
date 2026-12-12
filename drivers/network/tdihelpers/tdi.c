@@ -229,7 +229,7 @@ NTSTATUS TdiQueryMaxDatagramLength(
     {
          Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -974,7 +974,7 @@ NTSTATUS TdiSend(
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
         *Irp = NULL;
         _SEH2_YIELD(return STATUS_INSUFFICIENT_RESOURCES);
-    } _SEH2_END;
+    } 
 
     DPRINT("AFD>>> Got an MDL: %p\n", Mdl);
 
@@ -1050,7 +1050,7 @@ NTSTATUS TdiReceive(
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
         *Irp = NULL;
         _SEH2_YIELD(return STATUS_INSUFFICIENT_RESOURCES);
-    } _SEH2_END;
+    } 
 
     DPRINT("AFD>>> Got an MDL: %p\n", Mdl);
 
@@ -1140,7 +1140,7 @@ NTSTATUS TdiReceiveDatagram(
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
         *Irp = NULL;
         _SEH2_YIELD(return STATUS_INSUFFICIENT_RESOURCES);
-    } _SEH2_END;
+    } 
 
     DPRINT("AFD>>> Got an MDL: %p\n", Mdl);
 
@@ -1239,7 +1239,7 @@ NTSTATUS TdiSendDatagram(
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
         *Irp = NULL;
         _SEH2_YIELD(return STATUS_INSUFFICIENT_RESOURCES);
-    } _SEH2_END;
+    } 
 
     DPRINT("AFD>>> Got an MDL: %p\n", Mdl);
 

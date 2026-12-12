@@ -238,7 +238,7 @@ VersionRegisterClass(
     {
         ERR("Got exception while trying to call RegisterClassNameW!\n");
     }
-    _SEH2_END
+    
 
 Error_Exit:
     if (Ret || !hLibModule)
@@ -849,7 +849,7 @@ GetClassLongA(HWND hWnd, int nIndex)
     {
         Ret = 0;
     }
-    _SEH2_END;
+    
 
     return (DWORD)Ret;
 }
@@ -905,7 +905,7 @@ GetClassLongW(HWND hWnd, int nIndex)
     {
         Ret = 0;
     }
-    _SEH2_END;
+    
 
     return (DWORD)Ret;
 }
@@ -945,7 +945,7 @@ GetClassLongPtrA(HWND hWnd,
     {
         Ret = 0;
     }
-    _SEH2_END;
+    
 
     return Ret;
 }
@@ -984,7 +984,7 @@ GetClassLongPtrW(HWND hWnd,
     {
         Ret = 0;
     }
-    _SEH2_END;
+    
 
     return Ret;
 }

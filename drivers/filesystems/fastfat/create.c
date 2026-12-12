@@ -363,7 +363,7 @@ Return Value:
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
         ExceptionCompletedIrp = TRUE;
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -1241,7 +1241,7 @@ Return Value:
                       EXCEPTION_CONTINUE_SEARCH ) {
 
                   FatResetExceptionState( IrpContext );
-            } _SEH2_END;
+            } 
 
             if ( Fcb->FcbCondition == FcbGood ) {
 
@@ -2100,7 +2100,7 @@ Return Value:
         FatFreeStringBuffer( &UpcasedFinalName);
 
         FatFreeStringBuffer( &Lfn);
-    } _SEH2_END;
+    } 
 
     //
     //  The following code is only executed if we are exiting the
@@ -2276,7 +2276,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonCreate -> %08lx\n", Iosb.Status);
-    } _SEH2_END;
+    } 
 
     CollectCreateStatistics(Vcb, Iosb.Status);
 
@@ -2571,7 +2571,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenVolume -> Iosb.Status = %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     Iosb.Status = Status;
     return Iosb;
@@ -2747,7 +2747,7 @@ Arguments:
         }
 
         DebugTrace(-1, Dbg, "FatOpenRootDcb -> Iosb.Status = %08lx\n", Iosb.Status);
-    } _SEH2_END;
+    } 
 
     return Iosb;
 }
@@ -3167,7 +3167,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenExistingDcb -> Iosb.Status = %08lx\n", Iosb.Status);
-    } _SEH2_END;
+    } 
 
     return Iosb;
 }
@@ -3910,7 +3910,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenExistingFcb -> Iosb.Status = %08lx\n", Iosb.Status);
-    } _SEH2_END;
+    } 
 
     return Iosb;
 }
@@ -4117,7 +4117,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenTargetDirectory -> Iosb.Status = %08lx\n", Iosb.Status);
-    } _SEH2_END;
+    } 
 
     return Iosb;
 }
@@ -4398,7 +4398,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenExistingDirectory -> Iosb.Status = %08lx\n", Iosb.Status);
-    } _SEH2_END;
+    } 
 
     return Iosb;
 }
@@ -4878,7 +4878,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOpenExistingFile -> Iosb.Status = %08lx\n", Iosb.Status);
-    } _SEH2_END;
+    } 
 
     return Iosb;
 }
@@ -5345,7 +5345,7 @@ Return Value:
         //
 
         Iosb.Status = IrpContext->ExceptionStatus;
-    } _SEH2_END;
+    } 
 
     //
     //  If we failed then undo our work.
@@ -5520,7 +5520,7 @@ Return Value:
                     //  We catch all exceptions that Fat catches, but don't do
                     //  anything with them.
                     //
-                } _SEH2_END;
+                } 
             }
 
             if (DirectoryFileObject != NULL) {
@@ -5550,7 +5550,7 @@ Return Value:
                 //  We catch all exceptions that Fat catches, but don't do
                 //  anything with them.
                 //
-            } _SEH2_END;
+            } 
 
             //
             //  Finaly, dereference the directory file object. This will
@@ -6336,11 +6336,11 @@ Return Value:
                     ExFreePool( Dirent );
                 }
 
-            } _SEH2_END;
-        } _SEH2_END;
+            } 
+        } 
 
         DebugTrace(-1, Dbg, "FatCreateNewFile -> Iosb.Status = %08lx\n", Iosb.Status);
-    } _SEH2_END;
+    } 
 
     return Iosb;
 }
@@ -6631,7 +6631,7 @@ Return Value:
             } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {
 
                   FatResetExceptionState( IrpContext );
-            } _SEH2_END;
+            } 
         }
 
         //
@@ -6709,7 +6709,7 @@ Return Value:
         ClearFlag(Fcb->Vcb->VcbState, VCB_STATE_FLAG_CREATE_IN_PROGRESS);
 
         DebugTrace(-1, Dbg, "FatSupersedeOrOverwriteFile -> Iosb.Status = %08lx\n", Iosb.Status);
-    } _SEH2_END;
+    } 
 
     return Iosb;
 }

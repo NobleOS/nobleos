@@ -934,7 +934,7 @@ SetDIBitsToDevice(
         {
             Hit = TRUE;
         }
-        _SEH2_END;
+        
 
         if (Hit)
         {
@@ -1145,7 +1145,7 @@ StretchDIBits(
             {
                 Hit = TRUE;
             }
-            _SEH2_END
+            
 
             if (Hit)
             {

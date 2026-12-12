@@ -213,14 +213,14 @@ Ext2DeQueueRequest (IN PVOID Context)
         } _SEH2_EXCEPT (Ext2ExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
             Ext2ExceptionHandler(IrpContext);
-        } _SEH2_END;
+        } 
 
     } __finally {
 
         IoSetTopLevelIrp(NULL);
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 }
 
 
@@ -353,7 +353,7 @@ Ext2BuildRequest (PDEVICE_OBJECT   DeviceObject, PIRP Irp)
         } _SEH2_EXCEPT (Ext2ExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
             Status = Ext2ExceptionHandler(IrpContext);
-        } _SEH2_END;
+        } 
 
     } __finally {
 
@@ -364,7 +364,7 @@ Ext2BuildRequest (PDEVICE_OBJECT   DeviceObject, PIRP Irp)
         if (AtIrqlPassiveLevel) {
             FsRtlExitFileSystem();
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

@@ -250,7 +250,7 @@ START_TEST(FLS)
         bRet = 12345;
         dwErr = 0xdeaddead;
     }
-    _SEH2_END;
+    
     ok(pRtlIsCriticalSectionLockedByThread(NtCurrentPeb()->FastPebLock) == FALSE, "Expected no lock on PEB\n");
 
     ok(bRet == 12345, "FlsFree(%lu) should have failed, got %u\n", dwIndex3, bRet);

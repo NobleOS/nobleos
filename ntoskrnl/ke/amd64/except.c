@@ -149,7 +149,7 @@ KiDispatchExceptionToUser(
         _disable();
         return FALSE;
     }
-    _SEH2_END;
+    
 
     /* Now set the two params for the user-mode dispatcher */
     TrapFrame->Rcx = (ULONG64)&UserStack->ExceptionRecord;
@@ -238,7 +238,7 @@ KiPrepareUserDebugData(void)
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     _disable();
 }
@@ -615,7 +615,7 @@ KiGeneralProtectionFaultUserMode(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END
+    
 
     return Status;
 }

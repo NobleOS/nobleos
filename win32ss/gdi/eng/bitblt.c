@@ -315,7 +315,7 @@ NtGdiEngBitBlt(
     {
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     return  EngBitBlt(psoTrg, psoSrc, psoMask, pco, pxlo, &rclTrg, &ptlSrc, &ptlMask, pbo, &ptlBrush, Rop4);
 }

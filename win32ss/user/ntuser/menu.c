@@ -224,7 +224,7 @@ PMENU FASTCALL VerifyMenu(PMENU pMenu)
       EngSetLastError(Error);
       _SEH2_YIELD(return NULL);
    }
-   _SEH2_END
+   
 
    if ( UserObjectInDestroy(hMenu))
    {
@@ -5785,7 +5785,7 @@ NtUserGetTitleBarInfo(
         EngSetLastError(ERROR_INVALID_PARAMETER);
         _SEH2_YIELD(goto Exit);
     }
-    _SEH2_END
+    
 
     /* Get the tile bar info */
     retValue = intGetTitleBarInfo(WindowObject, &bartitleinfo);
@@ -5806,7 +5806,7 @@ NtUserGetTitleBarInfo(
         EngSetLastError(ERROR_INVALID_PARAMETER);
         retValue = FALSE;
     }
-    _SEH2_END;
+    
 
 Exit:
     UserLeave();
@@ -6007,7 +6007,7 @@ NtUserGetMenuBarInfo(
    {
        kmbi.cbSize = 0;
    }
-   _SEH2_END
+   
 
    if (kmbi.cbSize != sizeof(MENUBARINFO))
    {
@@ -6063,7 +6063,7 @@ NtUserGetMenuBarInfo(
    {
       Status = _SEH2_GetExceptionCode();
    }
-   _SEH2_END
+   
 
    if (!NT_SUCCESS(Status))
    {
@@ -6188,7 +6188,7 @@ NtUserGetMenuItemRect(
    {
       Status = _SEH2_GetExceptionCode();
    }
-   _SEH2_END
+   
 
    if (!NT_SUCCESS(Status))
    {
@@ -6282,7 +6282,7 @@ NtUserDrawMenuBarTemp(
    {
       Status = _SEH2_GetExceptionCode();
    }
-   _SEH2_END;
+   
 
    if (Status != STATUS_SUCCESS)
    {
@@ -6681,7 +6681,7 @@ NtUserTrackPopupMenuEx(
         { 
             _SEH2_YIELD(goto Exit);
         }
-        _SEH2_END
+        
     }
 
     UserRefObjectCo(pWnd, &WndRef);

@@ -210,7 +210,7 @@ ProbeAndCaptureUnicodeStringOrAtom(
             Status = _SEH2_GetExceptionCode();
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -371,7 +371,7 @@ IntRegisterClassAtom(IN PUNICODE_STRING ClassName,
             SetLastNtError(_SEH2_GetExceptionCode());
             _SEH2_YIELD(return FALSE);
         }
-        _SEH2_END;
+        
         AtomName[ClassName->Length / sizeof(WCHAR)] = UNICODE_NULL;
     }
     else
@@ -1222,7 +1222,7 @@ IntCreateClass(IN CONST WNDCLASSEXW* lpwcx,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -1334,7 +1334,7 @@ IntGetAtomFromStringOrAtom(
             SetLastNtError(_SEH2_GetExceptionCode());
             _SEH2_YIELD(return FALSE);
         }
-        _SEH2_END;
+        
         AtomName[ClassName->Length / sizeof(WCHAR)] = UNICODE_NULL;
 
         /* Lookup the atom */
@@ -1753,7 +1753,7 @@ UserGetClassName(IN PCLS Class,
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     if (Ansi && szTemp != NULL && szTemp != szStaticTemp)
     {
@@ -1810,7 +1810,7 @@ IntSetClassMenuName(IN PCLS Class,
             {
                 SetLastNtError(_SEH2_GetExceptionCode());
             }
-            _SEH2_END;
+            
 
             if (Ret)
             {
@@ -2579,7 +2579,7 @@ InvalidParameter:
         SetLastNtError(_SEH2_GetExceptionCode());
         Exception = TRUE;
     }
-    _SEH2_END;
+    
 
     if (!Exception)
     {
@@ -2692,7 +2692,7 @@ InvalidParameter:
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
 Cleanup:
@@ -2805,7 +2805,7 @@ NtUserGetClassInfo(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     Status = ProbeAndCaptureUnicodeStringOrAtom(&SafeClassName, ClassName);
     if (!NT_SUCCESS(Status))
@@ -2867,7 +2867,7 @@ NtUserGetClassInfo(
             EngSetLastError(ERROR_CLASS_DOES_NOT_EXIST);
             Ret = FALSE;
         }
-        _SEH2_END;
+        
     }
 
     if (!IS_ATOM(SafeClassName.Buffer))
@@ -2927,7 +2927,7 @@ NtUserGetClassName (IN HWND hWnd,
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     UserLeave();

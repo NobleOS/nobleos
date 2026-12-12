@@ -117,7 +117,7 @@ SepCaptureSecurityQualityOfService(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             if (NT_SUCCESS(Status))
             {

@@ -86,7 +86,7 @@ BaseThreadStartup(
             ExitThread(_SEH2_GetExceptionCode());
         }
     }
-    _SEH2_END;
+    
 }
 
 VOID
@@ -121,7 +121,7 @@ BaseDispatchApc(IN PAPCFUNC ApcRoutine,
     {
 
     }
-    _SEH2_END;
+    
 
     /* Now de-activate and release the activation context */
     RtlDeactivateActivationContextUnsafeFast(&ActivationFrame);

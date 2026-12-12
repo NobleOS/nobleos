@@ -3380,7 +3380,7 @@ end:
             CcSetFileSizes(FileObject, &ccfs);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status))
             ERR("CcSetFileSizes threw exception %08lx\n", Status);
@@ -3839,7 +3839,7 @@ end:
             CcSetFileSizes(FileObject, &ccfs);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status))
             ERR("CcSetFileSizes threw exception %08lx\n", Status);

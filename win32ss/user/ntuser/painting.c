@@ -1684,7 +1684,7 @@ NtUserEndPaint(HWND hWnd, CONST PAINTSTRUCT* pUnsafePs)
    {
       Status = _SEH2_GetExceptionCode();
    }
-   _SEH2_END
+   
    if (!NT_SUCCESS(Status))
    {
       goto Cleanup; // Return FALSE
@@ -1766,7 +1766,7 @@ NtUserFlashWindowEx(IN PFLASHWINFO pfwi)
       SetLastNtError(_SEH2_GetExceptionCode());
       _SEH2_YIELD(goto Exit);
    }
-   _SEH2_END
+   
 
    if (!( pWnd = ValidateHwndNoErr(finfo.hwnd)) ||
         finfo.cbSize != sizeof(FLASHWINFO) ||
@@ -2031,7 +2031,7 @@ NtUserRedrawWindow(
       {
          Status = _SEH2_GetExceptionCode();
       }
-      _SEH2_END
+      
       if (!NT_SUCCESS(Status))
       {
          EngSetLastError(RtlNtStatusToDosError(Status));
@@ -2415,7 +2415,7 @@ NtUserDrawCaptionTemp(
    {
       Status = _SEH2_GetExceptionCode();
    }
-   _SEH2_END;
+   
 
    if (Status != STATUS_SUCCESS)
    {

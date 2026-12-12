@@ -1019,7 +1019,7 @@ errorout:
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1199,7 +1199,7 @@ Ext2NotifyChangeDirectory (
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

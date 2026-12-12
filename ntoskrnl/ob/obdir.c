@@ -412,7 +412,7 @@ NtOpenDirectoryObject(OUT PHANDLE DirectoryHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the directory object */
@@ -435,7 +435,7 @@ NtOpenDirectoryObject(OUT PHANDLE DirectoryHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return the status to the caller */
@@ -535,7 +535,7 @@ NtQueryDirectoryObject(IN HANDLE DirectoryHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else if (!RestartScan)
     {
@@ -727,7 +727,7 @@ Quickie:
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Unlock the directory */
     ObpReleaseDirectoryLock(Directory, &LookupContext);
@@ -785,7 +785,7 @@ NtCreateDirectoryObject(OUT PHANDLE DirectoryHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Create the object */
@@ -824,7 +824,7 @@ NtCreateDirectoryObject(OUT PHANDLE DirectoryHandle,
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return status to caller */
     return Status;

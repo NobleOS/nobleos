@@ -269,7 +269,7 @@ MsgMemorySize(PMSGMEMORY MsgMemoryEntry, WPARAM wParam, LPARAM lParam)
         ERR("Exception caught in MsgMemorySize()! Status: 0x%x\n", _SEH2_GetExceptionCode());
         Size = 0;
     }
-    _SEH2_END;
+    
     return Size;
 }
 
@@ -497,7 +497,7 @@ CopyMsgToKernelMem(MSG *KernelModeMsg, MSG *UserModeMsg, PMSGMEMORY MsgMemoryEnt
                 {
                     _SEH2_YIELD(return STATUS_ACCESS_VIOLATION);
                 }
-                _SEH2_END;
+                
 
                 /* Make sure that we have a UNICODE_NULL within lParamMsg */
                 lParamMsg[ARRAYSIZE(lParamMsg) - 1] = UNICODE_NULL;
@@ -2376,7 +2376,7 @@ NtUserGetMessage(PMSG pMsg,
             SetLastNtError(_SEH2_GetExceptionCode());
             Ret = FALSE;
         }
-        _SEH2_END;
+        
     }
 
     if ((INT)Ret != -1)
@@ -2421,7 +2421,7 @@ NtUserPeekMessage( PMSG pMsg,
             SetLastNtError(_SEH2_GetExceptionCode());
             Ret = FALSE;
         }
-        _SEH2_END;
+        
     }
 
     return Ret;
@@ -2442,7 +2442,7 @@ NtUserCallMsgFilter( LPMSG lpmsg, INT code)
     {
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     UserEnterExclusive();
     Ret = IntCallMsgFilter(&Msg, code);
@@ -2457,7 +2457,7 @@ NtUserCallMsgFilter( LPMSG lpmsg, INT code)
     {
         Ret = FALSE;
     }
-    _SEH2_END;
+    
 
     return Ret;
 }
@@ -2478,7 +2478,7 @@ NtUserDispatchMessage(PMSG UnsafeMsgInfo)
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     UserEnterExclusive();
 
@@ -2505,7 +2505,7 @@ NtUserTranslateMessage(LPMSG lpMsg, UINT flags)
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     UserEnterExclusive();
     pWnd = UserGetWindowObject(SafeMsg.hwnd);
@@ -2613,7 +2613,7 @@ NtUserMessageCall( HWND hWnd,
                 {
                     _SEH2_YIELD(break);
                 }
-                _SEH2_END;
+                
             }
             else
                 break;
@@ -2706,7 +2706,7 @@ NtUserMessageCall( HWND hWnd,
                         {
                            _SEH2_YIELD(break);
                         }
-                        _SEH2_END;
+                        
                         if (!Ret) break; // Have a hit! Let everyone know!
                      }
                   }
@@ -2850,7 +2850,7 @@ NtUserMessageCall( HWND hWnd,
                      {
                         _SEH2_YIELD(break);
                      }
-                     _SEH2_END;
+                     
                   }
                }
                else if (parm.flags & BSF_POSTMESSAGE)
@@ -2922,7 +2922,7 @@ NtUserMessageCall( HWND hWnd,
             {
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             if (is_pointer_message(Msg, wParam))
             {
@@ -2954,7 +2954,7 @@ NtUserMessageCall( HWND hWnd,
                     Ret = FALSE;
                     _SEH2_YIELD(break);
                 }
-                _SEH2_END;
+                
             }
             break;
         }
@@ -2973,7 +2973,7 @@ NtUserMessageCall( HWND hWnd,
                 {
                     _SEH2_YIELD(break);
                 }
-                _SEH2_END;
+                
             }
 
             Ret = co_IntDoSendMessage( hWnd, Msg, wParam, lParam, pdsm ? &dsm : NULL );
@@ -2990,7 +2990,7 @@ NtUserMessageCall( HWND hWnd,
                     Ret = FALSE;
                     _SEH2_YIELD(break);
                 }
-                _SEH2_END;
+                
             }
             break;
         }
@@ -3018,7 +3018,7 @@ NtUserMessageCall( HWND hWnd,
             {
                 ClientInfo = NULL;
             }
-            _SEH2_END;
+            
 
             if (!ClientInfo || !NextObj) break;
 
@@ -3085,7 +3085,7 @@ NtUserMessageCall( HWND hWnd,
             {
                 Ret = FALSE;
             }
-            _SEH2_END;
+            
         }
         break;
     default:

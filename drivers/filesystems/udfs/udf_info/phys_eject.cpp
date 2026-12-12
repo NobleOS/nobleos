@@ -663,7 +663,7 @@ try_exit:   NOTHING;
                     goto stop_waiter;
                 }
             }*/
-        } _SEH2_END;
+        } 
     }
     // Simply make compiler happy
     return;
@@ -683,7 +683,7 @@ UDFStopEjectWaiter(PVCB Vcb) {
         }
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
     UDFReleaseResource(&(Vcb->VCBResource));
 
     __try {
@@ -694,7 +694,7 @@ UDFStopEjectWaiter(PVCB Vcb) {
         Vcb->VCBFlags &= ~UDF_VCB_FLAGS_STOP_WAITER_EVENT;
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
     ASSERT(!Vcb->EjectWaiter);
     UDFPrint(("    UDFStopEjectWaiter: exit\n"));
 

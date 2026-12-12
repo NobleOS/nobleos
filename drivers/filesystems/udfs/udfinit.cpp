@@ -360,7 +360,7 @@ DriverEntry(
             // we encountered an exception somewhere, eat it up
             UDFPrint(("UDF: exception\n"));
             RC = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         InternalMMInitialized = FALSE;
 
@@ -417,7 +417,7 @@ DriverEntry(
             }
 //        } else {
         }
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end DriverEntry()
@@ -767,7 +767,7 @@ try_exit: NOTHING;
     } __finally {
         if (Buffer) MyFreePool__(Buffer);
         if (NtFileHandle != (HANDLE)-1) ZwClose( NtFileHandle );
-    } _SEH2_END;
+    } 
 
     UDFPrint(("\n*** UDFDismountDevice: RC=%x\n",RC));
     return RC;

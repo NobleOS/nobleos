@@ -59,7 +59,7 @@ CallNt(IN DWORD FirmwareTableProviderSignature,
     {
         RtlFreeHeap(RtlGetProcessHeap(), 0, SysFirmwareInfo);
     }
-    _SEH2_END;
+    
 
     SetLastError(RtlNtStatusToDosError(Status));
     return Result;

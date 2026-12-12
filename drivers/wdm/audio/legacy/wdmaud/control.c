@@ -268,7 +268,7 @@ WdmAudGetDeviceInterface(
             FreeItem(Device);
             return SetIrpIoStatus(Irp, _SEH2_GetExceptionCode(), 0);
         }
-        _SEH2_END;
+        
     }
 
     FreeItem(Device);

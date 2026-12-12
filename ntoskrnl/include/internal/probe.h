@@ -106,7 +106,7 @@ DefaultSetInfoBufferCheck(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
             }
         }
     }
@@ -280,7 +280,7 @@ DefaultQueryInfoBufferCheck(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
             }
         }
     }

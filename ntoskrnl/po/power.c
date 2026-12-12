@@ -926,7 +926,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     switch (PowerInformationLevel)
@@ -967,7 +967,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             break;
         }
@@ -993,7 +993,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             break;
         }
@@ -1025,7 +1025,7 @@ NtPowerInformation(IN POWER_INFORMATION_LEVEL PowerInformationLevel,
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             break;
         }
@@ -1096,7 +1096,7 @@ NtSetThreadExecutionState(IN EXECUTION_STATE esFlags,
             /* It isn't -- fail */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Save the previous state, always masking in the continous flag */
@@ -1116,7 +1116,7 @@ NtSetThreadExecutionState(IN EXECUTION_STATE esFlags,
         /* Something's wrong, fail */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* All is good */
     return STATUS_SUCCESS;
