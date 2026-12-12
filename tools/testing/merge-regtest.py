@@ -16,13 +16,18 @@ written to OUT_DIR as ``junit.xml`` (all test cases, totals summed) and
 
 With ``--expected-modules`` (the checked-in ``module-durations.json``), the
 merge also fails when a module that the ISO is expected to run has no test
-case in any shard, which catches a shard that silently did not run.
+case in any shard, which catches a shard that silently did not run.  With
+``--excluded`` (the exclude list the run was given), a module named there is
+not required: every case it has is excluded in a gating run, so it
+legitimately produces no results.
 
 Usage:
-    merge-regtest.py OUT_DIR DIR [DIR...] [--expected-modules file.json]
+    merge-regtest.py OUT_DIR DIR [DIR...] [--expected-modules file.json] \
+        [--excluded exclude.txt]
 """
 
 import argparse
+import importlib.util
 import json
 import os
 import sys
@@ -33,6 +38,17 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 from regtest_common import load_test_files, modules_of_test_files  # noqa: E402
+
+
+def _load_gate_module():
+    path = os.path.join(_HERE, "check-known-failures.py")
+    spec = importlib.util.spec_from_file_location("check_known_failures", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+gate = _load_gate_module()
 
 TOTAL_ATTRIBUTES = ("tests", "failures", "errors", "executed", "skipped",
                     "todo")
@@ -85,13 +101,19 @@ def _sum_phases(results):
     return phases
 
 
-def merge(input_dirs, expected_modules=None, installed_modules=None):
+def merge(input_dirs, expected_modules=None, installed_modules=None,
+          excluded=None):
     """Merge result.json/junit.xml from each input directory.
 
     With both `expected_modules` and `installed_modules`, only modules that
     have a test binary on the ISO are required: a module that disappeared
     from the build is not reported missing, while a module whose binary exists
     but whose results vanished is.
+
+    With `excluded` (the run's exclude list, a list of module:test keys), an
+    expected module named in it is not required.  A gating run excludes every
+    known-failing case, so the modules that consist only of such cases
+    produce no results; the gate uses the same allowance.
     """
     results = []
     roots = []
@@ -133,6 +155,8 @@ def merge(input_dirs, expected_modules=None, installed_modules=None):
         expected = set(expected_modules)
         if installed_modules:
             expected &= set(installed_modules)
+        if excluded is not None:
+            expected -= {key.split(":", 1)[0] for key in excluded}
         present = {case.get("classname") or ""
                    for case in merged_junit.iter("testcase")}
         missing_modules = sorted(expected - present)
@@ -201,6 +225,10 @@ def parse_args(argv=None):
     parser.add_argument("--installed-test-files", default=None,
                         help="test-files.txt listed from the ISO; only "
                              "modules with a test binary are required")
+    parser.add_argument("--excluded", default=None, metavar="FILE",
+                        help="Exclude list the run was given, one "
+                             "module:test per line; a module named there is "
+                             "not required to produce results")
     return parser.parse_args(argv)
 
 
@@ -208,6 +236,17 @@ def main(argv=None):
     args = parse_args(argv)
     expected = None
     installed = None
+    excluded = None
+    if args.excluded:
+        try:
+            excluded = gate.load_excluded(args.excluded)
+        except (OSError, UnicodeError) as e:
+            print("error: cannot read %s: %s" % (args.excluded, e),
+                  file=sys.stderr)
+            return 2
+        except gate.KnownFailuresError as e:
+            print("error: %s: %s" % (args.excluded, e), file=sys.stderr)
+            return 2
     if args.expected_modules:
         try:
             expected = load_expected_modules(args.expected_modules)
@@ -224,7 +263,8 @@ def main(argv=None):
                   % (args.installed_test_files, e), file=sys.stderr)
             return 2
     try:
-        result, merged_junit = merge(args.inputs, expected, installed)
+        result, merged_junit = merge(args.inputs, expected, installed,
+                                     excluded)
     except (OSError, ValueError) as e:
         print("error: %s" % e, file=sys.stderr)
         return 2
