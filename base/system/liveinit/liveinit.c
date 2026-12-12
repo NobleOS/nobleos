@@ -21,15 +21,8 @@
 
 #include <stdarg.h>
 
-#define WIN32_NO_STATUS
-#define _INC_WINDOWS
-#include <windef.h>
-#include <winbase.h>
-#include <winreg.h>
-#include <wingdi.h>
-#include <winuser.h>
+#include <windows.h>
 #include <setupapi.h>
-#include <objbase.h>
 #include <rpcproxy.h>
 #include <pseh/pseh2.h>
 
