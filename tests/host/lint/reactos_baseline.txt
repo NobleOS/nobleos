@@ -18,9 +18,6 @@
 1 dll/win32/kernel32/kernel32_vista/GetFileInformationByHandleEx.c
 2 dll/win32/kernel32/winnls/string/lcformatansi.c
 7 dll/win32/shcore/main.c
-1 drivers/filesystems/udfs/Include/nt_native.h
-1 drivers/filesystems/udfs/Include/ntddk_ex.h
-1 drivers/filesystems/udfs/udfinit.cpp
 1 hal/halx86/generic/halinit.c
 1 modules/rostests/apitests/apphelp/apphelp.c
 1 modules/rostests/apitests/apphelp/db.cpp
