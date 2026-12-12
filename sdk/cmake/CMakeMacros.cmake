@@ -113,165 +113,6 @@ function(add_link name path)
         VERBATIM)
 endfunction()
 
-#
-# WARNING!
-# Please keep the numbering in this list in sync with
-# boot/bootdata/packages/reactos.dff.in
-#
-macro(dir_to_num dir var)
-    if(${dir} STREQUAL reactos)
-        set(${var} 1)
-    elseif(${dir} STREQUAL reactos/system32)
-        set(${var} 2)
-    elseif(${dir} STREQUAL reactos/system32/drivers)
-        set(${var} 3)
-    elseif(${dir} STREQUAL reactos/Fonts)
-        set(${var} 4)
-    elseif(${dir} STREQUAL reactos/system32/drivers/etc)
-        set(${var} 5)
-    elseif(${dir} STREQUAL reactos/inf)
-        set(${var} 6)
-    elseif(${dir} STREQUAL reactos/bin)
-        set(${var} 7)
-    elseif(${dir} STREQUAL reactos/bin/testdata)
-        set(${var} 8)
-    elseif(${dir} STREQUAL reactos/media)
-        set(${var} 9)
-    elseif(${dir} STREQUAL reactos/Microsoft.NET)
-        set(${var} 10)
-    elseif(${dir} STREQUAL reactos/Microsoft.NET/Framework)
-        set(${var} 11)
-    elseif(${dir} STREQUAL reactos/Microsoft.NET/Framework/v1.0.3705)
-        set(${var} 12)
-    elseif(${dir} STREQUAL reactos/Microsoft.NET/Framework/v1.1.4322)
-        set(${var} 13)
-    elseif(${dir} STREQUAL reactos/Microsoft.NET/Framework/v2.0.50727)
-        set(${var} 14)
-    elseif(${dir} STREQUAL reactos/Resources)
-        set(${var} 15)
-    elseif(${dir} STREQUAL reactos/Resources/Themes)
-        set(${var} 16)
-    elseif(${dir} STREQUAL reactos/system32/wbem)
-        set(${var} 17)
-    elseif(${dir} STREQUAL reactos/Help)
-        set(${var} 19)
-    elseif(${dir} STREQUAL reactos/Config)
-        set(${var} 20)
-    elseif(${dir} STREQUAL reactos/Cursors)
-        set(${var} 21)
-    elseif(${dir} STREQUAL reactos/system32/ShellExt)
-        set(${var} 22)
-    elseif(${dir} STREQUAL reactos/Temp)
-        set(${var} 23)
-    elseif(${dir} STREQUAL reactos/system32/spool)
-        set(${var} 24)
-    elseif(${dir} STREQUAL reactos/system32/spool/drivers)
-        set(${var} 25)
-    elseif(${dir} STREQUAL reactos/system32/spool/drivers/color)
-        set(${var} 26)
-    elseif(${dir} STREQUAL reactos/system32/spool/drivers/w32x86)
-        set(${var} 27)
-    elseif(${dir} STREQUAL reactos/system32/spool/drivers/w32x86/3)
-        set(${var} 28)
-    elseif(${dir} STREQUAL reactos/system32/spool/prtprocs)
-        set(${var} 29)
-    elseif(${dir} STREQUAL reactos/system32/spool/prtprocs/w32x86)
-        set(${var} 30)
-    elseif(${dir} STREQUAL reactos/system32/spool/PRINTERS)
-        set(${var} 31)
-    elseif(${dir} STREQUAL reactos/system32/wbem/Repository)
-        set(${var} 32)
-    elseif(${dir} STREQUAL reactos/system32/wbem/Repository/FS)
-        set(${var} 33)
-    elseif(${dir} STREQUAL reactos/system32/wbem/mof/good)
-        set(${var} 34)
-    elseif(${dir} STREQUAL reactos/system32/wbem/mof/bad)
-        set(${var} 35)
-    elseif(${dir} STREQUAL reactos/system32/wbem/AdStatus)
-        set(${var} 36)
-    elseif(${dir} STREQUAL reactos/system32/wbem/xml)
-        set(${var} 37)
-    elseif(${dir} STREQUAL reactos/system32/wbem/Logs)
-        set(${var} 38)
-    elseif(${dir} STREQUAL reactos/system32/wbem/AutoRecover)
-        set(${var} 39)
-    elseif(${dir} STREQUAL reactos/system32/wbem/snmp)
-        set(${var} 40)
-    elseif(${dir} STREQUAL reactos/system32/wbem/Performance)
-        set(${var} 41)
-    elseif(${dir} STREQUAL reactos/twain_32)
-        set(${var} 42)
-    elseif(${dir} STREQUAL reactos/repair)
-        set(${var} 43)
-    elseif(${dir} STREQUAL reactos/Web)
-        set(${var} 44)
-    elseif(${dir} STREQUAL reactos/Web/Wallpaper)
-        set(${var} 45)
-    elseif(${dir} STREQUAL reactos/Prefetch)
-        set(${var} 46)
-    elseif(${dir} STREQUAL reactos/security)
-        set(${var} 47)
-    elseif(${dir} STREQUAL reactos/security/Database)
-        set(${var} 48)
-    elseif(${dir} STREQUAL reactos/security/logs)
-        set(${var} 49)
-    elseif(${dir} STREQUAL reactos/security/templates)
-        set(${var} 50)
-    elseif(${dir} STREQUAL reactos/system32/CatRoot)
-        set(${var} 51)
-    elseif(${dir} STREQUAL reactos/system32/CatRoot2)
-        set(${var} 52)
-    elseif(${dir} STREQUAL reactos/AppPatch)
-        set(${var} 53)
-    elseif(${dir} STREQUAL reactos/winsxs)
-        set(${var} 54)
-    elseif(${dir} STREQUAL reactos/winsxs/manifests)
-        set(${var} 55)
-    elseif(${dir} STREQUAL reactos/winsxs/x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.2600.2982_none_deadbeef)
-        set(${var} 56)
-    elseif(${dir} STREQUAL reactos/winsxs/x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.2600.2982_none_deadbeef)
-        set(${var} 57)
-    elseif(${dir} STREQUAL reactos/winsxs/x86_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.7601.23038_none_deadbeef)
-        set(${var} 58)
-    elseif(${dir} STREQUAL reactos/bin/suppl)
-        set(${var} 60)
-    elseif(${dir} STREQUAL reactos/winsxs/x86_microsoft.windows.gdiplus_6595b64144ccf1df_1.0.14393.0_none_deadbeef)
-        set(${var} 61)
-    elseif(${dir} STREQUAL reactos/3rdParty)
-        set(${var} 63)
-    elseif(${dir} STREQUAL reactos/system32/spool/prtprocs/x64)
-        set(${var} 66)
-    elseif(${dir} STREQUAL reactos/winsxs/amd64_microsoft.windows.common-controls_6595b64144ccf1df_5.82.2600.2982_none_deadbeef)
-        set(${var} 67)
-    elseif(${dir} STREQUAL reactos/winsxs/amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.2600.2982_none_deadbeef)
-        set(${var} 68)
-    elseif(${dir} STREQUAL reactos/winsxs/amd64_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.7601.23038_none_deadbeef)
-        set(${var} 69)
-    elseif(${dir} STREQUAL reactos/winsxs/amd64_microsoft.windows.gdiplus_6595b64144ccf1df_1.0.14393.0_none_deadbeef)
-        set(${var} 71)
-
-    elseif(${dir} STREQUAL reactos/winsxs/arm_microsoft.windows.common-controls_6595b64144ccf1df_5.82.2600.2982_none_deadbeef)
-        set(${var} 72)
-    elseif(${dir} STREQUAL reactos/winsxs/arm_microsoft.windows.common-controls_6595b64144ccf1df_6.0.2600.2982_none_deadbeef)
-        set(${var} 73)
-    elseif(${dir} STREQUAL reactos/winsxs/arm_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.7601.23038_none_deadbeef)
-        set(${var} 74)
-    elseif(${dir} STREQUAL reactos/winsxs/arm_microsoft.windows.gdiplus_6595b64144ccf1df_1.0.14393.0_none_deadbeef)
-        set(${var} 76)
-
-    elseif(${dir} STREQUAL reactos/winsxs/arm64_microsoft.windows.common-controls_6595b64144ccf1df_5.82.2600.2982_none_deadbeef)
-        set(${var} 77)
-    elseif(${dir} STREQUAL reactos/winsxs/arm64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.2600.2982_none_deadbeef)
-        set(${var} 78)
-    elseif(${dir} STREQUAL reactos/winsxs/arm64_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.7601.23038_none_deadbeef)
-        set(${var} 79)
-    elseif(${dir} STREQUAL reactos/winsxs/arm64_microsoft.windows.gdiplus_6595b64144ccf1df_1.0.14393.0_none_deadbeef)
-        set(${var} 81)
-
-    else()
-        message(FATAL_ERROR "Wrong destination: ${dir}")
-    endif()
-endmacro()
 
 function(add_cd_file)
     cmake_parse_arguments(_CD "NO_CAB" "DESTINATION;NAME_ON_CD;TARGET" "FILE;FOR" ${ARGN})
@@ -307,7 +148,9 @@ function(add_cd_file)
     # do we add it to bootcd?
     list(FIND _CD_FOR bootcd __cd)
     if(NOT __cd EQUAL -1)
-        # whether or not we should put it in reactos.cab or directly on cd
+        # Only files that need a boot CD path different from their LiveImage
+        # path are listed directly; the LiveImage file list is merged into the
+        # BootCD list by create_iso_lists().
         if(_CD_NO_CAB)
             # directly on cd - replace the "reactos/" directory name by the current build architecture name
             # WARNING: CMake REGEXes are always case-sensitive!
@@ -324,20 +167,6 @@ function(add_cd_file)
             # manage dependency
             if(_CD_TARGET)
                 add_dependencies(bootcd ${_CD_TARGET} registry_inf)
-            endif()
-        else()
-            dir_to_num(${_CD_DESTINATION} _num)
-            foreach(item ${_CD_FILE})
-                # add it in reactos.cab
-                file(APPEND ${REACTOS_BINARY_DIR}/boot/bootdata/packages/reactos.dff.cmake "\"${item}\" ${_num}\n")
-
-                # manage dependency - file level
-                set_property(GLOBAL APPEND PROPERTY REACTOS_CAB_DEPENDS ${item})
-            endforeach()
-
-            # manage dependency - target level
-            if(_CD_TARGET)
-                add_dependencies(reactos_cab_inf ${_CD_TARGET})
             endif()
         endif()
     endif() #end bootcd
@@ -363,7 +192,9 @@ function(add_cd_file)
     # do we add it to testcd?
     list(FIND _CD_FOR testcd __cd)
     if(NOT __cd EQUAL -1)
-        # whether or not we should put it in reactos.cab or directly on cd
+        # Only files with their own test CD path are listed directly; the
+        # LiveImage file list is merged into the TestCD list by
+        # create_iso_lists().
         if(_CD_NO_CAB)
             # directly on cd - replace the "reactos/" directory name by the current build architecture name
             # WARNING: CMake REGEXes are always case-sensitive!
@@ -381,50 +212,11 @@ function(add_cd_file)
             if(_CD_TARGET)
                 add_dependencies(testcd ${_CD_TARGET} registry_inf)
             endif()
-        else()
-            #add it in reactos.cab
-            #dir_to_num(${_CD_DESTINATION} _num)
-            #file(APPEND ${REACTOS_BINARY_DIR}/boot/bootdata/packages/reactos.dff.dyn "${_CD_FILE} ${_num}\n")
-            #if(_CD_TARGET)
-            #    #manage dependency
-            #    add_dependencies(reactos_cab ${_CD_TARGET})
-            #endif()
         endif()
-    endif() #end bootcd
+    endif() #end testcd
 endfunction()
 
 function(create_iso_lists)
-    # Generate reactos.cab before anything else
-    get_property(_filelist GLOBAL PROPERTY REACTOS_CAB_DEPENDS)
-
-    # Begin with reactos.inf. We want this command to be always executed, so we pretend it generates another file although it will never do.
-    add_custom_command(
-        OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/reactos.inf ${CMAKE_CURRENT_BINARY_DIR}/__some_non_existent_file
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${REACTOS_BINARY_DIR}/boot/bootdata/packages/reactos.inf ${CMAKE_CURRENT_BINARY_DIR}/reactos.inf
-        DEPENDS ${REACTOS_BINARY_DIR}/boot/bootdata/packages/reactos.inf reactos_cab_inf)
-
-    if(NOBLEOS_SOURCE_DATE_EPOCH)
-        set(_CABMAN_CMD ${CMAKE_COMMAND} -E env SOURCE_DATE_EPOCH=${NOBLEOS_SOURCE_DATE_EPOCH} $<TARGET_FILE:native-cabman>)
-    else()
-        set(_CABMAN_CMD native-cabman)
-    endif()
-
-    # Now build reactos.cab itself
-    add_custom_command(
-        OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/reactos.cab
-        COMMAND ${_CABMAN_CMD} -C ${REACTOS_BINARY_DIR}/boot/bootdata/packages/reactos.dff -RC ${CMAKE_CURRENT_BINARY_DIR}/reactos.inf -N -P ${REACTOS_SOURCE_DIR}
-        DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/reactos.inf native-cabman ${_filelist})
-
-    add_custom_target(reactos_cab DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/reactos.cab)
-    add_dependencies(reactos_cab reactos_cab_inf)
-
-    # Add reactos.cab into the BootCD
-    add_cd_file(
-        TARGET reactos_cab
-        FILE ${CMAKE_CURRENT_BINARY_DIR}/reactos.cab
-        DESTINATION reactos
-        NO_CAB FOR bootcd testcd)
-
 if(FALSE) ## Disabled until we want a RAMDISK ISO
     # Add the LiveImage into the BootCD
     add_cd_file(
