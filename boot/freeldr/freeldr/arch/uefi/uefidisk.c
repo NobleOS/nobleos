@@ -64,7 +64,6 @@ static ULONG PublicBootArcDisk = 0;
 static INTERNAL_UEFI_DISK* InternalUefiDisk = NULL;
 static EFI_GUID BlockIoGuid = BLOCK_IO_PROTOCOL;
 static EFI_HANDLE* handles = NULL;
-static ULONG HandleCount = 0;
 
 /* FUNCTIONS *****************************************************************/
 
@@ -89,6 +88,63 @@ UefiIsAlignedPointer(
 
     Value = (ULONG_PTR)Pointer;
     return ((Value & (Alignment - 1)) == 0);
+}
+
+static
+UINTN
+UefiGetDevicePathLength(
+    IN EFI_DEVICE_PATH_PROTOCOL* DevicePath)
+{
+    EFI_DEVICE_PATH_PROTOCOL* Node = DevicePath;
+
+    while (!IsDevicePathEnd(Node))
+    {
+        UINTN NodeLength = DevicePathNodeLength(Node);
+
+        if (NodeLength < sizeof(EFI_DEVICE_PATH_PROTOCOL))
+            break; /* Malformed path */
+        Node = NextDevicePathNode(Node);
+    }
+
+    return (UINTN)((UINT8*)Node - (UINT8*)DevicePath) +
+           sizeof(EFI_DEVICE_PATH_PROTOCOL);
+}
+
+/* Return TRUE when RootPath describes the same device as BootPath, or one of
+ * its parents. The end node of RootPath terminates the comparison, so a root
+ * device path matches the boot path when the boot path only adds a media
+ * node (CD-ROM or hard drive partition) on top of it. */
+static
+BOOLEAN
+UefiIsDevicePathPrefix(
+    IN EFI_DEVICE_PATH_PROTOCOL* RootPath,
+    IN EFI_DEVICE_PATH_PROTOCOL* BootPath)
+{
+    EFI_DEVICE_PATH_PROTOCOL* RootNode = RootPath;
+    EFI_DEVICE_PATH_PROTOCOL* BootNode = BootPath;
+
+    for (;;)
+    {
+        UINTN NodeLength;
+
+        if (IsDevicePathEnd(RootNode))
+            return TRUE;
+        if (IsDevicePathEnd(BootNode))
+            return FALSE;
+
+        NodeLength = DevicePathNodeLength(RootNode);
+        if ((NodeLength < sizeof(EFI_DEVICE_PATH_PROTOCOL)) ||
+            (NodeLength != DevicePathNodeLength(BootNode)) ||
+            (DevicePathType(RootNode) != DevicePathType(BootNode)) ||
+            (DevicePathSubType(RootNode) != DevicePathSubType(BootNode)) ||
+            (RtlCompareMemory(RootNode, BootNode, NodeLength) != NodeLength))
+        {
+            return FALSE;
+        }
+
+        RootNode = NextDevicePathNode(RootNode);
+        BootNode = NextDevicePathNode(BootNode);
+    }
 }
 
 static
@@ -186,12 +242,15 @@ UefiGetBootPartitionEntry(
         return FALSE;
 
     ArcDriveIndex = DriveNumber - FIRST_BIOS_DISK;
-    if (ArcDriveIndex >= PcBiosDiskCount || handles == NULL || UefiBootRootIndex >= HandleCount)
+    if ((ArcDriveIndex >= PcBiosDiskCount) || (InternalUefiDisk == NULL) ||
+        (PublicBootHandle == NULL))
+    {
         return FALSE;
+    }
 
     /* Get the boot handle's Block I/O protocol to determine partition offset/size */
     Status = GlobalSystemTable->BootServices->HandleProtocol(
-        handles[UefiBootRootIndex],
+        PublicBootHandle,
         &BlockIoGuid,
         (VOID**)&BootBlockIo);
 
@@ -702,6 +761,142 @@ GetHarddiskInformation(
 }
 
 static
+BOOLEAN
+UefiFindBootRoot(VOID)
+{
+    EFI_GUID DevicePathGuid = EFI_DEVICE_PATH_PROTOCOL_GUID;
+    EFI_DEVICE_PATH_PROTOCOL* BootPath = NULL;
+    EFI_DEVICE_PATH_PROTOCOL* RootPath;
+    EFI_STATUS Status;
+    ULONG i, BestIndex = (ULONG)-1;
+    UINTN BestLength = 0;
+
+    if ((InternalUefiDisk == NULL) || (PublicBootHandle == NULL))
+        return FALSE;
+
+    Status = GlobalSystemTable->BootServices->HandleProtocol(
+        PublicBootHandle,
+        &DevicePathGuid,
+        (VOID**)&BootPath);
+    if (EFI_ERROR(Status) || (BootPath == NULL))
+    {
+        TRACE("Boot handle has no device path: 0x%lx\n", (ULONG)Status);
+        return FALSE;
+    }
+
+    /* The boot device path is the root device path plus the media node the
+     * loader was started from: a CD-ROM node for a CD, or a hard drive node
+     * for a partition. Choose the root block device with the longest path
+     * that prefixes the boot path; that is the parent disk. */
+    for (i = 0; i < PcBiosDiskCount; i++)
+    {
+        UINTN Length;
+
+        Status = GlobalSystemTable->BootServices->HandleProtocol(
+            InternalUefiDisk[i].Handle,
+            &DevicePathGuid,
+            (VOID**)&RootPath);
+        if (EFI_ERROR(Status) || (RootPath == NULL))
+            continue;
+
+        if (!UefiIsDevicePathPrefix(RootPath, BootPath))
+            continue;
+
+        Length = UefiGetDevicePathLength(RootPath);
+        if (Length > BestLength)
+        {
+            BestLength = Length;
+            BestIndex = i;
+        }
+    }
+
+    if (BestIndex == (ULONG)-1)
+    {
+        TRACE("Could not match the boot device path to a root block device\n");
+        return FALSE;
+    }
+
+    PublicBootArcDisk = BestIndex;
+    InternalUefiDisk[BestIndex].IsThisTheBootDrive = TRUE;
+    TRACE("Boot device path matched ARC drive index %lu\n", BestIndex);
+    return TRUE;
+}
+
+/* Old "first removable 2048-byte root" detection, kept as a fallback for
+ * firmware that does not expose a usable device path for the boot handle. */
+static
+VOID
+UefiFindBootRootByHeuristic(VOID)
+{
+    EFI_BLOCK_IO* BootBlockIo;
+    EFI_STATUS Status;
+    ULONG i;
+    BOOLEAN FoundBootDevice = FALSE;
+
+    if ((InternalUefiDisk == NULL) || (PcBiosDiskCount == 0))
+        return;
+
+    Status = GlobalSystemTable->BootServices->HandleProtocol(
+        PublicBootHandle,
+        &BlockIoGuid,
+        (VOID**)&BootBlockIo);
+    if (EFI_ERROR(Status) || (BootBlockIo == NULL))
+        return;
+
+    TRACE("Boot handle: LogicalPartition=%s, RemovableMedia=%s, BlockSize=%lu\n",
+          BootBlockIo->Media->LogicalPartition ? "TRUE" : "FALSE",
+          BootBlockIo->Media->RemovableMedia ? "TRUE" : "FALSE",
+          BootBlockIo->Media->BlockSize);
+
+    for (i = 0; i < PcBiosDiskCount; i++)
+    {
+        EFI_BLOCK_IO* RootBlockIo;
+
+        Status = GlobalSystemTable->BootServices->HandleProtocol(
+            InternalUefiDisk[i].Handle,
+            &BlockIoGuid,
+            (VOID**)&RootBlockIo);
+        if (EFI_ERROR(Status) || (RootBlockIo == NULL))
+            continue;
+
+        /* For CD-ROM: match BlockSize=2048 and RemovableMedia */
+        if (BootBlockIo->Media->BlockSize == 2048 && BootBlockIo->Media->RemovableMedia)
+        {
+            if (RootBlockIo->Media->BlockSize == 2048 &&
+                RootBlockIo->Media->RemovableMedia &&
+                !RootBlockIo->Media->LogicalPartition)
+            {
+                PublicBootArcDisk = i;
+                InternalUefiDisk[i].IsThisTheBootDrive = TRUE;
+                FoundBootDevice = TRUE;
+                TRACE("Found CD-ROM boot device at ARC drive index %lu\n", i);
+                break;
+            }
+        }
+        /* For hard disk partitions: the root device should be before the
+         * boot handle. */
+        else if (InternalUefiDisk[i].UefiHandleIndex < UefiBootRootIndex)
+        {
+            if (RootBlockIo->Media->BlockSize == BootBlockIo->Media->BlockSize &&
+                !RootBlockIo->Media->LogicalPartition)
+            {
+                PublicBootArcDisk = i;
+                InternalUefiDisk[i].IsThisTheBootDrive = TRUE;
+                FoundBootDevice = TRUE;
+                TRACE("Found potential hard disk boot device at ARC drive index %lu\n", i);
+            }
+        }
+    }
+
+    if (!FoundBootDevice)
+    {
+        PublicBootArcDisk = 0;
+        InternalUefiDisk[0].IsThisTheBootDrive = TRUE;
+        TRACE("Could not determine boot device, assuming first drive\n");
+    }
+}
+
+static
 VOID
 UefiSetupBlockDevices(VOID)
 {
@@ -757,8 +952,6 @@ UefiSetupBlockDevices(VOID)
         ERR("Failed to locate block device handles: Status = 0x%lx\n", (ULONG)Status);
         return;
     }
-
-    HandleCount = SystemHandleCount;
 
     /* Step 4: Allocate internal disk structure */
     InternalUefiDisk = MmAllocateMemoryWithType(
@@ -884,74 +1077,13 @@ UefiSetupBlockDevices(VOID)
         BlockDeviceIndex++;
     }
 
-    /* Step 7: If boot handle was a logical partition, find its parent root device */
-    if (UefiBootRootIndex < HandleCount)
+    /* Step 7: Find the boot root device from the parent named by the boot
+     * handle's device path. Fall back to the old block-size heuristic only
+     * when the firmware does not expose a usable device path. */
+    if (!UefiFindBootRoot())
     {
-        Status = GlobalSystemTable->BootServices->HandleProtocol(
-            handles[UefiBootRootIndex],
-            &BlockIoGuid,
-            (VOID**)&BlockIo);
-
-        if (!EFI_ERROR(Status) && BlockIo != NULL && BlockIo->Media->LogicalPartition)
-        {
-            TRACE("Boot handle is a logical partition, searching for parent root device\n");
-            TRACE("Boot partition: BlockSize=%lu, RemovableMedia=%s\n",
-                BlockIo->Media->BlockSize,
-                BlockIo->Media->RemovableMedia ? "TRUE" : "FALSE");
-
-            /* Find the root device that matches the boot partition's characteristics */
-            /* For CD-ROMs: match BlockSize=2048 and RemovableMedia=TRUE */
-            /* For hard disks: match BlockSize and find the root device before this partition */
-            BOOLEAN FoundBootDevice = FALSE;
-            for (i = 0; i < BlockDeviceIndex; i++)
-            {
-                EFI_BLOCK_IO* RootBlockIo;
-                Status = GlobalSystemTable->BootServices->HandleProtocol(
-                    InternalUefiDisk[i].Handle,
-                    &BlockIoGuid,
-                    (VOID**)&RootBlockIo);
-
-                if (EFI_ERROR(Status) || RootBlockIo == NULL)
-                    continue;
-
-                /* For CD-ROM: match BlockSize=2048 and RemovableMedia */
-                if (BlockIo->Media->BlockSize == 2048 && BlockIo->Media->RemovableMedia)
-                {
-                    if (RootBlockIo->Media->BlockSize == 2048 && 
-                        RootBlockIo->Media->RemovableMedia &&
-                        !RootBlockIo->Media->LogicalPartition)
-                    {
-                        PublicBootArcDisk = i;
-                        InternalUefiDisk[i].IsThisTheBootDrive = TRUE;
-                        FoundBootDevice = TRUE;
-                        TRACE("Found CD-ROM boot device at ARC drive index %lu\n", i);
-                        break;
-                    }
-                }
-                /* For hard disk partitions: the root device should be before the partition handle */
-                else if (InternalUefiDisk[i].UefiHandleIndex < UefiBootRootIndex)
-                {
-                    /* Check if this root device is likely the parent */
-                    if (RootBlockIo->Media->BlockSize == BlockIo->Media->BlockSize &&
-                        !RootBlockIo->Media->LogicalPartition)
-                    {
-                        /* This might be the parent, but we need to be more certain */
-                        /* For now, use the last root device before the boot handle */
-                        PublicBootArcDisk = i;
-                        InternalUefiDisk[i].IsThisTheBootDrive = TRUE;
-                        FoundBootDevice = TRUE;
-                        TRACE("Found potential hard disk boot device at ARC drive index %lu\n", i);
-                    }
-                }
-            }
-
-            if (!FoundBootDevice && PcBiosDiskCount > 0)
-            {
-                PublicBootArcDisk = 0;
-                InternalUefiDisk[0].IsThisTheBootDrive = TRUE;
-                TRACE("Could not determine boot device, assuming first drive\n");
-            }
-        }
+        WARN("Could not match the boot device path; using the heuristic fallback\n");
+        UefiFindBootRootByHeuristic();
     }
 
     TRACE("Found %lu root block devices\n", PcBiosDiskCount);
@@ -961,17 +1093,15 @@ static
 BOOLEAN
 UefiSetBootpath(VOID)
 {
-    EFI_BLOCK_IO* BootBlockIo = NULL;
+    EFI_GUID DevicePathGuid = EFI_DEVICE_PATH_PROTOCOL_GUID;
+    EFI_BLOCK_IO* RootBlockIo = NULL;
+    EFI_DEVICE_PATH_PROTOCOL* DevicePath = NULL;
     EFI_STATUS Status;
     ULONG ArcDriveIndex;
+    ULONG BootPartition;
+    BOOLEAN FoundPartition;
 
     TRACE("UefiSetBootpath: Setting up boot path\n");
-
-    if (UefiBootRootIndex >= HandleCount || handles == NULL)
-    {
-        ERR("Invalid boot root index\n");
-        return FALSE;
-    }
 
     ArcDriveIndex = PublicBootArcDisk;
     if (ArcDriveIndex >= PcBiosDiskCount || InternalUefiDisk == NULL)
@@ -981,84 +1111,76 @@ UefiSetBootpath(VOID)
     }
 
     Status = GlobalSystemTable->BootServices->HandleProtocol(
-        handles[UefiBootRootIndex],
+        InternalUefiDisk[ArcDriveIndex].Handle,
         &BlockIoGuid,
-        (VOID**)&BootBlockIo);
+        (VOID**)&RootBlockIo);
 
-    if (EFI_ERROR(Status) || BootBlockIo == NULL)
+    if (EFI_ERROR(Status) || RootBlockIo == NULL)
     {
-        ERR("Failed to get Block I/O protocol for boot handle\n");
+        ERR("Failed to get Block I/O protocol for the boot root device\n");
         return FALSE;
     }
 
     FrldrBootDrive = (FIRST_BIOS_DISK + ArcDriveIndex);
 
-    /* Check if booting from CD-ROM by checking the boot handle properties.
-     * CD-ROMs have BlockSize=2048 and RemovableMedia=TRUE. */
-    if (BootBlockIo->Media->RemovableMedia == TRUE && BootBlockIo->Media->BlockSize == 2048)
+    /* Detect a CD-ROM from the resolved root device. CD-ROMs have
+     * BlockSize=2048 and RemovableMedia=TRUE. */
+    if (RootBlockIo->Media->RemovableMedia == TRUE && RootBlockIo->Media->BlockSize == 2048)
     {
         /* Boot Partition 0xFF is the magic value that indicates booting from CD-ROM */
         FrldrBootPartition = 0xFF;
         RtlStringCbPrintfA(FrLdrBootPath, sizeof(FrLdrBootPath),
                            "multi(0)disk(0)cdrom(%u)", ArcDriveIndex);
         TRACE("Boot path set to CD-ROM: %s\n", FrLdrBootPath);
+        return TRUE;
     }
-    else
+
+    /* This is a hard disk. The LoadedImage device path names the partition
+     * the loader was started from, including an ESP on a GPT disk. */
+    BootPartition = FIRST_PARTITION;
+    FoundPartition = FALSE;
+
+    Status = GlobalSystemTable->BootServices->HandleProtocol(
+        PublicBootHandle,
+        &DevicePathGuid,
+        (VOID**)&DevicePath);
+
+    if (!EFI_ERROR(Status) && (DevicePath != NULL))
     {
-        ULONG BootPartition;
+        EFI_DEVICE_PATH_PROTOCOL* Node;
 
-        /* This is a hard disk */
-        /* If boot handle is a logical partition, we need to determine which partition number */
-        if (BootBlockIo->Media->LogicalPartition)
+        /* Walk the device path looking for the Hard Drive node */
+        for (Node = DevicePath; !IsDevicePathEnd(Node); Node = NextDevicePathNode(Node))
         {
-            EFI_GUID DevicePathGuid = EFI_DEVICE_PATH_PROTOCOL_GUID;
-            EFI_DEVICE_PATH_PROTOCOL *DevicePath = NULL;
-            EFI_DEVICE_PATH_PROTOCOL *Node;
-            HARDDRIVE_DEVICE_PATH *HdNode;
+            if (DevicePathNodeLength(Node) < sizeof(EFI_DEVICE_PATH_PROTOCOL))
+                break; /* Malformed path */
 
-            BootPartition = FIRST_PARTITION; /* Fallback if the walk below fails */
-
-            Status = GlobalSystemTable->BootServices->HandleProtocol(
-                handles[UefiBootRootIndex],
-                &DevicePathGuid,
-                (VOID**)&DevicePath);
-
-            if (!EFI_ERROR(Status) && (DevicePath != NULL))
+            if ((DevicePathType(Node) == MEDIA_DEVICE_PATH) &&
+                (DevicePathSubType(Node) == MEDIA_HARDDRIVE_DP))
             {
-                /* Walk the device path looking for the Hard Drive node */
-                for (Node = DevicePath; !IsDevicePathEnd(Node); Node = NextDevicePathNode(Node))
-                {
-                    if (DevicePathNodeLength(Node) < sizeof(EFI_DEVICE_PATH_PROTOCOL))
-                        break; /* Malformed path */
-
-                    if ((DevicePathType(Node) == MEDIA_DEVICE_PATH) &&
-                        (DevicePathSubType(Node) == MEDIA_HARDDRIVE_DP))
-                    {
-                        HdNode = (HARDDRIVE_DEVICE_PATH*)Node;
-                        BootPartition = HdNode->PartitionNumber;
-                        TRACE("Found partition number %lu from device path\n", BootPartition);
-                        break;
-                    }
-                }
-            }
-
-            TRACE("Boot handle is a logical partition, using partition %lu\n", BootPartition);
-        }
-        else
-        {
-            /* Boot handle is the root device itself */
-            if (!UefiGetBootPartitionEntry(FrldrBootDrive, NULL, &BootPartition))
-            {
-                ERR("Failed to get boot partition entry\n");
-                return FALSE;
+                HARDDRIVE_DEVICE_PATH* HdNode = (HARDDRIVE_DEVICE_PATH*)Node;
+                BootPartition = HdNode->PartitionNumber;
+                FoundPartition = TRUE;
+                TRACE("Found partition number %lu from device path\n", BootPartition);
+                break;
             }
         }
-
-        RtlStringCbPrintfA(FrLdrBootPath, sizeof(FrLdrBootPath),
-                           "multi(0)disk(0)rdisk(%u)partition(%lu)",
-                           ArcDriveIndex, BootPartition);
-        TRACE("Boot path set to hard disk: %s\n", FrLdrBootPath);
     }
+
+    if (!FoundPartition)
+    {
+        /* No hard drive node in the path: ask the block device itself. */
+        if (!UefiGetBootPartitionEntry(FrldrBootDrive, NULL, &BootPartition))
+        {
+            ERR("Failed to get boot partition entry\n");
+            return FALSE;
+        }
+    }
+
+    RtlStringCbPrintfA(FrLdrBootPath, sizeof(FrLdrBootPath),
+                       "multi(0)disk(0)rdisk(%u)partition(%lu)",
+                       ArcDriveIndex, BootPartition);
+    TRACE("Boot path set to hard disk: %s\n", FrLdrBootPath);
 
     return TRUE;
 }

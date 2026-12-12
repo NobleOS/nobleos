@@ -17,6 +17,11 @@ DBG_DEFAULT_CHANNEL(WARNING);
 #define EXIT_STACK_SIZE 0x1000
 #define UNUSED_MAX_DESCRIPTOR_COUNT 10000
 
+/* A get/exit attempt may have to be repeated when the map changes between
+ * calls (allocating the map buffer itself changes it), so bound the loops. */
+#define MAX_MEMORY_MAP_ATTEMPTS 16
+#define MAX_EXIT_BOOT_SERVICES_ATTEMPTS 8
+
 ULONG
 AddMemoryDescriptor(
     _Inout_ PFREELDR_MEMORY_DESCRIPTOR List,
@@ -31,6 +36,8 @@ extern EFI_SYSTEM_TABLE* GlobalSystemTable;
 extern EFI_HANDLE GlobalImageHandle;
 
 EFI_MEMORY_DESCRIPTOR* EfiMemoryMap = NULL;
+/* Size in bytes of the EfiMemoryMap buffer. */
+static UINTN EfiMemoryMapCapacity = 0;
 UINT32 FreeldrDescCount;
 PVOID OsLoaderBase;
 SIZE_T OsLoaderSize;
@@ -43,42 +50,93 @@ void _exituefi(VOID);
 /* FUNCTIONS *****************************************************************/
 
 static
-VOID
+EFI_STATUS
 PUEFI_LoadMemoryMap(
-    _Out_ UINTN*  LocMapKey,
     _Out_ UINTN*  LocMapSize,
+    _Out_ UINTN*  LocMapKey,
     _Out_ UINTN*  LocDescriptorSize,
     _Out_ UINT32* LocDescriptorVersion)
 {
+    EFI_BOOT_SERVICES* BootServices = GlobalSystemTable->BootServices;
     EFI_STATUS Status;
-    UINTN AllocationSize = 0;
-    ULONG Count = 0;
+    UINTN MapSize = 0;
+    UINTN MapKey = 0;
+    UINTN DescriptorSize = 0;
+    UINT32 DescriptorVersion = 0;
+    UINTN Capacity = (UINTN)EFI_PAGE_SIZE * 4;
+    ULONG Attempt;
 
-    Status = GlobalSystemTable->BootServices->GetMemoryMap(LocMapSize,
-                                                           EfiMemoryMap,
-                                                           LocMapKey,
-                                                           LocDescriptorSize,
-                                                           LocDescriptorVersion);
-
-    /* Reallocate and retrieve again the needed memory map size (since memory
-     * allocated by AllocatePool() counts in the map), until it's OK. */
-    while (Status != EFI_SUCCESS)
+    /* Drop the map of a previous call; the firmware's map has changed since. */
+    if (EfiMemoryMap != NULL)
     {
-        /* Reallocate the memory map buffer */
-        if (EfiMemoryMap)
-            GlobalSystemTable->BootServices->FreePool(EfiMemoryMap);
-
-        /* If MapSize never reports the correct size after the first time, increment */
-        AllocationSize = *LocMapSize + (*LocDescriptorSize * Count);
-        GlobalSystemTable->BootServices->AllocatePool(EfiLoaderData, AllocationSize,
-                                                      (VOID**)&EfiMemoryMap);
-        Status = GlobalSystemTable->BootServices->GetMemoryMap(LocMapSize,
-                                                               EfiMemoryMap,
-                                                               LocMapKey,
-                                                               LocDescriptorSize,
-                                                               LocDescriptorVersion);
-        Count++;
+        BootServices->FreePool(EfiMemoryMap);
+        EfiMemoryMap = NULL;
     }
+
+    for (Attempt = 0; Attempt < MAX_MEMORY_MAP_ATTEMPTS; Attempt++)
+    {
+        /* Always pass a real buffer: some firmware rejects a NULL buffer
+         * instead of returning the size that is needed. The allocation
+         * itself changes the map, so start with some room to grow. */
+        if (EfiMemoryMap == NULL)
+        {
+            Status = BootServices->AllocatePool(EfiLoaderData,
+                                                Capacity,
+                                                (VOID**)&EfiMemoryMap);
+            if (EFI_ERROR(Status))
+            {
+                EfiMemoryMap = NULL;
+                return Status;
+            }
+        }
+
+        /* Always tell the firmware the actual size of the buffer we pass. */
+        MapSize = Capacity;
+
+        Status = BootServices->GetMemoryMap(&MapSize,
+                                            EfiMemoryMap,
+                                            &MapKey,
+                                            &DescriptorSize,
+                                            &DescriptorVersion);
+        if (Status == EFI_SUCCESS)
+            break;
+
+        if (Status != EFI_BUFFER_TOO_SMALL)
+        {
+            BootServices->FreePool(EfiMemoryMap);
+            EfiMemoryMap = NULL;
+            return Status;
+        }
+
+        /* MapSize now holds the size that is required. Free the old buffer
+         * and allocate a new one with headroom: the allocation itself adds
+         * a pool descriptor to the map, and a retried ExitBootServices must
+         * be able to fetch a grown map into this same buffer. */
+        if (DescriptorSize == 0)
+            DescriptorSize = sizeof(EFI_MEMORY_DESCRIPTOR);
+
+        Capacity = MapSize + (DescriptorSize * 8);
+        BootServices->FreePool(EfiMemoryMap);
+        EfiMemoryMap = NULL;
+    }
+
+    if (Status != EFI_SUCCESS)
+    {
+        /* The map kept outgrowing the buffer; give up instead of looping. */
+        if (EfiMemoryMap != NULL)
+        {
+            BootServices->FreePool(EfiMemoryMap);
+            EfiMemoryMap = NULL;
+        }
+        return EFI_BUFFER_TOO_SMALL;
+    }
+
+    EfiMemoryMapCapacity = Capacity;
+    *LocMapSize = MapSize;
+    *LocMapKey = MapKey;
+    *LocDescriptorSize = DescriptorSize;
+    *LocDescriptorVersion = DescriptorVersion;
+    return EFI_SUCCESS;
 }
 
 static
@@ -146,10 +204,10 @@ UefiMemGetMemoryMap(ULONG *MemoryMapSize)
     EFI_LOADED_IMAGE_PROTOCOL *LoadedImage;
     UINT32 DescriptorVersion;
     SIZE_T FreeldrMemMapSize;
-    UINTN DescriptorSize;
+    UINTN DescriptorSize = 0;
     EFI_STATUS Status;
-    UINTN MapSize;
-    UINTN MapKey;
+    UINTN MapSize = 0;
+    UINTN MapKey = 0;
     UINT32 Index;
 
     EFI_GUID EfiLoadedImageProtocol = EFI_LOADED_IMAGE_PROTOCOL_GUID;
@@ -170,13 +228,18 @@ UefiMemGetMemoryMap(ULONG *MemoryMapSize)
     OsLoaderBase = LoadedImage->ImageBase;
     OsLoaderSize = LoadedImage->ImageSize;
     PublicBootHandle = LoadedImage->DeviceHandle;
-    EfiMemoryMap = NULL;
 
     TRACE("UefiMemGetMemoryMap: Gather memory map\n");
-    PUEFI_LoadMemoryMap(&MapKey,
-                        &MapSize,
-                        &DescriptorSize,
-                        &DescriptorVersion);
+    Status = PUEFI_LoadMemoryMap(&MapSize,
+                                 &MapKey,
+                                 &DescriptorSize,
+                                 &DescriptorVersion);
+    if (EFI_ERROR(Status) || (DescriptorSize == 0))
+    {
+        TRACE("Failed to get the memory map with status: 0x%lx\n", (ULONG)Status);
+        UiMessageBoxCritical("Unable to initialize memory manager.");
+        return NULL;
+    }
 
     TRACE("Value of MapKey: %d\n", MapKey);
     TRACE("Value of MapSize: %d\n", MapSize);
@@ -184,6 +247,14 @@ UefiMemGetMemoryMap(ULONG *MemoryMapSize)
     TRACE("Value of DescriptorVersion: %d\n", DescriptorVersion);
 
     EntryCount = (MapSize / DescriptorSize);
+    if (EntryCount == 0)
+    {
+        /* Never hand an empty map to the memory manager: its page count
+         * calculation underflows and the loader crashes. */
+        TRACE("Firmware returned an empty memory map\n");
+        UiMessageBoxCritical("Unable to initialize memory manager.");
+        return NULL;
+    }
 
     FreeldrMemMapSize = (sizeof(FREELDR_MEMORY_DESCRIPTOR) * EntryCount);
     Status = GlobalSystemTable->BootServices->AllocatePool(EfiLoaderData,
@@ -236,36 +307,63 @@ UefiMemGetMemoryMap(ULONG *MemoryMapSize)
 VOID
 UefiExitBootServices(VOID)
 {
-    UINTN MapKey;
-    UINTN MapSize;
-    EFI_STATUS Status;
-    UINTN DescriptorSize;
-    UINT32 DescriptorVersion;
+    EFI_BOOT_SERVICES* BootServices = GlobalSystemTable->BootServices;
+    EFI_STATUS Status = EFI_SUCCESS;
+    UINTN MapKey = 0;
+    UINTN MapSize = 0;
+    UINTN DescriptorSize = 0;
+    UINT32 DescriptorVersion = 0;
+    ULONG Attempt = 0;
 
-    TRACE("Attempting to exit bootsevices\n");
-    PUEFI_LoadMemoryMap(&MapKey,
-                        &MapSize,
-                        &DescriptorSize,
-                        &DescriptorVersion);
+    TRACE("Attempting to exit bootservices\n");
 
-    Status = GlobalSystemTable->BootServices->ExitBootServices(GlobalImageHandle, MapKey);
-    /* UEFI spec demands twice! */
-    if (Status != EFI_SUCCESS)
-        Status = GlobalSystemTable->BootServices->ExitBootServices(GlobalImageHandle, MapKey);
-
-    if (Status != EFI_SUCCESS)
+    /* Allocating is still allowed here, before the first ExitBootServices
+     * call. */
+    Status = PUEFI_LoadMemoryMap(&MapSize,
+                                 &MapKey,
+                                 &DescriptorSize,
+                                 &DescriptorVersion);
+    if (EFI_ERROR(Status))
     {
-        TRACE("Failed to exit boot services with status: %d\n", Status);
-        FrLdrBugCheckWithMessage(EXIT_BOOTSERVICES_FAILURE,
-                                 __FILE__,
-                                 __LINE__,
-                                 "Failed to exit boot services with status: %d",
-                                 Status);
+        TRACE("Failed to get the memory map with status: 0x%lx\n", (ULONG)Status);
     }
     else
     {
-        TRACE("Exited bootservices\n");
+        for (Attempt = 0; Attempt < MAX_EXIT_BOOT_SERVICES_ATTEMPTS; Attempt++)
+        {
+            Status = BootServices->ExitBootServices(GlobalImageHandle, MapKey);
+            if (Status == EFI_SUCCESS)
+            {
+                TRACE("Exited bootservices\n");
+                return;
+            }
+
+            TRACE("ExitBootServices attempt %lu failed with status: 0x%lx\n",
+                  Attempt + 1, (ULONG)Status);
+
+            /* After a failed ExitBootServices the firmware may have shut
+             * down part of the boot services: only GetMemoryMap may be
+             * called, so fetch the new map key into the existing buffer
+             * without freeing or allocating. */
+            MapSize = EfiMemoryMapCapacity;
+            Status = BootServices->GetMemoryMap(&MapSize,
+                                                EfiMemoryMap,
+                                                &MapKey,
+                                                &DescriptorSize,
+                                                &DescriptorVersion);
+            if (EFI_ERROR(Status))
+            {
+                TRACE("Failed to get the memory map with status: 0x%lx\n", (ULONG)Status);
+                break;
+            }
+        }
     }
+
+    FrLdrBugCheckWithMessage(EXIT_BOOTSERVICES_FAILURE,
+                             __FILE__,
+                             __LINE__,
+                             "Failed to exit boot services after %lu attempts (status 0x%lx)",
+                             Attempt, (ULONG)Status);
 }
 
 VOID
