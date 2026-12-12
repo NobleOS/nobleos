@@ -208,6 +208,9 @@ file(APPEND ${CMAKE_CURRENT_BINARY_DIR}/livecd.cmake.lst "ProgramData/Microsoft/
 add_allusers_profile_dirs(${CMAKE_CURRENT_BINARY_DIR}/livecd.cmake.lst "Users")
 add_programdata_dirs(${CMAKE_CURRENT_BINARY_DIR}/livecd.cmake.lst "ProgramData")
 add_user_profile_dirs(${CMAKE_CURRENT_BINARY_DIR}/livecd.cmake.lst "Users" "Default")
+# The default user profile hive.  userenv copies Users\Default, NTUSER.DAT
+# included, when it creates a profile.
+file(APPEND ${CMAKE_CURRENT_BINARY_DIR}/livecd.cmake.lst "Users/Default/NTUSER.DAT=${CMAKE_BINARY_DIR}/boot/bootdata/default\n")
 
 add_custom_target(livecd
     COMMAND native-mkisofs -quiet -o ${REACTOS_BINARY_DIR}/liveimg.iso
