@@ -241,7 +241,7 @@ IopWriteAsyncUserIosb(PIRP Irp)
     if (Irp->UserIosb != NULL)
     {
         /* Use SEH to make sure we don't write somewhere invalid */
-        _SEH2_TRY
+        __try
         {
 #if defined(_WIN64) && defined(BUILD_WOW64_ENABLED)
             PIO_STATUS_BLOCK32 Iosb32 = (PIO_STATUS_BLOCK32)Irp->UserIosb->Pointer;
@@ -332,7 +332,7 @@ IopCompleteRequest(IN PKAPC Apc,
             (Irp->IoStatus.Status != STATUS_VERIFY_REQUIRED) &&
             !(NT_ERROR(Irp->IoStatus.Status)))
         {
-            _SEH2_TRY
+            __try
             {
                 /* Copy the buffer back to the user */
                 RtlCopyMemory(Irp->UserBuffer,
@@ -850,7 +850,7 @@ IoBuildAsynchronousFsdRequest(IN ULONG MajorFunction,
             }
 
             /* Probe and Lock */
-            _SEH2_TRY
+            __try
             {
                 /* Do the probe */
                 MmProbeAndLockPages(Irp->MdlAddress,
@@ -1041,7 +1041,7 @@ IoBuildDeviceIoControlRequest(IN ULONG IoControlCode,
                 }
 
                 /* Probe and Lock */
-                _SEH2_TRY
+                __try
                 {
                     /* Do the probe */
                     MmProbeAndLockPages(Irp->MdlAddress,

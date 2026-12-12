@@ -36,7 +36,7 @@ Abstract:
 
 #ifndef __REACTOS__
 #define SafeZeroMemory(IC,AT,BYTE_COUNT) {                  \
-    _SEH2_TRY {                                             \
+    __try {                                             \
         RtlZeroMemory( (AT), (BYTE_COUNT) );                \
 __pragma(warning(suppress: 6320))                           \
     } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {           \
@@ -45,7 +45,7 @@ __pragma(warning(suppress: 6320))                           \
 }
 #else
 #define SafeZeroMemory(IC,AT,BYTE_COUNT) {                  \
-    _SEH2_TRY {                                             \
+    __try {                                             \
         RtlZeroMemory( (AT), (BYTE_COUNT) );                \
     } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {           \
          CdRaiseStatus( IC, STATUS_INVALID_USER_BUFFER );   \
@@ -196,7 +196,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Verify the Fcb.  Allow reads if this is a DASD handle that is

@@ -69,7 +69,7 @@ int seh0057();
 int seh0058();
 
 #define run_test(test) \
-    _SEH2_TRY \
+    __try \
     { \
         ok_int(test(), 0); \
     } \

@@ -499,7 +499,7 @@ NtGdiCreatePaletteInternal(
 
     cjSize = FIELD_OFFSET(LOGPALETTE, palPalEntry[cEntries]);
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(plogpalUser, cjSize, 1);
 
@@ -1112,7 +1112,7 @@ NtGdiDoPalette(
 
 		if (bInbound)
 		{
-			_SEH2_TRY
+			__try
 			{
 				ProbeForRead(pUnsafeEntries, cjSize, 1);
 				memcpy(pEntries, pUnsafeEntries, cjSize);
@@ -1168,7 +1168,7 @@ NtGdiDoPalette(
 		if (!bInbound && (ret > 0))
 		{
 			cjSize = min(cEntries, ret) * sizeof(PALETTEENTRY);
-			_SEH2_TRY
+			__try
 			{
 				ProbeForWrite(pUnsafeEntries, cjSize, 1);
 				memcpy(pUnsafeEntries, pEntries, cjSize);
@@ -1304,7 +1304,7 @@ NtGdiEngCreatePalette(
         pulcSafe = ExAllocatePoolWithTag(PagedPool, cColors * sizeof(ULONG), GDITAG_UMPD );
     }
 
-        _SEH2_TRY
+        __try
     {
         ProbeForRead( pulColors, cColors * sizeof(ULONG), 1);
         RtlCopyMemory( pulcSafe, pulColors, cColors * sizeof(ULONG) );

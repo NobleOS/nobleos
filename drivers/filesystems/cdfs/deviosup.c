@@ -407,7 +407,7 @@ Return Value:
     //  Use a try-finally to perform the final cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Loop while there are more bytes to transfer.
@@ -677,7 +677,7 @@ Return Value:
     //  Use a try-finally to perform the final cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  If the initial offset lies within the RIFF header then copy the
@@ -1282,7 +1282,7 @@ Return Value:
         //  deallocate the Mdl and return the appropriate "expected" status.
         //
 
-        _SEH2_TRY {
+        __try {
 
             MmProbeAndLockPages( Mdl, IrpContext->Irp->RequestorMode, IoWriteAccess );
 
@@ -2519,7 +2519,7 @@ Return Value:
 
     CdAcquireCacheForRead( IrpContext);
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Check the cache hasn't gone away due to volume verify failure (which
@@ -2670,7 +2670,7 @@ Return Value:
             //  pages and update the MDL with physical page information.
             //
 
-            _SEH2_TRY {
+            __try {
 
                 MmProbeAndLockPages( Vcb->SectorCacheIrp->MdlAddress,
                                      KernelMode,

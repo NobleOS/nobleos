@@ -82,7 +82,7 @@ UDFCreate(
     // set the top level context
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -264,7 +264,7 @@ UDFCommonCreate(
     ASSERT(PtrIrpContext);
     ASSERT(Irp);
 
-    _SEH2_TRY {
+    __try {
 
         AbsolutePathName.Buffer =
         LocalPath.Buffer = NULL;
@@ -822,7 +822,7 @@ op_vol_accs_dnd:
                 RC = STATUS_INVALID_PARAMETER;
                 AdPrint(("    Related object must be a directory\n"));
                 AdPrint(("    Flags %x\n", PtrRelatedFCB->FCBFlags));
-                _SEH2_TRY {
+                __try {
                     AdPrint(("    ObjName %x, ", PtrRelatedFCB->FCBName->ObjectName));
                     AdPrint(("    Name %S\n", PtrRelatedFCB->FCBName->ObjectName.Buffer));
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
@@ -974,7 +974,7 @@ op_vol_accs_dnd:
             try_return(RC);
         } // end of OpenRootDir
 
-        _SEH2_TRY {
+        __try {
             AdPrint(("    Opening file %ws %8.8x\n",AbsolutePathName.Buffer, PtrNewFileObject));
         } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
             AdPrint(("    Exception when printing FN\n"));
@@ -2448,7 +2448,7 @@ UDFOpenFile(
     ASSERT((PtrNewFcb->NodeIdentifier.NodeType == UDF_NODE_TYPE_FCB)
          ||(PtrNewFcb->NodeIdentifier.NodeType == UDF_NODE_TYPE_VCB));
 
-    _SEH2_TRY {
+    __try {
 
 #if 0
         CollectStatistics2(Vcb, CreateHits);

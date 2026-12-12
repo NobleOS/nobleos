@@ -1049,7 +1049,7 @@ static void test_GetDatabaseInformation(PDB pdb)
         return;
     }
 
-    _SEH2_TRY
+    __try
     {
         pSdbFreeDatabaseInformation(NULL);
     }

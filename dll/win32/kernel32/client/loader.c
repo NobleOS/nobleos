@@ -347,7 +347,7 @@ LoadLibraryExW(LPCWSTR lpLibFileName,
         return NULL;
     }
 
-    _SEH2_TRY
+    __try
     {
         if (dwFlags & LOAD_LIBRARY_AS_DATAFILE)
         {
@@ -612,7 +612,7 @@ GetModuleFileNameW(HINSTANCE hModule,
     /* Upscale nSize from chars to bytes */
     nSize *= sizeof(WCHAR);
 
-    _SEH2_TRY
+    __try
     {
         /* We don't use per-thread cur dir now */
         //PRTL_PERTHREAD_CURDIR PerThreadCurdir = (PRTL_PERTHREAD_CURDIR)teb->NtTib.SubSystemTib;
@@ -684,7 +684,7 @@ GetModuleHandleForUnicodeString(PUNICODE_STRING ModuleName)
     }
     else
     {
-        _SEH2_TRY
+        __try
         {
             Status = LdrGetDllHandle(DllPath, NULL, ModuleName, &Module);
         }

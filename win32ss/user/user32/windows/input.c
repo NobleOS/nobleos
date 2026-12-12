@@ -885,7 +885,7 @@ IntPrepareLayoutModule(
 {
     PFN_KbdLayerDescriptor pfnMain = NULL;
 
-    _SEH2_TRY
+    __try
     {
         if (_wcsicmp(*ppszFile, L"kbdus.dll") != 0) /* Not English US? */
         {
@@ -921,7 +921,7 @@ IntGetTableOffsets(
     PFN_KbdNlsLayerDescriptor pfnNls;
     INT_PTR MainOffset, NlsOffset = 0;
 
-    _SEH2_TRY
+    __try
     {
         /* Get the main table offset */
         MainOffset = (PBYTE)pfnMain() - (PBYTE)hModule;

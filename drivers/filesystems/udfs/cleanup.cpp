@@ -75,7 +75,7 @@ UDFCleanup(
     // set the top level context
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -160,7 +160,7 @@ UDFCommonCleanup(
 
 //    BrutePoint();
 
-    _SEH2_TRY {
+    __try {
         // First, get a pointer to the current I/O stack location
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
         if(!IrpSp) try_return(RC = STATUS_INVALID_PARAMETER);

@@ -79,7 +79,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
@@ -193,7 +193,7 @@ Return Value:
     FsRtlEnterFileSystem();
     ExAcquireResourceSharedLite( Fcb->Header.Resource, TRUE );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We check whether we can proceed
@@ -325,7 +325,7 @@ Return Value:
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -440,7 +440,7 @@ Return Value:
 
     (VOID) ExAcquireResourceSharedLite( Fcb->Header.Resource, TRUE );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -556,7 +556,7 @@ Return Value:
 
     (VOID) ExAcquireResourceSharedLite( Fcb->Header.Resource, TRUE );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -685,7 +685,7 @@ Return Value:
         return Status;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We check whether we can proceed

@@ -13,7 +13,7 @@ _MmCopyFromCaller(
     ASSERT(ExGetPreviousMode() == UserMode);
 
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(Source, Bytes, 1);
         RtlCopyMemory(Target, Source, Bytes);
@@ -40,7 +40,7 @@ _MmCopyToCaller(
     ASSERT(ExGetPreviousMode() == UserMode);
 
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(Target, Bytes, 1);
         RtlCopyMemory(Target, Source, Bytes);

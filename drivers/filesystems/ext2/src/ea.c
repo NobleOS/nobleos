@@ -126,7 +126,7 @@ Ext2QueryEa (
 
 	PFILE_FULL_EA_INFORMATION FullEa, LastFullEa = NULL;
 
-	_SEH2_TRY {
+	__try {
 
 		Ccb = IrpContext->Ccb;
 		ASSERT(Ccb != NULL);
@@ -459,7 +459,7 @@ Ext2SetEa (
 
 	PFILE_FULL_EA_INFORMATION FullEa;
 
-	_SEH2_TRY {
+	__try {
 
 		Ccb = IrpContext->Ccb;
 		ASSERT(Ccb != NULL);

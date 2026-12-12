@@ -271,7 +271,7 @@ NtUserGetLayeredWindowAttributes(
       goto Exit;
    }
 
-   _SEH2_TRY
+   __try
    {
       if (pcrKey)
       {
@@ -366,7 +366,7 @@ NtUserUpdateLayeredWindow(
       goto Exit;
    }
 
-   _SEH2_TRY
+   __try
    {
       if (pptDst)
       {

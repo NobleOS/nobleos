@@ -287,7 +287,7 @@ CcpPinData(
     }
 
     Result = FALSE;
-    _SEH2_TRY
+    __try
     {
         /* Ensure the pages are resident */
         Result = CcRosEnsureVacbResident(NewBcb->Vacb,
@@ -398,7 +398,7 @@ CcMapData (
         KeReleaseSpinLock(&SharedCacheMap->BcbSpinLock, OldIrql);
     }
 
-    _SEH2_TRY
+    __try
     {
         Result = FALSE;
         /* Ensure the pages are resident */

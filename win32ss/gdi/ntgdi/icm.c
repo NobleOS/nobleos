@@ -59,7 +59,7 @@ NtGdiCreateColorSpace(
     LOGCOLORSPACEEXW Safelcs;
     NTSTATUS Status = STATUS_SUCCESS;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead( pLogColorSpace, sizeof(LOGCOLORSPACEEXW), 1);
         RtlCopyMemory(&Safelcs, pLogColorSpace, sizeof(LOGCOLORSPACEEXW));
@@ -157,7 +157,7 @@ NtGdiGetDeviceGammaRamp(
         return Ret;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(Ramp, sizeof(GAMMARAMP), 1);
         RtlCopyMemory(Ramp, SafeRamp, sizeof(GAMMARAMP));
@@ -388,7 +388,7 @@ NtGdiSetDeviceGammaRamp(
         EngSetLastError(STATUS_NO_MEMORY);
         return FALSE;
     }
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(Ramp, sizeof(GAMMARAMP), 1);
         RtlCopyMemory(SafeRamp, Ramp, sizeof(GAMMARAMP));

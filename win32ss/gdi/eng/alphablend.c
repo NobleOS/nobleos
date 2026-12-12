@@ -259,7 +259,7 @@ NtGdiEngAlphaBlend(IN SURFOBJ *psoDest,
     RECTL DestRect;
     RECTL SourceRect;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(upDestRect, sizeof(RECTL), 1);
         RtlCopyMemory(&DestRect,upDestRect, sizeof(RECTL));

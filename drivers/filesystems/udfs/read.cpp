@@ -60,7 +60,7 @@ UDFRead(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     ASSERT(!UDFIsFSDevObj(DeviceObject));
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -133,7 +133,7 @@ UDFPostStackOverflowRead(
 
     UDFAcquireResourceShared( Resource, TRUE );
 
-    _SEH2_TRY {
+    __try {
         //  If this read is the result of a verify, we have to
         //  tell the overflow read routne to temporarily
         //  hijack the Vcb->VerifyThread field so that reads
@@ -187,7 +187,7 @@ UDFStackOverflowRead(
     PtrIrpContext->IrpContextFlags |= UDF_IRP_CONTEXT_CAN_BLOCK;
 
     //  Do the read operation protected by a try-except clause
-    _SEH2_TRY {
+    __try {
         UDFCommonRead(PtrIrpContext, PtrIrpContext->Irp);
     } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
         RC = UDFExceptionHandler(PtrIrpContext, PtrIrpContext->Irp);
@@ -251,7 +251,7 @@ UDFCommonRead(
 
     TmPrint(("UDFCommonRead: irp %x\n", Irp));
 
-    _SEH2_TRY {
+    __try {
 
         TopIrp = IoGetTopLevelIrp();
         switch((ULONG_PTR)TopIrp) {
@@ -886,7 +886,7 @@ UDFGetCallersBuffer(
                 return PtrIrpContext->TransitionBuffer;
             }
 
-            _SEH2_TRY {
+            __try {
                 MmPrint(("    MmProbeAndLockPages()\n"));
                 MmProbeAndLockPages(PtrIrpContext->PtrMdl, Irp->RequestorMode,
                                     ((PtrIrpContext->MajorFunction == IRP_MJ_READ) ? IoWriteAccess:IoReadAccess));
@@ -939,7 +939,7 @@ UDFLockCallersBuffer(
 
     ASSERT(Irp);
 
-    _SEH2_TRY {
+    __try {
         // Is a MDL already present in the IRP
         if (!(Irp->MdlAddress)) {
             // Allocate a MDL
@@ -951,7 +951,7 @@ UDFLockCallersBuffer(
                     RC = STATUS_INSUFFICIENT_RESOURCES;
                     try_return(RC);
                 }
-                _SEH2_TRY {
+                __try {
                     RtlCopyMemory(PtrIrpContext->TransitionBuffer, Irp->UserBuffer, Length);
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     RC = STATUS_INVALID_USER_BUFFER;
@@ -977,7 +977,7 @@ UDFLockCallersBuffer(
             // perspective), invalidation of the virtual addresses that comprise
             // the passed in buffer
 #ifndef POST_LOCK_PAGES
-            _SEH2_TRY {
+            __try {
                 MmPrint(("    MmProbeAndLockPages()\n"));
                 MmProbeAndLockPages(PtrMdl, Irp->RequestorMode, (IsReadOperation ? IoWriteAccess:IoReadAccess));
             } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
@@ -1035,7 +1035,7 @@ UDFUnlockCallersBuffer(
 
     ASSERT(Irp);
 
-    _SEH2_TRY {
+    __try {
         // Is a nonPaged buffer already present in the IRP
         if (PtrIrpContext->IrpContextFlags & UDF_IRP_CONTEXT_BUFFER_LOCKED) {
 

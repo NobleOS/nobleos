@@ -568,7 +568,7 @@ LdrpInitializeThread(IN PCONTEXT Context)
                     RtlActivateActivationContextUnsafeFast(&ActCtx,
                                                            LdrEntry->EntryPointActivationContext);
 
-                    _SEH2_TRY
+                    __try
                     {
                         /* Check if it has TLS */
                         if (LdrEntry->TlsIndex)
@@ -624,7 +624,7 @@ LdrpInitializeThread(IN PCONTEXT Context)
         RtlActivateActivationContextUnsafeFast(&ActCtx,
                                                LdrpImageEntry->EntryPointActivationContext);
 
-        _SEH2_TRY
+        __try
         {
             /* Do TLS callbacks */
             LdrpCallTlsInitializers(LdrpImageEntry, DLL_THREAD_ATTACH);
@@ -839,7 +839,7 @@ LdrpRunInitializeRoutines(IN PCONTEXT Context OPTIONAL)
             RtlActivateActivationContextUnsafeFast(&ActCtx,
                                                    LdrEntry->EntryPointActivationContext);
 
-            _SEH2_TRY
+            __try
             {
                 /* Check if it has TLS */
                 if (LdrEntry->TlsIndex && Context)
@@ -915,7 +915,7 @@ LdrpRunInitializeRoutines(IN PCONTEXT Context OPTIONAL)
         RtlActivateActivationContextUnsafeFast(&ActCtx,
                                                LdrpImageEntry->EntryPointActivationContext);
 
-        _SEH2_TRY
+        __try
         {
             /* Do TLS callbacks */
             LdrpCallTlsInitializers(LdrpImageEntry, DLL_PROCESS_ATTACH);
@@ -1021,7 +1021,7 @@ LdrShutdownProcess(VOID)
                 RtlActivateActivationContextUnsafeFast(&ActCtx,
                                                        LdrEntry->EntryPointActivationContext);
 
-                _SEH2_TRY
+                __try
                 {
                     /* Check if it has TLS */
                     if (LdrEntry->TlsIndex)
@@ -1063,7 +1063,7 @@ LdrShutdownProcess(VOID)
         RtlActivateActivationContextUnsafeFast(&ActCtx,
                                                LdrpImageEntry->EntryPointActivationContext);
 
-        _SEH2_TRY
+        __try
         {
             /* Do TLS callbacks */
             LdrpCallTlsInitializers(LdrpImageEntry, DLL_PROCESS_DETACH);
@@ -1148,7 +1148,7 @@ LdrShutdownThread(VOID)
                     RtlActivateActivationContextUnsafeFast(&ActCtx,
                                                            LdrEntry->EntryPointActivationContext);
 
-                    _SEH2_TRY
+                    __try
                     {
                         /* Check if it has TLS */
                         if (LdrEntry->TlsIndex)
@@ -1199,7 +1199,7 @@ LdrShutdownThread(VOID)
         RtlActivateActivationContextUnsafeFast(&ActCtx,
                                                LdrpImageEntry->EntryPointActivationContext);
 
-        _SEH2_TRY
+        __try
         {
             /* Do TLS callbacks */
             LdrpCallTlsInitializers(LdrpImageEntry, DLL_THREAD_DETACH);
@@ -2660,7 +2660,7 @@ LdrpInit(PCONTEXT Context,
         LdrpInLdrInit = TRUE;
 
         /* Protect with SEH */
-        _SEH2_TRY
+        __try
         {
             /* Initialize the Process */
             LoaderStatus = LdrpInitializeProcess(Context,

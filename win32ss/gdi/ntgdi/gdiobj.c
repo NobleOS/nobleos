@@ -1356,7 +1356,7 @@ NtGdiExtGetObjectW(
     if ((lpBuffer != NULL) && (iResult != 0))
     {
         /* Enter SEH for buffer transfer */
-        _SEH2_TRY
+        __try
         {
             /* Probe the buffer and copy it */
             cjMaxSize = min(cjMaxSize, iResult);

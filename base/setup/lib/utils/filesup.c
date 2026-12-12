@@ -477,7 +477,7 @@ SetupMoveFile(
     RtlInitUnicodeString(&ExistingPathU, ExistingFileName);
     RtlInitUnicodeString(&NewPathU, NewFileName);
 
-    _SEH2_TRY
+    __try
     {
         ReplaceIfExists = !!(Flags & MOVEFILE_REPLACE_EXISTING);
 

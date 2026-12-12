@@ -288,7 +288,7 @@ RtlCreateUserProcess(IN PUNICODE_STRING ImageFileName,
 
     /* Duplicate the standard handles */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         if (ProcessParameters->StandardInput)
         {

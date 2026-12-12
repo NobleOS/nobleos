@@ -35,7 +35,7 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
     BOOLEAN         FcbPagingIoResourceAcquired = FALSE;
     BOOLEAN         SymLinkDelete = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -236,7 +236,7 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
                     if (Fcb->Header.ValidDataLength.QuadPart < Fcb->Header.FileSize.QuadPart) {
                         if (!INODE_HAS_EXTENT(Fcb->Inode)) {
                         #if EXT2_PRE_ALLOCATION_SUPPORT
-                            _SEH2_TRY {
+                            __try {
                                 CcZeroData( FileObject,
                                            &Fcb->Header.ValidDataLength,
                                            &Fcb->Header.AllocationSize,

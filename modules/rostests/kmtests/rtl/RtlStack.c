@@ -57,7 +57,7 @@ TestStackWalk4(VOID)
     ok_eq_pointer(Frames[3], ReturnAddresses[1]);
     ok_eq_pointer(Frames[4], (PVOID)(ULONG_PTR)0x5555555555555555);
 
-    _SEH2_TRY
+    __try
     {
         RtlCaptureStackBackTrace(0, 5, NULL, NULL);
     }
@@ -176,7 +176,7 @@ TestRtlPcToFileHeader(VOID)
         return;
     }
 
-    _SEH2_TRY
+    __try
     {
         Peb = Teb->ProcessEnvironmentBlock;
         ok(Peb != NULL, "Peb is NULL!\n");

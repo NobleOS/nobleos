@@ -165,7 +165,7 @@ KsReadFile(
     if (RequestorMode == UserMode)
     {
         /* probe the user buffer */
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(Buffer, Length, sizeof(UCHAR));
             Status = STATUS_SUCCESS;
@@ -276,7 +276,7 @@ KsWriteFile(
     if (RequestorMode == UserMode)
     {
         /* probe the user buffer */
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Buffer, Length, sizeof(UCHAR));
             Status = STATUS_SUCCESS;
@@ -489,7 +489,7 @@ KsSetInformationFile(
     if (!Buffer)
         return STATUS_INSUFFICIENT_RESOURCES;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(Buffer, Length, sizeof(UCHAR));
         RtlMoveMemory(Buffer, FileInformation, Length);
@@ -719,7 +719,7 @@ ProbeMdl:
                 {
                     if (ProbeFlags & KSPROBE_SYSTEMADDRESS)
                     {
-                        _SEH2_TRY
+                        __try
                         {
                             /* loop through all mdls and probe them */
                             Mdl = Irp->MdlAddress;
@@ -760,7 +760,7 @@ ProbeMdl:
                 }
                 else
                 {
-                    _SEH2_TRY
+                    __try
                     {
                         /* loop through all mdls and probe them */
                         Mdl = Irp->MdlAddress;
@@ -824,7 +824,7 @@ ProbeMdl:
         /* check all stream headers */
         StreamHeader = (PKSSTREAM_HEADER)Irp->AssociatedIrp.SystemBuffer;
         ASSERT(StreamHeader);
-        _SEH2_TRY
+        __try
         {
             do
             {
@@ -955,7 +955,7 @@ ProbeMdl:
         /* mark irp as buffered so that changes the stream headers are propagated back */
         Irp->Flags = IRP_DEALLOCATE_BUFFER | IRP_BUFFERED_IO;
 
-        _SEH2_TRY
+        __try
         {
             if (ProbeFlags & KSPROBE_STREAMWRITE)
             {
@@ -997,7 +997,7 @@ ProbeMdl:
         /* check all stream headers */
         StreamHeader = (PKSSTREAM_HEADER)Irp->AssociatedIrp.SystemBuffer;
 
-        _SEH2_TRY
+        __try
         {
             do
             {
@@ -1133,7 +1133,7 @@ KsAllocateExtraData(
     if (!Buffer)
         return STATUS_INSUFFICIENT_RESOURCES;
 
-    _SEH2_TRY
+    __try
     {
         /* get input buffer */
         Header = (PKSSTREAM_HEADER)IoStack->Parameters.DeviceIoControl.Type3InputBuffer;

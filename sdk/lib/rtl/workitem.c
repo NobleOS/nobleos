@@ -218,7 +218,7 @@ RtlpExecuteWorkItem(IN OUT PVOID NormalContext,
         }
     }
 
-    _SEH2_TRY
+    __try
     {
         DPRINT("RtlpExecuteWorkItem: Function: 0x%p Context: 0x%p ImpersonationToken: 0x%p\n", WorkItem.Function, WorkItem.Context, WorkItem.TokenHandle);
 
@@ -335,7 +335,7 @@ RtlpExecuteIoWorkItem(IN OUT PVOID NormalContext,
         }
     }
 
-    _SEH2_TRY
+    __try
     {
         DPRINT("RtlpExecuteIoWorkItem: Function: 0x%p Context: 0x%p ImpersonationToken: 0x%p\n", WorkItem.Function, WorkItem.Context, WorkItem.TokenHandle);
 
@@ -715,7 +715,7 @@ RtlpWorkerThreadProc(IN PVOID Parameter)
         {
             TimeoutCount = 0;
 
-            _SEH2_TRY
+            __try
             {
                 /* Call the APC routine */
                 ApcRoutine(NULL,

@@ -190,7 +190,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Case on the type of open that we are trying to cleanup.
@@ -339,7 +339,7 @@ Return Value:
 
         CdAcquireCdData( IrpContext);
 
-        _SEH2_TRY {
+        __try {
 
             CdAcquireVcbExclusive( IrpContext, Vcb, FALSE );
             VcbAcquired = TRUE;

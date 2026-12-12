@@ -103,7 +103,7 @@ AuxKlibQueryModuleInformation(
                 ExFreePoolWithTag(processModules, TAG_AUXK);
             }
 
-            _SEH2_TRY
+            __try
             {
                 // allocate the new one
                 processModules = ExAllocatePoolWithQuotaTag(PagedPool, resultLength, TAG_AUXK);

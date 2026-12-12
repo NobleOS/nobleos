@@ -200,7 +200,7 @@ Test_PageFileSection(void)
     ok_ntstatus(Status, STATUS_SUCCESS);
 
     /* We must be able to access the memory */
-    _SEH2_TRY
+    __try
     {
         *(PULONG)BaseAddress = 1;
     }
@@ -428,7 +428,7 @@ Test_PageFileSection(void)
 
     /* We must be able to access the 1st page */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         *(PUCHAR)BaseAddress = 1;
     }
@@ -441,7 +441,7 @@ Test_PageFileSection(void)
 
     /* We must not be able to access the 2nd page */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         *((PUCHAR)BaseAddress + PAGE_SIZE) = 1;
     }
@@ -488,7 +488,7 @@ Test_PageFileSection(void)
 
     /* We must be able to access the memory in the 2nd page of the 1st memory location */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         *((PUCHAR)BaseAddress + PAGE_SIZE) = 2;
     }
@@ -646,7 +646,7 @@ Test_PageFileSection(void)
 
     /* Test read access */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         (void)(*(volatile char*)BaseAddress2);
     }
@@ -697,7 +697,7 @@ Test_PageFileSection(void)
 
     /* Test read access */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         (void)(*(volatile char*)BaseAddress2);
     }
@@ -710,7 +710,7 @@ Test_PageFileSection(void)
 
     /* Test write access */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         *(char*)BaseAddress2 = 1;
     }
@@ -729,7 +729,7 @@ Test_PageFileSection(void)
 
     /* Test write access */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         *(char*)BaseAddress2 = 1;
     }

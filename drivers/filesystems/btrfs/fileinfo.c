@@ -3376,7 +3376,7 @@ end:
     ExReleaseResourceLite(fcb->Header.Resource);
 
     if (set_size) {
-        _SEH2_TRY {
+        __try {
             CcSetFileSizes(FileObject, &ccfs);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -3835,7 +3835,7 @@ end:
     ExReleaseResourceLite(fcb->Header.Resource);
 
     if (set_size) {
-        _SEH2_TRY {
+        __try {
             CcSetFileSizes(FileObject, &ccfs);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();

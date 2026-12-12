@@ -169,7 +169,7 @@ TestFastIoRead(
     ok((ULONG_PTR)Buffer < MM_USER_PROBE_ADDRESS, "Buffer is %p\n", Buffer);
     ok((ULONG_PTR)FileOffset > MM_USER_PROBE_ADDRESS, "FileOffset is %p\n", FileOffset);
     ok((ULONG_PTR)IoStatus > MM_USER_PROBE_ADDRESS, "IoStatus is %p\n", IoStatus);
-    _SEH2_TRY
+    __try
     {
         Status = TestCommonRead(Buffer, Length, FileOffset->QuadPart, LockKey, IoStatus);
     }
@@ -238,7 +238,7 @@ TestFastIoWrite(
     ok((ULONG_PTR)Buffer < MM_USER_PROBE_ADDRESS, "Buffer is %p\n", Buffer);
     ok((ULONG_PTR)FileOffset > MM_USER_PROBE_ADDRESS, "FileOffset is %p\n", FileOffset);
     ok((ULONG_PTR)IoStatus > MM_USER_PROBE_ADDRESS, "IoStatus is %p\n", IoStatus);
-    _SEH2_TRY
+    __try
     {
         Status = TestCommonWrite(Buffer, Length, FileOffset->QuadPart, LockKey, IoStatus);
     }

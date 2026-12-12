@@ -226,7 +226,7 @@ CsrLoadServerDll(IN PCHAR DllString,
     if (NT_SUCCESS(Status))
     {
         /* Call the Server DLL entrypoint */
-        _SEH2_TRY
+        __try
         {
             Status = ServerDllInitProcedure(ServerDll);
         }

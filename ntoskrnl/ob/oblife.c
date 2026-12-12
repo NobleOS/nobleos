@@ -389,7 +389,7 @@ ObpCaptureObjectName(IN OUT PUNICODE_STRING CapturedName,
     RtlInitEmptyUnicodeString(CapturedName, NULL, 0);
 
     /* Protect everything */
-    _SEH2_TRY
+    __try
     {
         /* Check if we came from user mode */
         if (AccessMode != KernelMode)
@@ -471,7 +471,7 @@ ObpCaptureObjectCreateInformation(IN POBJECT_ATTRIBUTES ObjectAttributes,
     RtlZeroMemory(ObjectCreateInfo, sizeof(OBJECT_CREATE_INFORMATION));
 
     /* SEH everything here for protection */
-    _SEH2_TRY
+    __try
     {
         /* Check if we got attributes */
         if (ObjectAttributes)
@@ -959,7 +959,7 @@ ObQueryTypeInfo(
     ASSERT(ObjectType->Name.MaximumLength >= ObjectType->Name.Length + sizeof(UNICODE_NULL));
 
     /* Enter SEH */
-    _SEH2_TRY
+    __try
     {
         /*
          * Set return length aligned to 4-byte or 8-byte boundary. Windows has a bug
@@ -1596,7 +1596,7 @@ NtQueryObject(IN HANDLE ObjectHandle,
     if (PreviousMode != KernelMode)
     {
         /* Protect validation with SEH */
-        _SEH2_TRY
+        __try
         {
             /* Probe the input structure */
             ProbeForWrite(ObjectInformation, Length, sizeof(UCHAR));
@@ -1632,7 +1632,7 @@ NtQueryObject(IN HANDLE ObjectHandle,
         ObjectType = ObjectHeader->Type;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Check the information class */
         switch (ObjectInformationClass)
@@ -1880,7 +1880,7 @@ NtSetInformationObject(
              * attribute buffer, otherwise just copy it directly. */
             if (PreviousMode != KernelMode)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForRead(ObjectInformation, sizeof(HandleFlags), sizeof(BOOLEAN));
                     HandleFlags = *(POBJECT_HANDLE_FLAG_INFORMATION)ObjectInformation;

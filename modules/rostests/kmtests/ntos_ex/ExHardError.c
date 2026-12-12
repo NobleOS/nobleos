@@ -33,7 +33,7 @@ SetParameters(
 {                                                                       \
     SetParameters(HardErrorParameters, NumberOfParameters, __VA_ARGS__);\
     Response = NoResponse;                                              \
-    _SEH2_TRY {                                                         \
+    __try {                                                         \
         Status = ExRaiseHardError(ErrStatus,                            \
                                   NumberOfParameters,                   \
                                   UnicodeStringMask,                    \
@@ -52,7 +52,7 @@ SetParameters(
 {                                                                       \
     Status = STATUS_SUCCESS;                                            \
     Ret = !ExpectedRet;                                                 \
-    _SEH2_TRY {                                                         \
+    __try {                                                         \
         Ret = IoRaiseInformationalHardError(ErrStatus,                  \
                                             String,                     \
                                             Thread);                    \

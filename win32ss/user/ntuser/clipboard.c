@@ -752,7 +752,7 @@ NtUserGetClipboardFormatName(UINT fmt, LPWSTR lpszFormatName, INT cchMaxCount)
         goto cleanup;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(lpszFormatName, cchMaxCount * sizeof(WCHAR), 1);
 
@@ -837,7 +837,7 @@ NtUserGetPriorityClipboardFormat(UINT *paFormatPriorityList, INT cFormats)
     }
     else
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(paFormatPriorityList, cFormats * sizeof(UINT), sizeof(UINT));
 
@@ -976,7 +976,7 @@ NtUserGetClipboardData(UINT fmt, PGETCLIPBDATA pgcd)
     if (!pElement || IS_DATA_DELAYED(pElement))
         goto cleanup;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pgcd, sizeof(*pgcd), 1);
         pgcd->uFmtRet = pElement->fmt;
@@ -1088,7 +1088,7 @@ NtUserSetClipboardData(UINT fmt, HANDLE hData, PSETCLIPBDATA pUnsafeScd)
 
     TRACE("NtUserSetClipboardData(%x %p %p)\n", fmt, hData, pUnsafeScd);
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pUnsafeScd, sizeof(*pUnsafeScd), 1);
         RtlCopyMemory(&scd, pUnsafeScd, sizeof(scd));
@@ -1202,7 +1202,7 @@ NtUserConvertMemHandle(
     pMemObj->cbData = cbData;
 
     /* Copy data */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pData, cbData, 1);
         memcpy(pMemObj->Data, pData, cbData);
@@ -1254,7 +1254,7 @@ NtUserCreateLocalMemHandle(
         cbData = pMemObj->cbData;
 
     /* Copy data to usermode */
-    _SEH2_TRY
+    __try
     {
         if (pcbData)
         {

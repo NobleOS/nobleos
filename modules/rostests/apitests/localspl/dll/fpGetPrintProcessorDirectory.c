@@ -53,7 +53,7 @@ START_TEST(fpGetPrintProcessorDirectory)
     // Now provide a valid environment and prove that it is checked case-insensitively.
     // In contrast to GetPrintProcessorDirectoryW, the level isn't the next thing checked here, but fpGetPrintProcessorDirectory
     // already tries to access the non-supplied pcbNeeded variable.
-    _SEH2_TRY
+    __try
     {
         dwReturned = 0;
         pp.fpGetPrintProcessorDirectory(NULL, L"wIndows nt x86", 0, NULL, 0, NULL);
@@ -79,7 +79,7 @@ START_TEST(fpGetPrintProcessorDirectory)
 #if 0
     // Now provide the demanded size, but no buffer.
     // Unlike GetPrintProcessorDirectoryW, fpGetPrintProcessorDirectory doesn't check for this case and tries to access the buffer.
-    _SEH2_TRY
+    __try
     {
         dwReturned = 0;
         pp.fpGetPrintProcessorDirectory(NULL, L"wIndows nt x86", 1, NULL, cbNeeded, &cbTemp);

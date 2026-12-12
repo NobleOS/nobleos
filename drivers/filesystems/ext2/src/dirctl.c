@@ -558,7 +558,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
 
     EXT2_FILLDIR_CONTEXT    fc = { 0 };
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -1043,7 +1043,7 @@ Ext2NotifyChangeDirectory (
 
     BOOLEAN             bFcbAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&

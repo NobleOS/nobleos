@@ -230,7 +230,7 @@ TdiBuildConnectionInfoInPlace
   PTRANSPORT_ADDRESS Address ) {
     NTSTATUS Status = STATUS_SUCCESS;
 
-    _SEH2_TRY {
+    __try {
         RtlCopyMemory( ConnectionInfo->RemoteAddress,
                        Address,
                        ConnectionInfo->RemoteAddressLength );

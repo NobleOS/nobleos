@@ -755,13 +755,13 @@ GetMessageStringFromDll(
     dwFlags &= ~FORMAT_MESSAGE_FROM_STRING;
     dwFlags |= FORMAT_MESSAGE_FROM_HMODULE;
 
-    _SEH2_TRY
+    __try
     {
         /*
          * Retrieve the message string without appending extra newlines.
          * Wrap in SEH to protect from invalid string parameters.
          */
-        _SEH2_TRY
+        __try
         {
             dwLength = FormatMessageW(dwFlags,
                                    /* FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_HMODULE |

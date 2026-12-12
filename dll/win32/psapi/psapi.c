@@ -353,7 +353,7 @@ EnumDeviceDrivers(LPVOID *lpImageBase,
         break;
     } while (TRUE);
 
-    _SEH2_TRY
+    __try
     {
         for (Count = 0; Count < Information->NumberOfModules && Count < cb / sizeof(LPVOID); ++Count)
         {
@@ -419,7 +419,7 @@ EnumProcesses(DWORD *lpidProcess,
     Count = 0;
     ProcInfo = ProcInfoArray;
 
-    _SEH2_TRY
+    __try
     {
         do
         {
@@ -522,7 +522,7 @@ EnumProcessModules(HANDLE hProcess,
         /* Check if we can output module, do it if so */
         if (Count < NbOfModules)
         {
-            _SEH2_TRY
+            __try
             {
                 lphModule[Count] = CurrentModule.DllBase;
             }
@@ -545,7 +545,7 @@ EnumProcessModules(HANDLE hProcess,
         ListEntry = CurrentModule.InLoadOrderLinks.Flink;
     }
 
-    _SEH2_TRY
+    __try
     {
         *lpcbNeeded = Count * sizeof(HMODULE);
     }
@@ -1027,7 +1027,7 @@ GetModuleInformation(HANDLE hProcess,
     LocalInfo.EntryPoint = Module.EntryPoint;
 
     /* Attempt to copy to output */
-    _SEH2_TRY
+    __try
     {
         memcpy(lpmodinfo, &LocalInfo, sizeof(LocalInfo));
     }
@@ -1491,7 +1491,7 @@ GetProcessMemoryInfo(HANDLE Process,
         return FALSE;
     }
 
-    _SEH2_TRY
+    __try
     {
         ppsmemCounters->PeakPagefileUsage = 0;
 

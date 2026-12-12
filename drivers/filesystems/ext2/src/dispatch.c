@@ -198,9 +198,9 @@ Ext2DeQueueRequest (IN PVOID Context)
     ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
            (IrpContext->Identifier.Size == sizeof(EXT2_IRP_CONTEXT)));
 
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             FsRtlEnterFileSystem();
 
@@ -312,9 +312,9 @@ Ext2BuildRequest (PDEVICE_OBJECT   DeviceObject, PIRP Irp)
     PEXT2_IRP_CONTEXT   IrpContext = NULL;
     NTSTATUS            Status = STATUS_UNSUCCESSFUL;
 
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
 #if EXT2_DEBUG
             Ext2DbgPrintCall(DeviceObject, Irp);

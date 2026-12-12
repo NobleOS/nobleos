@@ -118,7 +118,7 @@ NtCreateEvent(OUT PHANDLE EventHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Check handle pointer */
             ProbeForWriteHandle(EventHandle);
@@ -165,7 +165,7 @@ NtCreateEvent(OUT PHANDLE EventHandle,
     }
 
     /* Enter SEH for return */
-    _SEH2_TRY
+    __try
     {
         /* Return the handle to the caller */
         *EventHandle = hEvent;
@@ -201,7 +201,7 @@ NtOpenEvent(OUT PHANDLE EventHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Check handle pointer */
             ProbeForWriteHandle(EventHandle);
@@ -227,7 +227,7 @@ NtOpenEvent(OUT PHANDLE EventHandle,
     if (NT_SUCCESS(Status))
     {
         /* Enter SEH for return */
-        _SEH2_TRY
+        __try
         {
             /* Return the handle to the caller */
             *EventHandle = hEvent;
@@ -263,7 +263,7 @@ NtPulseEvent(IN HANDLE EventHandle,
     if((PreviousState) && (PreviousMode != KernelMode))
     {
         /* Entry SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousState);
@@ -295,7 +295,7 @@ NtPulseEvent(IN HANDLE EventHandle,
         if(PreviousState)
         {
             /* Entry SEH Block for return */
-            _SEH2_TRY
+            __try
             {
                 /* Return previous state */
                 *PreviousState = Prev;
@@ -362,7 +362,7 @@ NtQueryEvent(IN HANDLE EventHandle,
     if(NT_SUCCESS(Status))
     {
         /* Entry SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Return Event Type and State */
             BasicInfo->EventType = Event->Header.Type;
@@ -405,7 +405,7 @@ NtResetEvent(IN HANDLE EventHandle,
     if ((PreviousState) && (PreviousMode != KernelMode))
     {
         /* Entry SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousState);
@@ -437,7 +437,7 @@ NtResetEvent(IN HANDLE EventHandle,
         if(PreviousState)
         {
             /* Entry SEH Block for return */
-            _SEH2_TRY
+            __try
             {
                 /* Return previous state */
                 *PreviousState = Prev;
@@ -474,7 +474,7 @@ NtSetEvent(IN HANDLE EventHandle,
     if ((PreviousState) && (PreviousMode != KernelMode))
     {
         /* Entry SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousState);
@@ -504,7 +504,7 @@ NtSetEvent(IN HANDLE EventHandle,
         if (PreviousState)
         {
             /* Entry SEH Block for return */
-            _SEH2_TRY
+            __try
             {
                 /* Return previous state */
                 *PreviousState = Prev;

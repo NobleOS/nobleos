@@ -819,7 +819,7 @@ FreeUserModeWindowStationName(
     /* Try to restore the user's UserModeObjectAttributes */
     if (UserModeObjectAttributes && LocalObjectAttributes)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(UserModeObjectAttributes, sizeof(OBJECT_ATTRIBUTES), sizeof(ULONG));
             *UserModeObjectAttributes = *LocalObjectAttributes;
@@ -935,7 +935,7 @@ BuildUserModeWindowStationName(
     (*WindowStationName)->Length = (USHORT)(wcslen((*WindowStationName)->Buffer) * sizeof(WCHAR));
 
     /* Try to update the user's UserModeObjectAttributes */
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(UserModeObjectAttributes, sizeof(OBJECT_ATTRIBUTES), sizeof(ULONG));
         *LocalObjectAttributes = *UserModeObjectAttributes;
@@ -984,7 +984,7 @@ NtUserCreateWindowStation(
     TRACE("NtUserCreateWindowStation called\n");
 
     /* Capture the object attributes and the window station name */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(ObjectAttributes, sizeof(OBJECT_ATTRIBUTES), sizeof(ULONG));
         LocalObjectAttributes = *ObjectAttributes;
@@ -1119,7 +1119,7 @@ NtUserOpenWindowStation(
     TRACE("NtUserOpenWindowStation called\n");
 
     /* Capture the object attributes and the window station name */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(ObjectAttributes, sizeof(OBJECT_ATTRIBUTES), sizeof(ULONG));
         LocalObjectAttributes = *ObjectAttributes;
@@ -1348,7 +1348,7 @@ NtUserGetObjectInformation(
     PVOID pvData = NULL;
     SIZE_T nDataSize = 0;
 
-    _SEH2_TRY
+    __try
     {
         if (nLengthNeeded)
             ProbeForWrite(nLengthNeeded, sizeof(*nLengthNeeded), 1);
@@ -1490,7 +1490,7 @@ Exit:
     if ((Status == STATUS_SUCCESS) && (nLength < nDataSize))
         Status = STATUS_BUFFER_TOO_SMALL;
 
-    _SEH2_TRY
+    __try
     {
         if (nLengthNeeded)
             *nLengthNeeded = nDataSize;
@@ -2257,7 +2257,7 @@ NtUserSetWindowStationUser(
     }
 
     /* Capture the user LUID */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pluid, sizeof(LUID), 1);
         luidUser = *pluid;
@@ -2290,7 +2290,7 @@ NtUserSetWindowStationUser(
         }
 
         Status = STATUS_SUCCESS;
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(psid, size, 1);
             RtlCopyMemory(WindowStation->psidUser, psid, size);

@@ -34,7 +34,7 @@ VOID DecompressBitmap(SIZEL Size, BYTE *CompressedBits, BYTE *UncompressedBits,
     else if ((Format != BMF_8RLE) && (Format != BMF_8BPP))
         return;
 
-    _SEH2_TRY
+    __try
     {
         while (y >= 0 && (bits - begin) <= cjSizeImage)
         {

@@ -183,7 +183,7 @@ KiSystemCallHandler(
         ULONG GdiBatchCount;
 
         /* Read the GDI batch count from the TEB */
-        _SEH2_TRY
+        __try
         {
             GdiBatchCount = NtCurrentTeb()->GdiBatchCount;
         }
@@ -229,7 +229,7 @@ KiSystemCallHandler(
     /* Get stack bytes and calculate argument count */
     Count = DescriptorTable->Number[ServiceNumber] / 8;
 
-    _SEH2_TRY
+    __try
     {
         switch (Count)
         {

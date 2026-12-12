@@ -21,7 +21,7 @@ VOID
 compare_imp(IShellFolder* psf, LPCITEMIDLIST pidl1, LPCITEMIDLIST pidl2, HRESULT expected)
 {
     HRESULT hr;
-    _SEH2_TRY
+    __try
     {
         hr = psf->CompareIDs(0, pidl1, pidl2);
     }

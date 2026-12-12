@@ -383,7 +383,7 @@ void Test_RtlFlsAllocFree(void)
 
 #if defined(_M_AMD64)
     // The 3rd shared index has a bad callback and needs SEH handling */
-    _SEH2_TRY
+    __try
     {
         pRtlFlsFree(g_SharedFlsIndex3);
     }

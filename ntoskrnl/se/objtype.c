@@ -60,7 +60,7 @@ SepValidateObjectTypeList(
         return STATUS_INVALID_PARAMETER;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Ensure we can actually read from that list */
         ProbeForRead(ObjectTypeList, Size, sizeof(ULONG));
@@ -330,7 +330,7 @@ SeCaptureObjectTypeList(
         return STATUS_INSUFFICIENT_RESOURCES;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Loop for every object element, data was already probed */
         for (ObjectTypeIndex = 0;

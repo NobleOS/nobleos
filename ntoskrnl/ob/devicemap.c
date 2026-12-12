@@ -643,7 +643,7 @@ ObQueryDeviceMapInformation(
     }
 
     /* Copy back data */
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(DeviceMapInfo, &MapInfo, sizeof(PROCESS_DEVICEMAP_INFORMATION));
     }

@@ -439,7 +439,7 @@ NTSTATUS FileOpenAddress(
   AddrFile->HeaderIncl = 1;
   AddrFile->ProcessId = PsGetCurrentProcessId();
 
-  _SEH2_TRY {
+  __try {
       PTEB Teb;
 
       Teb = PsGetCurrentThreadTeb();

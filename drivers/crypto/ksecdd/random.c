@@ -118,7 +118,7 @@ KsecGatherEntropyData(
 
         /* Initialize the MD4 context */
         MD4Init(&Md4Context);
-        _SEH2_TRY
+        __try
         {
             /* Get the end of the environment */
             String = Peb->ProcessParameters->Environment;

@@ -96,7 +96,7 @@ Large(
     Type Ret##Type = 0;                                                     \
     Type Value##Type = Val;                                                 \
     Status = STATUS_SUCCESS;                                                \
-    _SEH2_TRY {                                                             \
+    __try {                                                             \
         SaveState(OldState);                                                \
         Ret##Type = Function(&Value##Type, Xchg, Cmp);                      \
         SaveState(NewState);                                                \
@@ -117,7 +117,7 @@ Large(
     Type Compare##Type = Cmp;                                               \
     Type Exchange##Type = Xchg;                                             \
     Status = STATUS_SUCCESS;                                                \
-    _SEH2_TRY {                                                             \
+    __try {                                                             \
         SaveState(OldState);                                                \
         Ret##Type = Function(&Value##Type, &Exchange##Type,                 \
                                 &Compare##Type, ##__VA_ARGS__);             \
@@ -139,7 +139,7 @@ Large(
     Type Ret##Type = 0;                                                     \
     Type Value##Type = Val;                                                 \
     Status = STATUS_SUCCESS;                                                \
-    _SEH2_TRY {                                                             \
+    __try {                                                             \
         SaveState(OldState);                                                \
         Ret##Type = Function(&Value##Type, Op, ##__VA_ARGS__);              \
         SaveState(NewState);                                                \
@@ -158,7 +158,7 @@ Large(
     Type Ret##Type = 0;                                                     \
     Type Value##Type = Val;                                                 \
     Status = STATUS_SUCCESS;                                                \
-    _SEH2_TRY {                                                             \
+    __try {                                                             \
         SaveState(OldState);                                                \
         Ret##Type = Function(&Value##Type, ##__VA_ARGS__);                  \
         SaveState(NewState);                                                \
@@ -177,7 +177,7 @@ Large(
     Type Ret##Type = Large(0);                                              \
     Type Value##Type = Val;                                                 \
     Status = STATUS_SUCCESS;                                                \
-    _SEH2_TRY {                                                             \
+    __try {                                                             \
         SaveState(OldState);                                                \
         Ret##Type = Function(&Value##Type, Op, ##__VA_ARGS__);              \
         SaveState(NewState);                                                \
@@ -195,7 +195,7 @@ Large(
 {                                                                           \
     Type Value##Type = Val;                                                 \
     Status = STATUS_SUCCESS;                                                \
-    _SEH2_TRY {                                                             \
+    __try {                                                             \
         SaveState(OldState);                                                \
         Function(&Value##Type, Op);                                         \
         SaveState(NewState);                                                \

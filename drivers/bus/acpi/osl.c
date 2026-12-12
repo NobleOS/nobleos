@@ -370,7 +370,7 @@ AcpiOsReadable(
 {
     BOOLEAN Ret = FALSE;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(Memory, Length, sizeof(UCHAR));
         Ret = TRUE;
@@ -391,7 +391,7 @@ AcpiOsWritable(
 {
     BOOLEAN Ret = FALSE;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(Memory, Length, sizeof(UCHAR));
         Ret = TRUE;

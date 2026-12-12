@@ -106,7 +106,7 @@ struct wgl_context* get_context(HGLRC hglrc)
     if(!hglrc)
         return NULL;
 
-    _SEH2_TRY
+    __try
     {
         if(context->magic != 'GLRC')
             context = NULL;

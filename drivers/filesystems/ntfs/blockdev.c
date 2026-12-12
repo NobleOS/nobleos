@@ -337,7 +337,7 @@ NtfsIssueIoRuns(IN PDEVICE_OBJECT DeviceObject,
             return STATUS_INSUFFICIENT_RESOURCES;
         }
 
-        _SEH2_TRY
+        __try
         {
             MmProbeAndLockPages(IoContext.MasterMdl,
                                 KernelMode,

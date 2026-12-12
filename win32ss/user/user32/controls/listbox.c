@@ -979,7 +979,7 @@ static LRESULT LISTBOX_GetText( LB_DESCR *descr, INT index, LPWSTR buffer, BOOL 
 
         TRACE("index %d (0x%04x) %s\n", index, index, debugstr_w(str));
 
-        _SEH2_TRY  /* hide a Delphi bug that passes a read-only buffer */
+        __try  /* hide a Delphi bug that passes a read-only buffer */
         {
             if(unicode)
             {

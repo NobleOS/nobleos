@@ -181,7 +181,7 @@ FsRtlCopyRead(IN PFILE_OBJECT FileObject,
     /* Set this as top-level IRP */
     PsGetCurrentThread()->TopLevelIrp = FSRTL_FAST_IO_TOP_LEVEL_IRP;
 
-    _SEH2_TRY
+    __try
     {
         /* Make sure the IO and file size is below 4GB */
         if (Wait && !(Offset.HighPart | FcbHeader->FileSize.HighPart))
@@ -460,7 +460,7 @@ FsRtlCopyWrite(IN PFILE_OBJECT FileObject,
         /* Set this as top-level IRP */
         PsGetCurrentThread()->TopLevelIrp = FSRTL_FAST_IO_TOP_LEVEL_IRP;
 
-        _SEH2_TRY
+        __try
         {
             if (Offset.LowPart > FcbHeader->ValidDataLength.LowPart)
             {
@@ -686,7 +686,7 @@ FsRtlCopyWrite(IN PFILE_OBJECT FileObject,
              */
             PsGetCurrentThread()->TopLevelIrp = FSRTL_FAST_IO_TOP_LEVEL_IRP;
 
-            _SEH2_TRY
+            __try
             {
                 BOOLEAN CallCc = TRUE;
 
@@ -1118,7 +1118,7 @@ FsRtlMdlReadDev(IN PFILE_OBJECT FileObject,
     /* Set this as top-level IRP */
     PsGetCurrentThread()->TopLevelIrp = FSRTL_FAST_IO_TOP_LEVEL_IRP;
 
-    _SEH2_TRY
+    __try
     {
         /* Attempt a read */
         CcMdlRead(FileObject, FileOffset, Length, MdlChain, IoStatus);
@@ -1442,7 +1442,7 @@ FsRtlPrepareMdlWriteDev(IN PFILE_OBJECT FileObject,
          * Set ourselves as top component.
          */
         PsGetCurrentThread()->TopLevelIrp = FSRTL_FAST_IO_TOP_LEVEL_IRP;
-        _SEH2_TRY
+        __try
         {
             /* Check if there is a gap between the end of the file and the offset.
              * If yes, then we have to zero the data.

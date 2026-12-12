@@ -281,7 +281,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Protect writes with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Write all the information from the EPROCESS/KPROCESS */
                 ProcessBasicInfo->ExitStatus = Process->ExitStatus;
@@ -379,7 +379,7 @@ NtQueryInformationProcess(
             }
 
             /* Protect writes with SEH */
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory(ProcessInformation, &QuotaLimits, Length);
             }
@@ -420,7 +420,7 @@ NtQueryInformationProcess(
             /* Query IO counters from the process */
             KeQueryValuesProcess(&Process->Pcb, &ProcessValues);
 
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory(IoCounters, &ProcessValues.IoInfo, sizeof(IO_COUNTERS));
             }
@@ -463,7 +463,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Protect writes with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Copy time information from EPROCESS/KPROCESS */
                 KernelTime = KeQueryRuntimeProcess(&Process->Pcb, &UserTime);
@@ -506,7 +506,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Protect write with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return whether or not we have a debug port */
                 *(PHANDLE)ProcessInformation = (Process->DebugPort ?
@@ -549,7 +549,7 @@ NtQueryInformationProcess(
             HandleCount = ObGetProcessHandleCount(Process);
 
             /* Protect write in SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return the count of handles */
                 *(PULONG)ProcessInformation = HandleCount;
@@ -590,7 +590,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Enter SEH for write safety */
-            _SEH2_TRY
+            __try
             {
                 /* Write back the Session ID */
                 SessionInfo->SessionId = PsGetProcessSessionId(Process);
@@ -630,7 +630,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Enter SEH for write safety */
-            _SEH2_TRY
+            __try
             {
                 /* Return data from EPROCESS */
                 VmCounters->PeakVirtualSize = Process->PeakVirtualSize;
@@ -684,7 +684,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Enter SEH for writing back data */
-            _SEH2_TRY
+            __try
             {
                 /* Write the current processing mode */
                 *(PULONG)ProcessInformation = Process->
@@ -723,7 +723,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Enter SEH for writing back data */
-            _SEH2_TRY
+            __try
             {
                 /* Return boost status */
                 *(PULONG)ProcessInformation = Process->Pcb.DisableBoost ?
@@ -748,7 +748,7 @@ NtQueryInformationProcess(
             if (ProcessInformationLength == sizeof(PROCESS_DEVICEMAP_INFORMATION_EX))
             {
                 /* Protect read in SEH */
-                _SEH2_TRY
+                __try
                 {
                     PPROCESS_DEVICEMAP_INFORMATION_EX DeviceMapEx = ProcessInformation;
 
@@ -829,7 +829,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Enter SEH for writing back data */
-            _SEH2_TRY
+            __try
             {
                 /* Return current priority class */
                 PsPriorityClass->PriorityClass = Process->PriorityClass;
@@ -872,7 +872,7 @@ NtQueryInformationProcess(
                 if (Length <= ProcessInformationLength)
                 {
                     /* Enter SEH to protect write */
-                    _SEH2_TRY
+                    __try
                     {
                         /* Copy it */
                         RtlCopyMemory(ProcessInformation,
@@ -941,7 +941,7 @@ NtQueryInformationProcess(
             Length = sizeof(UNICODE_STRING) + ObjectNameInformation->Name.MaximumLength;
             if (Length <= ProcessInformationLength)
             {
-                _SEH2_TRY
+                __try
                 {
                     PUNICODE_STRING ImageName = (PUNICODE_STRING)ProcessInformation;
                     ImageName->Length = ObjectNameInformation->Name.Length;
@@ -996,7 +996,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Enter SEH for writing back data */
-            _SEH2_TRY
+            __try
             {
                 /* Return the debug flag state */
                 *(PULONG)ProcessInformation = Process->NoDebugInherit ? 0 : 1;
@@ -1033,7 +1033,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Enter SEH for writing back data */
-            _SEH2_TRY
+            __try
             {
                 /* Return the BreakOnTermination state */
                 *(PULONG)ProcessInformation = Process->BreakOnTermination;
@@ -1090,7 +1090,7 @@ NtQueryInformationProcess(
             Status = STATUS_SUCCESS;
 
             /* Enter SEH to protect write */
-            _SEH2_TRY
+            __try
             {
                 /* Write back the cookie */
                 *(PULONG)ProcessInformation = Cookie;
@@ -1120,7 +1120,7 @@ NtQueryInformationProcess(
             Status = STATUS_SUCCESS;
 
             /* Enter SEH to protect write */
-            _SEH2_TRY
+            __try
             {
                 MmGetImageInformation((PSECTION_IMAGE_INFORMATION)ProcessInformation);
             }
@@ -1161,7 +1161,7 @@ NtQueryInformationProcess(
             ObDereferenceObject(Process);
 
             /* Protect write in SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return debug port's handle */
                 *(PHANDLE)ProcessInformation = DebugPort;
@@ -1199,7 +1199,7 @@ NtQueryInformationProcess(
             Status = STATUS_SUCCESS;
 
             /* Protect write in SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Query Ob */
                 *(PULONG)ProcessInformation = ObIsLUIDDeviceMapsEnabled();
@@ -1233,7 +1233,7 @@ NtQueryInformationProcess(
             if (!NT_SUCCESS(Status)) break;
 
             /* Protect write in SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return if the flag is set */
                 *(PULONG)ProcessInformation = (ULONG)Process->VdmAllowed;
@@ -1318,7 +1318,7 @@ NtQueryInformationProcess(
             ObDereferenceObject(Process);
 
             /* Protect write with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return the Wow64 process information */
                 *(PULONG_PTR)ProcessInformation = Wow64;
@@ -1356,7 +1356,7 @@ NtQueryInformationProcess(
             if (NT_SUCCESS(Status))
             {
                 /* Protect write with SEH */
-                _SEH2_TRY
+                __try
                 {
                     /* Return them */
                     *(PULONG)ProcessInformation = ExecuteOptions;
@@ -1398,7 +1398,7 @@ NtQueryInformationProcess(
     if (ReturnLength != NULL && Length != 0)
     {
         /* Protect write with SEH */
-        _SEH2_TRY
+        __try
         {
             *ReturnLength = Length;
         }
@@ -1500,7 +1500,7 @@ NtSetInformationProcess(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Capture the boolean */
                 VdmPower = *(PULONG)ProcessInformation;
@@ -1544,7 +1544,7 @@ NtSetInformationProcess(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Capture the handle */
                 PortHandle = *(PHANDLE)ProcessInformation;
@@ -1596,7 +1596,7 @@ NtSetInformationProcess(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Save the token handle */
                 TokenHandle = ((PPROCESS_ACCESS_TOKEN)ProcessInformation)->
@@ -1625,7 +1625,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 DefaultHardErrorMode = *(PULONG)ProcessInformation;
             }
@@ -1663,7 +1663,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Capture the caller's buffer */
                 SessionInfo = *(PPROCESS_SESSION_INFORMATION)ProcessInformation;
@@ -1714,7 +1714,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Capture the caller's buffer */
                 PriorityClass = *(PPROCESS_PRIORITY_CLASS)ProcessInformation;
@@ -1777,7 +1777,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Capture the caller's buffer */
                 Foreground = *(PPROCESS_FOREGROUND_BACKGROUND)ProcessInformation;
@@ -1808,7 +1808,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 BasePriority = *(KPRIORITY*)ProcessInformation;
             }
@@ -1872,7 +1872,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 Boost = *(PULONG)ProcessInformation;
             }
@@ -1927,7 +1927,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 Break = *(PULONG)ProcessInformation;
             }
@@ -1970,7 +1970,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 Affinity = *(PKAFFINITY)ProcessInformation;
             }
@@ -2036,7 +2036,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 DisableBoost = *(PBOOLEAN)ProcessInformation;
             }
@@ -2094,7 +2094,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 DebugFlags = *(PULONG)ProcessInformation;
             }
@@ -2137,7 +2137,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 EnableFixup = *(PULONG)ProcessInformation;
             }
@@ -2207,7 +2207,7 @@ NtSetInformationProcess(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 NoExecute = *(PULONG)ProcessInformation;
             }
@@ -2233,7 +2233,7 @@ NtSetInformationProcess(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Capture the handle */
                 DirectoryHandle = *(PHANDLE)ProcessInformation;
@@ -2341,7 +2341,7 @@ NtSetInformationThread(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Get the priority */
                 Priority = *(PLONG)ThreadInformation;
@@ -2406,7 +2406,7 @@ NtSetInformationThread(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Get the priority */
                 Priority = *(PLONG)ThreadInformation;
@@ -2468,7 +2468,7 @@ NtSetInformationThread(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Get the priority */
                 Affinity = *(PULONG_PTR)ThreadInformation;
@@ -2550,7 +2550,7 @@ NtSetInformationThread(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Save the token handle */
                 TokenHandle = *(PHANDLE)ThreadInformation;
@@ -2593,7 +2593,7 @@ NtSetInformationThread(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Get the priority */
                 Address = *(PVOID*)ThreadInformation;
@@ -2636,7 +2636,7 @@ NtSetInformationThread(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Get the priority */
                 IdealProcessor = *(PULONG_PTR)ThreadInformation;
@@ -2699,7 +2699,7 @@ NtSetInformationThread(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Get the priority */
                 DisableBoost = *(PULONG_PTR)ThreadInformation;
@@ -2743,7 +2743,7 @@ NtSetInformationThread(
             }
 
             /* Use SEH for capture */
-            _SEH2_TRY
+            __try
             {
                 /* Get the priority */
                 TlsIndex = *(PULONG)ThreadInformation;
@@ -2836,7 +2836,7 @@ NtSetInformationThread(
             }
 
             /* Enter SEH for direct buffer read */
-            _SEH2_TRY
+            __try
             {
                 Break = *(PULONG)ThreadInformation;
             }
@@ -3076,7 +3076,7 @@ NtQueryInformationThread(
                 break;
 
             /* Protect writes with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Write all the information from the ETHREAD/KTHREAD */
                 ThreadBasicInfo->ExitStatus = Thread->ExitStatus;
@@ -3123,7 +3123,7 @@ NtQueryInformationThread(
                 break;
 
             /* Protect writes with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Copy time information from ETHREAD/KTHREAD */
                 ThreadTime->KernelTime.QuadPart = Thread->Tcb.KernelTime * KeMaximumIncrement;
@@ -3174,7 +3174,7 @@ NtQueryInformationThread(
                 break;
 
             /* Protect write with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return the Win32 Start Address */
                 *(PVOID*)ThreadInformation = Thread->Win32StartAddress;
@@ -3213,7 +3213,7 @@ NtQueryInformationThread(
                 break;
 
             /* Protect write with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* FIXME */
                 (*(PLARGE_INTEGER)ThreadInformation).QuadPart = 0;
@@ -3246,7 +3246,7 @@ NtQueryInformationThread(
             Process = PsGetThreadProcess(Thread);
 
             /* Protect write with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return whether or not we are the last thread */
                 *(PULONG)ThreadInformation = Process->ActiveThreads == 1;
@@ -3288,7 +3288,7 @@ NtQueryInformationThread(
             KeRaiseIrql(APC_LEVEL, &OldIrql);
 
             /* Protect write with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Check if the IRP list is empty or not */
                 *(PULONG)ThreadInformation = !IsListEmpty(&Thread->IrpList);
@@ -3337,7 +3337,7 @@ NtQueryInformationThread(
             if (!NT_SUCCESS(Status))
                 break;
 
-            _SEH2_TRY
+            __try
             {
                 *(PULONG)ThreadInformation = Thread->Tcb.DisableBoost ? 1 : 0;
             }
@@ -3375,7 +3375,7 @@ NtQueryInformationThread(
                 break;
 
             /* Protect write with SEH */
-            _SEH2_TRY
+            __try
             {
                 *(PBOOLEAN)ThreadInformation = Thread->HideFromDebugger;
             }
@@ -3413,7 +3413,7 @@ NtQueryInformationThread(
             if (!NT_SUCCESS(Status))
                 break;
 
-            _SEH2_TRY
+            __try
             {
                 *(PULONG)ThreadInformation = Thread->BreakOnTermination;
             }
@@ -3453,7 +3453,7 @@ NtQueryInformationThread(
 
             ThreadTerminated = PsIsThreadTerminating(Thread);
 
-            _SEH2_TRY
+            __try
             {
                 *(PULONG)ThreadInformation = ThreadTerminated ? 1 : 0;
             }
@@ -3501,7 +3501,7 @@ NtQueryInformationThread(
             }
 
             /* Protect writes with SEH */
-            _SEH2_TRY
+            __try
             {
                 PTHREAD_NAME_INFORMATION NameInfo =
                     (PTHREAD_NAME_INFORMATION)ThreadInformation;
@@ -3544,7 +3544,7 @@ NtQueryInformationThread(
     }
 
     /* Protect write with SEH */
-    _SEH2_TRY
+    __try
     {
         /* Check if caller wanted return length */
         if (ReturnLength) *ReturnLength = Length;

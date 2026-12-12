@@ -24,7 +24,7 @@ RtlValidSid(IN PSID Sid_)
     PAGED_CODE_RTL();
 
     /* Use SEH in case any pointer is invalid */
-    _SEH2_TRY
+    __try
     {
         /* Validate the revision and subauthority count */
         if ((Sid) &&

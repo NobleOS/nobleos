@@ -823,7 +823,7 @@ FsRtlFindInTunnelCache(IN PTUNNEL Cache,
 
     if (CurEntry != NULL)
     {
-        _SEH2_TRY
+        __try
         {
             /* copy short name */
             RtlCopyUnicodeString(ShortName, &CurEntry->ShortName);

@@ -1573,7 +1573,7 @@ NtUserBuildHwndList(
             {
                if (dwCount++ < cHwnd && phwndList)
                {
-                  _SEH2_TRY
+                  __try
                   {
                      ProbeForWrite(phwndList, sizeof(HWND), 1);
                      *phwndList = UserHMGetHandle(Window);
@@ -1651,7 +1651,7 @@ NtUserBuildHwndList(
             {
                if (dwCount < cHwnd && phwndList)
                {
-                  _SEH2_TRY
+                  __try
                   {
                      ProbeForWrite(phwndList, sizeof(HWND), 1);
                      *phwndList = UserHMGetHandle(Window);
@@ -2619,7 +2619,7 @@ ProbeAndCaptureLargeString(
     LARGE_STRING lstrTemp;
     PVOID pvBuffer = NULL;
 
-    _SEH2_TRY
+    __try
     {
         /* Probe and copy the string */
         ProbeForRead(plstrUnsafe, sizeof(LARGE_STRING), sizeof(ULONG));
@@ -2641,7 +2641,7 @@ ProbeAndCaptureLargeString(
             return STATUS_NO_MEMORY;
         }
 
-        _SEH2_TRY
+        __try
         {
             /* Probe and copy the buffer */
             ProbeForRead(lstrTemp.Buffer, lstrTemp.Length, sizeof(WCHAR));
@@ -3161,7 +3161,7 @@ NtUserFindWindowEx(HWND hwndParent,
 
    if (ucClassName != NULL || ucWindowName != NULL)
    {
-       _SEH2_TRY
+       __try
        {
            if (ucClassName != NULL)
            {
@@ -3243,7 +3243,7 @@ NtUserFindWindowEx(HWND hwndParent,
       goto Exit; // Return NULL
    }
 
-   _SEH2_TRY
+   __try
    {
        if(UserHMGetHandle(Parent) == Desktop)
        {
@@ -3485,7 +3485,7 @@ NtUserGetComboBoxInfo(
       Ret = FALSE;
       goto Exit;
    }
-   _SEH2_TRY
+   __try
    {
         ProbeForWrite(pcbi, sizeof(COMBOBOXINFO), 1);
    }
@@ -3518,7 +3518,7 @@ NtUserGetComboBoxInfo(
       KeAttachProcess(&Wnd->head.pti->ppi->peProcess->Pcb);
    }
 
-   _SEH2_TRY
+   __try
    {
       LPHEADCOMBO lphc = ((PWND2CBOX)Wnd)->pCBox;
       pcbi->rcItem = lphc->textRect;
@@ -3609,7 +3609,7 @@ NtUserGetListBoxInfo(
       KeAttachProcess(&Wnd->head.pti->ppi->peProcess->Pcb);
    }
 
-   _SEH2_TRY
+   __try
    {
       LB_DESCR *descr = ((PWND2LB)Wnd)->pLBiv;
       // See Controls ListBox.c:LB_GETLISTBOXINFO must match...
@@ -4466,7 +4466,7 @@ NtUserDefSetText(HWND hWnd, PLARGE_STRING WindowText)
 
    if (WindowText != NULL)
    {
-      _SEH2_TRY
+      __try
       {
          SafeText = ProbeForReadLargeString(WindowText);
       }
@@ -4497,7 +4497,7 @@ NtUserDefSetText(HWND hWnd, PLARGE_STRING WindowText)
    RtlInitUnicodeString(&UnicodeString, NULL);
    if (SafeText.Buffer)
    {
-      _SEH2_TRY
+      __try
       {
          if (SafeText.bAnsi)
             ProbeForRead(SafeText.Buffer, SafeText.Length, sizeof(CHAR));

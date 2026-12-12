@@ -615,7 +615,7 @@ AddRun(PNTFS_VCB Vcb,
     HighestVcn = NextVBN + RunLength - 1;
 
     // Add newly-assigned clusters to mcb
-    _SEH2_TRY
+    __try
     {
         if (!FsRtlAddLargeMcbEntry(&AttrContext->DataRunsMCB,
                                    NextVBN,
@@ -849,7 +849,7 @@ ConvertDataRunsToLargeMCB(PUCHAR DataRun,
     ULONGLONG LastLCN = 0;
 
     // Initialize the MCB, potentially catch an exception
-    _SEH2_TRY{
+    __try{
         FsRtlInitializeLargeMcb(DataRunsMCB, NonPagedPool);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -865,7 +865,7 @@ ConvertDataRunsToLargeMCB(PUCHAR DataRun,
             DataRunStartLCN = LastLCN + DataRunOffset;
             LastLCN = DataRunStartLCN;
 
-            _SEH2_TRY{
+            __try{
                 if (!FsRtlAddLargeMcbEntry(DataRunsMCB,
                                            *pNextVBN,
                                            DataRunStartLCN,

@@ -24,7 +24,7 @@ static void TEST_GUIDFromStringA(void)
     BOOL ret;
 
     guid = invalid_guid;
-    _SEH2_TRY
+    __try
     {
         ret = GUIDFromStringA(NULL, &guid);
     }
@@ -70,7 +70,7 @@ static void TEST_GUIDFromStringW(void)
     BOOL ret;
 
     guid = invalid_guid;
-    _SEH2_TRY
+    __try
     {
         ret = GUIDFromStringW(NULL, &guid);
     }

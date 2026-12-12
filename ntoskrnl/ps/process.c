@@ -888,7 +888,7 @@ PspCreateProcess(OUT PHANDLE ProcessHandle,
     KeQuerySystemTime(&Process->CreateTime);
 
     /* Protect against bad user-mode pointer */
-    _SEH2_TRY
+    __try
     {
         /* Hacky way of returning the PEB to the user-mode creator */
         if ((Process->Peb) && (CurrentThread->Tcb.Teb))
@@ -1400,7 +1400,7 @@ NtCreateProcessEx(OUT PHANDLE ProcessHandle,
     /* Check if we came from user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe process handle */
             ProbeForWriteHandle(ProcessHandle);
@@ -1500,7 +1500,7 @@ NtOpenProcess(OUT PHANDLE ProcessHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the thread handle */
             ProbeForWriteHandle(ProcessHandle);
@@ -1638,7 +1638,7 @@ NtOpenProcess(OUT PHANDLE ProcessHandle,
     if (NT_SUCCESS(Status))
     {
         /* Use SEH for write back */
-        _SEH2_TRY
+        __try
         {
             /* Write back the handle */
             *ProcessHandle = hProcess;
@@ -1715,7 +1715,7 @@ NtGetNextProcess(
     PAGED_CODE();
 
     /* Enter SEH for probing */
-    _SEH2_TRY
+    __try
     {
         if (PreviousMode != KernelMode)
             ProbeForWriteHandle(NewProcessHandle);
@@ -1789,7 +1789,7 @@ NtGetNextProcess(
     }
 
     /* Return the new process handle */
-    _SEH2_TRY
+    __try
     {
         *NewProcessHandle = NextProcessHandle;
     }
@@ -1822,7 +1822,7 @@ NtGetNextThread(
     PAGED_CODE();
 
     /* Enter SEH for probing */
-    _SEH2_TRY
+    __try
     {
         if (PreviousMode != KernelMode)
             ProbeForWriteHandle(NewThreadHandle);
@@ -1911,7 +1911,7 @@ NtGetNextThread(
     }
 
     /* Return the new thread handle */
-    _SEH2_TRY
+    __try
     {
         *NewThreadHandle = NextThreadHandle;
     }

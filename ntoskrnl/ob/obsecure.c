@@ -822,7 +822,7 @@ NtQuerySecurityObject(IN HANDLE Handle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Probe the SD and the length pointer */
             ProbeForWrite(SecurityDescriptor, Length, sizeof(ULONG));
@@ -867,7 +867,7 @@ NtQuerySecurityObject(IN HANDLE Handle,
     ObDereferenceObject(Object);
 
     /* Protect write with SEH */
-    _SEH2_TRY
+    __try
     {
         /* Return the needed length */
         *ResultLength = Length;

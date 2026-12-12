@@ -180,7 +180,7 @@ UDFVerifyVolume(
     UDFAcquireResourceShared(&(UDFGlobalData.GlobalDataResource),TRUE);
     UDFAcquireResourceExclusive(&(Vcb->VCBResource),TRUE);
 
-    _SEH2_TRY {
+    __try {
 
         UDFPrint(("UDFVerifyVolume: Modified=%d\n", Vcb->Modified));
         // Check if the real device still needs to be verified.  If it doesn't
@@ -510,7 +510,7 @@ UDFPerformVerify(
     //  Check if the volume still thinks it needs to be verified,
     //  if it doesn't then we can skip doing a verify because someone
     //  else beat us to it.
-    _SEH2_TRY {
+    __try {
 
         if (DeviceToVerify->Flags & DO_VERIFY_VOLUME) {
 

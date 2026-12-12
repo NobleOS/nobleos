@@ -134,7 +134,7 @@ AdjustWindowRectEx(LPRECT lpRect,
      /* Bypass SEH and go direct. */
    if (!Hook) return RealAdjustWindowRectEx(lpRect, dwStyle, bMenu, dwExStyle);
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.AdjustWindowRectEx(lpRect, dwStyle, bMenu, dwExStyle);
    }
@@ -193,7 +193,7 @@ DrawCaption(HWND hWnd, HDC hDC, LPCRECT lprc, UINT uFlags)
    /* Bypass SEH and go direct. */
    if (!Hook) return NtUserDrawCaption(hWnd, hDC, lprc, uFlags);
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.DrawCaption(hWnd, hDC, lprc, uFlags);
    }

@@ -30,7 +30,7 @@ RtlpAddHeapToProcessList(PHEAP Heap)
     /* Acquire the lock */
     RtlEnterCriticalSection(&RtlpProcessHeapsListLock);
 
-    //_SEH2_TRY {
+    //__try {
     /* Check if max number of heaps reached */
     if (Peb->NumberOfHeaps == Peb->MaximumNumberOfHeaps)
     {
@@ -135,7 +135,7 @@ RtlGetProcessHeaps(_In_ ULONG HeapCount, _Out_cap_(HeapCount) HANDLE *HeapArray)
     RtlEnterCriticalSection(&RtlpProcessHeapsListLock);
     ULONG nHeaps = Peb->NumberOfHeaps;
 
-    _SEH2_TRY
+    __try
     {
         if (HeapArray)
         {

@@ -1338,7 +1338,7 @@ RtlpDphReportCorruptedBlock(
 
     DPRINT1("Corrupted heap block %p\n", Block);
 
-    _SEH2_TRY
+    __try
     {
         PDPH_BLOCK_INFORMATION BlockInfo = (PDPH_BLOCK_INFORMATION)Block - 1;
         RtlCopyMemory(&SafeInfo, BlockInfo, sizeof(SafeInfo));
@@ -1430,7 +1430,7 @@ RtlpDphIsPageHeapBlock(PDPH_HEAP_ROOT DphRoot,
     ASSERT(ValidationInformation != NULL);
     *ValidationInformation = 0;
 
-    // _SEH2_TRY {
+    // __try {
     BlockInfo = (PDPH_BLOCK_INFORMATION)Block - 1;
 
     /* Check stamps */

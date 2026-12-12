@@ -427,7 +427,7 @@ NtGdiPolyPolyDraw( IN HDC hDC,
         return FALSE;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(UnsafePoints, Count * sizeof(POINT), 1);
         ProbeForRead(UnsafeCounts, Count * sizeof(ULONG), 1);
@@ -482,7 +482,7 @@ NtGdiPolyPolyDraw( IN HDC hDC,
     SafeCounts = pTemp;
     SafePoints = (PVOID)(SafeCounts + Count);
 
-    _SEH2_TRY
+    __try
     {
         /* Pointers already probed! */
         RtlCopyMemory(SafeCounts, UnsafeCounts, Count * sizeof(ULONG));
@@ -1132,7 +1132,7 @@ NtGdiGradientFill(
     SafeMesh = (PVOID)((ULONG_PTR)SafeVertex + cbVertex);
 
     /* Copy the parameters to kernel mode */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pVertex, cbVertex, 1);
         ProbeForRead(pMesh, cbMesh, 1);

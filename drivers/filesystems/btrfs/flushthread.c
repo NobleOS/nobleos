@@ -108,7 +108,7 @@ NTSTATUS write_data_phys(_In_ PDEVICE_OBJECT device, _In_ PFILE_OBJECT fileobj, 
 
         Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(Irp->MdlAddress, KernelMode, IoReadAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();

@@ -2353,7 +2353,7 @@ NtOpenThreadTokenEx(
     /* Ensure that we can give the handle to the caller */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteHandle(TokenHandle);
         }
@@ -2436,7 +2436,7 @@ NtOpenThreadTokenEx(
     }
 
     /* Give the opened token handle to the caller */
-    _SEH2_TRY
+    __try
     {
         *TokenHandle = hToken;
     }
@@ -2517,7 +2517,7 @@ NtCompareTokens(
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteBoolean(Equal);
         }
@@ -2570,7 +2570,7 @@ NtCompareTokens(
 
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             *Equal = IsEqual;
         }

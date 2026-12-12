@@ -469,7 +469,7 @@ static void TEST_InvalidArgs(void)
         BOOL threw = FALSE;
         HRESULT hr = E_UNEXPECTED;
 
-        _SEH2_TRY
+        __try
         {
             hr = AssocQueryKeyW(ASSOCF_NONE, ASSOCKEY_CLASS, L".txt", NULL, NULL);
         }
@@ -490,7 +490,7 @@ static void TEST_InvalidArgs(void)
         HRESULT hr = E_UNEXPECTED;
         HKEY hKey = NULL;
 
-        _SEH2_TRY
+        __try
         {
             hr = AssocQueryKeyW(ASSOCF_NONE, ASSOCKEY_CLASS, NULL, NULL, &hKey);
         }
@@ -524,7 +524,7 @@ static void TEST_InvalidArgs(void)
         BOOL threw = FALSE;
         HRESULT hr = E_UNEXPECTED;
 
-        _SEH2_TRY
+        __try
         {
             hr = AssocQueryKeyW(ASSOCF_NONE, (ASSOCKEY)0xFFFF, L".txt", NULL, &hKey);
         }

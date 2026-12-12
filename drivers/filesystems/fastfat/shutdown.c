@@ -79,7 +79,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, TRUE );
 
@@ -185,7 +185,7 @@ Return Value:
 #pragma prefast( pop )
 #endif
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  For every volume that is mounted we will flush the
@@ -213,7 +213,7 @@ Return Value:
 
             FatAcquireExclusiveVolume( IrpContext, Vcb );
 
-            _SEH2_TRY {
+            __try {
 
                 (VOID)FatFlushVolume( IrpContext, Vcb, Flush );
 
@@ -245,7 +245,7 @@ Return Value:
             //  target device so it can know to flush its cache, if it has one.
             //
 
-            _SEH2_TRY {
+            __try {
 
                 NewIrp = IoBuildSynchronousFsdRequest( IRP_MJ_SHUTDOWN,
                                                        Vcb->TargetDeviceObject,

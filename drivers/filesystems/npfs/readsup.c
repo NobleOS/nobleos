@@ -79,7 +79,7 @@ NpReadDataQueue(IN PNP_DATA_QUEUE DataQueue,
             DataLength = Offset;
             if (DataLength >= RemainingSize) DataLength = RemainingSize;
 
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory((PVOID)((ULONG_PTR)Buffer + BufferSize - RemainingSize),
                               (PVOID)((ULONG_PTR)DataBuffer + DataSize - Offset),

@@ -191,7 +191,7 @@ MsgMemorySize(PMSGMEMORY MsgMemoryEntry, WPARAM wParam, LPARAM lParam)
     PUNICODE_STRING ClassName;
     UINT Size = 0;
 
-    _SEH2_TRY
+    __try
     {
         if (MMS_SIZE_WPARAM == MsgMemoryEntry->Size)
         {
@@ -489,7 +489,7 @@ CopyMsgToKernelMem(MSG *KernelModeMsg, MSG *UserModeMsg, PMSGMEMORY MsgMemoryEnt
                 KernelModeMsg->message == WM_WININICHANGE)
             {
                 WCHAR lParamMsg[_countof(StrUserKernel[0]) + 1] = { 0 };
-                _SEH2_TRY
+                __try
                 {
                     RtlCopyMemory(lParamMsg, (WCHAR*)UserModeMsg->lParam, sizeof(lParamMsg));
                 }
@@ -2366,7 +2366,7 @@ NtUserGetMessage(PMSG pMsg,
 
     if (Ret)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pMsg, sizeof(MSG), 1);
             RtlCopyMemory(pMsg, &Msg, sizeof(MSG));
@@ -2411,7 +2411,7 @@ NtUserPeekMessage( PMSG pMsg,
 
     if (Ret)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(pMsg, sizeof(MSG), 1);
             RtlCopyMemory(pMsg, &Msg, sizeof(MSG));
@@ -2433,7 +2433,7 @@ NtUserCallMsgFilter( LPMSG lpmsg, INT code)
     BOOL Ret = FALSE;
     MSG Msg;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(lpmsg, sizeof(MSG), 1);
         RtlCopyMemory( &Msg, lpmsg, sizeof(MSG));
@@ -2448,7 +2448,7 @@ NtUserCallMsgFilter( LPMSG lpmsg, INT code)
     Ret = IntCallMsgFilter(&Msg, code);
     UserLeave();
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(lpmsg, sizeof(MSG), 1);
         RtlCopyMemory(lpmsg, &Msg, sizeof(MSG));
@@ -2468,7 +2468,7 @@ NtUserDispatchMessage(PMSG UnsafeMsgInfo)
     LRESULT Res = 0;
     MSG SafeMsg;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(UnsafeMsgInfo, sizeof(MSG), 1);
         RtlCopyMemory(&SafeMsg, UnsafeMsgInfo, sizeof(MSG));
@@ -2495,7 +2495,7 @@ NtUserTranslateMessage(LPMSG lpMsg, UINT flags)
     BOOL Ret;
     PWND pWnd;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(lpMsg, sizeof(MSG), 1);
         RtlCopyMemory(&SafeMsg, lpMsg, sizeof(MSG));
@@ -2604,7 +2604,7 @@ NtUserMessageCall( HWND hWnd,
 
             if (ResultInfo)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForWrite((PVOID)ResultInfo, sizeof(BROADCASTPARM), 1);
                     RtlCopyMemory(&parm, (PVOID)ResultInfo, sizeof(BROADCASTPARM));
@@ -2696,7 +2696,7 @@ NtUserMessageCall( HWND hWnd,
                            }
                         }
                         ExFreePoolWithTag(List, USERTAG_WINDOWLIST);
-                        _SEH2_TRY
+                        __try
                         {
                            retparam = (PBROADCASTPARM) ResultInfo;
                            retparam->hDesk = hDesk;
@@ -2840,7 +2840,7 @@ NtUserMessageCall( HWND hWnd,
                         }
                      }
                      ExFreePoolWithTag(List, USERTAG_WINDOWLIST);
-                     _SEH2_TRY
+                     __try
                      {
                         retparam = (PBROADCASTPARM) ResultInfo;
                         retparam->hDesk = hDesk;
@@ -2913,7 +2913,7 @@ NtUserMessageCall( HWND hWnd,
             CALL_BACK_INFO CallBackInfo;
             ULONG_PTR uResult;
 
-            _SEH2_TRY
+            __try
             {
                 ProbeForRead((PVOID)ResultInfo, sizeof(CALL_BACK_INFO), 1);
                 RtlCopyMemory(&CallBackInfo, (PVOID)ResultInfo, sizeof(CALL_BACK_INFO));
@@ -2944,7 +2944,7 @@ NtUserMessageCall( HWND hWnd,
 
             if (ResultInfo)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForWrite((PVOID)ResultInfo, sizeof(ULONG_PTR), 1);
                     RtlCopyMemory((PVOID)ResultInfo, &lResult, sizeof(ULONG_PTR));
@@ -2964,7 +2964,7 @@ NtUserMessageCall( HWND hWnd,
             DOSENDMESSAGE dsm, *pdsm = (PDOSENDMESSAGE)ResultInfo;
             if (ResultInfo)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForRead(pdsm, sizeof(DOSENDMESSAGE), 1);
                     RtlCopyMemory(&dsm, pdsm, sizeof(DOSENDMESSAGE));
@@ -2980,7 +2980,7 @@ NtUserMessageCall( HWND hWnd,
 
             if (pdsm)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForWrite(pdsm, sizeof(DOSENDMESSAGE), 1);
                     RtlCopyMemory(pdsm, &dsm, sizeof(DOSENDMESSAGE));
@@ -3010,7 +3010,7 @@ NtUserMessageCall( HWND hWnd,
 
             NextObj = Hook->phkNext;
             ClientInfo = pti->pClientInfo;
-            _SEH2_TRY
+            __try
             {
                 ClientInfo->phkCurrent = NextObj;
             }
@@ -3076,7 +3076,7 @@ NtUserMessageCall( HWND hWnd,
     case FNID_MENU:
         if (ResultInfo)
         {
-            _SEH2_TRY
+            __try
             {
                 ProbeForWrite((PVOID)ResultInfo, sizeof(LRESULT), 1);
                 RtlCopyMemory((PVOID)ResultInfo, &lResult, sizeof(LRESULT));

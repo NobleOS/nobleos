@@ -83,7 +83,7 @@ FatOverflowPagingFileRead (
 //
 
 #define SafeZeroMemory(AT,BYTE_COUNT) {                            \
-    _SEH2_TRY {                                                    \
+    __try {                                                    \
         RtlZeroMemory((AT), (BYTE_COUNT));                         \
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                    \
          FatRaiseStatus( IrpContext, STATUS_INVALID_USER_BUFFER ); \
@@ -217,7 +217,7 @@ Return Value:
         }
     }
 
-    _SEH2_TRY {
+    __try {
 
         TopLevel = FatIsIrpTopLevel( Irp );
 
@@ -357,7 +357,7 @@ Return Value:
         Vcb = Fcb->Vcb;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Make the Irp just like a regular post request and
@@ -474,7 +474,7 @@ Return Value:
     //  Do the read operation protected by a try-except clause
     //
 
-    _SEH2_TRY {
+    __try {
 
         (VOID) FatCommonRead( IrpContext, IrpContext->OriginatingIrp );
 
@@ -775,7 +775,7 @@ Return Value:
 
                 (VOID)ExAcquireResourceExclusiveLite( &Vcb->Resource, TRUE );
 
-                _SEH2_TRY {
+                __try {
 
                     //
                     //  If the volume isn't locked, flush it.
@@ -940,7 +940,7 @@ Return Value:
     //  Use a try-finally to free Fcb/Dcb and buffers on the way out.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         // This case corresponds to a normal user read file.

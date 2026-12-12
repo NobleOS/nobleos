@@ -111,7 +111,7 @@ static void DoEntry(const TEST_ENTRY *pEntry)
         StartWatchGUI(pEntry);
         SetLastError(0xDEADFACE);
 
-        _SEH2_TRY
+        __try
         {
             (*pOpenAs_RunDLLW)(NULL, pEntry->hInst, pEntry->pszFileW, SW_SHOWDEFAULT);
         }
@@ -144,7 +144,7 @@ static void DoEntry(const TEST_ENTRY *pEntry)
         StartWatchGUI(pEntry);
         SetLastError(0xDEADFACE);
 
-        _SEH2_TRY
+        __try
         {
             (*pOpenAs_RunDLLA)(NULL, pEntry->hInst, pEntry->pszFileA, SW_SHOWDEFAULT);
         }

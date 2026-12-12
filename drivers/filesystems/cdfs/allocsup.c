@@ -166,7 +166,7 @@ Return Value:
     //  Use a try finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We use a loop to perform the lookup.  If we don't find the mapping in the

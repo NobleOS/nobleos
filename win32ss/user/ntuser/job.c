@@ -122,7 +122,7 @@ IntSetProcessRestricted(
         else
             pti->TIF_flags &= ~TIF_JOBRESTRICTED;
 
-        _SEH2_TRY
+        __try
         {
             if (pti->pClientInfo != NULL)
                 pti->pClientInfo->dwTIFlags = pti->TIF_flags;

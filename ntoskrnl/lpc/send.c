@@ -453,7 +453,7 @@ NtRequestPort(IN HANDLE PortHandle,
     /* Check if the call comes from user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe and capture the LpcRequest */
             ProbeForRead(LpcRequest, sizeof(*LpcRequest), sizeof(ULONG));
@@ -519,7 +519,7 @@ NtRequestPort(IN HANDLE PortHandle,
     }
 
     /* No callback, just copy the message */
-    _SEH2_TRY
+    __try
     {
         /* Copy it */
         LpcpMoveMessage(&Message->Request,
@@ -718,7 +718,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
     /* Check for user mode access */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe and capture the LpcRequest */
             ProbeForRead(LpcRequest, sizeof(*LpcRequest), sizeof(ULONG));
@@ -840,7 +840,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
     else
     {
         /* No callback, just copy the message */
-        _SEH2_TRY
+        __try
         {
             /* Check if we have data info entries */
             if (LpcRequest->u2.s2.DataInfoOffset != 0)
@@ -997,7 +997,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
                      (&Message->Request) + 1);
 
             /* Move the message */
-            _SEH2_TRY
+            __try
             {
                 LpcpMoveMessage(LpcReply,
                                 &Message->Request,

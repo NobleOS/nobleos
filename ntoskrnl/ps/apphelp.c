@@ -479,7 +479,7 @@ ApphelpValidateData(
     if (ServiceData)
     {
         UNICODE_STRING LocalImageName;
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(ServiceData,
                          sizeof(APPHELP_CACHE_SERVICE_LOOKUP),

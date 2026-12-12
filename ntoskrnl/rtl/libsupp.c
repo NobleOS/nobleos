@@ -401,7 +401,7 @@ RtlWalkFrameChain(OUT PVOID *Callers,
     }
 
     /* Use a SEH block for maximum protection */
-    _SEH2_TRY
+    __try
     {
         /* Check if we want the user-mode stack frame */
         if (Flags == 1)
@@ -708,7 +708,7 @@ RtlImageNtHeaderEx(
     if (OutHeaders != NULL)
         *OutHeaders = NULL;
 
-    _SEH2_TRY
+    __try
     {
         Status = RtlpImageNtHeaderEx(Flags, Base, Size, OutHeaders);
     }
@@ -780,7 +780,7 @@ RtlpSafeCopyMemory(
    _In_reads_bytes_(Length) CONST VOID UNALIGNED *Source,
    _In_ SIZE_T Length)
 {
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(Destination, Source, Length);
     }

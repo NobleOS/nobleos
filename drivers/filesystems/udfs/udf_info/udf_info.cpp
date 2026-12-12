@@ -2559,7 +2559,7 @@ UDFCreateFile__(
     if(!hDirNdx) return STATUS_NOT_A_DIRECTORY;
     i = 0;
 
-    _SEH2_TRY {
+    __try {
 
         // check if exists
         status = UDFFindFile(Vcb, IgnoreCase, FALSE, _fn, DirInfo, &i);
@@ -4344,7 +4344,7 @@ UDFReadTagged(
     if(Block == 0xFFFFFFFF)
         return NULL;
 
-    _SEH2_TRY {
+    __try {
         RC = UDFReadSectors(Vcb, FALSE, Block, 1, FALSE, Buf, &ReadBytes);
         if(!OS_SUCCESS(RC)) {
             UDFPrint(("UDF: Block=%x, Location=%x: read failed\n", Block, Location));

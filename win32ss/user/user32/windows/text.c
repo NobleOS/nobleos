@@ -34,7 +34,7 @@ CharLowerA(LPSTR str)
         return (LPSTR)(UINT_PTR)(BYTE)ch;
     }
 
-    _SEH2_TRY
+    __try
     {
         CharLowerBuffA( str, strlen(str) );
     }
@@ -261,7 +261,7 @@ LPSTR WINAPI CharUpperA(LPSTR str)
         return (LPSTR)(UINT_PTR)(BYTE)ch;
     }
 
-    _SEH2_TRY
+    __try
     {
         CharUpperBuffA( str, strlen(str) );
     }

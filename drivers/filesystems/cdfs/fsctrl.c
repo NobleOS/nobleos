@@ -792,7 +792,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Allocate a buffer to query the TOC.
@@ -1384,7 +1384,7 @@ Return Value:
 
     CdAcquireCdData( IrpContext );
 
-    _SEH2_TRY {
+    __try {
 
         CdAcquireVcbExclusive( IrpContext, Vcb, FALSE );
         ReleaseVcb = TRUE;
@@ -1883,7 +1883,7 @@ Return Value:
     //  Use a try finally to free the Fcb.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Verify the Fcb.
@@ -1996,7 +1996,7 @@ Return Value:
     Vcb = Fcb->Vcb;
     CdAcquireVcbExclusive( IrpContext, Vcb, FALSE );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Verify the Vcb.
@@ -2927,7 +2927,7 @@ Return Value:
             //  Check for whether this device supports XA and multi-session.
             //
 
-            _SEH2_TRY {
+            __try {
 
                 //
                 //  Allocate a buffer for the last session information.

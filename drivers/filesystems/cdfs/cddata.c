@@ -288,7 +288,7 @@ Return Value:
         //  Use a try-except to handle the exception cases.
         //
 
-        _SEH2_TRY {
+        __try {
 
             //
             //  If the IrpContext is NULL then this is the first pass through
@@ -689,7 +689,7 @@ Return Value:
     //  Note that (children of) CdFsdPostRequest can raise (Mdl allocation).
     //
 
-    _SEH2_TRY {
+    __try {
 
         if (ExceptionCode == STATUS_CANT_WAIT) {
 

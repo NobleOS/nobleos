@@ -401,7 +401,7 @@ NpAddDataQueueEntry(IN ULONG NamedPipeEnd,
             }
             else
             {
-                _SEH2_TRY
+                __try
                 {
                     RtlCopyMemory(DataEntry + 1,
                                   Irp ? Irp->UserBuffer: Buffer,

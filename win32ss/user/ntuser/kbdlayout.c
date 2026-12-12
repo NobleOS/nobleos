@@ -189,7 +189,7 @@ KbdBuildImage(
     *pcbImage = 0;
     RtlZeroMemory(pInfo, sizeof(*pInfo));
 
-    _SEH2_TRY
+    __try
     {
         if (cbRaw < sizeof(IMAGE_DOS_HEADER) || pDos->e_magic != IMAGE_DOS_SIGNATURE ||
             pDos->e_lfanew <= 0 || cbRaw < sizeof(IMAGE_NT_HEADERS) ||
@@ -1043,7 +1043,7 @@ UserLoadKbdDll(
     pKbdTables = (PKBDTABLES)RVA(wMainOffset - info.offData, pbImage);
     pKbdNlsTables = wNlsOffset ? (PKBDNLSTABLES)RVA(wNlsOffset - info.offData, pbImage) : NULL;
 
-    _SEH2_TRY
+    __try
     {
         /* Adjust the pointers inside the tables using RVA (instead of the base relocations),
            and validate their targets */
@@ -1922,7 +1922,7 @@ NtUserGetKeyboardLayoutList(
         goto Quit;
     }
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(pHklBuff, nBuff * sizeof(HKL), 1);
     }
@@ -1935,7 +1935,7 @@ NtUserGetKeyboardLayoutList(
 
     pWinSta = IntGetProcessWindowStation(NULL);
 
-    _SEH2_TRY
+    __try
     {
         ret = IntGetKeyboardLayoutList(pWinSta, nBuff, pHklBuff);
     }
@@ -1975,7 +1975,7 @@ NtUserGetKeyboardLayoutName(
     if (!pKl)
         goto cleanup;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWriteUnicodeString(pustrName);
         ustrNameSafe = *pustrName;
@@ -2054,7 +2054,7 @@ NtUserLoadKeyboardLayoutEx(
     RtlZeroMemory(&multi, sizeof(multi));
 
     /* Read from paramters */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(puszKLID, sizeof(*puszKLID), 1);
         ProbeForRead(puszKLID->Buffer, sizeof(puszKLID->Length), 1); /* FIXME */

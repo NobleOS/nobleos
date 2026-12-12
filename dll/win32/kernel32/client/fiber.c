@@ -451,7 +451,7 @@ FlsFree(DWORD dwFlsIndex)
 
     RtlAcquirePebLock();
 
-    _SEH2_TRY
+    __try
     {
         ret = RtlAreBitsSet(Peb->FlsBitmap, dwFlsIndex, 1);
         if (ret)

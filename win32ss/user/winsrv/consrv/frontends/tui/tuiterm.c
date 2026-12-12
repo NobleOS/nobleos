@@ -492,7 +492,7 @@ TuiSetConsoleOutputCP(
     }
 
     /* Wrap in SEH to protect against ill-formed file */
-    _SEH2_TRY
+    __try
     {
         DPRINT("Cabinet file '%wZ' opened and mapped to 0x%p\n",
                &FontFile, FileBuffer);

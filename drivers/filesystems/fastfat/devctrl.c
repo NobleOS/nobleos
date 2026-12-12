@@ -87,7 +87,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ));
 

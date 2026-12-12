@@ -561,7 +561,7 @@ BasepOpenFileForMove(IN LPCWSTR File,
     ULONG IntShareAccess;
     BOOLEAN HasRelative = FALSE;
 
-    _SEH2_TRY
+    __try
     {
         /* Zero output */
         RtlInitEmptyUnicodeString(RelativeNtName, NULL, 0);
@@ -738,7 +738,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
     NewPathU.Buffer = NULL;
     ExistingPathU.Buffer = NULL;
 
-    _SEH2_TRY
+    __try
     {
         /* Don't allow renaming to a disk */
         if (lpNewFileName && RtlIsDosDeviceName_U(lpNewFileName))
@@ -1270,7 +1270,7 @@ PrivMoveFileIdentityW(IN LPCWSTR lpSource, IN LPCWSTR lpDestination, IN DWORD dw
         SourceAccess |= DELETE;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* We will loop twice:
          * First we attempt to open with FILE_WRITE_DATA for notification.

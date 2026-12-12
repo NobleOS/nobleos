@@ -158,7 +158,7 @@ MapAndLockUserBuffer(
             return NULL;
         }
 
-        _SEH2_TRY
+        __try
         {
             MmProbeAndLockPages(Mdl, Irp->RequestorMode, IoWriteAccess);
         }
@@ -419,7 +419,7 @@ TestIrpHandler(
 
                 Fcb->WriteLength = Length;
 
-                _SEH2_TRY
+                __try
                 {
                     Ret = CcCopyWrite(IoStack->FileObject, &Offset, Length, TRUE, Buffer);
                     ok_bool_true(Ret, "CcCopyWrite");

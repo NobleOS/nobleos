@@ -585,7 +585,7 @@ Return Value:
          (Vcb->VcbCondition == VcbGood) &&
          !FlagOn(Vcb->VcbState, VCB_STATE_FLAG_SHUTDOWN) ) {
 
-        _SEH2_TRY {
+        __try {
 
             if (!FlagOn(Vcb->VcbState, VCB_STATE_FLAG_MOUNTED_DIRTY)) {
 
@@ -626,7 +626,7 @@ Return Value:
 
     FatReleaseGlobal( &IrpContext );
 
-    _SEH2_TRY {
+    __try {
 
         FatUnpinRepinnedBcbs( &IrpContext );
 
@@ -827,7 +827,7 @@ Return Value:
         //  Bail if we get an IO error.
         //
 
-        _SEH2_TRY {
+        __try {
 
             ULONG PinLength;
             ULONG WriteLength;
@@ -1154,7 +1154,7 @@ Return Value:
     //  tried.
     //
 
-    _SEH2_TRY {
+    __try {
 
         SetFlag( Vcb->VcbState, VCB_STATE_FLAG_MOUNTED_DIRTY );
 
@@ -1225,7 +1225,7 @@ Return Value:
                        &BootSectorBcb,
                        (PVOID *)&BootSector );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Check if the magic bit is set
@@ -1600,7 +1600,7 @@ Return Value:
     //  in order to avoid a deadlock in CcUninitializeCacheMap.
     //
 
-    _SEH2_TRY {
+    __try {
 
         Name.MaximumLength = 16;
         Name.Buffer = &Buffer[0];
@@ -1861,7 +1861,7 @@ Return Value:
     //  else beat us to it.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We will allow Raw to mount this volume if we were doing a

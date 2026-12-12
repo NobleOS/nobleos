@@ -36,7 +36,7 @@ Ext2Close (IN PEXT2_IRP_CONTEXT IrpContext)
     BOOLEAN         FcbResourceAcquired = FALSE;
     BOOLEAN         FcbDerefDeferred = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -228,9 +228,9 @@ Ext2DeQueueCloseRequest (IN PVOID Context)
     ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
            (IrpContext->Identifier.Size == sizeof(EXT2_IRP_CONTEXT)));
 
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             FsRtlEnterFileSystem();
             Ext2Close(IrpContext);

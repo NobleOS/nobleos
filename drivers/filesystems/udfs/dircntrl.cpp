@@ -73,7 +73,7 @@ UDFDirControl(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     ASSERT(!UDFIsFSDevObj(DeviceObject));
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -140,7 +140,7 @@ UDFCommonDirControl(
     TmPrint(("UDFCommonDirControl: \n"));
 //    BrutePoint();
 
-    _SEH2_TRY {
+    __try {
         // First, get a pointer to the current I/O stack location
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
         ASSERT(IrpSp);
@@ -262,7 +262,7 @@ UDFQueryDirectory(
 #define IgnoreCase    (FNM_Flags & UDF_FNM_FLAG_IGNORE_CASE)
 #define ContainsWC    (FNM_Flags & UDF_FNM_FLAG_CONTAINS_WC)
 
-    _SEH2_TRY
+    __try
     {
 
         // Validate the sent-in FCB
@@ -702,7 +702,7 @@ UDFNotifyChangeDirectory(
 
     UDFPrint(("UDFNotifyChangeDirectory\n"));
 
-    _SEH2_TRY {
+    __try {
 
         // Validate the sent-in FCB
         if ( (Fcb->NodeIdentifier.NodeType == UDF_NODE_TYPE_VCB) ||

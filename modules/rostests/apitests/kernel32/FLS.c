@@ -240,7 +240,7 @@ START_TEST(FLS)
     ok_int(g_FlsCalled3, 0);
 
     g_FlsExcept3 = TRUE;
-    _SEH2_TRY
+    __try
     {
         bRet = pFlsFree(dwIndex3);
         dwErr = GetLastError();

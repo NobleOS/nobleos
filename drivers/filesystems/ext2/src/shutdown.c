@@ -33,7 +33,7 @@ Ext2ShutDown (IN PEXT2_IRP_CONTEXT IrpContext)
 
     BOOLEAN                 GlobalResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         Status = STATUS_SUCCESS;
 

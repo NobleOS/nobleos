@@ -688,7 +688,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
     /* Check if we need to probe parameters */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the target */
             CapturedLinkTarget = ProbeForReadUnicodeString(LinkTarget);
@@ -761,7 +761,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
         }
 
         /* Copy it */
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(SymbolicLink->LinkTarget.Buffer,
                           CapturedLinkTarget.Buffer,
@@ -788,7 +788,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
                                 &hLink);
         if (NT_SUCCESS(Status))
         {
-            _SEH2_TRY
+            __try
             {
                 /* Return the handle to caller */
                 *LinkHandle = hLink;
@@ -840,7 +840,7 @@ NtOpenSymbolicLinkObject(OUT PHANDLE LinkHandle,
     /* Check if we need to probe parameters */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the return handle */
             ProbeForWriteHandle(LinkHandle);
@@ -862,7 +862,7 @@ NtOpenSymbolicLinkObject(OUT PHANDLE LinkHandle,
                                 NULL,
                                 &hLink);
 
-    _SEH2_TRY
+    __try
     {
         /* Return the handle to caller */
         *LinkHandle = hLink;
@@ -915,7 +915,7 @@ NtQuerySymbolicLinkObject(IN HANDLE LinkHandle,
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the unicode string for read and write */
             ProbeForWriteUnicodeString(LinkTarget);
@@ -966,7 +966,7 @@ NtQuerySymbolicLinkObject(IN HANDLE LinkHandle,
                                     SymlinkObject->LinkTarget.Length;
 
         /* Enter SEH so we can safely copy */
-        _SEH2_TRY
+        __try
         {
             /* Make sure our buffer will fit */
             if (LengthUsed <= SafeLinkTarget.MaximumLength)

@@ -106,7 +106,7 @@ NtUserGetAtomName(
     cjLength = IntGetAtomName((RTL_ATOM)atom, awcBuffer, sizeof(awcBuffer));
     if (cjLength != 0)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the unicode string and the buffer */
             ProbeForRead(pustrName, sizeof(*pustrName), 1);

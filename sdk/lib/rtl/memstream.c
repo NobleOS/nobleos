@@ -482,7 +482,7 @@ RtlCopyMappedMemory(
     _In_ SIZE_T Size)
 {
     NTSTATUS Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(Destination, Source, Size);
     }

@@ -585,7 +585,7 @@ PMDL ClasspBuildDeviceMdl(PVOID Buffer, ULONG BufferLen, BOOLEAN WriteToDevice)
 
     mdl = IoAllocateMdl(Buffer, BufferLen, FALSE, FALSE, NULL);
     if (mdl){
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(mdl, KernelMode, WriteToDevice ? IoReadAccess : IoWriteAccess);
 #ifdef _MSC_VER
         #pragma warning(suppress: 6320) // We want to handle any exception that MmProbeAndLockPages might throw

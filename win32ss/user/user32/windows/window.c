@@ -630,7 +630,7 @@ GetDesktopWindow(VOID)
     PWND Wnd;
     HWND Ret = NULL;
 
-    _SEH2_TRY
+    __try
     {
         Wnd = GetThreadDesktopWnd();
         if (Wnd != NULL)
@@ -937,7 +937,7 @@ GetAncestor(_In_ HWND hwnd, _In_ UINT uType)
     {
         HWND hwndAncestor = NULL;
 
-        _SEH2_TRY
+        __try
         {
             if (pWnd->spwndParent && pWnd->fnid != FNID_MESSAGEWND)
             {
@@ -1008,7 +1008,7 @@ GetLastActivePopup(HWND hWnd)
     Wnd = ValidateHwnd(hWnd);
     if (Wnd != NULL)
     {
-        _SEH2_TRY
+        __try
         {
             if (Wnd->spwndLastActive)
             {
@@ -1038,7 +1038,7 @@ GetParent(HWND hWnd)
     Wnd = ValidateHwnd(hWnd);
     if (Wnd != NULL)
     {
-        _SEH2_TRY
+        __try
         {
             WndParent = NULL;
             if (Wnd->style & WS_POPUP)
@@ -1090,7 +1090,7 @@ GetWindow(HWND hWnd,
     if (!Wnd)
         return NULL;
 
-    _SEH2_TRY
+    __try
     {
         FoundWnd = NULL;
         switch (uCmd)
@@ -1191,7 +1191,7 @@ GetWindowInfo(HWND hWnd,
 
     UserGetWindowBorders(pWnd->style, pWnd->ExStyle, &Size, FALSE);
 
-    _SEH2_TRY
+    __try
     {
        pCls = DesktopPtrToUser(pWnd->pcls);
        pwi->rcWindow = pWnd->rcWindow;
@@ -1313,7 +1313,7 @@ GetWindowTextA(HWND hWnd, LPSTR lpString, int nMaxCount)
 
     if (!TestWindowProcess(Wnd))
     {
-        _SEH2_TRY
+        __try
         {
             Length = DefWindowProcA(hWnd, WM_GETTEXT, nMaxCount, (LPARAM)lpString);
         }
@@ -1395,7 +1395,7 @@ GetWindowTextW(HWND hWnd, LPWSTR lpString, int nMaxCount)
 
     if (!TestWindowProcess(Wnd))
     {
-        _SEH2_TRY
+        __try
         {
             Length = DefWindowProcW(hWnd, WM_GETTEXT, nMaxCount, (LPARAM)lpString);
         }
@@ -1467,7 +1467,7 @@ IsChild(HWND hWndParent,
     if (!DesktopWnd)
         return FALSE;
 
-    _SEH2_TRY
+    __try
     {
         while (Wnd != NULL && ((Wnd->style & (WS_POPUP|WS_CHILD)) == WS_CHILD))
         {
@@ -1578,7 +1578,7 @@ IsWindowVisible(HWND hWnd)
 
     if (Wnd != NULL)
     {
-        _SEH2_TRY
+        __try
         {
             Ret = TRUE;
 

@@ -187,7 +187,7 @@ UDFDebugDeleteResource(
     UDFPrint(("Res:Del:Try:Resource:%x:BugCheckId:%x:Line:%d:ThId:%x\n",Resource,
         BugCheckId,Line,ResourceThreadId));
 #endif
-    _SEH2_TRY {
+    __try {
         ASSERT((*((PULONG)Resource)));
         ASSERT((*(((PULONG)Resource)+1)));
         ExDeleteResourceLite(Resource);

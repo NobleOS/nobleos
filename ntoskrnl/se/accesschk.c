@@ -1639,7 +1639,7 @@ SepAccessCheck(
     }
 
     /* Protect probe in SEH */
-    _SEH2_TRY
+    __try
     {
         /* Probe all pointers */
         ProbeForRead(GenericMapping, sizeof(GENERIC_MAPPING), sizeof(ULONG));

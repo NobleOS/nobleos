@@ -417,7 +417,7 @@ DriverIoControl(
                 break;
             }
 
-            _SEH2_TRY
+            __try
             {
                 MmProbeAndLockPages(DeviceExtension->Mdl, UserMode, IoModifyAccess);
             }

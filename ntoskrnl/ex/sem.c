@@ -82,7 +82,7 @@ NtCreateSemaphore(OUT PHANDLE SemaphoreHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Check handle pointer */
             ProbeForWriteHandle(SemaphoreHandle);
@@ -135,7 +135,7 @@ NtCreateSemaphore(OUT PHANDLE SemaphoreHandle,
         if (NT_SUCCESS(Status))
         {
             /* Enter SEH Block for return */
-            _SEH2_TRY
+            __try
             {
                 /* Return the handle */
                 *SemaphoreHandle = hSemaphore;
@@ -171,7 +171,7 @@ NtOpenSemaphore(OUT PHANDLE SemaphoreHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Check handle pointer */
             ProbeForWriteHandle(SemaphoreHandle);
@@ -197,7 +197,7 @@ NtOpenSemaphore(OUT PHANDLE SemaphoreHandle,
     if (NT_SUCCESS(Status))
     {
         /* Enter SEH Block for return */
-        _SEH2_TRY
+        __try
         {
             /* Return the handle */
             *SemaphoreHandle = hSemaphore;
@@ -260,7 +260,7 @@ NtQuerySemaphore(IN HANDLE SemaphoreHandle,
     if (NT_SUCCESS(Status))
     {
         /* Entry SEH Block */
-        _SEH2_TRY
+        __try
         {
             PSEMAPHORE_BASIC_INFORMATION BasicInfo =
                 (PSEMAPHORE_BASIC_INFORMATION)SemaphoreInformation;
@@ -305,7 +305,7 @@ NtReleaseSemaphore(IN HANDLE SemaphoreHandle,
     if ((PreviousCount) && (PreviousMode != KernelMode))
     {
         /* Entry SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousCount);
@@ -337,7 +337,7 @@ NtReleaseSemaphore(IN HANDLE SemaphoreHandle,
     if (NT_SUCCESS(Status))
     {
         /* Enter SEH Block */
-        _SEH2_TRY
+        __try
         {
             /* Release the semaphore */
             LONG PrevCount = KeReleaseSemaphore(Semaphore,

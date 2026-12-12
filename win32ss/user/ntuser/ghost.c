@@ -118,7 +118,7 @@ HWND FASTCALL IntHungWindowFromGhostWindow(PWND pGhostWnd)
     UserData = (const GHOST_DATA *)pGhostWnd->dwUserData;
     if (UserData)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(UserData, sizeof(GHOST_DATA), 1);
             hwndTarget = UserData->hwndTarget;

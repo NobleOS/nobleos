@@ -243,7 +243,7 @@ DoNullFolderTest(HWND hEdt1)
 {
     HRESULT hr;
 
-    _SEH2_TRY
+    __try
     {
         hr = SHLimitInputEdit(hEdt1, NULL);
     }
@@ -362,7 +362,7 @@ START_TEST(SHLimitInputEdit)
 {
     HRESULT hr;
 
-    _SEH2_TRY
+    __try
     {
         hr = SHLimitInputEdit(NULL, NULL);
     }
@@ -373,7 +373,7 @@ START_TEST(SHLimitInputEdit)
     _SEH2_END;
     ok_int(hr, 0xDEAD);
 
-    _SEH2_TRY
+    __try
     {
         hr = SHLimitInputEdit((HWND)0xDEAD, NULL);
     }

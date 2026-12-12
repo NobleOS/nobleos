@@ -112,7 +112,7 @@ IntProtectHandle( HANDLE hSpooler, BOOL Close )
 
     EnterCriticalSection(&rtlCritSec);
 
-    _SEH2_TRY
+    __try
     {
         pHandle = (PSPOOLER_HANDLE)hSpooler;
         if ( pHandle && pHandle->Sig == SPOOLER_HANDLE_SIG )

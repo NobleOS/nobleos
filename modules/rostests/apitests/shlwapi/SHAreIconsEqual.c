@@ -52,7 +52,7 @@ START_TEST(SHAreIconsEqual)
         return;
     }
 
-    _SEH2_TRY
+    __try
     {
         pSHAreIconsEqual((HICON)IDC_APPSTARTING, (HICON)IDC_APPSTARTING);
         Continue = TRUE;

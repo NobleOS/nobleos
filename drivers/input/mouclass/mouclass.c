@@ -450,7 +450,7 @@ FillEntries(
     }
     else
     {
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(
                 Destination,

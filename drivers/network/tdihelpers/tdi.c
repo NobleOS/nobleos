@@ -221,7 +221,7 @@ NTSTATUS TdiQueryMaxDatagramLength(
         return STATUS_NO_MEMORY;
     }
 
-    _SEH2_TRY
+    __try
     {
          MmProbeAndLockPages(Mdl, KernelMode, IoModifyAccess);
     }
@@ -966,7 +966,7 @@ NTSTATUS TdiSend(
         return STATUS_INSUFFICIENT_RESOURCES;
     }
 
-    _SEH2_TRY {
+    __try {
         MmProbeAndLockPages(Mdl, (*Irp)->RequestorMode, IoReadAccess);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         DPRINT("MmProbeAndLockPages() failed.\n");
@@ -1040,7 +1040,7 @@ NTSTATUS TdiReceive(
         return STATUS_INSUFFICIENT_RESOURCES;
     }
 
-    _SEH2_TRY {
+    __try {
         DPRINT("probe and lock\n");
         MmProbeAndLockPages(Mdl, (*Irp)->RequestorMode, IoModifyAccess);
         DPRINT("probe and lock done\n");
@@ -1132,7 +1132,7 @@ NTSTATUS TdiReceiveDatagram(
         return STATUS_INSUFFICIENT_RESOURCES;
     }
 
-    _SEH2_TRY {
+    __try {
         MmProbeAndLockPages(Mdl, (*Irp)->RequestorMode, IoModifyAccess);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         DPRINT("MmProbeAndLockPages() failed.\n");
@@ -1231,7 +1231,7 @@ NTSTATUS TdiSendDatagram(
         return STATUS_INSUFFICIENT_RESOURCES;
     }
 
-    _SEH2_TRY {
+    __try {
         MmProbeAndLockPages(Mdl, (*Irp)->RequestorMode, IoReadAccess);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         DPRINT("MmProbeAndLockPages() failed.\n");

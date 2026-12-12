@@ -286,7 +286,7 @@ KspPropertyHandler(
             KSPROPERTY_ITEM_IRP_STORAGE(Irp) = PropertyItem;
         }
 
-        _SEH2_TRY
+        __try
         {
             /* call property handler */
             Status = PropertyHandler(Irp, Property, (OutputBufferLength > 0 ? Irp->AssociatedIrp.SystemBuffer : NULL));
@@ -311,7 +311,7 @@ KspPropertyHandler(
                     /* no memory */
                     return STATUS_INSUFFICIENT_RESOURCES;
                 }
-                _SEH2_TRY
+                __try
                 {
                     /* re-call property handler */
                     Status = PropertyHandler(Irp, Property, Irp->AssociatedIrp.SystemBuffer);
@@ -459,7 +459,7 @@ KsFastPropertyHandler(
     else
     {
         /* need to probe the buffer */
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Property, sizeof(KSPROPERTY), sizeof(UCHAR));
             RtlMoveMemory(&PropRequest, Property, sizeof(KSPROPERTY));

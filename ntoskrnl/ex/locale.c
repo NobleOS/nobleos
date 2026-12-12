@@ -396,7 +396,7 @@ NtQueryDefaultLocale(IN BOOLEAN UserProfile,
     PAGED_CODE();
 
     /* Enter SEH for probing */
-    _SEH2_TRY
+    __try
     {
         /* Check if we came from user mode */
         if (KeGetPreviousMode() != KernelMode)
@@ -610,7 +610,7 @@ NtQueryInstallUILanguage(OUT LANGID* LanguageId)
     PAGED_CODE();
 
     /* Enter SEH for probing */
-    _SEH2_TRY
+    __try
     {
         /* Check if we came from user mode */
         if (KeGetPreviousMode() != KernelMode)
@@ -648,7 +648,7 @@ NtQueryDefaultUILanguage(OUT LANGID* LanguageId)
     Status = ExpGetCurrentUserUILanguage(L"MultiUILanguageId", &SafeLanguageId);
 
     /* Enter SEH for probing */
-    _SEH2_TRY
+    __try
     {
         /* Check if we came from user mode */
         if (KeGetPreviousMode() != KernelMode)

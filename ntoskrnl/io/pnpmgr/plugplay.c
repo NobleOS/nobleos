@@ -271,7 +271,7 @@ IopCaptureUnicodeString(PUNICODE_STRING DstName, PUNICODE_STRING SrcName)
     volatile UNICODE_STRING Name;
 
     Name.Buffer = NULL;
-    _SEH2_TRY
+    __try
     {
         Name.Length = SrcName->Length;
         Name.MaximumLength = SrcName->MaximumLength;
@@ -448,7 +448,7 @@ IopGetInterfaceDeviceList(PPLUGPLAY_CONTROL_INTERFACE_DEVICE_LIST_DATA DeviceLis
     PZZWSTR SymbolicLinkList = NULL, LinkList;
     SIZE_T TotalLength;
 
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(&StackList, DeviceList, sizeof(PLUGPLAY_CONTROL_INTERFACE_DEVICE_LIST_DATA));
 
@@ -493,7 +493,7 @@ IopGetInterfaceDeviceList(PPLUGPLAY_CONTROL_INTERFACE_DEVICE_LIST_DATA DeviceLis
     }
     TotalLength = ((SymbolicLinkList - LinkList + 1) * sizeof(WCHAR));
 
-    _SEH2_TRY
+    __try
     {
         if (StackList.Buffer != NULL &&
             StackList.BufferSize >= TotalLength)
@@ -536,7 +536,7 @@ IopGetDeviceProperty(PPLUGPLAY_CONTROL_PROPERTY_DATA PropertyData)
         return Status;
     }
 
-    _SEH2_TRY
+    __try
     {
         Property = PropertyData->Property;
         BufferSize = PropertyData->BufferSize;
@@ -736,7 +736,7 @@ IopGetDeviceProperty(PPLUGPLAY_CONTROL_PROPERTY_DATA PropertyData)
 
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(PropertyData->Buffer, Buffer, BufferSize);
             PropertyData->BufferSize = BufferSize;
@@ -774,7 +774,7 @@ IopGetRelatedDevice(PPLUGPLAY_CONTROL_RELATED_DEVICE_DATA RelatedDeviceData)
         return Status;
     }
 
-    _SEH2_TRY
+    __try
     {
         Relation = RelatedDeviceData->Relation;
         MaximumLength = RelatedDeviceData->RelatedDeviceInstanceLength;
@@ -862,7 +862,7 @@ IopGetRelatedDevice(PPLUGPLAY_CONTROL_RELATED_DEVICE_DATA RelatedDeviceData)
     }
 
     /* Copy related device instance name */
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(RelatedDeviceData->RelatedDeviceInstance,
                       RelatedDeviceNode->InstancePath.Buffer,
@@ -968,7 +968,7 @@ IopDeviceStatus(PPLUGPLAY_CONTROL_STATUS_DATA StatusData)
 
     DPRINT("Device name: '%wZ'\n", &DeviceInstance);
 
-    _SEH2_TRY
+    __try
     {
         Operation = StatusData->Operation;
         if (Operation == PNP_SET_DEVICE_STATUS)
@@ -1021,7 +1021,7 @@ IopDeviceStatus(PPLUGPLAY_CONTROL_STATUS_DATA StatusData)
 
     if (Operation == PNP_GET_DEVICE_STATUS)
     {
-        _SEH2_TRY
+        __try
         {
             StatusData->DeviceStatus = DeviceStatus;
             StatusData->DeviceProblem = DeviceProblem;
@@ -1060,7 +1060,7 @@ IopGetDeviceRelations(PPLUGPLAY_CONTROL_DEVICE_RELATIONS_DATA RelationsData)
     DPRINT("BufferSize: %lu\n", RelationsData->BufferSize);
     DPRINT("Buffer: %p\n", RelationsData->Buffer);
 
-    _SEH2_TRY
+    __try
     {
         Relations = RelationsData->Relations;
         BufferSize = RelationsData->BufferSize;
@@ -1127,7 +1127,7 @@ IopGetDeviceRelations(PPLUGPLAY_CONTROL_DEVICE_RELATIONS_DATA RelationsData)
 
     DPRINT1("Found %d device relations\n", DeviceRelations->Count);
 
-    _SEH2_TRY
+    __try
     {
         RequiredSize = 0;
         BufferLeft = BufferSize;
@@ -1224,7 +1224,7 @@ IopGetDeviceDepth(PPLUGPLAY_CONTROL_DEPTH_DATA DepthData)
 
     DeviceNode = IopGetDeviceNode(DeviceObject);
 
-    _SEH2_TRY
+    __try
     {
         DepthData->Depth = DeviceNode->Level;
     }
@@ -1521,7 +1521,7 @@ NtGetPlugPlayEvent(IN ULONG Reserved1,
     }
 
     /* Copy event data to the user buffer */
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(Buffer,
                       Entry->Event.TotalSize,
@@ -1622,7 +1622,7 @@ NtPlugPlayControl(IN PLUGPLAY_CONTROL_CLASS PlugPlayControlClass,
     }
 
     /* Probe the buffer */
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(Buffer,
                       BufferLength,

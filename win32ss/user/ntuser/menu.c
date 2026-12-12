@@ -208,7 +208,7 @@ PMENU FASTCALL VerifyMenu(PMENU pMenu)
 
    Error = EngGetLastError();
 
-   _SEH2_TRY
+   __try
    {
       hMenu = UserHMGetHandle(pMenu);
       pItem = pMenu->rgItems;
@@ -5775,7 +5775,7 @@ NtUserGetTitleBarInfo(
     }
 
     /* Copy user mode buffer to local buffer */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(bti, sizeof(TITLEBARINFO), 1);
         RtlCopyMemory(&bartitleinfo, bti, sizeof(TITLEBARINFO));
@@ -5796,7 +5796,7 @@ NtUserGetTitleBarInfo(
     }
 
     /* Copy local buffer back to user mode buffer */
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(bti, sizeof(TITLEBARINFO), 1);
         RtlCopyMemory(bti, &bartitleinfo, sizeof(TITLEBARINFO));
@@ -5998,7 +5998,7 @@ NtUserGetMenuBarInfo(
    if (!hMenu)
       goto Cleanup; // Return FALSE
 
-   _SEH2_TRY
+   __try
    {
        ProbeForRead(pmbi, sizeof(MENUBARINFO), 1);
        kmbi.cbSize = pmbi->cbSize;
@@ -6054,7 +6054,7 @@ NtUserGetMenuBarInfo(
        kmbi.fFocused = kmbi.fBarFocused;
    }
 
-   _SEH2_TRY
+   __try
    {
       ProbeForWrite(pmbi, sizeof(MENUBARINFO), 1);
       RtlCopyMemory(pmbi, &kmbi, sizeof(MENUBARINFO));
@@ -6180,7 +6180,7 @@ NtUserGetMenuItemRect(
    Rect.right  += XMove;
    Rect.bottom += YMove;
 
-   _SEH2_TRY
+   __try
    {
       RtlCopyMemory(lprcItem, &Rect, sizeof(RECTL));
    }
@@ -6273,7 +6273,7 @@ NtUserDrawMenuBarTemp(
       goto Exit; // Return 0
    }
 
-   _SEH2_TRY
+   __try
    {
       ProbeForRead(pRect, sizeof(RECT), sizeof(ULONG));
       RtlCopyMemory(&Rect, pRect, sizeof(RECT));
@@ -6672,7 +6672,7 @@ NtUserTrackPopupMenuEx(
 
     if (lptpm)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(lptpm, sizeof(TPMPARAMS), sizeof(ULONG));
             tpm = *lptpm;

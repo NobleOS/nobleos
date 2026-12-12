@@ -58,7 +58,7 @@ UDFWrite(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     ASSERT(!UDFIsFSDevObj(DeviceObject));
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -153,7 +153,7 @@ UDFCommonWrite(
 
     TmPrint(("UDFCommonWrite: irp %x\n", Irp));
 
-    _SEH2_TRY {
+    __try {
 
 
         TopIrp = IoGetTopLevelIrp();
@@ -1093,7 +1093,7 @@ UDFPurgeCacheEx_(
     // sparse/unrecorded areas, CcZeroData must be called
     // In this case we'll see some recursive WRITE requests
 
-    _SEH2_TRY {
+    __try {
         MmPrint(("    UDFPurgeCacheEx_():  Offs: %I64x, ", Offset));
         MmPrint((" Len: %lx\n", Length));
         SECTION_OBJECT_POINTERS* SectionObject = &(NtReqFcb->SectionObject);

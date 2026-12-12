@@ -201,7 +201,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlMoveMemory(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -221,7 +221,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlMoveMemory(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -240,7 +240,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlCopyMemory(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -257,7 +257,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlCopyMemoryNonTemporal(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -276,7 +276,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlCopyBytes(NULL, NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -314,7 +314,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RetSize = RtlCompareMemory(Buffer, Buffer + HalfSize - 7, SIZE_MAX);
         ok_eq_size(RetSize, HalfSize - 8 + 1);
         RetSize = RtlCompareMemory(NULL, NULL, 0);
@@ -350,7 +350,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RetSize = RtlCompareMemoryUlong(NULL, 0, 0x55555555LU);
         ok_eq_size(RetSize, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
@@ -369,7 +369,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlZeroMemory(NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -387,7 +387,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlSecureZeroMemory(NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -405,7 +405,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlZeroBytes(NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -423,7 +423,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
 #if defined(__GNUC__) && __GNUC__ >= 5
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wmemset-transposed-args"
@@ -449,7 +449,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlFillMemory(NULL, 0, 0x55);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -467,7 +467,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         MakeBuffer(Buffer, Size, 0, 0);
         RtlFillMemoryUlong(Buffer + 1, sizeof(ULONG), 0xAAAAAAAALU);
         ok_bool_true(CheckBuffer(Buffer, 1, 0, sizeof(ULONG), 0xAA, Size - sizeof(ULONG) - 1, 0, 1, 0, 0), "CheckBuffer");
@@ -493,7 +493,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlFillBytes(NULL, 0, 0x55);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -506,7 +506,7 @@ START_TEST(RtlMemory)
 
     KeLowerIrql(Irql);
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         RtlPrefetchMemoryNonTemporal(NULL, 0);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();

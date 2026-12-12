@@ -295,7 +295,7 @@ SepCreateToken(
 
         if (PreviousMode != KernelMode)
         {
-            _SEH2_TRY
+            __try
             {
                 RtlCopyMemory(AccessToken->Privileges,
                               Privileges,
@@ -1596,7 +1596,7 @@ NtCreateToken(
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteHandle(TokenHandle);
 
@@ -1803,7 +1803,7 @@ NtCreateToken(
                             FALSE);
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             *TokenHandle = hToken;
         }
@@ -1897,7 +1897,7 @@ NtDuplicateToken(
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteHandle(NewTokenHandle);
         }
@@ -1989,7 +1989,7 @@ NtDuplicateToken(
                                 &hToken);
         if (NT_SUCCESS(Status))
         {
-            _SEH2_TRY
+            __try
             {
                 *NewTokenHandle = hToken;
             }
@@ -2100,7 +2100,7 @@ NtFilterToken(
 
     PreviousMode = ExGetPreviousMode();
 
-    _SEH2_TRY
+    __try
     {
         /* Probe SidsToDisable */
         if (SidsToDisable != NULL)
@@ -2250,7 +2250,7 @@ NtFilterToken(
     }
 
     /* And return it to the caller once we're done */
-    _SEH2_TRY
+    __try
     {
         *NewTokenHandle = FilteredTokenHandle;
     }

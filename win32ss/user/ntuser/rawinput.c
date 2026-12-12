@@ -49,7 +49,7 @@ NtUserGetRawInputDeviceInfo(
     UINT cbSize, cbRequiredSize;
     UINT Ret = (UINT)-1;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pcbSize, sizeof(*pcbSize), sizeof(DWORD));
         cbSize = *pcbSize;
@@ -92,7 +92,7 @@ NtUserGetRawInputDeviceInfo(
             goto cleanup;
     }
 
-    _SEH2_TRY
+    __try
     {
         if (!pData)
         {
@@ -644,7 +644,7 @@ NtUserGetRawInputDeviceList(
 
     UserEnterShared();
 
-    _SEH2_TRY
+    __try
     {
         if (!pRawInputDeviceList)
         {
@@ -748,7 +748,7 @@ NtUserGetRegisteredRawInputDevices(
     if (Registration)
         Registrations[cDevices++] = *Registration;
 
-    _SEH2_TRY
+    __try
     {
         if (!pRawInputDevices)
         {

@@ -284,7 +284,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatInitializeVcb, Vcb = %p\n", Vcb);
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We start by first zeroing out all of the VCB, this will guarantee
@@ -1031,7 +1031,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatCreateRootDcb, Vcb = %p\n", Vcb);
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Make sure we don't already have a root dcb for this vcb
@@ -1320,7 +1320,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatCreateFcb\n", 0);
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Determine the pool type we should be using for the fcb and the
@@ -1682,7 +1682,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatCreateDcb\n", 0);
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  assert that the only time we are called is if wait is true
@@ -3117,7 +3117,7 @@ Return Value:
 
     NT_ASSERT( ShortName->Buffer == NULL );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  First do the short name.
@@ -3531,7 +3531,7 @@ Return Value:
 
         FatAcquireDirectoryFileMutex( Dcb->Vcb );
 
-        _SEH2_TRY {
+        __try {
 
             PULONG OldBitmapBuffer;
             PULONG BitmapBuffer;
@@ -3872,7 +3872,7 @@ Return Value:
 
     RtlZeroMemory( CdromToc, sizeof( CDROM_TOC ));
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Go ahead and read the table of contents

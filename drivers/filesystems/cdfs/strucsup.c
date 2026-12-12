@@ -321,7 +321,7 @@ Return Value:
     //  uninitialize the notify structures before returning.
     //
 
-    _SEH2_TRY  {
+    __try  {
 
         Vcb->SwapVpb = FsRtlAllocatePoolWithTag( CdNonPagedPool,
                                                  sizeof( VPB ),
@@ -478,7 +478,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Copy the block size and compute the various block masks.
@@ -1269,7 +1269,7 @@ Return Value:
 
     CdLockFcb( IrpContext, Fcb );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Initialize the common header in the Fcb.  The node type is already
@@ -1976,7 +1976,7 @@ Return Value:
     //  Use a try-finally to safely clear the top-level field.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Loop until we find an Fcb we can't remove.

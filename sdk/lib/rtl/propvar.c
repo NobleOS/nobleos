@@ -71,7 +71,7 @@ PropertyLengthAsVariant(IN PSERIALIZEDPROPERTYVALUE pProp,
     PVOID BaseAddress = NULL;
     ULONG (*ProcedureAddress)(PSERIALIZEDPROPERTYVALUE, ULONG, USHORT, BYTE);
 
-    _SEH2_TRY
+    __try
     {
         /*  Simply call the appropriate Ole32 export */
         ProcedureAddress = LoadOle32Export(&BaseAddress,
@@ -105,7 +105,7 @@ RtlConvertPropertyToVariant(IN PSERIALIZEDPROPERTYVALUE prop,
     PVOID BaseAddress = NULL;
     BOOLEAN (*ProcedureAddress)(PSERIALIZEDPROPERTYVALUE, USHORT, PROPVARIANT*, PPMemoryAllocator);
 
-    _SEH2_TRY
+    __try
     {
         /*  Simply call the appropriate Ole32 export */
         ProcedureAddress = LoadOle32Export(&BaseAddress,
@@ -143,7 +143,7 @@ RtlConvertVariantToProperty(IN const PROPVARIANT * pvar,
     PSERIALIZEDPROPERTYVALUE (*ProcedureAddress)(const PROPVARIANT*, USHORT, PSERIALIZEDPROPERTYVALUE,
                                                  PULONG, PROPID, BOOLEAN, PULONG);
 
-    _SEH2_TRY
+    __try
     {
         /*  Simply call the appropriate Ole32 export */
         ProcedureAddress = LoadOle32Export(&BaseAddress,

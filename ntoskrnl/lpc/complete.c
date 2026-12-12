@@ -71,7 +71,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
     /* Check if the call comes from user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the PortHandle */
             ProbeForWriteHandle(PortHandle);
@@ -216,7 +216,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
     Message->Request.MessageId = CapturedReplyMessage.MessageId;
     Message->Request.ClientViewSize = 0;
 
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(ConnectMessage + 1, ReplyMessage + 1, ConnectionInfoLength);
     }
@@ -342,7 +342,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
     }
 
     /* Enter SEH to write back the results */
-    _SEH2_TRY
+    __try
     {
         /* Check if the caller gave a client view */
         if (ClientView)

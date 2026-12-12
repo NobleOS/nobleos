@@ -281,7 +281,7 @@ Arguments:
 
     DbgDoit( IrpContext->PinCount += 1 )
 
-    _SEH2_TRY {
+    __try {
 
         if (Zero) {
 
@@ -530,7 +530,7 @@ Arguments:
 
     Vbo.QuadPart = StartingVbo;
 
-    _SEH2_TRY {
+    __try {
 
         if (StartingVbo + ByteCount > Dcb->Header.AllocationSize.LowPart) {
 
@@ -876,7 +876,7 @@ Return Value:
 
         FatAcquireDirectoryFileMutex( Dcb->Vcb );
 
-        _SEH2_TRY {
+        __try {
 
             if (Dcb->Specific.Dcb.DirectoryFile == NULL) {
 
@@ -1015,7 +1015,7 @@ Return Value:
 
     EaFileObject = IoCreateStreamFileObject( NULL, RealDevice );
 
-    _SEH2_TRY {
+    __try {
 
         FatPreallocateCloseContext( IrpContext->Vcb);
 

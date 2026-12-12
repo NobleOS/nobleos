@@ -36,7 +36,7 @@ void Test_ExtCreatePen_Params()
 
     /* Test NULL logbrush */
     SetLastError(0);
-    _SEH2_TRY
+    __try
     {
         hPen = ExtCreatePen(PS_COSMETIC, 1, NULL, 0, 0);
     }
@@ -415,7 +415,7 @@ Test_ExtCreatePen_Helper(
                              &bExpectException,
                              &elpExpect);
 
-    _SEH2_TRY
+    __try
     {
         hpen = ExtCreatePen(dwPenStyle, dwWidth, &lb, dwStyleCount, pdwStyles);
     }

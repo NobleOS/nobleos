@@ -209,7 +209,7 @@ VersionRegisterClass(
 
     RtlActivateActivationContextUnsafeFast(&Frame, Contex);
 
-    _SEH2_TRY
+    __try
     {
         hLibModule = LoadLibraryW(lpLibFileName);
         if (hLibModule)
@@ -814,7 +814,7 @@ GetClassLongA(HWND hWnd, int nIndex)
     if (!Wnd)
         return 0;
 
-    _SEH2_TRY
+    __try
     {
         Class = DesktopPtrToUser(Wnd->pcls);
         if (Class != NULL)
@@ -870,7 +870,7 @@ GetClassLongW(HWND hWnd, int nIndex)
     if (!Wnd)
         return 0;
 
-    _SEH2_TRY
+    __try
     {
         Class = DesktopPtrToUser(Wnd->pcls);
         if (Class != NULL)
@@ -929,7 +929,7 @@ GetClassLongPtrA(HWND hWnd,
     if (!Wnd)
         return 0;
 
-    _SEH2_TRY
+    __try
     {
         Class = DesktopPtrToUser(Wnd->pcls);
         if (Class != NULL)
@@ -968,7 +968,7 @@ GetClassLongPtrW(HWND hWnd,
     if (!Wnd)
         return 0;
 
-    _SEH2_TRY
+    __try
     {
         Class = DesktopPtrToUser(Wnd->pcls);
         if (Class != NULL)

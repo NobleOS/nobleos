@@ -226,7 +226,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -373,7 +373,7 @@ Return Value:
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -507,7 +507,7 @@ Return Value:
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -635,7 +635,7 @@ Return Value:
 
     FsRtlEnterFileSystem();
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.

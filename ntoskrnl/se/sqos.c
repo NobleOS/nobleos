@@ -71,7 +71,7 @@ SepCaptureSecurityQualityOfService(
         {
             SECURITY_QUALITY_OF_SERVICE SafeQos;
 
-            _SEH2_TRY
+            __try
             {
                 ProbeForRead(ObjectAttributes,
                              sizeof(OBJECT_ATTRIBUTES),

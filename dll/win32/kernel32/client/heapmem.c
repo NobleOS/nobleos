@@ -526,7 +526,7 @@ GlobalFlags(HGLOBAL hMem)
 
     /* Start by locking the heap */
     RtlLockHeap(BaseHeap);
-    _SEH2_TRY
+    __try
     {
         /* Check if this is a simple RTL Heap Managed block */
         if (!((ULONG_PTR)hMem & BASE_HEAP_IS_HANDLE_ENTRY))
@@ -634,7 +634,7 @@ GlobalFree(HGLOBAL hMem)
 
     /* It's a handle probably, so lock the heap */
     RtlLockHeap(BaseHeap);
-    _SEH2_TRY
+    __try
     {
         /* Make sure that this is an entry in our handle database */
         if ((ULONG_PTR)hMem & BASE_HEAP_IS_HANDLE_ENTRY)
@@ -709,7 +709,7 @@ GlobalHandle(LPCVOID pMem)
 
     /* Lock the heap */
     RtlLockHeap(BaseHeap);
-    _SEH2_TRY
+    __try
     {
         /* Query RTL Heap */
         if (!RtlGetUserInfoHeap(BaseHeap,
@@ -774,7 +774,7 @@ GlobalLock(HGLOBAL hMem)
 
     /* Otherwise, lock the heap */
     RtlLockHeap(BaseHeap);
-    _SEH2_TRY
+    __try
     {
         /* Get the handle entry */
         HandleEntry = BaseHeapGetEntry(hMem);
@@ -1096,7 +1096,7 @@ GlobalSize(HGLOBAL hMem)
 
     /* Lock the heap */
     RtlLockHeap(BaseHeap);
-    _SEH2_TRY
+    __try
     {
         /* Check if this is a simple RTL Heap Managed block */
         if (!((ULONG_PTR)hMem & BASE_HEAP_IS_HANDLE_ENTRY))
@@ -1202,7 +1202,7 @@ GlobalUnlock(HGLOBAL hMem)
     HandleEntry = BaseHeapGetEntry(hMem);
     BASE_TRACE_HANDLE(HandleEntry, hMem);
 
-    _SEH2_TRY
+    __try
     {
         /* Make sure it's valid */
         if (!BaseHeapValidateEntry(HandleEntry))
@@ -1821,7 +1821,7 @@ LocalUnlock(HLOCAL hMem)
     /* Get the handle entry */
     HandleEntry = BaseHeapGetEntry(hMem);
     BASE_TRACE_HANDLE(HandleEntry, hMem);
-    _SEH2_TRY
+    __try
     {
         /* Make sure it's valid */
         if (!BaseHeapValidateEntry(HandleEntry))

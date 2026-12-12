@@ -42,7 +42,7 @@ QueryFileInfo(
         Buffer = NULL;
     }
     RtlFillMemory(&IoStatus, sizeof(IoStatus), 0x55);
-    _SEH2_TRY
+    __try
     {
         Status = ZwQueryInformationFile(FileHandle,
                                         &IoStatus,

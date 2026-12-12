@@ -21,7 +21,7 @@ static void test_SheRemoveQuotesA(void)
     CHAR sz2[] = "\"Test\"123";
 
     BOOL bGotException = FALSE;
-    _SEH2_TRY
+    __try
     {
         pSheRemoveQuotesA(NULL);
     }
@@ -49,7 +49,7 @@ static void test_SheRemoveQuotesW(void)
     WCHAR sz2[] = L"\"Test\"123";
 
     BOOL bGotException = FALSE;
-    _SEH2_TRY
+    __try
     {
         pSheRemoveQuotesW(NULL);
     }

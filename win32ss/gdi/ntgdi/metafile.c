@@ -73,7 +73,7 @@ NtGdiCreateServerMetaFile(
             pmto->yExt   = yExt;
             pmto->cjData = cjData;
 
-            _SEH2_TRY
+            __try
             {
                 ProbeForRead( pjData, cjData, 1 );
                 RtlCopyMemory( pmto->pjData, pjData, cjData) ;
@@ -130,7 +130,7 @@ NtGdiGetServerMetaFileBits(
         {
             if (cjData == pmto->cjData)
             {
-                _SEH2_TRY
+                __try
                 {
                     ProbeForWrite( piType, sizeof(DWORD), 1);
                     *piType = pmto->iType;

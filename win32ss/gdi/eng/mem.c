@@ -130,7 +130,7 @@ HackSecureVirtualMemory(
         return NULL;
     }
 
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages(pmdl, UserMode, Operation);
     }
@@ -177,7 +177,7 @@ APIENTRY
 EngSecureMem(PVOID Address, ULONG Length)
 {
     {// HACK!!!
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(Address, Length, 1);
         }
@@ -199,7 +199,7 @@ EngSecureMemForRead(PVOID Address, ULONG Length)
         ULONG cPages;
         volatile BYTE *pjProbe;
 
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Address, Length, 1);
             cPages = ADDRESS_AND_SIZE_TO_SPAN_PAGES(Address, Length);

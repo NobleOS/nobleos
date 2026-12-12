@@ -574,7 +574,7 @@ ScControlService(PACTIVE_SERVICE lpService,
         if (((dwControl >= SERVICE_CONTROL_STOP) && (dwControl <= SERVICE_CONTROL_NETBINDDISABLE)) ||
             ((dwControl >= 128) && (dwControl <= 255)))
         {
-            _SEH2_TRY
+            __try
             {
                 (lpService->HandlerFunction)(dwControl);
             }
@@ -597,7 +597,7 @@ ScControlService(PACTIVE_SERVICE lpService,
             pEventData = (PVOID)((ULONG_PTR)ControlPacket + sizeof(SCM_CONTROL_PACKET) + sizeof(DWORD));
         }
 
-        _SEH2_TRY
+        __try
         {
             (lpService->HandlerFunctionEx)(dwControl,
                                            dwEventType,

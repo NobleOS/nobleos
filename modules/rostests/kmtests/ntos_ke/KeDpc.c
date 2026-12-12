@@ -155,7 +155,7 @@ START_TEST(KeDpc)
 
     /* parameter checks */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         KeInitializeDpc(&Dpc, NULL, NULL);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
@@ -175,7 +175,7 @@ START_TEST(KeDpc)
     }
 
     Status = STATUS_SUCCESS;
-    _SEH2_TRY {
+    __try {
         KeInitializeDpc(NULL, NULL, NULL);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();

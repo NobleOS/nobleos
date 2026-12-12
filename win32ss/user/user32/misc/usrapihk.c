@@ -326,7 +326,7 @@ MDIRedrawFrame(HWND hWnd, DWORD flags)
    /* Bypass SEH and go direct. */
    if (!Hook) return RealMDIRedrawFrame(hWnd, flags);
 
-   _SEH2_TRY
+   __try
    {
       Ret = guah.MDIRedrawFrame(hWnd, flags);
    }

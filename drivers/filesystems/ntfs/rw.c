@@ -358,7 +358,7 @@ NtfsCachedRead(
     if (Length > Fcb->RFCB.FileSize.QuadPart - ReadOffset->QuadPart)
         Length = (ULONG)(Fcb->RFCB.FileSize.QuadPart - ReadOffset->QuadPart);
 
-    _SEH2_TRY
+    __try
     {
         NtfsEnsureCacheMap(FileObject, Fcb);
 
@@ -887,7 +887,7 @@ NtfsCachedWrite(
 
     ExAcquireResourceExclusiveLite(&Fcb->MainResource, TRUE);
 
-    _SEH2_TRY
+    __try
     {
         NtfsEnsureCacheMap(FileObject, Fcb);
 

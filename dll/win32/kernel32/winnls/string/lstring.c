@@ -70,7 +70,7 @@ lstrcpynA(LPSTR lpString1, LPCSTR lpString2, int iMaxLength)
     UINT count = iMaxLength;
     LPSTR Ret = NULL;
 
-    _SEH2_TRY
+    __try
     {
         while ((count > 1) && *s)
         {
@@ -101,7 +101,7 @@ lstrcpyA(LPSTR lpString1, LPCSTR lpString2)
 {
     LPSTR Ret = NULL;
 
-    _SEH2_TRY
+    __try
     {
         memmove(lpString1, lpString2, strlen(lpString2) + 1);
         Ret = lpString1;
@@ -124,7 +124,7 @@ lstrcatA(LPSTR lpString1, LPCSTR lpString2)
 {
     LPSTR Ret = NULL;
 
-    _SEH2_TRY
+    __try
     {
         Ret = strcat(lpString1, lpString2);
     }
@@ -149,7 +149,7 @@ lstrlenA(LPCSTR lpString)
     if (lpString == NULL)
         return 0;
 
-    _SEH2_TRY
+    __try
     {
         Ret = strlen(lpString);
     }
@@ -222,7 +222,7 @@ lstrcpynW(LPWSTR lpString1, LPCWSTR lpString2, int iMaxLength)
     UINT count = iMaxLength;
     LPWSTR Ret = NULL;
 
-    _SEH2_TRY
+    __try
     {
         while ((count > 1) && *s)
         {
@@ -253,7 +253,7 @@ lstrcpyW(LPWSTR lpString1, LPCWSTR lpString2)
 {
     LPWSTR Ret = NULL;
 
-    _SEH2_TRY
+    __try
     {
         Ret = wcscpy(lpString1, lpString2);
     }
@@ -275,7 +275,7 @@ lstrcatW(LPWSTR lpString1, LPCWSTR lpString2)
 {
     LPWSTR Ret = NULL;
 
-    _SEH2_TRY
+    __try
     {
         Ret = wcscat(lpString1, lpString2);
     }
@@ -300,7 +300,7 @@ lstrlenW(LPCWSTR lpString)
     if (lpString == NULL)
         return 0;
 
-    _SEH2_TRY
+    __try
     {
         Ret = wcslen(lpString);
     }

@@ -529,7 +529,7 @@ SmpApiLoop(
                 else
                 {
                     /* It's totally okay, so call the dispatcher for it */
-                    _SEH2_TRY
+                    __try
                     {
                         Status = SmpApiDispatch[RequestMsg.ApiNumber](&RequestMsg,
                                                                       ClientContext,

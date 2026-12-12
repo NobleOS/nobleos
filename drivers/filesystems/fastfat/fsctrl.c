@@ -615,7 +615,7 @@ FatRemoveMcbEntry (
     Vbo >>= MCB_SCALE_LOG2;
 
 #if DBG
-    _SEH2_TRY {
+    __try {
 #endif
 
         FsRtlRemoveLargeMcbEntry( Mcb,
@@ -693,7 +693,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         PIO_STACK_LOCATION IrpSp;
 
@@ -1043,7 +1043,7 @@ Return Value:
     VolDo = NULL;
     MountNewVolume = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Synchronize with FatCheckForDismount(), which modifies the vpb.
@@ -1188,7 +1188,7 @@ Return Value:
         //  and even data media may not be universally readable on sector zero.
         //
 
-        _SEH2_TRY {
+        __try {
 
             FatReadVolumeFile( IrpContext,
                                Vcb,
@@ -1381,7 +1381,7 @@ Return Value:
         //  exception handling to do it for us, at which point everything will have vanished.
         //
 
-        _SEH2_TRY {
+        __try {
 
             FatCreateRootDcb( IrpContext, Vcb );
 
@@ -1975,7 +1975,7 @@ Return Value:
 
     (VOID)FatAcquireExclusiveVcb( IrpContext, Vcb );
 
-    _SEH2_TRY {
+    __try {
 
         BOOLEAN AllowRawMount = BooleanFlagOn( IrpSp->Flags, SL_ALLOW_RAW_MOUNT );
 
@@ -3070,7 +3070,7 @@ Return Value:
     //  Use a try finally to free the Fcb/Vcb
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We grab the Fcb exclusively for oplock requests, shared for oplock
@@ -3307,7 +3307,7 @@ Return Value:
         return Status;
     }
 
-    _SEH2_TRY {
+    __try {
 
         Status = FatLockVolumeInternal( IrpContext, Vcb, IrpSp->FileObject );
 
@@ -3782,7 +3782,7 @@ Return Value:
 #pragma prefast( pop )
 #endif
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Guess what? This can raise if a cleanup on the fileobject we
@@ -4792,7 +4792,7 @@ Return Value:
 
     FatAcquireExclusiveFcb( IrpContext, Fcb );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Verify the Fcb is still OK
@@ -5104,7 +5104,7 @@ Return Value:
     //  Check for valid buffers
     //
 
-    _SEH2_TRY {
+    __try {
 
         if (Irp->RequestorMode != KernelMode) {
 
@@ -5160,9 +5160,9 @@ Return Value:
     //  Use try/finally for cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
-        _SEH2_TRY {
+        __try {
 
             //
             //  Verify the Vcb is still OK
@@ -5386,7 +5386,7 @@ Return Value:
         (VOID)FatAcquireExclusiveVcb(IrpContext, Vcb);
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Verify the Fcb is still OK, or if it is a volume handle, the VCB.
@@ -5464,7 +5464,7 @@ Return Value:
         //  Check if a starting cluster was specified.
         //
 
-        _SEH2_TRY {
+        __try {
 
             if (Irp->RequestorMode != KernelMode) {
 
@@ -5537,7 +5537,7 @@ Return Value:
                 //  number of runs that we did have room for.
                 //
 
-                _SEH2_TRY {
+                __try {
 
                     OutputBuffer->ExtentCount = Index;
 
@@ -5570,7 +5570,7 @@ Return Value:
             //  Fill in the next array element.
             //
 
-            _SEH2_TRY {
+            __try {
 
                 OutputBuffer->Extents[Index].NextVcn.QuadPart = ((LONGLONG)Vcn + ByteLength) >> ClusterShift;
                 OutputBuffer->Extents[Index].Lcn.QuadPart = FatGetIndexFromLbo( Vcb, Lbo ) - 2;
@@ -5944,7 +5944,7 @@ Return Value:
 
     ClusterShift = Vcb->AllocationSupport.LogOfBytesPerCluster;
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Initialize our state variables and the event.
@@ -6524,7 +6524,7 @@ Return Value:
         //  encounters write-through errors.  This may even be a re-raise.
         //
 
-        _SEH2_TRY {
+        __try {
 
             //
             //  If we have some new allocation hanging around, remove it.  The
@@ -7501,7 +7501,7 @@ Return Value:
 
     }
 
-    _SEH2_TRY {
+    __try {
 
         FatAcquireExclusiveFcb(IrpContext, Fcb);
         ReleaseFcb = TRUE;
@@ -7990,7 +7990,7 @@ FatVerifyLookupFatEntry (
     OffsetIntoVolumeFile =  FatReservedBytes(&Vcb->Bpb) + FatIndex * sizeof(ULONG);
     PageEntryOffset = (OffsetIntoVolumeFile % PAGE_SIZE) / sizeof(ULONG);
 
-    _SEH2_TRY {
+    __try {
 
         FatPerformVerifyDiskRead( IrpContext,
                                   Vcb,
@@ -8171,7 +8171,7 @@ FatSetZeroOnDeallocate (
     FatAcquireExclusiveFcb(IrpContext, FcbOrDcb);
     ReleaseFcb = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
         SetFlag( FcbOrDcb->FcbState, FCB_STATE_ZERO_ON_DEALLOCATION );
 

@@ -265,7 +265,7 @@ NtCreateIoCompletion(OUT PHANDLE IoCompletionHandle,
     if (PreviousMode != KernelMode)
     {
         /* Wrap probing in SEH */
-        _SEH2_TRY
+        __try
         {
             /* Probe the handle */
             ProbeForWriteHandle(IoCompletionHandle);
@@ -303,7 +303,7 @@ NtCreateIoCompletion(OUT PHANDLE IoCompletionHandle,
         if (NT_SUCCESS(Status))
         {
             /* Protect writing the handle in SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Write the handle back */
                 *IoCompletionHandle = hIoCompletionHandle;
@@ -336,7 +336,7 @@ NtOpenIoCompletion(OUT PHANDLE IoCompletionHandle,
     if (PreviousMode != KernelMode)
     {
         /* Wrap probing in SEH */
-        _SEH2_TRY
+        __try
         {
             /* Probe the handle */
             ProbeForWriteHandle(IoCompletionHandle);
@@ -360,7 +360,7 @@ NtOpenIoCompletion(OUT PHANDLE IoCompletionHandle,
     if (NT_SUCCESS(Status))
     {
         /* Protect writing the handle in SEH */
-        _SEH2_TRY
+        __try
         {
             /* Write the handle back */
             *IoCompletionHandle = hIoCompletionHandle;
@@ -413,7 +413,7 @@ NtQueryIoCompletion(IN  HANDLE IoCompletionHandle,
     if (NT_SUCCESS(Status))
     {
         /* Protect write in SEH */
-        _SEH2_TRY
+        __try
         {
             /* Return Info */
             ((PIO_COMPLETION_BASIC_INFORMATION)IoCompletionInformation)->
@@ -465,7 +465,7 @@ NtRemoveIoCompletion(IN HANDLE IoCompletionHandle,
     if (PreviousMode != KernelMode)
     {
         /* Protect probes in SEH */
-        _SEH2_TRY
+        __try
         {
             /* Probe the pointers */
             ProbeForWritePointer(KeyContext);
@@ -543,7 +543,7 @@ NtRemoveIoCompletion(IN HANDLE IoCompletionHandle,
             }
 
             /* Enter SEH to write back the values */
-            _SEH2_TRY
+            __try
             {
                 /* Write the values to caller */
                 *ApcContext = Apc;

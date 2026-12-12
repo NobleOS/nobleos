@@ -323,7 +323,7 @@ NtCreateKeyedEvent(
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for return */
-        _SEH2_TRY
+        __try
         {
             /* Return the handle to the caller */
             ProbeForWrite(OutHandle, sizeof(HANDLE), sizeof(HANDLE));
@@ -375,7 +375,7 @@ NtOpenKeyedEvent(
     /* Enter SEH for return */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Return the handle to the caller */
             ProbeForWrite(OutHandle, sizeof(HANDLE), sizeof(HANDLE));
@@ -423,7 +423,7 @@ NtWaitForKeyedEvent(
     /* Check if the caller passed a timeout value and this is from user mode */
     if ((Timeout != NULL) && (PreviousMode != KernelMode))
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Timeout, sizeof(*Timeout), 1);
             TimeoutCopy = *Timeout;
@@ -492,7 +492,7 @@ NtReleaseKeyedEvent(
     /* Check if the caller passed a timeout value and this is from user mode */
     if ((Timeout != NULL) && (PreviousMode != KernelMode))
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Timeout, sizeof(*Timeout), 1);
             TimeoutCopy = *Timeout;

@@ -325,7 +325,7 @@ SepCaptureSid(
 
     if (AccessMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Sid, FIELD_OFFSET(SID, SubAuthority), sizeof(UCHAR));
             SidSize = RtlLengthRequiredSid(Sid->SubAuthorityCount);
@@ -343,7 +343,7 @@ SepCaptureSid(
         if (!NewSid)
             return STATUS_INSUFFICIENT_RESOURCES;
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(NewSid, Sid, SidSize);
 
@@ -738,7 +738,7 @@ SeCaptureSidAndAttributesArray(
     if (PreviousMode != KernelMode)
     {
         /* Check for user mode data */
-        _SEH2_TRY
+        __try
         {
             /* First probe the whole array */
             ProbeForRead(SrcSidAndAttributes, ArraySize, sizeof(ULONG));
@@ -841,7 +841,7 @@ SeCaptureSidAndAttributesArray(
     /* Check again for user mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* The rest of the data starts after the array */
             CurrentDest = (PUCHAR)SidAndAttributes;

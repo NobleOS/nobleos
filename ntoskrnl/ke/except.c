@@ -51,7 +51,7 @@ KiContinue(IN PCONTEXT Context,
     if (KeGetCurrentIrql() < APC_LEVEL) KeRaiseIrql(APC_LEVEL, &OldIrql);
 
     /* Set up SEH to validate the context */
-    _SEH2_TRY
+    __try
     {
         /* Check the previous mode */
         if (PreviousMode != KernelMode)
@@ -103,7 +103,7 @@ KiRaiseException(
     if (PreviousMode != KernelMode)
     {
         /* Set up SEH */
-        _SEH2_TRY
+        __try
         {
             /* Probe the context */
             ProbeForRead(Context, sizeof(CONTEXT), sizeof(ULONG));

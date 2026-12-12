@@ -113,7 +113,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
@@ -412,7 +412,7 @@ Return Value:
         }
     }
 
-    _SEH2_TRY {
+    __try {
 
         ULONG BaseLength;
         ULONG BytesConverted;
@@ -820,7 +820,7 @@ Return Value:
             //  such trickery.
             //
 
-            _SEH2_TRY {
+            __try {
 
                 Fat8dot3ToString( IrpContext, Dirent, TRUE, &Fat8Dot3String );
 
@@ -899,7 +899,7 @@ Return Value:
                         //  to abort the directory query.
                         //
 
-                        _SEH2_TRY {
+                        __try {
 
                             FatGetEaLength( IrpContext,
                                             Vcb,
@@ -1117,7 +1117,7 @@ Return Value:
                         //  to abort the directory query.
                         //
 
-                        _SEH2_TRY {
+                        __try {
 
                             FatGetEaLength( IrpContext,
                                             Vcb,
@@ -1546,7 +1546,7 @@ Return Value:
         return Status;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Make sure the Fcb is still good

@@ -62,7 +62,7 @@ UDFFileInfo(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     ASSERT(!UDFIsFSDevObj(DeviceObject));
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -162,7 +162,7 @@ UDFCommonFileInfo(
             }
         }
 
-    _SEH2_TRY {
+    __try {
         // First, get a pointer to the current I/O stack location.
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
         ASSERT(IrpSp);
@@ -542,7 +542,7 @@ UDFGetBasicInformation(
 
     AdPrint(("UDFGetBasicInformation: \n"));
 
-    _SEH2_TRY {
+    __try {
 
         if(*PtrReturnedLength < (LONG)sizeof(FILE_BASIC_INFORMATION)) {
             try_return(RC = STATUS_BUFFER_OVERFLOW);
@@ -623,7 +623,7 @@ UDFGetStandardInformation(
 
     AdPrint(("UDFGetStandardInformation: \n"));
 
-    _SEH2_TRY {
+    __try {
 
         if(*PtrReturnedLength < (LONG)sizeof(FILE_STANDARD_INFORMATION)) {
             try_return(RC = STATUS_BUFFER_OVERFLOW);
@@ -684,7 +684,7 @@ UDFGetNetworkInformation(
 
     AdPrint(("UDFGetNetworkInformation: \n"));
 
-    _SEH2_TRY {
+    __try {
 
         if(*PtrReturnedLength < (LONG)sizeof(FILE_NETWORK_OPEN_INFORMATION)) {
             try_return(RC = STATUS_BUFFER_OVERFLOW);
@@ -758,7 +758,7 @@ UDFGetInternalInformation(
 
     AdPrint(("UDFGetInternalInformation\n"));
 
-    _SEH2_TRY {
+    __try {
 
         if(*PtrReturnedLength < (LONG)sizeof(FILE_INTERNAL_INFORMATION)) {
             try_return(RC = STATUS_BUFFER_OVERFLOW);
@@ -809,7 +809,7 @@ UDFGetEaInformation(
 
     AdPrint(("UDFGetEaInformation\n"));
 
-    _SEH2_TRY {
+    __try {
 
         if(*PtrReturnedLength < (LONG)sizeof(FILE_EA_INFORMATION)) {
             try_return(RC = STATUS_BUFFER_OVERFLOW);
@@ -946,7 +946,7 @@ UDFGetFileStreamInformation(
 
     AdPrint(("UDFGetFileStreamInformation\n"));
 
-    _SEH2_TRY {
+    __try {
 
         UDFAcquireResourceExclusive(&(Fcb->Vcb->FileIdResource), TRUE);
         FcbAcquired = TRUE;
@@ -1021,7 +1021,7 @@ UDFSetBasicInformation(
 
     AdPrint(("UDFSetBasicInformation\n"));
 
-    _SEH2_TRY {
+    __try {
 
         // Obtain a pointer to the directory entry associated with
         // the FCB being modifed. The directory entry is obviously
@@ -1148,7 +1148,7 @@ UDFMarkStreamsForDeletion(
     BOOLEAN StrAcq = FALSE;
     uint_di d,i;
 
-    _SEH2_TRY {
+    __try {
 
         // In some cases we needn't marking Streams for deleteion
         // (Not opened or Don't exist)
@@ -1352,7 +1352,7 @@ UDFSetDispositionInformation(
 
     AdPrint(("UDFSetDispositionInformation\n"));
 
-    _SEH2_TRY {
+    __try {
 
         if(!Delete) {
             AdPrint(("    CLEAR DeleteOnClose\n"));
@@ -1469,7 +1469,7 @@ UDFSetAllocationInformation(
 
     AdPrint(("UDFSetAllocationInformation\n"));
 
-    _SEH2_TRY {
+    __try {
         // Increasing the allocation size associated with a file stream
         // is relatively easy. All we have to do is execute some FSD
         // specific code to check whether we have enough space available
@@ -1647,7 +1647,7 @@ UDFSetEOF(
 
     AdPrint(("UDFSetEOF\n"));
 
-    _SEH2_TRY {
+    __try {
         // Increasing the allocation size associated with a file stream
         // is relatively easy. All we have to do is execute some FSD
         // specific code to check whether we have enough space available
@@ -1911,7 +1911,7 @@ UDFPrepareForRenameMoveLink(
         UDFRemoveFromSystemDelayedQueue(File1->Fcb);
 
 #ifdef UDF_DELAYED_CLOSE
-    _SEH2_TRY {
+    __try {
         // Do actual close for all "delayed close" calls
 
         // ... and now remove the rest from our queue
@@ -2003,7 +2003,7 @@ UDFRename(
 
     LocalPath.Buffer = NULL;
 
-    _SEH2_TRY {
+    __try {
         // do we try to rename Volume ?
 #ifdef UDF_ALLOW_RENAME_MOVE
         if(!(File1 = Fcb1->FileInfo))
@@ -2526,7 +2526,7 @@ UDFHardLink(
 
     LocalPath.Buffer = NULL;
 
-    _SEH2_TRY {
+    __try {
 
         // do we try to link Volume ?
         if(!(File1 = Fcb1->FileInfo))

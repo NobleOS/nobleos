@@ -43,7 +43,7 @@ CreateHardLinkW(IN LPCWSTR lpFileName,
         return FALSE;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Get target UNC path */
         if (!RtlDosPathNameToNtPathName_U(lpExistingFileName,

@@ -148,7 +148,7 @@ Return Value:
         }
     }
 
-    _SEH2_TRY {
+    __try {
 
         TopLevel = FatIsIrpTopLevel( Irp );
 
@@ -792,7 +792,7 @@ Return Value:
 
             Vcb->Statistics[KeGetCurrentProcessorNumber() % FatData.NumberProcessors].Common.MetaDataDiskWrites += Vcb->Bpb.Fats;
 
-            _SEH2_TRY {
+            __try {
 
                 FatMultipleAsync( IrpContext,
                                   Vcb,
@@ -974,7 +974,7 @@ Return Value:
             SetFlag( IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT );
             FatAcquireExclusiveVolume( IrpContext, Vcb );
 
-            _SEH2_TRY {
+            __try {
 
                 //
                 //  If the volume isn't locked, flush and purge it.
@@ -1143,7 +1143,7 @@ Return Value:
     //  Use a try-finally to free Fcb/Dcb and buffers on the way out.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         // This case corresponds to a normal user write file.
@@ -1974,7 +1974,7 @@ Return Value:
 
                             if (ApproximateClusterCount <= Vcb->AllocationSupport.NumberOfFreeClusters) {
 
-                                _SEH2_TRY {
+                                __try {
 
                                     FatAddFileAllocation( IrpContext,
                                                           FcbOrDcb,

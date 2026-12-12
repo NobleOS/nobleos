@@ -127,7 +127,7 @@ static NTSTATUS SatisfySuperAccept(PAFD_FCB FCB, PIRP Irp, PAFD_TDI_OBJECT_QELT 
         goto end;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* TCP eventually calls MmUnlockPages and IoFreeMdl*/
         MmProbeAndLockPages(Mdl, KernelMode, IoModifyAccess);
@@ -559,7 +559,7 @@ NTSTATUS AfdSuperAccept( PDEVICE_OBJECT DeviceObject, PIRP Irp,
 
     /* Allow the IRP to access UserBuffer later */
     Irp->Tail.Overlay.DriverContext[3] = IoAllocateMdl(Irp->UserBuffer, IrpSp->Parameters.DeviceIoControl.OutputBufferLength, FALSE, FALSE, NULL);
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages((PMDL)Irp->Tail.Overlay.DriverContext[3], Irp->RequestorMode, IoWriteAccess);
     }

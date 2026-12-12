@@ -264,7 +264,7 @@ NtCancelTimer(IN HANDLE TimerHandle,
     /* Check if we need to probe */
     if ((CurrentState) && (PreviousMode != KernelMode))
     {
-        _SEH2_TRY
+        __try
         {
             /* Make sure the pointer is valid */
             ProbeForWriteBoolean(CurrentState);
@@ -349,7 +349,7 @@ NtCancelTimer(IN HANDLE TimerHandle,
         /* Check if caller wants the state */
         if (CurrentState)
         {
-            _SEH2_TRY
+            __try
             {
                 /* Return the Timer State */
                 *CurrentState = State;
@@ -391,7 +391,7 @@ NtCreateTimer(OUT PHANDLE TimerHandle,
     /* Check if we need to probe */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Make sure the pointer is valid */
             ProbeForWriteHandle(TimerHandle);
@@ -440,7 +440,7 @@ NtCreateTimer(OUT PHANDLE TimerHandle,
         if (NT_SUCCESS(Status))
         {
             /* Enter SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return the Timer Handle */
                 *TimerHandle = hTimer;
@@ -472,7 +472,7 @@ NtOpenTimer(OUT PHANDLE TimerHandle,
     /* Check Parameter Validity */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Make sure the pointer is valid */
             ProbeForWriteHandle(TimerHandle);
@@ -496,7 +496,7 @@ NtOpenTimer(OUT PHANDLE TimerHandle,
     if (NT_SUCCESS(Status))
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Return the Timer Handle */
             *TimerHandle = hTimer;
@@ -550,7 +550,7 @@ NtQueryTimer(IN HANDLE TimerHandle,
     if (NT_SUCCESS(Status))
     {
         /* Return the Basic Information */
-        _SEH2_TRY
+        __try
         {
             /* Return the remaining time, corrected */
             BasicInfo->TimeRemaining.QuadPart = Timer->
@@ -605,7 +605,7 @@ NtSetTimer(IN HANDLE TimerHandle,
     /* Check if we need to probe */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe and capture the due time */
             TimerDueTime = ProbeForReadLargeInteger(DueTime);
@@ -741,7 +741,7 @@ NtSetTimer(IN HANDLE TimerHandle,
         if (PreviousState)
         {
             /* Enter SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return the Timer State */
                 *PreviousState = State;

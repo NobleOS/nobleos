@@ -128,7 +128,7 @@ IntVideoPortResetDisplayParametersEx(
          * by the bugcheck code, avoid any problems and protect all accesses
          * within SEH.
          */
-        _SEH2_TRY
+        __try
         {
             DriverExtension = DeviceExtension->DriverExtension;
             ASSERT(DriverExtension);

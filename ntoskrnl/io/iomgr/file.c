@@ -1902,7 +1902,7 @@ IopGetSetSecurityObject(IN PVOID ObjectBody,
         /* Callers usually expect the normalized form */
         if (Status == STATUS_BUFFER_OVERFLOW) Status = STATUS_BUFFER_TOO_SMALL;
 
-        _SEH2_TRY
+        __try
         {
             /* Return length */
             *BufferLength = (ULONG)IoStatusBlock.Information;
@@ -2027,7 +2027,7 @@ IopQueryNameInternal(IN PVOID ObjectBody,
     /* Get buffer pointer */
     p = (PWCHAR)(ObjectNameInfo + 1);
 
-    _SEH2_TRY
+    __try
     {
         /* Copy the information */
         if (QueryDosName && NoObCall)
@@ -2359,7 +2359,7 @@ IopQueryAttributesFile(IN POBJECT_ATTRIBUTES ObjectAttributes,
     if (AccessMode != KernelMode)
     {
         /* Protect probe in SEH */
-        _SEH2_TRY
+        __try
         {
             /* Probe the buffer */
             ProbeForWrite(FileInformation, FileInformationSize, sizeof(ULONG));
@@ -2425,7 +2425,7 @@ IopQueryAttributesFile(IN POBJECT_ATTRIBUTES ObjectAttributes,
     if ((NT_SUCCESS(Status)) && (AccessMode != KernelMode) && !(IsBasic))
     {
         /* Enter SEH for copy */
-        _SEH2_TRY
+        __try
         {
             /* Copy the buffer back */
             RtlCopyMemory(FileInformation,
@@ -2729,7 +2729,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
     /* Check if the call came from user mode */
     if (AccessMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the output parameters */
             ProbeForWriteHandle(FileHandle);
@@ -2904,7 +2904,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
             if (NT_WARNING(Status))
             {
                 /* Protect write with SEH */
-                _SEH2_TRY
+                __try
                 {
                     /* In this case, we copy the I/O Status back */
                     IoStatusBlock->Information = OpenPacket->Information;
@@ -2943,7 +2943,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
         ASSERT(OpenPacket->FileObject->Type == IO_TYPE_FILE);
 
         /* Enter SEH for write back */
-        _SEH2_TRY
+        __try
         {
             /* Write back the handle and I/O Status */
             *FileHandle = LocalHandle;
@@ -3804,7 +3804,7 @@ NtCreateMailslotFile(OUT PHANDLE FileHandle,
         if (KeGetPreviousMode() != KernelMode)
         {
             /* Enter SEH for Probe */
-            _SEH2_TRY
+            __try
             {
                 /* Probe the timeout */
                 Buffer.ReadTimeout = ProbeForReadLargeInteger(TimeOut);
@@ -3879,7 +3879,7 @@ NtCreateNamedPipeFile(OUT PHANDLE FileHandle,
         if (KeGetPreviousMode() != KernelMode)
         {
             /* Enter SEH for Probe */
-            _SEH2_TRY
+            __try
             {
                 /* Probe the timeout */
                 Buffer.DefaultTimeout =
@@ -4034,7 +4034,7 @@ NtCancelIoFile(IN HANDLE FileHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the I/O Status Block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
@@ -4125,7 +4125,7 @@ NtCancelIoFile(IN HANDLE FileHandle,
     }
 
     /* Enter SEH for writing back the I/O Status */
-    _SEH2_TRY
+    __try
     {
         /* Write success */
         IoStatusBlock->Status = STATUS_SUCCESS;

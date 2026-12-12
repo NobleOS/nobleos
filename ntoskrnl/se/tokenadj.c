@@ -479,7 +479,7 @@ NtAdjustPrivilegesToken(
     PreviousMode = KeGetPreviousMode();
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe NewState */
             if (DisableAllPrivileges == FALSE)
@@ -517,7 +517,7 @@ NtAdjustPrivilegesToken(
     /* Do we need to capture the new state? */
     if (DisableAllPrivileges == FALSE)
     {
-        _SEH2_TRY
+        __try
         {
             /* Capture the new state array of privileges */
             Status = SeCaptureLuidAndAttributesArray(NewState->Privileges,
@@ -583,7 +583,7 @@ NtAdjustPrivilegesToken(
         RequiredLength = FIELD_OFFSET(TOKEN_PRIVILEGES, Privileges[ChangeCount]);
 
         /* Try to return the required buffer length */
-        _SEH2_TRY
+        __try
         {
             *ReturnLength = RequiredLength;
         }
@@ -604,7 +604,7 @@ NtAdjustPrivilegesToken(
     }
 
     /* Now enter SEH, since we might return the old privileges */
-    _SEH2_TRY
+    __try
     {
         /* This time apply the changes */
         Status = SepAdjustPrivileges(Token,
@@ -730,7 +730,7 @@ NtAdjustGroupsToken(
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe NewState */
             if (!ResetToDefault)
@@ -772,7 +772,7 @@ NtAdjustGroupsToken(
     /* Time to capture the NewState list */
     if (!ResetToDefault)
     {
-        _SEH2_TRY
+        __try
         {
             Status = SeCaptureSidAndAttributesArray(NewState->Groups,
                                                     CapturedCount,
@@ -839,7 +839,7 @@ NtAdjustGroupsToken(
         RequiredLength = FIELD_OFFSET(TOKEN_GROUPS, Groups[ChangeCount]);
 
         /* Return the required length to the caller */
-        _SEH2_TRY
+        __try
         {
             *ReturnLength = RequiredLength;
         }
@@ -865,7 +865,7 @@ NtAdjustGroupsToken(
      * list to the caller since PreviousState is a
      * UM pointer.
      */
-    _SEH2_TRY
+    __try
     {
         Status = SepAdjustGroups(Token,
                                  CapturedGroups,

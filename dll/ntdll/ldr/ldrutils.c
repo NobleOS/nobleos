@@ -458,7 +458,7 @@ LdrpCallTlsInitializers(IN PLDR_DATA_TABLE_ENTRY LdrEntry,
                                                 &Size);
 
     /* Protect against invalid pointers */
-    _SEH2_TRY
+    __try
     {
         /* Make sure it's valid */
         if (TlsDirectory)
@@ -2192,7 +2192,7 @@ lookinhash:
         if (!CurEntry->InMemoryOrderLinks.Flink) continue;
 
         /* The header is untrusted, use SEH */
-        _SEH2_TRY
+        __try
         {
             /* Check if timedate stamp and sizes match */
             if ((CurEntry->TimeDateStamp == NtHeader->FileHeader.TimeDateStamp) &&
@@ -2317,7 +2317,7 @@ LdrpGetProcedureAddress(
     /* Acquire lock unless we are initting */
     if (!LdrpInLdrInit) RtlEnterCriticalSection(&LdrpLoaderLock);
 
-    _SEH2_TRY
+    __try
     {
         /* Try to find the loaded DLL */
         if (!LdrpCheckForLoadedDllHandle(BaseAddress, &LdrEntry))
@@ -2368,7 +2368,7 @@ LdrpGetProcedureAddress(
             if (!(LdrEntry->Flags & LDRP_ENTRY_PROCESSED))
             {
                 /* Call the init routine */
-                _SEH2_TRY
+                __try
                 {
                     Status = LdrpRunInitializeRoutines(NULL);
                 }
@@ -2489,7 +2489,7 @@ LdrpLoadDll(IN BOOLEAN Redirected,
     /* Check for init flag and acquire lock */
     if (!InInit) RtlEnterCriticalSection(&LdrpLoaderLock);
 
-    _SEH2_TRY
+    __try
     {
         /* Show debug message */
         if (ShowSnaps)
@@ -2743,7 +2743,7 @@ LdrpRunShimEngineInitRoutine(IN ULONG Reason)
         {
             if (LdrEntry->EntryPoint)
             {
-                _SEH2_TRY
+                __try
                 {
                     LdrpCallInitRoutine(LdrEntry->EntryPoint, LdrEntry->DllBase, Reason, NULL);
                 }

@@ -475,7 +475,7 @@ SeCaptureLuidAndAttributesArray(
     /* probe the buffer */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Src,
                          BufferSize,
@@ -512,7 +512,7 @@ SeCaptureLuidAndAttributesArray(
     }
 
     /* copy the array to the buffer */
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(*Dest,
                       Src,
@@ -886,7 +886,7 @@ NtPrivilegeCheck(
     /* probe the buffers */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(RequiredPrivileges,
                           FIELD_OFFSET(PRIVILEGE_SET,
@@ -970,7 +970,7 @@ NtPrivilegeCheck(
     ObDereferenceObject(Token);
 
     /* return the array */
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(RequiredPrivileges->Privilege,
                       Privileges,

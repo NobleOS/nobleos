@@ -127,7 +127,7 @@ START_TEST(StackOverflow)
     ok_long(MemoryBasicInfo.Type, MEM_PRIVATE);
 
     /* Accessing below stack limit is OK, as long as we don't starve the reserved space. */
-    _SEH2_TRY
+    __try
     {
         volatile CHAR* Pointer = (PVOID)((ULONG_PTR)NtCurrentTeb()->NtTib.StackLimit - PAGE_SIZE / 2);
         CHAR Value = *Pointer;
@@ -141,7 +141,7 @@ START_TEST(StackOverflow)
     _SEH2_END;
     ok_ntstatus(Status, STATUS_SUCCESS);
 
-    _SEH2_TRY
+    __try
     {
         infinite_recursive();
     }
@@ -168,7 +168,7 @@ START_TEST(StackOverflow)
     trace("Stack limit %p, stack base %p.\n", NtCurrentTeb()->NtTib.StackLimit, NtCurrentTeb()->NtTib.StackBase);
 
     /* Of course, accessing above the stack limit is OK. */
-    _SEH2_TRY
+    __try
     {
         volatile CHAR* Pointer = (PVOID)((ULONG_PTR)NtCurrentTeb()->NtTib.StackLimit + PAGE_SIZE / 2);
         CHAR Value = *Pointer;
@@ -183,7 +183,7 @@ START_TEST(StackOverflow)
     ok_ntstatus(Status, STATUS_SUCCESS);
 
     /* But once stack is starved, it's starved. */
-    _SEH2_TRY
+    __try
     {
         volatile CHAR* Pointer = (PVOID)((ULONG_PTR)NtCurrentTeb()->NtTib.StackLimit - PAGE_SIZE / 2);
         CHAR Value = *Pointer;

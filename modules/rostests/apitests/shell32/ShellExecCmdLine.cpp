@@ -560,7 +560,7 @@ static void DoEntry(const TEST_ENTRY *pEntry)
     else
         dwSeclFlags = SECL_NO_UI;
 
-    _SEH2_TRY
+    __try
     {
         if (IsReactOS())
         {

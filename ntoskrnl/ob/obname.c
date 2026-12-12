@@ -1227,7 +1227,7 @@ ObQueryNameString(IN PVOID Object,
         /* Call the procedure inside SEH */
         ObjectIsNamed = ((LocalInfo) && (LocalInfo->Name.Length > 0));
 
-        _SEH2_TRY
+        __try
         {
             Status = ObjectHeader->Type->TypeInfo.QueryNameProcedure(Object,
                                                                ObjectIsNamed,
@@ -1251,7 +1251,7 @@ ObQueryNameString(IN PVOID Object,
     {
         Status = STATUS_SUCCESS;
 
-        _SEH2_TRY
+        __try
         {
             /* We're returning the name structure */
             *ReturnLength = sizeof(OBJECT_NAME_INFORMATION);
@@ -1284,7 +1284,7 @@ ObQueryNameString(IN PVOID Object,
      * enough right at the beginning, not work our way through
      * and find out at the end
      */
-    _SEH2_TRY
+    __try
     {
         if (Object == ObpRootDirectoryObject)
         {

@@ -179,7 +179,7 @@ WCacheInit__(
 
 #define WCLOCK_RES   1
 
-    _SEH2_TRY {
+    __try {
         // check input parameters
         if(Mode == WCACHE_MODE_R) {
             UDFPrint(("Disable Async-Write for WORM media\n"));

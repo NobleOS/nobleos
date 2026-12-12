@@ -38,7 +38,7 @@ CallNt(IN DWORD FirmwareTableProviderSignature,
         SetLastError(ERROR_INVALID_PARAMETER);
         return 0;
     }
-    _SEH2_TRY
+    __try
     {
         SysFirmwareInfo->ProviderSignature = FirmwareTableProviderSignature;
         SysFirmwareInfo->TableID = FirmwareTableID;

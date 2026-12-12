@@ -3798,7 +3798,7 @@ NtQuerySection(
     PreviousMode = ExGetPreviousMode();
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(SectionInformation,
                           SectionInformationLength,
@@ -3885,7 +3885,7 @@ NtQuerySection(
                 Sbi.BaseAddress = Section->Segment->BasedAddress;
             }
 
-            _SEH2_TRY
+            __try
             {
                 *((SECTION_BASIC_INFORMATION*)SectionInformation) = Sbi;
                 if (ResultLength != NULL)
@@ -3910,7 +3910,7 @@ NtQuerySection(
             {
                 PMM_IMAGE_SECTION_OBJECT ImageSectionObject = ((PMM_IMAGE_SECTION_OBJECT)Section->Segment);
 
-                _SEH2_TRY
+                __try
                 {
                     PSECTION_IMAGE_INFORMATION Sii = (PSECTION_IMAGE_INFORMATION)SectionInformation;
                     *Sii = ImageSectionObject->ImageInformation;
@@ -3927,7 +3927,7 @@ NtQuerySection(
             }
             else
             {
-                _SEH2_TRY
+                __try
                 {
                     PSECTION_IMAGE_INFORMATION Sii = (PSECTION_IMAGE_INFORMATION)SectionInformation;
                     *Sii = *Section->Segment->u2.ImageInformation;

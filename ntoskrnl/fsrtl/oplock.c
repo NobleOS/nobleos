@@ -547,7 +547,7 @@ FsRtlAllocateOplock(VOID)
 
     DPRINT("FsRtlAllocateOplock()\n");
 
-    _SEH2_TRY
+    __try
     {
         /* Allocate and initialize the oplock */
         Oplock = ExAllocatePoolWithTag(PagedPool | POOL_RAISE_IF_ALLOCATION_FAILURE | POOL_COLD_ALLOCATION, sizeof(INTERNAL_OPLOCK), TAG_OPLOCK);
@@ -644,7 +644,7 @@ FsRtlRequestExclusiveOplock(IN POPLOCK Oplock,
     Status = STATUS_SUCCESS;
 
     /* Time to work! */
-    _SEH2_TRY
+    __try
     {
         /* Was the oplock already allocated? If not, do it now! */
         if (IntOplock == NULL)
@@ -745,7 +745,7 @@ FsRtlRequestOplockII(IN POPLOCK Oplock,
     Locked = FALSE;
     Status = STATUS_SUCCESS;
 
-    _SEH2_TRY
+    __try
     {
         /* No oplock yet? Allocate it */
         if (IntOplock == NULL)
@@ -1618,7 +1618,7 @@ FsRtlUninitializeOplock(IN POPLOCK Oplock)
     /* Caller won't have the oplock anymore */
     *Oplock = NULL;
 
-    _SEH2_TRY
+    __try
     {
         ExAcquireFastMutexUnsafe(IntOplock->IntLock);
 

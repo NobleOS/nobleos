@@ -1458,7 +1458,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
 
       if (Hook && (MsgOverride || DlgOverride))
       {
-         _SEH2_TRY
+         __try
          {
             if (!DlgOverride)
                PreResult = guah.PreWndProc(AnsiMsg.hwnd, AnsiMsg.message, AnsiMsg.wParam, AnsiMsg.lParam, (ULONG_PTR)&Result, &Data );
@@ -1478,7 +1478,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
       Result = CALL_EXTERN_WNDPROC(WndProc, AnsiMsg.hwnd, AnsiMsg.message, AnsiMsg.wParam, AnsiMsg.lParam);
       else
       {
-      _SEH2_TRY
+      __try
       {
          Result = CALL_EXTERN_WNDPROC(WndProc, AnsiMsg.hwnd, AnsiMsg.message, AnsiMsg.wParam, AnsiMsg.lParam);
       }
@@ -1491,7 +1491,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
 
       if (Hook && (MsgOverride || DlgOverride))
       {
-         _SEH2_TRY
+         __try
          {
             if (!DlgOverride)
                guah.PostWndProc(AnsiMsg.hwnd, AnsiMsg.message, AnsiMsg.wParam, AnsiMsg.lParam, (ULONG_PTR)&Result, &Data );
@@ -1514,7 +1514,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
   {
       if (Hook && (MsgOverride || DlgOverride))
       {
-         _SEH2_TRY
+         __try
          {
             if (!DlgOverride)
                PreResult = guah.PreWndProc(hWnd, Msg, wParam, lParam, (ULONG_PTR)&Result, &Data );
@@ -1534,7 +1534,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
       Result = CALL_EXTERN_WNDPROC(WndProc, hWnd, Msg, wParam, lParam);
       else
       {
-      _SEH2_TRY
+      __try
       {
          Result = CALL_EXTERN_WNDPROC(WndProc, hWnd, Msg, wParam, lParam);
       }
@@ -1547,7 +1547,7 @@ IntCallWindowProcW(BOOL IsAnsiProc,
 
       if (Hook && (MsgOverride || DlgOverride))
       {
-         _SEH2_TRY
+         __try
          {
             if (!DlgOverride)
                guah.PostWndProc(hWnd, Msg, wParam, lParam, (ULONG_PTR)&Result, &Data );
@@ -1608,7 +1608,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
   {
       if (Hook && (MsgOverride || DlgOverride))
       {
-         _SEH2_TRY
+         __try
          {
             if (!DlgOverride)
                PreResult = guah.PreWndProc(hWnd, Msg, wParam, lParam, (ULONG_PTR)&Result, &Data );
@@ -1628,7 +1628,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
       Result = CALL_EXTERN_WNDPROC(WndProc, hWnd, Msg, wParam, lParam);
       else
       {
-      _SEH2_TRY
+      __try
       {
          Result = CALL_EXTERN_WNDPROC(WndProc, hWnd, Msg, wParam, lParam);
       }
@@ -1641,7 +1641,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
 
       if (Hook && (MsgOverride || DlgOverride))
       {
-         _SEH2_TRY
+         __try
          {
             if (!DlgOverride)
                guah.PostWndProc(hWnd, Msg, wParam, lParam, (ULONG_PTR)&Result, &Data );
@@ -1671,7 +1671,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
 
       if (Hook && (MsgOverride || DlgOverride))
       {
-         _SEH2_TRY
+         __try
          {
             if (!DlgOverride)
                PreResult = guah.PreWndProc(UnicodeMsg.hwnd, UnicodeMsg.message, UnicodeMsg.wParam, UnicodeMsg.lParam, (ULONG_PTR)&Result, &Data );
@@ -1691,7 +1691,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
       Result = CALL_EXTERN_WNDPROC(WndProc, UnicodeMsg.hwnd, UnicodeMsg.message, UnicodeMsg.wParam, UnicodeMsg.lParam);
       else
       {
-      _SEH2_TRY
+      __try
       {
          Result = CALL_EXTERN_WNDPROC(WndProc, UnicodeMsg.hwnd, UnicodeMsg.message, UnicodeMsg.wParam, UnicodeMsg.lParam);
       }
@@ -1704,7 +1704,7 @@ IntCallWindowProcA(BOOL IsAnsiProc,
 
       if (Hook && (MsgOverride || DlgOverride))
       {
-         _SEH2_TRY
+         __try
          {
             if (!DlgOverride)
                guah.PostWndProc(UnicodeMsg.hwnd, UnicodeMsg.message, UnicodeMsg.wParam, UnicodeMsg.lParam, (ULONG_PTR)&Result, &Data );
@@ -1924,7 +1924,7 @@ DispatchMessageA(CONST MSG *lpmsg)
            return 0;
         }
 
-       _SEH2_TRY // wine does this. Hint: Prevents call to another thread....
+       __try // wine does this. Hint: Prevents call to another thread....
        {
            Ret = WndProc(lpmsg->hwnd,
                          lpmsg->message,
@@ -2013,7 +2013,7 @@ DispatchMessageW(CONST MSG *lpmsg)
            return 0;
         }
 
-       _SEH2_TRY
+       __try
        {
            Ret = WndProc(lpmsg->hwnd,
                          lpmsg->message,

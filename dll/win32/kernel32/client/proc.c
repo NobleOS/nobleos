@@ -451,7 +451,7 @@ WINAPI
 BaseProcessStartup(
     _In_ PPROCESS_START_ROUTINE lpStartAddress)
 {
-    _SEH2_TRY
+    __try
     {
         /* Set our Start Address */
         NtSetInformationThread(NtCurrentThread(),
@@ -1383,7 +1383,7 @@ ExitProcess(IN UINT uExitCode)
 
     ASSERT(!BaseRunningInServerProcess);
 
-    _SEH2_TRY
+    __try
     {
         /* Acquire the PEB lock */
         RtlAcquirePebLock();
@@ -1670,7 +1670,7 @@ GetProcessVersion(IN DWORD ProcessId)
     BOOLEAN Result;
 
     /* We'll be accessing stuff that can fault, so protect everything with SEH */
-    _SEH2_TRY
+    __try
     {
         /* It this an in-process or out-of-process request? */
         if (!(ProcessId) || (GetCurrentProcessId() == ProcessId))

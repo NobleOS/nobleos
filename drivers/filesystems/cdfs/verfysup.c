@@ -92,7 +92,7 @@ Return Value:
     Vcb = &CONTAINING_RECORD( IrpSp->DeviceObject,
                               VOLUME_DEVICE_OBJECT,
                               DeviceObject )->Vcb;
-    _SEH2_TRY {
+    __try {
 
         //
         //  Send down the verify FSCTL.  Note that this is sent to the

@@ -568,7 +568,7 @@ NtGdiEngBitBlt(
     BRUSHOBJ *pbo;
     BOOL bResult;
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(prclTrg, sizeof(RECTL), 1);
         rclTrg = *prclTrg;

@@ -221,7 +221,7 @@ ExLockUserBuffer(
     }
 
     /* Enter SEH for probing */
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages(Mdl, AccessMode, Operation);
     }
@@ -401,7 +401,7 @@ NtQuerySystemEnvironmentValue(IN PUNICODE_STRING VariableName,
     PreviousMode = ExGetPreviousMode();
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the input and output buffers */
             ProbeForRead(VariableName, sizeof(UNICODE_STRING), sizeof(ULONG));
@@ -450,7 +450,7 @@ NtQuerySystemEnvironmentValue(IN PUNICODE_STRING VariableName,
     if (Result == ESUCCESS)
     {
         /* Copy the result back to the caller. */
-        _SEH2_TRY
+        __try
         {
             /* Initialize ANSI string from the result */
             RtlInitAnsiString(&AValue, AnsiValueBuffer);
@@ -910,7 +910,7 @@ ExpQuerySystemProcessInformation(
     PWCHAR szSrc;
     BOOLEAN Overflow = FALSE;
 
-    _SEH2_TRY
+    __try
     {
         /* scan the process list */
 
@@ -1969,7 +1969,7 @@ SSI_DEF(SystemExtendServiceTableInformation)
             return STATUS_PRIVILEGE_NOT_HELD;
         }
 
-        _SEH2_TRY
+        __try
         {
             /* Probe and copy the unicode string */
             ProbeForRead(Buffer, sizeof(ImageName), 1);
@@ -3115,7 +3115,7 @@ NtQuerySystemInformation(
 
     PreviousMode = ExGetPreviousMode();
 
-    _SEH2_TRY
+    __try
     {
 #if (NTDDI_VERSION >= NTDDI_VISTA)
         /*
@@ -3189,7 +3189,7 @@ NtSetSystemInformation(
 
     PreviousMode = ExGetPreviousMode();
 
-    _SEH2_TRY
+    __try
     {
         /*
          * If called from user mode, check possible unsafe arguments.

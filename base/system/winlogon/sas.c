@@ -265,7 +265,7 @@ PlaySoundRoutine(
     waveOutGetNumDevs = (WAVEOUTGETNUMDEVS)GetProcAddress(hLibrary, "waveOutGetNumDevs");
     Play = (PLAYSOUNDW)GetProcAddress(hLibrary, "PlaySoundW");
 
-    _SEH2_TRY
+    __try
     {
         if (waveOutGetNumDevs)
         {

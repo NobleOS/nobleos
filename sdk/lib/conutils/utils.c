@@ -272,13 +272,13 @@ FormatMessageSafeW(
 {
     DWORD dwLength = 0;
 
-    _SEH2_TRY
+    __try
     {
         /*
          * Retrieve the message string. Wrap in SEH
          * to protect from invalid string parameters.
          */
-        _SEH2_TRY
+        __try
         {
             dwLength = FormatMessageW(dwFlags,
                                       lpSource,

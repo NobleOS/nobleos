@@ -159,7 +159,7 @@ void Test_SSE(void)
     M128U64 InSseState[REG_COUNT_SSE];
     RandomFill128(InSseState, ARRAYSIZE(InSseState));
 
-    _SEH2_TRY
+    __try
     {
         // Set the state
         set_SSE_state(InSseState);
@@ -227,7 +227,7 @@ void Test_AVX(void)
     M256U64 InAvxState[REG_COUNT_AVX];
     RandomFill256(InAvxState, ARRAYSIZE(InAvxState));
 
-    _SEH2_TRY
+    __try
     {
         // Set the state
         set_AVX_state(InAvxState);
@@ -295,7 +295,7 @@ void Test_AVX512(void)
     M512U64 InAvx512State[REG_COUNT_AVX512];
     RandomFill512(InAvx512State, ARRAYSIZE(InAvx512State));
 
-    _SEH2_TRY
+    __try
     {
         // Set the state
         set_AVX512_state(InAvx512State);

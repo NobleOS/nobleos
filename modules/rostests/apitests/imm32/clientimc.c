@@ -35,7 +35,7 @@ START_TEST(clientimc)
     ok_long(ImmGetIMCCSize((HIMCC)pClientImc->hInputContext), 4);
 
     dwCode = 0;
-    _SEH2_TRY
+    __try
     {
         ImmUnlockClientImc(pClientImc);
     }

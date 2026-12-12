@@ -187,7 +187,7 @@ CmpSetValueKeyNew(IN PHHIVE Hive,
 
     /* Set it up and copy the name */
     CellData->u.KeyValue.Signature = CM_KEY_VALUE_SIGNATURE;
-    _SEH2_TRY
+    __try
     {
         /* This can crash since the name is coming from user-mode */
         CellData->u.KeyValue.NameLength = CmpCopyName(Hive,
@@ -805,7 +805,7 @@ DoAgain:
     if ((DataLength <= CM_KEY_VALUE_SMALL) && (DataLength > 0))
     {
         /* Need SEH because user data may be invalid */
-        _SEH2_TRY
+        __try
         {
             /* Copy it */
             RtlCopyMemory(&SmallData, Data, DataLength);
@@ -1139,7 +1139,7 @@ DoAgain:
         ASSERT(ValueData != NULL);
 
         /* User data, protect against exceptions */
-        _SEH2_TRY
+        __try
         {
             /* Query the information requested */
             Result = CmpQueryKeyValueData(Kcb,
@@ -1310,7 +1310,7 @@ DoAgain:
     }
 
     /* User data, need SEH */
-    _SEH2_TRY
+    __try
     {
         /* Query the information requested */
         Result = CmpQueryKeyValueData(Kcb,
@@ -1540,7 +1540,7 @@ CmpQueryNameInformation(
         CurrentKcb = CurrentKcb->ParentKcb;
     }
 
-    _SEH2_TRY
+    __try
     {
         *ResultLength = FIELD_OFFSET(KEY_NAME_INFORMATION, Name) + NeededLength;
         if (Length < RTL_SIZEOF_THROUGH_FIELD(KEY_NAME_INFORMATION, NameLength))
@@ -1561,7 +1561,7 @@ CmpQueryNameInformation(
     KeyNameInfo->NameLength = 0;
     CurrentKcb = Kcb;
 
-    _SEH2_TRY
+    __try
     {
         while (CurrentKcb)
         {
@@ -1637,7 +1637,7 @@ CmQueryKey(_In_ PCM_KEY_CONTROL_BLOCK Kcb,
     }
 
     /* Data can be user-mode, use SEH */
-    _SEH2_TRY
+    __try
     {
         /* Check what class we got */
         switch (KeyInformationClass)
@@ -1790,7 +1790,7 @@ CmEnumerateKey(IN PCM_KEY_CONTROL_BLOCK Kcb,
     }
 
     /* Data can be user-mode, use SEH */
-    _SEH2_TRY
+    __try
     {
         /* Query the data requested */
         Status = CmpQueryKeyData(Hive,

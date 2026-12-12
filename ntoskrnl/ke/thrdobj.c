@@ -849,7 +849,7 @@ KeInitThread(IN OUT PKTHREAD Thread,
 
     /* Enter SEH to avoid crashes due to user mode */
     Status = STATUS_SUCCESS;
-    _SEH2_TRY
+    __try
     {
         /* Initialize the Thread Context */
         KiInitializeContextThread(Thread,

@@ -60,7 +60,7 @@ PsSuspendThread(
     if (Thread == PsGetCurrentThread())
     {
         /* Guard with SEH because KeSuspendThread can raise an exception */
-        _SEH2_TRY
+        __try
         {
             /* Do the suspend */
             OldCount = KeSuspendThread(&Thread->Tcb);
@@ -86,7 +86,7 @@ PsSuspendThread(
             else
             {
                 /* Guard with SEH because KeSuspendThread can raise an exception */
-                _SEH2_TRY
+                __try
                 {
                     /* Do the suspend */
                     OldCount = KeSuspendThread(&Thread->Tcb);
@@ -235,7 +235,7 @@ NtAlertResumeThread(IN HANDLE ThreadHandle,
     if ((SuspendCount) && (PreviousMode != KernelMode))
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the count */
             ProbeForWriteUlong(SuspendCount);
@@ -267,7 +267,7 @@ NtAlertResumeThread(IN HANDLE ThreadHandle,
         if (SuspendCount)
         {
             /* Enter SEH for write */
-            _SEH2_TRY
+            __try
             {
                 /* Write state back */
                 *SuspendCount = PreviousState;
@@ -300,7 +300,7 @@ NtResumeThread(IN HANDLE ThreadHandle,
     if ((SuspendCount) && (PreviousMode != KernelMode))
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the count */
             ProbeForWriteUlong(SuspendCount);
@@ -329,7 +329,7 @@ NtResumeThread(IN HANDLE ThreadHandle,
     if (SuspendCount)
     {
         /* Enter SEH for write back */
-        _SEH2_TRY
+        __try
         {
             /* Write the count */
             *SuspendCount = Prev;
@@ -362,7 +362,7 @@ NtSuspendThread(IN HANDLE ThreadHandle,
     if ((PreviousSuspendCount) && (PreviousMode != KernelMode))
     {
         /* Enter SEH for probing */
-        _SEH2_TRY
+        __try
         {
             /* Probe the count */
             ProbeForWriteUlong(PreviousSuspendCount);
@@ -390,7 +390,7 @@ NtSuspendThread(IN HANDLE ThreadHandle,
     if (!NT_SUCCESS(Status)) return Status;
 
     /* Protect write with SEH */
-    _SEH2_TRY
+    __try
     {
         /* Return the Previous Count */
         if (PreviousSuspendCount) *PreviousSuspendCount = Prev;

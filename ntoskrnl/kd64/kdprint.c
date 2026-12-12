@@ -326,7 +326,7 @@ KdpPrompt(
     if (PreviousMode != KernelMode)
     {
         /* Handle user-mode buffers safely */
-        _SEH2_TRY
+        __try
         {
             /* Probe and capture the prompt */
             ProbeForRead(PromptString, PromptLength, 1);
@@ -377,7 +377,7 @@ KdpPrompt(
     /* Copy back the response if required */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Safely copy back the response to user mode */
             KdpMoveMemory(ResponseString,
@@ -415,7 +415,7 @@ KdpPrintFromUser(
     ASSERT(Length <= sizeof(CapturedString));
 
     /* Capture user-mode buffers */
-    _SEH2_TRY
+    __try
     {
         /* Probe and capture the string */
         ProbeForRead(String, Length, 1);

@@ -40,7 +40,7 @@ KsLoadResource(
     ResourceInfo.Name = ResourceName;
     ResourceInfo.Language = MAKELANGID(LANG_NEUTRAL, SUBLANG_NEUTRAL);
 
-    _SEH2_TRY
+    __try
     {
         /* find the resource */
         Status = LdrFindResource_U(ImageBase, &ResourceInfo, RESOURCE_DATA_LEVEL, &ResourceDataEntry);

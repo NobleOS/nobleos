@@ -38,7 +38,7 @@ KsAcquireResetValue(
     if (Irp->RequestorMode == UserMode)
     {
         /* need to probe the buffer */
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(IoStack->Parameters.DeviceIoControl.Type3InputBuffer, sizeof(KSRESET), sizeof(UCHAR));
             Value = (KSRESET*)IoStack->Parameters.DeviceIoControl.Type3InputBuffer;

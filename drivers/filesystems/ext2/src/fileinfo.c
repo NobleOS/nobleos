@@ -61,7 +61,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
     PVOID                   Buffer;
     BOOLEAN                 FcbResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
         ASSERT((IrpContext->Identifier.Type == EXT2ICX) &&
@@ -532,7 +532,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
     BOOLEAN                 FcbMainResourceAcquired = FALSE;
     BOOLEAN                 FcbPagingIoResourceAcquired = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         ASSERT(IrpContext != NULL);
 
@@ -1951,7 +1951,7 @@ Ext2DeleteFile(
         }
     }
 
-    _SEH2_TRY {
+    __try {
 
         Ext2ReferMcb(Mcb);
 

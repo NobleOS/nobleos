@@ -115,7 +115,7 @@ IntReadConsole(IN HANDLE hConsoleInput,
      * "This parameter requires Unicode input by default.
      * For ANSI mode, set this parameter to NULL."
      */
-    _SEH2_TRY
+    __try
     {
         if (bUnicode && pInputControl &&
             pInputControl->nLength == sizeof(CONSOLE_READCONSOLE_CONTROL))
@@ -185,7 +185,7 @@ IntReadConsole(IN HANDLE hConsoleInput,
     /* Retrieve the results */
     if (Success)
     {
-        _SEH2_TRY
+        __try
         {
             *lpNumberOfCharsRead = ReadConsoleRequest->NumBytes / CharSize;
 
@@ -242,7 +242,7 @@ IntGetConsoleInput(IN HANDLE hConsoleInput,
 
     if (!IsConsoleHandle(hConsoleInput))
     {
-        _SEH2_TRY
+        __try
         {
             *lpNumberOfEventsRead = 0;
             SetLastError(ERROR_INVALID_HANDLE);
@@ -305,7 +305,7 @@ IntGetConsoleInput(IN HANDLE hConsoleInput,
     Success = NT_SUCCESS(ApiMessage.Status);
 
     /* Retrieve the results */
-    _SEH2_TRY
+    __try
     {
         DPRINT("Events read: %lx\n", GetInputRequest->NumRecords);
         *lpNumberOfEventsRead = GetInputRequest->NumRecords;
@@ -359,7 +359,7 @@ IntReadConsoleOutput(IN HANDLE hConsoleOutput,
     ReadOutputRequest->Unicode       = bUnicode;
 
     /* Update lpReadRegion */
-    _SEH2_TRY
+    __try
     {
         SizeX = min(dwBufferSize.X - dwBufferCoord.X, ConioRectWidth(lpReadRegion));
         SizeY = min(dwBufferSize.Y - dwBufferCoord.Y, ConioRectHeight(lpReadRegion));
@@ -423,7 +423,7 @@ IntReadConsoleOutput(IN HANDLE hConsoleOutput,
     Success = NT_SUCCESS(ApiMessage.Status);
 
     /* Retrieve the results */
-    _SEH2_TRY
+    __try
     {
         *lpReadRegion = ReadOutputRequest->ReadRegion;
 
@@ -559,7 +559,7 @@ IntReadConsoleOutputCode(IN HANDLE hConsoleOutput,
     Success = NT_SUCCESS(ApiMessage.Status);
 
     /* Retrieve the results */
-    _SEH2_TRY
+    __try
     {
         *lpNumberOfCodesRead = ReadOutputCodeRequest->NumCodes;
 
@@ -637,7 +637,7 @@ IntWriteConsole(IN HANDLE hConsoleOutput,
         // CaptureBuffer = NULL;
         WriteConsoleRequest->UsingStaticBuffer = TRUE;
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(WriteConsoleRequest->Buffer,
                           lpBuffer,
@@ -684,7 +684,7 @@ IntWriteConsole(IN HANDLE hConsoleOutput,
     /* Retrieve the results. NOTE: lpNumberOfCharsWritten optional since Vista+ */
     if (Success && lpNumberOfCharsWritten)
     {
-        _SEH2_TRY
+        __try
         {
             *lpNumberOfCharsWritten = WriteConsoleRequest->NumBytes / CharSize;
         }
@@ -739,7 +739,7 @@ IntWriteConsoleInput(IN HANDLE hConsoleInput,
         WriteInputRequest->RecordBufPtr = WriteInputRequest->RecordStaticBuffer;
         // CaptureBuffer = NULL;
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(WriteInputRequest->RecordBufPtr,
                           lpBuffer,
@@ -785,7 +785,7 @@ IntWriteConsoleInput(IN HANDLE hConsoleInput,
     if (CaptureBuffer) CsrFreeCaptureBuffer(CaptureBuffer);
 
     /* Retrieve the results */
-    _SEH2_TRY
+    __try
     {
         DPRINT("Events written: %lx\n", WriteInputRequest->NumRecords);
         *lpNumberOfEventsWritten = WriteInputRequest->NumRecords;
@@ -828,7 +828,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
     WriteOutputRequest->Unicode       = bUnicode;
 
     /* Update lpWriteRegion */
-    _SEH2_TRY
+    __try
     {
         SizeX = min(dwBufferSize.X - dwBufferCoord.X, ConioRectWidth(lpWriteRegion));
         SizeY = min(dwBufferSize.Y - dwBufferCoord.Y, ConioRectHeight(lpWriteRegion));
@@ -903,7 +903,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
     }
 
     /* Capture the user buffer contents */
-    _SEH2_TRY
+    __try
     {
 #if 0
         SHORT x, X;
@@ -957,7 +957,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
     }
 
     /* Retrieve the results */
-    _SEH2_TRY
+    __try
     {
         *lpWriteRegion = WriteOutputRequest->WriteRegion;
 
@@ -1036,7 +1036,7 @@ IntWriteConsoleOutputCode(IN HANDLE hConsoleOutput,
         WriteOutputCodeRequest->pCode = WriteOutputCodeRequest->CodeStaticBuffer;
         // CaptureBuffer = NULL;
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(WriteOutputCodeRequest->pCode,
                           pCode,
@@ -1080,7 +1080,7 @@ IntWriteConsoleOutputCode(IN HANDLE hConsoleOutput,
     if (CaptureBuffer) CsrFreeCaptureBuffer(CaptureBuffer);
 
     /* Retrieve the results */
-    _SEH2_TRY
+    __try
     {
         *lpNumberOfCodesWritten = WriteOutputCodeRequest->NumCodes;
 
@@ -1140,7 +1140,7 @@ IntFillConsoleOutputCode(IN HANDLE hConsoleOutput,
     Success = NT_SUCCESS(ApiMessage.Status);
 
     /* Retrieve the results */
-    _SEH2_TRY
+    __try
     {
         *lpNumberOfCodesWritten = FillOutputRequest->NumCodes;
 

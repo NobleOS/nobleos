@@ -490,7 +490,7 @@ START_TEST(delayimp_runtimehook)
     g_ExpectedDll = WINMM_DLLNAME;
     g_ExpectedName = "midiOutClose";
     DWORD err;
-    _SEH2_TRY
+    __try
     {
         err = midiOutClose((HMIDIOUT)INVALID_HANDLE_VALUE);
     }
@@ -507,7 +507,7 @@ START_TEST(delayimp_runtimehook)
     g_ExpectedDll = WINMM_DLLNAME;
     g_ExpectedName = "MixerClose";
     g_BreakFunctionName = true;
-    _SEH2_TRY
+    __try
     {
         err = mixerClose((HMIXER)INVALID_HANDLE_VALUE);
     }
@@ -597,7 +597,7 @@ START_TEST(delayimp_runtimehook)
         g_ExceptionIsModule = true;
         g_ExpectedDll = "xxxxxhlp.dll";
         g_ExpectedName = "MapAndLoad";
-        _SEH2_TRY
+        __try
         {
             ret = MapAndLoad("some_not_existing_file.aabbcc", NULL, &img, FALSE, TRUE);
         }

@@ -71,49 +71,49 @@ extern void set_positive(int *);
 /* Empty statements *///{{{
 DEFINE_TEST(test_empty_1)
 {
-	_SEH2_TRY { } _SEH2_EXCEPT(0) { } _SEH2_END;
+	__try { } _SEH2_EXCEPT(0) { } _SEH2_END;
 	return 1;
 }
 
 DEFINE_TEST(test_empty_2)
 {
-	_SEH2_TRY { } _SEH2_EXCEPT(-1) { } _SEH2_END;
+	__try { } _SEH2_EXCEPT(-1) { } _SEH2_END;
 	return 1;
 }
 
 DEFINE_TEST(test_empty_3)
 {
-	_SEH2_TRY { } _SEH2_EXCEPT(1) { } _SEH2_END;
+	__try { } _SEH2_EXCEPT(1) { } _SEH2_END;
 	return 1;
 }
 
 DEFINE_TEST(test_empty_4)
 {
-	_SEH2_TRY { } _SEH2_FINALLY { } _SEH2_END;
+	__try { } _SEH2_FINALLY { } _SEH2_END;
 	return 1;
 }
 
 DEFINE_TEST(test_empty_5)
 {
-	_SEH2_TRY { _SEH2_TRY { } _SEH2_EXCEPT(0) { } _SEH2_END; } _SEH2_FINALLY { } _SEH2_END;
+	__try { __try { } _SEH2_EXCEPT(0) { } _SEH2_END; } _SEH2_FINALLY { } _SEH2_END;
 	return 1;
 }
 
 DEFINE_TEST(test_empty_6)
 {
-	_SEH2_TRY { _SEH2_TRY { } _SEH2_EXCEPT(-1) { } _SEH2_END; } _SEH2_FINALLY { } _SEH2_END;
+	__try { __try { } _SEH2_EXCEPT(-1) { } _SEH2_END; } _SEH2_FINALLY { } _SEH2_END;
 	return 1;
 }
 
 DEFINE_TEST(test_empty_7)
 {
-	_SEH2_TRY { _SEH2_TRY { } _SEH2_EXCEPT(1) { } _SEH2_END; } _SEH2_FINALLY { } _SEH2_END;
+	__try { __try { } _SEH2_EXCEPT(1) { } _SEH2_END; } _SEH2_FINALLY { } _SEH2_END;
 	return 1;
 }
 
 DEFINE_TEST(test_empty_8)
 {
-	_SEH2_TRY { _SEH2_TRY { } _SEH2_FINALLY { } _SEH2_END; } _SEH2_FINALLY { } _SEH2_END;
+	__try { __try { } _SEH2_FINALLY { } _SEH2_END; } _SEH2_FINALLY { } _SEH2_END;
 	return 1;
 }
 //}}}
@@ -125,7 +125,7 @@ DEFINE_TEST(test_execute_handler_1)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -145,7 +145,7 @@ DEFINE_TEST(test_continue_execution_1)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -165,9 +165,9 @@ DEFINE_TEST(test_continue_search_1)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
@@ -193,7 +193,7 @@ DEFINE_TEST(test_execute_handler_2)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -213,7 +213,7 @@ DEFINE_TEST(test_continue_execution_2)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -235,7 +235,7 @@ DEFINE_TEST(test_execute_handler_3)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -255,7 +255,7 @@ DEFINE_TEST(test_continue_execution_3)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -275,9 +275,9 @@ DEFINE_TEST(test_continue_search_2)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
@@ -303,7 +303,7 @@ DEFINE_TEST(test_execute_handler_4)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -323,7 +323,7 @@ DEFINE_TEST(test_continue_execution_4)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -345,7 +345,7 @@ DEFINE_TEST(test_execute_handler_5)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -365,7 +365,7 @@ DEFINE_TEST(test_continue_execution_5)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -385,9 +385,9 @@ DEFINE_TEST(test_continue_search_3)
 
 	ret = return_positive();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
@@ -413,7 +413,7 @@ DEFINE_TEST(test_execute_handler_6)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -433,7 +433,7 @@ DEFINE_TEST(test_continue_execution_6)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -455,7 +455,7 @@ DEFINE_TEST(test_execute_handler_7)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -475,7 +475,7 @@ DEFINE_TEST(test_continue_execution_7)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -495,9 +495,9 @@ DEFINE_TEST(test_continue_search_4)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
@@ -523,7 +523,7 @@ DEFINE_TEST(test_execute_handler_8)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -543,7 +543,7 @@ DEFINE_TEST(test_continue_execution_8)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -565,7 +565,7 @@ DEFINE_TEST(test_execute_handler_9)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -585,7 +585,7 @@ DEFINE_TEST(test_continue_execution_9)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -605,9 +605,9 @@ DEFINE_TEST(test_continue_search_5)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
@@ -633,7 +633,7 @@ DEFINE_TEST(test_execute_handler_10)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -653,7 +653,7 @@ DEFINE_TEST(test_continue_execution_10)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_positive();
@@ -675,7 +675,7 @@ DEFINE_TEST(test_execute_handler_11)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -695,7 +695,7 @@ DEFINE_TEST(test_continue_execution_11)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = ret ? return_positive() : return_zero();
@@ -717,9 +717,9 @@ DEFINE_TEST(test_continue_search_6)
 	ret = return_zero();
 	ret2 = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
@@ -748,7 +748,7 @@ DEFINE_TEST(test_execute_handler_12)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -768,7 +768,7 @@ DEFINE_TEST(test_continue_execution_12)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_arg(ret);
@@ -790,7 +790,7 @@ DEFINE_TEST(test_leave_1)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		ret = return_positive();
 		_SEH2_LEAVE;
@@ -811,7 +811,7 @@ DEFINE_TEST(test_leave_2)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		ret = return_positive();
 		_SEH2_LEAVE;
@@ -834,7 +834,7 @@ DEFINE_TEST(test_leave_3)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		ret = return_positive();
 
@@ -858,7 +858,7 @@ DEFINE_TEST(test_leave_4)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		int i;
 		int n = return_one() + return_one();
@@ -889,7 +889,7 @@ DEFINE_TEST(test_leave_5)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		switch(return_one())
 		{
@@ -915,9 +915,9 @@ DEFINE_TEST(test_leave_6)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			_SEH2_LEAVE;
 		}
@@ -943,7 +943,7 @@ DEFINE_TEST(test_leave_6)
 static
 int test_yield_1_helper(void)
 {
-	_SEH2_TRY
+	__try
 	{
 		_SEH2_YIELD(return return_positive());
 	}
@@ -964,7 +964,7 @@ DEFINE_TEST(test_yield_1)
 static
 int test_yield_2_helper(void)
 {
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		_SEH2_YIELD(return return_zero());
@@ -986,9 +986,9 @@ DEFINE_TEST(test_yield_2)
 static
 int test_yield_3_helper(void)
 {
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			_SEH2_YIELD(return return_positive());
 		}
@@ -1017,9 +1017,9 @@ DEFINE_TEST(test_yield_3)
 static
 int test_yield_4_helper(void)
 {
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			_SEH2_YIELD(return return_zero());
@@ -1053,7 +1053,7 @@ int test_yield_5_helper(void)
 {
 	test_yield_5_ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		_SEH2_YIELD(return return_positive());
 	}
@@ -1078,9 +1078,9 @@ int test_yield_6_helper(void)
 {
 	test_yield_6_ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			_SEH2_YIELD(return return_positive());
 		}
@@ -1112,7 +1112,7 @@ DEFINE_TEST(test_finally_1)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		ret = return_arg(ret);
 	}
@@ -1131,7 +1131,7 @@ DEFINE_TEST(test_finally_2)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		ret = return_arg(ret);
 		_SEH2_LEAVE;
@@ -1151,7 +1151,7 @@ DEFINE_TEST(test_finally_3)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		ret = return_arg(ret);
 		_SEH2_YIELD(goto leave);
@@ -1172,7 +1172,7 @@ static int test_finally_4_helper(void)
 {
 	test_finally_4_ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		test_finally_4_ret = return_arg(test_finally_4_ret);
 		_SEH2_YIELD(return return_positive());
@@ -1197,9 +1197,9 @@ DEFINE_TEST(test_finally_5)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
@@ -1225,9 +1225,9 @@ DEFINE_TEST(test_finally_6)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			ret = return_arg(ret);
 		}
@@ -1254,9 +1254,9 @@ DEFINE_TEST(test_finally_7)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			ret = return_arg(ret);
 			_SEH2_LEAVE;
@@ -1284,9 +1284,9 @@ DEFINE_TEST(test_finally_8)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			ret = return_arg(ret);
 			_SEH2_YIELD(goto leave);
@@ -1315,9 +1315,9 @@ static int test_finally_9_helper(void)
 {
 	test_finally_9_ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			test_finally_9_ret = return_arg(test_finally_9_ret);
 			_SEH2_YIELD(return return_positive());
@@ -1350,11 +1350,11 @@ DEFINE_TEST(test_finally_10)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
-			_SEH2_TRY
+			__try
 			{
 				RaiseException(0xE00DEAD0, 0, 0, NULL);
 				ret = return_zero();
@@ -1388,11 +1388,11 @@ DEFINE_TEST(test_finally_11)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
-			_SEH2_TRY
+			__try
 			{
 				ret = return_arg(ret);
 			}
@@ -1426,11 +1426,11 @@ DEFINE_TEST(test_finally_12)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
-			_SEH2_TRY
+			__try
 			{
 				ret = return_arg(ret);
 			}
@@ -1466,9 +1466,9 @@ void test_finally_13_helper(void)
 {
 	test_finally_13_ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			test_finally_13_ret = return_positive();
 			_SEH2_YIELD(return);
@@ -1500,7 +1500,7 @@ DEFINE_TEST(test_finally_13)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		ret = return_arg(ret);
 		test_finally_13_helper();
@@ -1522,11 +1522,11 @@ void test_finally_14_helper(void)
 {
 	test_finally_14_ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
-			_SEH2_TRY
+			__try
 			{
 				test_finally_14_ret = return_positive();
 				RaiseException(0xE00DEAD0, 0, 0, NULL);
@@ -1565,7 +1565,7 @@ DEFINE_TEST(test_finally_14)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		ret = return_arg(ret);
 		test_finally_14_helper();
@@ -1607,7 +1607,7 @@ DEFINE_TEST(test_xpointers_1)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 	}
@@ -1626,7 +1626,7 @@ DEFINE_TEST(test_xpointers_2)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 0, NULL);
 	}
@@ -1646,7 +1646,7 @@ DEFINE_TEST(test_xpointers_3)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 0, args);
 	}
@@ -1666,7 +1666,7 @@ DEFINE_TEST(test_xpointers_4)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 1, args);
 	}
@@ -1686,7 +1686,7 @@ DEFINE_TEST(test_xpointers_5)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 2, args);
 	}
@@ -1706,7 +1706,7 @@ DEFINE_TEST(test_xpointers_6)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 3, args);
 	}
@@ -1725,7 +1725,7 @@ DEFINE_TEST(test_xpointers_7)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_arg(ret);
@@ -1746,7 +1746,7 @@ DEFINE_TEST(test_xpointers_8)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, args);
 		ret = return_arg(ret);
@@ -1767,7 +1767,7 @@ DEFINE_TEST(test_xpointers_9)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 1, args);
 		ret = return_arg(ret);
@@ -1788,7 +1788,7 @@ DEFINE_TEST(test_xpointers_10)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 2, args);
 		ret = return_arg(ret);
@@ -1809,7 +1809,7 @@ DEFINE_TEST(test_xpointers_11)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 3, args);
 		ret = return_arg(ret);
@@ -1829,9 +1829,9 @@ DEFINE_TEST(test_xpointers_12)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 0, NULL);
 		}
@@ -1857,9 +1857,9 @@ DEFINE_TEST(test_xpointers_13)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 0, args);
 		}
@@ -1885,9 +1885,9 @@ DEFINE_TEST(test_xpointers_14)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 1, args);
 		}
@@ -1913,9 +1913,9 @@ DEFINE_TEST(test_xpointers_15)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 2, args);
 		}
@@ -1941,9 +1941,9 @@ DEFINE_TEST(test_xpointers_16)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, EXCEPTION_NONCONTINUABLE, 3, args);
 		}
@@ -1981,7 +1981,7 @@ DEFINE_TEST(test_xcode_1)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -2001,7 +2001,7 @@ DEFINE_TEST(test_xcode_2)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_arg(ret);
@@ -2021,9 +2021,9 @@ DEFINE_TEST(test_xcode_3)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
@@ -2051,7 +2051,7 @@ DEFINE_TEST(test_abnorm_1)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		ret = return_arg(ret);
 	}
@@ -2070,7 +2070,7 @@ DEFINE_TEST(test_abnorm_2)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		_SEH2_LEAVE;
 	}
@@ -2089,7 +2089,7 @@ DEFINE_TEST(test_abnorm_3)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
 		_SEH2_YIELD(goto leave);
 	}
@@ -2109,9 +2109,9 @@ DEFINE_TEST(test_abnorm_4)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
 			ret = return_zero();
@@ -2137,9 +2137,9 @@ DEFINE_TEST(test_abnorm_5)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			ret = return_arg(ret);
 		}
@@ -2164,9 +2164,9 @@ DEFINE_TEST(test_abnorm_6)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			_SEH2_LEAVE;
 		}
@@ -2191,9 +2191,9 @@ DEFINE_TEST(test_abnorm_7)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			_SEH2_YIELD(goto leave);
 		}
@@ -2219,11 +2219,11 @@ DEFINE_TEST(test_abnorm_8)
 
 	ret = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
-			_SEH2_TRY
+			__try
 			{
 				RaiseException(0xE00DEAD0, 0, 0, NULL);
 				ret = return_zero();
@@ -2255,7 +2255,7 @@ DEFINE_TEST(test_nested_locals_1)
 {
 	int var1 = return_one();
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, 0);
 	}
@@ -2273,7 +2273,7 @@ DEFINE_TEST(test_nested_locals_2)
 {
 	int var1 = return_positive();
 
-	_SEH2_TRY
+	__try
 	{
 	}
 	_SEH2_FINALLY
@@ -2290,9 +2290,9 @@ DEFINE_TEST(test_nested_locals_3)
 {
 	int var1 = return_zero();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			var1 = return_one();
 			RaiseException(0xE00DEAD0, 0, 0, 0);
@@ -2335,7 +2335,7 @@ void test_bug_4004_helper_1(void)
 	i3 = return_positive();
 	(void)return_arg(i1 + i2 + i3);
 
-	_SEH2_TRY
+	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 	}
@@ -2348,7 +2348,7 @@ void test_bug_4004_helper_1(void)
 static
 void test_bug_4004_helper_2(void)
 {
-	_SEH2_TRY
+	__try
 	{
 		test_bug_4004_helper_1();
 	}
@@ -2380,9 +2380,9 @@ DEFINE_TEST(test_bug_4663)
 	i1 = return_positive();
 	i2 = return_positive();
 
-	_SEH2_TRY
+	__try
 	{
-		_SEH2_TRY
+		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, 0);
 		}
@@ -2416,7 +2416,7 @@ DEFINE_TEST(test_unvolatile)
 {
     int val = 0;
 
-    _SEH2_TRY
+    __try
     {
         val = return_one();
         *((char*)(intptr_t)0xc0000000) = 0;
@@ -2439,7 +2439,7 @@ DEFINE_TEST(test_unvolatile_2)
 {
     int val = 0;
 
-    _SEH2_TRY
+    __try
     {
         val = 1;
         *((char*)(intptr_t)0xc0000000) = 0;
@@ -2467,11 +2467,11 @@ DEFINE_TEST(test_unvolatile_3)
 {
     register int val1 = 0, val2 = 0;
 
-    _SEH2_TRY
+    __try
     {
         val1 = 1;
 
-        _SEH2_TRY
+        __try
         {
             val2 = 1;
             *((char*)(intptr_t)0xc0000000) = 0;
@@ -2516,7 +2516,7 @@ DEFINE_TEST(test_unvolatile_4)
 {
     unsigned result = 0xdeadbeef;
 
-    _SEH2_TRY
+    __try
     {
         *(char*)(intptr_t)0x80000000 = 1;
     }
@@ -2535,10 +2535,10 @@ DEFINE_TEST(test_finally_goto)
 {
     volatile int val = 0;
 
-    _SEH2_TRY
+    __try
     {
         val |= 1;
-        _SEH2_TRY
+        __try
         {
             val |= 2;
             goto next;
@@ -2570,10 +2570,10 @@ DEFINE_TEST(test_nested_exception)
 {
     volatile int val = 0;
 
-    _SEH2_TRY
+    __try
     {
         val |= 1;
-        _SEH2_TRY
+        __try
         {
             val |= 2;
             *((char*)(intptr_t)0xdeadc0de) = 0;
@@ -2656,7 +2656,7 @@ DEFINE_TEST(test_PSEH3_bug)
     volatile int count = 0;
     int dummy = 0;
 
-    _SEH2_TRY
+    __try
     {
         if (count++ == 0)
         {
@@ -2686,7 +2686,7 @@ use_lots_of_stack(void)
 DEFINE_TEST(test_PSEH3_bug2)
 {
     unsigned long status = 0;
-    _SEH2_TRY
+    __try
     {
         *(volatile int*)0x12345678 = 0x12345678;
     }
@@ -2721,11 +2721,11 @@ void Test_collided_unwind(void)
     ret = setjmp(JumpBuffer);
     if (ret == 0)
     {
-        _SEH2_TRY
+        __try
         {
-            _SEH2_TRY
+            __try
             {
-                _SEH2_TRY
+                __try
                 {
                     Flags |= 1;
                     *((volatile int*)(LONG_PTR)-1) = 123;
@@ -2762,15 +2762,15 @@ void Do_nested_from_except(void)
 {
     volatile unsigned int Flags = 0;
 
-    _SEH2_TRY
+    __try
     {
         RaiseException(0xDEADBEEF, 0, 0, NULL);
     }
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_TRY
+        __try
         {
-            _SEH2_TRY
+            __try
             {
                 Flags |= 1;
             }

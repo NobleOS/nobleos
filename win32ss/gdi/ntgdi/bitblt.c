@@ -1055,7 +1055,7 @@ NtGdiPolyPatBlt(
             EngSetLastError(ERROR_NOT_ENOUGH_MEMORY);
             return FALSE;
         }
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(pRects,
                 cRects * sizeof(PATRECT),

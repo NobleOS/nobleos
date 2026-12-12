@@ -487,7 +487,7 @@ _main(IN INT argc,
     Parameters[1] = Parameters[2] = Parameters[3] = 0;
 
     /* Enter SEH so we can terminate correctly if anything goes wrong */
-    _SEH2_TRY
+    __try
     {
         /* Initialize SMSS */
         Status = SmpInit(&InitialCommand, &Handles[0]);

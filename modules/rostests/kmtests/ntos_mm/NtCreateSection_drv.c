@@ -172,7 +172,7 @@ MapAndLockUserBuffer(
             return NULL;
         }
 
-        _SEH2_TRY
+        __try
         {
             MmProbeAndLockPages(Mdl, Irp->RequestorMode, IoWriteAccess);
         }
@@ -293,7 +293,7 @@ TestIrpHandler(
                 Buffer = Irp->AssociatedIrp.SystemBuffer;
                 ok(Buffer != NULL, "Null pointer!\n");
 
-                _SEH2_TRY
+                __try
                 {
                     if (IoStack->FileObject->PrivateCacheMap == NULL)
                     {
@@ -358,7 +358,7 @@ TestIrpHandler(
                 Buffer = Irp->AssociatedIrp.SystemBuffer;
                 ok(Buffer != NULL, "Null pointer!\n");
 
-                _SEH2_TRY
+                __try
                 {
                     if (IoStack->FileObject->PrivateCacheMap == NULL)
                     {

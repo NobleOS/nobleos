@@ -459,7 +459,7 @@ NtGdiCreateDIBBrush(
     }
 
     /* Probe and copy the packed DIB */
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(pv, cj, 1);
         RtlCopyMemory(pvPackedDIB, pv, cj);
@@ -532,7 +532,7 @@ NtGdiGetObjectBitmapHandle(
     /* Unlock the brush */
     pbr->vUnlock();
 
-    _SEH2_TRY
+    __try
     {
         ProbeForWrite(piUsage, sizeof(*piUsage), 1);
         *piUsage = uUsage;

@@ -255,7 +255,7 @@ CmpQueryKeyName(IN PVOID ObjectBody,
     BytesToCopy -= sizeof(WCHAR);
 
     /* Fill in the result */
-    _SEH2_TRY
+    __try
     {
         /* Return data to user */
         ObjectNameInfo->Name.Buffer = (PWCHAR)(ObjectNameInfo + 1);

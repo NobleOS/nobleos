@@ -1205,7 +1205,7 @@ NtUserSBGetParms(
    TRACE("Enter NtUserGetScrollInfo\n");
    UserEnterShared();
 
-   _SEH2_TRY
+   __try
    {
       ProbeForWrite(lpsi, sizeof(SCROLLINFO), 1);      
       ProbeForRead(pSBData, sizeof(SBDATA), 1);
@@ -1231,7 +1231,7 @@ NtUserSBGetParms(
    Ret = co_IntGetScrollInfo(Window, fnBar, &SBDataSafe, &psi);
    UserDerefObjectCo(Window);
 
-   _SEH2_TRY
+   __try
    {
       RtlCopyMemory(lpsi, &psi, sizeof(SCROLLINFO));
    }

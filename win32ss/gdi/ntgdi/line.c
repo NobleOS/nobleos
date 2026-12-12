@@ -724,7 +724,7 @@ NtGdiPolyDraw(
     pptSafe = (PPOINT)pjBuffer;
     pjSafe = pjBuffer + cjSizePt;
 
-    _SEH2_TRY
+    __try
     {
         ProbeArrayForRead(ppt, sizeof(*ppt), cpt, sizeof(ULONG));
         ProbeArrayForRead(pjAttr, sizeof(*pjAttr), cpt, sizeof(BYTE));
@@ -775,7 +775,7 @@ NtGdiMoveTo(
 
     if (Ret && pptOut)
     {
-       _SEH2_TRY
+       __try
        {
            ProbeForWrite(pptOut, sizeof(POINT), 1);
            RtlCopyMemory(pptOut, &Point, sizeof(POINT));

@@ -235,7 +235,7 @@ NtGdiGetRasterizerCaps(
         if ( cjBytes >= sizeof(RASTERIZER_STATUS) ) cjBytes = sizeof(RASTERIZER_STATUS);
         if ( ftGdiGetRasterizerCaps(&rsSafe))
         {
-            _SEH2_TRY
+            __try
             {
                 ProbeForWrite( praststat,
                 sizeof(RASTERIZER_STATUS),
@@ -289,7 +289,7 @@ NtGdiGetTextCharsetInfo(
         if (Ret == DEFAULT_CHARSET)
             RtlZeroMemory(pfsSafe, sizeof(FONTSIGNATURE));
 
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite( lpSig,
             sizeof(FONTSIGNATURE),
@@ -597,7 +597,7 @@ NtGdiGetTextMetricsW(
         if (ftGdiGetTextMetricsW(hDC, &Tmwi))
         {
             IntTMWFixUp(hDC, &Tmwi);
-            _SEH2_TRY
+            __try
             {
                 ProbeForWrite(pUnsafeTmwi, cj, 1);
                 RtlCopyMemory(pUnsafeTmwi, &Tmwi, cj);

@@ -1645,7 +1645,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -1781,7 +1781,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -1975,7 +1975,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
             Status = STATUS_SUCCESS;
 
-            _SEH2_TRY {
+            __try {
                 MmProbeAndLockPages(context.stripes[i].mdl, KernelMode, IoWriteAccess);
             } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                 Status = _SEH2_GetExceptionCode();
@@ -2017,7 +2017,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -2276,7 +2276,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
 
         Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
@@ -3365,7 +3365,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
     if (!(Irp->Flags & IRP_NOCACHE) && IrpSp->MinorFunction & IRP_MN_MDL) {
         NTSTATUS Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             if (!FileObject->PrivateCacheMap) {
                 CC_FILE_SIZES ccfs;
 
@@ -3414,7 +3414,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
     if (!(Irp->Flags & IRP_NOCACHE)) {
         NTSTATUS Status = STATUS_SUCCESS;
 
-        _SEH2_TRY {
+        __try {
             if (!FileObject->PrivateCacheMap) {
                 CC_FILE_SIZES ccfs;
 

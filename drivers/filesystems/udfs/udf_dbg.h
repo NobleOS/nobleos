@@ -178,14 +178,14 @@ VOID DebugFreePool(PVOID addr);
 #ifdef PROTECTED_MEM_RTL
 
 #define DbgMoveMemory(d, s, l)   \
-_SEH2_TRY {                               \
+__try {                               \
     RtlMoveMemory(d, s, l);               \
 } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {  \
     BrutePoint();                         \
 } _SEH2_END;
 
 #define DbgCopyMemory(d, s, l)   \
-_SEH2_TRY {                               \
+__try {                               \
     RtlCopyMemory(d, s, l);               \
 } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {  \
     BrutePoint();                         \
@@ -194,7 +194,7 @@ _SEH2_TRY {                               \
 __inline
 ULONG
 DbgCompareMemory(PVOID d, PVOID s, ULONG l) {
-    _SEH2_TRY {
+    __try {
         return RtlCompareMemory(d, s, l);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();

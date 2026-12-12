@@ -284,7 +284,7 @@ restart:
         RtlpExpectSListFault = TRUE;
 
         /* Wrapped in SEH, since OldHeader.Next.Next can already be freed */
-        _SEH2_TRY
+        __try
         {
             NewHeader.Next = *OldHeader.Next.Next;
         }

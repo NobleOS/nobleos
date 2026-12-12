@@ -54,7 +54,7 @@ UDFFSControl(
     // set the top level context
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -112,7 +112,7 @@ UDFCommonFSControl(
     UDFPrint(("\nUDFCommonFSControl\n\n"));
 //    BrutePoint();
 
-    _SEH2_TRY {
+    __try {
 
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
         ASSERT(IrpSp);
@@ -398,7 +398,7 @@ UDFMountVolume(
     // Acquire GlobalDataResource
     UDFAcquireResourceExclusive(&(UDFGlobalData.GlobalDataResource), TRUE);
 
-    _SEH2_TRY {
+    __try {
 
         UDFScanForDismountedVcb(PtrIrpContext);
 
@@ -1429,7 +1429,7 @@ UDFCleanupVCB(
     IN PVCB Vcb
     )
 {
-    _SEH2_TRY {
+    __try {
         UDFReleaseFileIdCache(Vcb);
         UDFReleaseDlocList(Vcb);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
@@ -1676,7 +1676,7 @@ UDFIsPathnameValid(
     PathName.Buffer = PathnameBuffer->Name;
     PathName.Length = (USHORT)PathnameBuffer->PathNameLength;
 
-    _SEH2_TRY {
+    __try {
         //  Check for an invalid buffer
         if (FIELD_OFFSET(PATHNAME_BUFFER, Name[0]) + PathnameBuffer->PathNameLength >
             IrpSp->Parameters.FileSystemControl.InputBufferLength) {
@@ -1760,7 +1760,7 @@ UDFLockVolume(
 
     UDFNotifyVolumeEvent(IrpSp->FileObject, FSRTL_VOLUME_LOCK);
 
-    _SEH2_TRY {
+    __try {
 
         if(!(Vcb->VCBFlags & UDF_VCB_FLAGS_RAW_DISK))
             UDFCloseAllSystemDelayedInDir(Vcb, Vcb->RootDirFCB->FileInfo);
@@ -1895,7 +1895,7 @@ UDFUnlockVolume(
     //  Acquire exclusive access to the Vcb/Vpb.
     IoAcquireVpbSpinLock( &SavedIrql );
 
-    _SEH2_TRY {
+    __try {
 
         //  We won't check for a valid Vcb for this request.  An unlock will always
         //  succeed on a locked volume.
@@ -1987,7 +1987,7 @@ UDFDismountVolume(
     UDFAcquireResourceExclusive(&(Vcb->VCBResource), TRUE );
     VcbAcquired = TRUE;
 
-    _SEH2_TRY {
+    __try {
 
         //  Mark the volume as needs to be verified, but only do it if
         //  the vcb is locked by this handle and the volume is currently mounted.
@@ -2156,7 +2156,7 @@ UDFGetVolumeBitmap(
 
     UDFAcquireResourceExclusive(&(Vcb->VCBResource), TRUE );
 
-    _SEH2_TRY {
+    __try {
 
         //  Fill in the fixed part of the output buffer
         OutputBuffer->StartingLcn.QuadPart = StartingCluster;
@@ -2264,7 +2264,7 @@ UDFGetRetrievalPointers(
         InputBuffer = (PSTARTING_VCN_INPUT_BUFFER)OutputBuffer;
     }
 
-    _SEH2_TRY {
+    __try {
 
         Irp->IoStatus.Information = 0;
         //  Check for a minimum length on the input and ouput buffers.
@@ -2274,7 +2274,7 @@ UDFGetRetrievalPointers(
             try_return( RC = STATUS_BUFFER_TOO_SMALL );
         }
 
-        _SEH2_TRY {
+        __try {
 
             if (Irp->RequestorMode != KernelMode) {
                 ProbeForRead( IrpSp->Parameters.FileSystemControl.Type3InputBuffer,

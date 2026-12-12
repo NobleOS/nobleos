@@ -100,7 +100,7 @@ FsRtlCancelNotify(IN PDEVICE_OBJECT DeviceObject,
 
     FsRtlNotifyAcquireFastMutex(RealNotifySync);
 
-   _SEH2_TRY
+   __try
    {
        /* Remove the IRP from the notifications list and mark it pending */
        RemoveEntryList(&(Irp->Tail.Overlay.ListEntry));
@@ -169,7 +169,7 @@ FsRtlCancelNotify(IN PDEVICE_OBJECT DeviceObject,
                    /* Assume we haven't charged quotas */
                    PoolQuotaCharged = FALSE;
 
-                   _SEH2_TRY
+                   __try
                    {
                        /* Charge quotas */
                        PsChargePoolQuota(NotifyChange->OwningProcess, PagedPool, BufferLength);
@@ -378,7 +378,7 @@ FsRtlNotifyCompleteIrp(IN PIRP Irp,
     goto ReleaseAndComplete;
 
 CopyAndComplete:
-    _SEH2_TRY
+    __try
     {
         RtlCopyMemory(Buffer, NotifyChange->AllocatedBuffer, DataLength);
     }
@@ -514,7 +514,7 @@ FsRtlNotifyUpdateBuffer(OUT PFILE_NOTIFY_INFORMATION OutputBuffer,
      * And finally, copy stream name if any
      * If these names aren't unicode, then convert first
      */
-    _SEH2_TRY
+    __try
     {
         OutputBuffer->NextEntryOffset = 0;
         OutputBuffer->Action = Action;
@@ -670,7 +670,7 @@ FsRtlNotifyCleanup(IN PNOTIFY_SYNC NotifySync,
     /* Acquire the fast mutex */
     FsRtlNotifyAcquireFastMutex(RealNotifySync);
 
-    _SEH2_TRY
+    __try
     {
         /* Find if there's a matching notification with the FsContext */
         NotifyChange = FsRtlIsNotifyOnList(NotifyList, FsContext);
@@ -799,7 +799,7 @@ FsRtlNotifyFilterChangeDirectory(IN PNOTIFY_SYNC NotifySync,
     /* Acquire the fast mutex */
     FsRtlNotifyAcquireFastMutex(RealNotifySync);
 
-    _SEH2_TRY
+    __try
     {
         /* If we have no IRP, FSD is performing a cleanup */
         if (!NotifyIrp)
@@ -1045,7 +1045,7 @@ FsRtlNotifyFilterReportChange(IN PNOTIFY_SYNC NotifySync,
     RealNotifySync = (PREAL_NOTIFY_SYNC)NotifySync;
     /* Acquire lock - will be released in finally block */
     FsRtlNotifyAcquireFastMutex(RealNotifySync);
-    _SEH2_TRY
+    __try
     {
         /* Browse all the registered notifications we have */
         for (NextEntry = NotifyList->Flink; NextEntry != NotifyList;
@@ -1351,7 +1351,7 @@ FsRtlNotifyFilterReportChange(IN PNOTIFY_SYNC NotifySync,
 
                             /* Assume we have not charged quotas */
                             PoolQuotaCharged = FALSE;
-                            _SEH2_TRY
+                            __try
                             {
                                 /* And charge quotas */
                                 PsChargePoolQuota(NotifyChange->OwningProcess, PagedPool, NotifyChange->ThisBufferLength);

@@ -161,7 +161,7 @@ Test_General(void)
     ok(GetObjectW(GetStockObject(SYSTEM_FONT), sizeof(LOGFONT), INVALID_POINTER) == 0, "\n");
     ok(GetLastError() == 0xbadbad00, "wrong error: %ld\n", GetLastError());
     SetLastError(ERROR_SUCCESS);
-    _SEH2_TRY
+    __try
     {
         ret = GetObjectA(GetStockObject(SYSTEM_FONT), sizeof(LOGFONT), INVALID_POINTER);
     }

@@ -3300,7 +3300,7 @@ wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR lpCmdLine, INT nCmd
     }
 
     MSG msg;
-    _SEH2_TRY
+    __try
     {
         // Main loop
         while (GetMessageW(&msg, NULL, 0, 0))

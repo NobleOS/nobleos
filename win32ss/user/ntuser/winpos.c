@@ -3397,7 +3397,7 @@ NtUserGetInternalWindowPos( HWND hWnd,
       goto Exit;
    }
 
-   _SEH2_TRY
+   __try
    {
        if(rectWnd)
        {
@@ -3424,7 +3424,7 @@ NtUserGetInternalWindowPos( HWND hWnd,
 
    if (IntGetWindowPlacement(Window, &wndpl) && !Hit)
    {
-      _SEH2_TRY
+      __try
       {
           if (rectWnd)
           {
@@ -3713,7 +3713,7 @@ NtUserSetInternalWindowPos(
       goto Exit; // Return FALSE
    }
 
-   _SEH2_TRY
+   __try
    {
       if (lppt)
       {
@@ -3776,7 +3776,7 @@ NtUserSetWindowPlacement(HWND hWnd,
    TRACE("Enter NtUserSetWindowPlacement\n");
    UserEnterExclusive();
 
-    _SEH2_TRY
+    __try
     {
         ProbeForRead(lpwndpl, sizeof(*lpwndpl), 1);
         Safepl = *lpwndpl;

@@ -344,7 +344,7 @@ CheckAlignment()
     ok(BaseAddress == UlongToPtr(0x50000000), "Got back wrong base address: %p", BaseAddress);
     ok(Size == 0x6000, "Got back wrong size: 0x%Ix", Size);
 
-    _SEH2_TRY
+    __try
     {
         *(int*)BaseAddress = 1;
         *(int*)UlongToPtr(0x50004080) = 1;
@@ -446,7 +446,7 @@ CheckAdjacentVADs()
                                      PAGE_NOACCESS);
     ok_ntstatus(Status, STATUS_SUCCESS);
 
-    _SEH2_TRY
+    __try
     {
         *(int*)UlongToPtr(0x50000000) = 1;
     }
@@ -456,7 +456,7 @@ CheckAdjacentVADs()
     }
     _SEH2_END;
 
-    _SEH2_TRY
+    __try
     {
         (void)*(volatile int*)UlongToPtr(0x50002000);
     }
@@ -478,7 +478,7 @@ CheckAdjacentVADs()
                                      PAGE_READONLY);
     ok_ntstatus(Status, STATUS_SUCCESS);
 
-    _SEH2_TRY
+    __try
     {
         *(int*)UlongToPtr(0x50000000) = 1;
     }

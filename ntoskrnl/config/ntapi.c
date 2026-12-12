@@ -65,7 +65,7 @@ ProbeAndCaptureObjectAttributes(
     RtlZeroMemory(CapturedObjectAttributes, sizeof(*CapturedObjectAttributes));
 
     /* SEH everything here for protection */
-    _SEH2_TRY
+    __try
     {
         /* Check if we got attributes */
         if (ObjectAttributes)
@@ -261,7 +261,7 @@ NtCreateKey(OUT PHANDLE KeyHandle,
     if (PreviousMode != KernelMode)
     {
         /* Prepare to probe parameters */
-        _SEH2_TRY
+        __try
         {
             /* Check if we have a class */
             if (Class)
@@ -311,7 +311,7 @@ NtCreateKey(OUT PHANDLE KeyHandle,
                                 &ParseContext,
                                 &Handle);
 
-    _SEH2_TRY
+    __try
     {
         /* Return data to user */
         if (NT_SUCCESS(Status)) *KeyHandle = Handle;
@@ -351,7 +351,7 @@ NtOpenKey(OUT PHANDLE KeyHandle,
     if (PreviousMode != KernelMode)
     {
         /* Prepare to probe parameters */
-        _SEH2_TRY
+        __try
         {
             /* Probe the key handle */
             ProbeForWriteHandle(KeyHandle);
@@ -382,7 +382,7 @@ NtOpenKey(OUT PHANDLE KeyHandle,
     /* Only do this if we succeeded */
     if (NT_SUCCESS(Status))
     {
-        _SEH2_TRY
+        __try
         {
             /* Return the handle to caller */
             *KeyHandle = Handle;
@@ -489,7 +489,7 @@ NtEnumerateKey(IN HANDLE KeyHandle,
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteUlong(ResultLength);
             ProbeForWrite(KeyInformation,
@@ -578,7 +578,7 @@ NtEnumerateValueKey(IN HANDLE KeyHandle,
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteUlong(ResultLength);
             ProbeForWrite(KeyValueInformation,
@@ -693,7 +693,7 @@ NtQueryKey(IN HANDLE KeyHandle,
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteUlong(ResultLength);
             ProbeForWrite(KeyInformation,
@@ -782,7 +782,7 @@ NtQueryValueKey(IN HANDLE KeyHandle,
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWriteUlong(ResultLength);
             ProbeForWrite(KeyValueInformation,
@@ -891,7 +891,7 @@ NtSetValueKey(IN HANDLE KeyHandle,
     {
         PVOID DataCopy = NULL;
 
-        _SEH2_TRY
+        __try
         {
             ProbeForRead(Data, DataSize, 1);
         }
@@ -916,7 +916,7 @@ NtSetValueKey(IN HANDLE KeyHandle,
             return STATUS_INSUFFICIENT_RESOURCES;
         }
 
-        _SEH2_TRY
+        __try
         {
             RtlCopyMemory(DataCopy, Data, DataSize);
         }
@@ -1177,7 +1177,7 @@ NtLoadKeyEx(IN POBJECT_ATTRIBUTES TargetKey,
     if (PreviousMode != KernelMode)
     {
         /* Prepare to probe parameters */
-        _SEH2_TRY
+        __try
         {
             /* Probe target key */
             ProbeForRead(TargetKey,
@@ -1406,7 +1406,7 @@ NtLockProductActivationKeys(IN PULONG pPrivateVer,
     KPROCESSOR_MODE PreviousMode;
 
     PreviousMode = ExGetPreviousMode();
-    _SEH2_TRY
+    __try
     {
         /* Check if the caller asked for the version */
         if (pPrivateVer != NULL)
@@ -1505,7 +1505,7 @@ NtQueryOpenSubKeys(IN POBJECT_ATTRIBUTES TargetKey,
     if (PreviousMode != KernelMode)
     {
         /* Prepare to probe parameters */
-        _SEH2_TRY
+        __try
         {
             /* Probe target key */
             ProbeForRead(TargetKey,
@@ -1573,7 +1573,7 @@ NtQueryOpenSubKeys(IN POBJECT_ATTRIBUTES TargetKey,
     ObDereferenceObject(KeyBody);
 
     /* Write back the result */
-    _SEH2_TRY
+    __try
     {
         *HandleCount = SubKeys;
     }
@@ -1817,7 +1817,7 @@ NtUnloadKey2(IN POBJECT_ATTRIBUTES TargetKey,
     if (PreviousMode != KernelMode)
     {
         /* Prepare to probe parameters */
-        _SEH2_TRY
+        __try
         {
             /* Probe object attributes */
             ProbeForRead(TargetKey,

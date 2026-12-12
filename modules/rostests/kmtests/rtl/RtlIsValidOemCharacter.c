@@ -51,7 +51,7 @@ START_TEST(RtlIsValidOemCharacter)
         ok(tmp == RtlUpcaseUnicodeChar(InvalidChars[i]), "Expected upcase char for '%C' [%d]\n", InvalidChars[i], i);
     }
 
-    _SEH2_TRY
+    __try
     {
         RtlIsValidOemCharacter(NULL);
     }

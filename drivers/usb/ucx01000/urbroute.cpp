@@ -106,7 +106,7 @@ UcxLockTransferBuffer(
 
     Operation = (Transfer->TransferFlags & USBD_TRANSFER_DIRECTION_IN) ? IoWriteAccess : IoReadAccess;
 
-    _SEH2_TRY
+    __try
     {
         MmProbeAndLockPages(Mdl, KernelMode, Operation);
     }

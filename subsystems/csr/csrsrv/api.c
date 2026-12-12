@@ -105,7 +105,7 @@ CsrCallServerFromServer(IN PCSR_API_MESSAGE ReceiveMsg,
 #endif
 
     /* Validation complete, start SEH */
-    _SEH2_TRY
+    __try
     {
         /* Call the API, get the reply code and return the result */
         ReplyMsg->Status = ServerDll->DispatchTable[ApiId](ReceiveMsg, &ReplyCode);
@@ -589,7 +589,7 @@ CsrApiRequestThread(
                 ReceiveMsg.Status = STATUS_SUCCESS;
 
                 /* Validation complete, start SEH */
-                _SEH2_TRY
+                __try
                 {
                     /* Make sure we have enough threads */
                     CsrpCheckRequestThreads();
@@ -815,7 +815,7 @@ CsrApiRequestThread(
         }
 
         /* Validation complete, start SEH */
-        _SEH2_TRY
+        __try
         {
             /* Make sure we have enough threads */
             CsrpCheckRequestThreads();
@@ -1053,7 +1053,7 @@ CsrConnectToUser(VOID)
     }
 
     /* Connect to user32 */
-    _SEH2_TRY
+    __try
     {
         Connected = CsrClientThreadSetup();
     }
@@ -1137,7 +1137,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
     ClientCaptureBuffer = ApiMessage->CsrCaptureData;
 
     /* Use SEH to validate and capture the client buffer */
-    _SEH2_TRY
+    __try
     {
         /* Check whether at least the buffer's header is inside our mapped section */
         if (  ((ULONG_PTR)ClientCaptureBuffer < CsrProcess->ClientViewBase) ||
@@ -1220,7 +1220,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
      * Copy the client's buffer and ensure we use the correct buffer length
      * and pointer count we captured and used for validation earlier on.
      */
-    _SEH2_TRY
+    __try
     {
         RtlMoveMemory(ServerCaptureBuffer, ClientCaptureBuffer, Length);
     }
@@ -1382,7 +1382,7 @@ CsrReleaseCapturedArguments(IN PCSR_API_MESSAGE ApiMessage)
     }
 
     /* Copy the data back into the client buffer */
-    _SEH2_TRY
+    __try
     {
         RtlMoveMemory(ClientCaptureBuffer, ServerCaptureBuffer, ServerCaptureBuffer->Size);
     }

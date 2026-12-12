@@ -96,7 +96,7 @@ Return Value:
 
         while (TRUE) {
 
-            _SEH2_TRY {
+            __try {
 
                 //
                 //  Reinitialize for the next try at completing this

@@ -159,7 +159,7 @@ LdrpSnapIAT(IN PLDR_DATA_TABLE_ENTRY ExportLdrEntry,
             ForwarderChain = (ULONG)FirstThunk->u1.Ordinal;
 
             /* Snap the thunk */
-            _SEH2_TRY
+            __try
             {
                 Status = LdrpSnapThunk(ExportLdrEntry->DllBase,
                                        ImportLdrEntry->DllBase,
@@ -215,7 +215,7 @@ LdrpSnapIAT(IN PLDR_DATA_TABLE_ENTRY ExportLdrEntry,
         while (OriginalThunk->u1.AddressOfData)
         {
             /* Snap the Thunk */
-            _SEH2_TRY
+            __try
             {
                 Status = LdrpSnapThunk(ExportLdrEntry->DllBase,
                                        ImportLdrEntry->DllBase,

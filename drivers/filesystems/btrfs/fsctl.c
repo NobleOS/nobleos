@@ -5032,7 +5032,7 @@ static NTSTATUS get_retrieval_pointers(device_extension* Vcb, PFILE_OBJECT FileO
 
     ExAcquireResourceSharedLite(fcb->Header.Resource, true);
 
-    _SEH2_TRY {
+    __try {
         LIST_ENTRY* le = fcb->extents.Flink;
         extent* first_ext = NULL;
         unsigned int num_extents = 0, first_extent_num = 0, i;
@@ -5237,7 +5237,7 @@ static NTSTATUS get_csum_info(device_extension* Vcb, PFILE_OBJECT FileObject, bt
 
     ExAcquireResourceSharedLite(fcb->Header.Resource, true);
 
-    _SEH2_TRY {
+    __try {
         LIST_ENTRY* le;
         uint8_t* ptr;
         uint64_t last_off;

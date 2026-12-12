@@ -97,7 +97,7 @@ UDFPnp (
     // set the top level context
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
 
-    _SEH2_TRY {
+    __try {
         //  We expect there to never be a fileobject, in which case we will always
         //  wait.  Since at the moment we don't have any concept of pending Pnp
         //  operations, this is a bit nitpicky.
@@ -152,7 +152,7 @@ UDFCommonPnp (
     PVCB Vcb;
     UDFPrint(("UDFCommonPnp\n"));
 
-    _SEH2_TRY {
+    __try {
         // Get the current Irp stack location.
         IrpSp = IoGetCurrentIrpStackLocation(Irp);
 
@@ -249,7 +249,7 @@ UDFPnpQueryRemove(
     //  underlying storage stack is undefined (and may block)
     //  until the bounding CANCEL or REMOVE is sent.
 
-    _SEH2_TRY {
+    __try {
 
         //  Acquire the global resource so that we can try to vaporize
         //  the volume, and the vcb resource itself.
@@ -451,7 +451,7 @@ UDFPnpRemove (
         RC = Irp->IoStatus.Status;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //  Knock as many files down for this volume as we can.
 
@@ -584,7 +584,7 @@ Return Value:
         RC = Irp->IoStatus.Status;
     }
 
-    _SEH2_TRY {
+    __try {
         //  Knock as many files down for this volume as we can.
         Vcb->Vpb->RealDevice->Flags |= DO_VERIFY_VOLUME;
         Buf = (PPREVENT_MEDIA_REMOVAL_USER_IN)MyAllocatePool__(NonPagedPool, sizeof(PREVENT_MEDIA_REMOVAL_USER_IN));

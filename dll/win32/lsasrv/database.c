@@ -830,7 +830,7 @@ LsapValidateDbObject(LSAPR_HANDLE Handle,
     PLSA_DB_OBJECT LocalObject = (PLSA_DB_OBJECT)Handle;
     BOOLEAN bValid = FALSE;
 
-    _SEH2_TRY
+    __try
     {
         if (LocalObject->Signature == LSAP_DB_SIGNATURE)
         {

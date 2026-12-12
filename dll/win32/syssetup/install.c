@@ -1152,7 +1152,7 @@ InstallLiveCD(VOID)
     }
 
     /* Register components */
-    _SEH2_TRY
+    __try
     {
         if (!SetupInstallFromInfSectionW(NULL,
                                          hSysSetupInf, L"RegistrationPhase2",

@@ -45,7 +45,7 @@ static void TEST_setjmp_normal(void)
 #ifdef __clang__ /* avoiding clang build hung up */
             skip("avoiding clang build crash\n");
 #else /* ndef __clang__ */
-            _SEH2_TRY
+            __try
             {
                 longjmp(g_jmp_buf, 333);
             }
@@ -71,7 +71,7 @@ static void TEST_setjmp_normal(void)
 #ifdef __clang__ /* avoiding clang build hung up */
             skip("avoiding clang build crash\n");
 #else /* ndef __clang__ */
-            _SEH2_TRY
+            __try
             {
                 longjmp(g_jmp_buf, 444);
             }

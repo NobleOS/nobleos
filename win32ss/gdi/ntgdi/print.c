@@ -174,7 +174,7 @@ NtGdiExtEscape(
          EngSetLastError(ERROR_NOT_ENOUGH_MEMORY);
          goto Exit;
       }
-      _SEH2_TRY
+      __try
       {
          ProbeForRead(UnsafeInData, InSize, 1);
          RtlCopyMemory(SafeInData, UnsafeInData, InSize);
@@ -192,7 +192,7 @@ NtGdiExtEscape(
    {
       if (UnsafeOutData != NULL)
       {
-         _SEH2_TRY
+         __try
          {
             ProbeForWrite(UnsafeOutData, OutSize, 1);
          }
@@ -224,7 +224,7 @@ NtGdiExtEscape(
 
    if (OutSize != 0 && UnsafeOutData != NULL && SafeOutData != NULL)
    {
-      _SEH2_TRY
+      __try
       {
          RtlCopyMemory(UnsafeOutData, SafeOutData, OutSize);
       }

@@ -200,7 +200,7 @@ DeviceIoControl(IN HANDLE hDevice,
         if (!(NT_ERROR(Status)) && (lpBytesReturned))
         {
             /* Protect with SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Return the bytes */
                 *lpBytesReturned = lpOverlapped->InternalHigh;

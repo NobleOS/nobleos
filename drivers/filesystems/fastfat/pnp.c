@@ -120,7 +120,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We expect there to never be a fileobject, in which case we will always
@@ -378,7 +378,7 @@ Return Value:
     FatReleaseGlobal( IrpContext);
     GlobalHeld = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         Status = FatLockVolumeInternal( IrpContext, Vcb, NULL );
 
@@ -621,7 +621,7 @@ Return Value:
         Status = Irp->IoStatus.Status;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Knock as many files down for this volume as we can.
@@ -753,7 +753,7 @@ Return Value:
         Status = Irp->IoStatus.Status;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Knock as many files down for this volume as we can.
@@ -853,7 +853,7 @@ Return Value:
 
     (VOID)FatUnlockVolumeInternal( IrpContext, Vcb, NULL );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Send the request.  The underlying driver will complete the

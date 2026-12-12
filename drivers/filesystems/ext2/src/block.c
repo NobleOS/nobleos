@@ -75,7 +75,7 @@ Ext2CreateMdl (
     if (Mdl == NULL) {
         Status = STATUS_INSUFFICIENT_RESOURCES;
     } else {
-        _SEH2_TRY {
+        __try {
             if (MmIsNonPagedSystemAddressValid(Buffer)) {
                 MmBuildMdlForNonPagedPool(Mdl);
             } else {
@@ -126,7 +126,7 @@ Ext2LockUserBuffer (IN PIRP     Irp,
         return STATUS_INSUFFICIENT_RESOURCES;
     }
 
-    _SEH2_TRY {
+    __try {
 
         MmProbeAndLockPages(Irp->MdlAddress, Irp->RequestorMode, Operation);
         Status = STATUS_SUCCESS;
@@ -277,7 +277,7 @@ Ext2ReadWriteBlocks(
 
     ASSERT(MasterIrp);
 
-    _SEH2_TRY {
+    __try {
 
         pContext = Ext2AllocatePool(NonPagedPool, sizeof(EXT2_RW_CONTEXT), EXT2_RWC_MAGIC);
 
@@ -496,7 +496,7 @@ Ext2ReadSync(
     ASSERT(Vcb->TargetDeviceObject != NULL);
     ASSERT(Buffer != NULL);
 
-    _SEH2_TRY {
+    __try {
 
         Event = Ext2AllocatePool(NonPagedPool, sizeof(KEVENT), 'EK2E');
 

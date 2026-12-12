@@ -448,7 +448,7 @@ Arguments:
         }
     }
 
-    _SEH2_TRY {
+    __try {
 
         if (FatIsFat32(Vcb) &&
             Vcb->AllocationSupport.NumberOfClusters > MAX_CLUSTER_BITMAP_SIZE) {
@@ -806,7 +806,7 @@ Arguments:
 
     *Allocated = FALSE;
 
-    _SEH2_TRY {
+    __try {
 
         FatEntry = (FAT_ENTRY)FatGetIndexFromLbo( Vcb, CurrentLbo );
 
@@ -1163,7 +1163,7 @@ Arguments:
     //  it to the one in the FcbOrDcb.
     //
 
-    _SEH2_TRY {
+    __try {
 
         if (FcbOrDcb->Header.AllocationSize.LowPart == 0) {
 
@@ -1371,7 +1371,7 @@ Arguments:
 
             FatUnpinBcb( IrpContext, Bcb );
 
-            _SEH2_TRY {
+            __try {
 
                 //
                 //  Note this can re-raise.
@@ -1556,7 +1556,7 @@ Return Value:
     //  Thus FatDeallocateDiskSpace must be the final dangerous operation.
     //
 
-    _SEH2_TRY {
+    __try {
 
         FcbOrDcb->Header.AllocationSize.QuadPart = DesiredAllocationSize;
 
@@ -1938,7 +1938,7 @@ Arguments:
 
                 if (Window != Vcb->CurrentWindow)  {
 
-                    _SEH2_TRY {
+                    __try {
 
                         Wait = BooleanFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT);
                         SetFlag(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT);
@@ -2077,7 +2077,7 @@ Arguments:
                         0,
                         FatGetLboFromIndex( Vcb, StartingCluster ),
                         *ByteCount);
-        _SEH2_TRY {
+        __try {
 
             //
             //  Update the fat.
@@ -2154,7 +2154,7 @@ Arguments:
         FatLockFreeClusterBitMap(Vcb);
         LockedBitMap = TRUE;
 
-        _SEH2_TRY {
+        __try {
 
             if ( ExactMatchRequired && (1 == Vcb->NumberOfWindows))  {
 
@@ -2566,7 +2566,7 @@ Arguments:
                     FatUnlockFreeClusterBitMap( Vcb );
                 }
 
-                _SEH2_TRY {
+                __try {
 
                     //
                     //  Now we have tidied up, we are ready to just send the Mcb
@@ -2680,7 +2680,7 @@ Return Value:
 
     if (ZeroOnDeallocate) {
 
-        _SEH2_TRY {
+        __try {
 
             PIRP IoIrp;
             KEVENT IoEvent;
@@ -2723,7 +2723,7 @@ Return Value:
                     goto try_exit;
                 }
 
-                _SEH2_TRY {
+                __try {
 
                     //
                     // Map the MDL.
@@ -2849,7 +2849,7 @@ Return Value:
 
     NT_ASSERT( NT_SUCCESS(ZeroingStatus) );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Run though the Mcb, freeing all the runs in the fat.
@@ -3268,7 +3268,7 @@ Return Value:
     //  NT_ASSERT( FsRtlNumberOfRunsInMcb( RemainingMcb ) == 0 );
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Move the runs after SplitAtVbo from the souce to the target
@@ -3410,7 +3410,7 @@ Return Value:
     DebugTrace( 0, Dbg, "  Mcb       = %p\n", Mcb);
     DebugTrace( 0, Dbg, "  SecondMcb = %p\n", SecondMcb);
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Append the runs from SecondMcb to Mcb
@@ -3896,7 +3896,7 @@ Arguments:
     //  DEAL WITH 12 BIT CASE
     //
 
-    _SEH2_TRY {
+    __try {
 
         if (Vcb->AllocationSupport.FatIndexBitSize == 12) {
 
@@ -4236,7 +4236,7 @@ Return Value:
     //  DEAL WITH 12 BIT CASE
     //
 
-    _SEH2_TRY {
+    __try {
 
         if (Vcb->AllocationSupport.FatIndexBitSize == 12) {
 
@@ -4919,7 +4919,7 @@ Return Value:
 
     NT_ASSERT( StartIndex >= 2 );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Pick up the initial chunk of the FAT and first entry.

@@ -474,7 +474,7 @@ NtSetSystemTime(IN PLARGE_INTEGER SystemTime,
     /* Check if we were called from user-mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Verify the time pointers */
             NewSystemTime = ProbeForReadLargeInteger(SystemTime);
@@ -514,7 +514,7 @@ NtSetSystemTime(IN PLARGE_INTEGER SystemTime,
     if (PreviousTime)
     {
         /* Enter SEH Block for return */
-        _SEH2_TRY
+        __try
         {
             /* Return the previous time */
             *PreviousTime = OldSystemTime;
@@ -568,7 +568,7 @@ NtQuerySystemTime(OUT PLARGE_INTEGER SystemTime)
     /* Check if we were called from user-mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Verify the time pointer */
             ProbeForWriteLargeInteger(SystemTime);
@@ -633,7 +633,7 @@ NtQueryTimerResolution(OUT PULONG MinimumResolution,
     /* Check if the call came from user-mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the parameters */
             ProbeForWriteUlong(MinimumResolution);
@@ -687,7 +687,7 @@ NtSetTimerResolution(IN ULONG DesiredResolution,
     /* Check if the call came from user-mode */
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             /* Probe the parameter */
             ProbeForWriteUlong(CurrentResolution);
@@ -705,7 +705,7 @@ NtSetTimerResolution(IN ULONG DesiredResolution,
 
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             *CurrentResolution = NewResolution;
         }

@@ -113,7 +113,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH for probing the parameters */
-        _SEH2_TRY
+        __try
         {
             /* Probe the PortHandle */
             ProbeForWriteHandle(PortHandle);
@@ -511,7 +511,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
     /* Check if we have connection information */
     if (ConnectionInformation)
     {
-        _SEH2_TRY
+        __try
         {
             /* Copy it in */
             RtlCopyMemory(ConnectMessage + 1,
@@ -637,7 +637,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
         /* Check if the caller had connection information */
         if (ConnectionInformation)
         {
-            _SEH2_TRY
+            __try
             {
                 /* Return the connection information length if needed */
                 if (ConnectionInformationLength)
@@ -677,7 +677,7 @@ NtSecureConnectPort(OUT PHANDLE PortHandle,
                          Handle,
                          PortMessageLength);
 
-                _SEH2_TRY
+                __try
                 {
                     /* Return the handle */
                     *PortHandle = Handle;

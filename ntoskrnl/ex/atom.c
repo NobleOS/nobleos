@@ -131,7 +131,7 @@ NtAddAtom(IN PWSTR AtomName,
             }
 
             /* Enter SEH */
-            _SEH2_TRY
+            __try
             {
                 /* Probe the atom */
                 ProbeForRead(AtomName, AtomNameLength, sizeof(WCHAR));
@@ -162,7 +162,7 @@ NtAddAtom(IN PWSTR AtomName,
     if (NT_SUCCESS(Status) && (Atom))
     {
         /* Success and caller wants the atom back.. .enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Return the atom */
             *Atom = SafeAtom;
@@ -270,7 +270,7 @@ NtFindAtom(IN PWSTR AtomName,
     if (PreviousMode != KernelMode)
     {
         /* Enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Check if we have a name */
             if (AtomName)
@@ -310,7 +310,7 @@ NtFindAtom(IN PWSTR AtomName,
     if (NT_SUCCESS(Status) && (Atom))
     {
         /* Success and caller wants the atom back... enter SEH */
-        _SEH2_TRY
+        __try
         {
             /* Return the atom */
             *Atom = SafeAtom;
@@ -382,7 +382,7 @@ NtQueryInformationAtom(RTL_ATOM Atom,
 
     PreviousMode = ExGetPreviousMode();
 
-    _SEH2_TRY
+    __try
     {
         /* Probe the parameters */
         if (PreviousMode != KernelMode)

@@ -327,7 +327,7 @@ Test_Parameters(PTEST_IMAGE TestImage)
     ok_dec(ResourceCount, 4);
 
     ResourceCount = 8;
-    _SEH2_TRY
+    __try
     {
         Status = LdrEnumResources(NULL, NULL, 0, NULL, NULL);
     }
@@ -339,7 +339,7 @@ Test_Parameters(PTEST_IMAGE TestImage)
     ok_hex(Status, 0xDeadC0de);
 
     ResourceCount = 42;
-    _SEH2_TRY
+    __try
     {
         Status = LdrEnumResources(TestImage, &ResourceInfo, 1, NULL, Resources);
     }

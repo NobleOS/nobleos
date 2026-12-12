@@ -164,7 +164,7 @@ Return Value:
         SetFlag( Ccb->Flags, CCB_FLAG_READ_ONLY );
     }
 
-    _SEH2_TRY {
+    __try {
 
         PCLOSE_CONTEXT CloseContext = NULL;
 
@@ -489,7 +489,7 @@ Return Value:
         //  Call the common Close routine.  Protected in a try {} except {}
         //
 
-        _SEH2_TRY {
+        __try {
 
             //
             //  The close context either is in the CCB, automatically freed,
@@ -975,7 +975,7 @@ Return Value:
         Vcb->OpenFileCount += 1;
     }
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Case on the type of open that we are trying to close.

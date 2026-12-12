@@ -354,7 +354,7 @@ NtAllocateLocallyUniqueId(OUT LUID *LocallyUniqueId)
     PreviousMode = ExGetPreviousMode();
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(LocallyUniqueId,
                           sizeof(LUID),
@@ -473,7 +473,7 @@ NtAllocateUuids(OUT PULARGE_INTEGER Time,
     PreviousMode = ExGetPreviousMode();
     if (PreviousMode != KernelMode)
     {
-        _SEH2_TRY
+        __try
         {
             ProbeForWrite(Time,
                           sizeof(ULARGE_INTEGER),
@@ -517,7 +517,7 @@ NtAllocateUuids(OUT PULARGE_INTEGER Time,
     ExReleaseFastMutex(&ExpUuidLock);
 
     /* Write back UUIDs to caller */
-    _SEH2_TRY
+    __try
     {
         Time->QuadPart = IntTime.QuadPart;
         *Range = IntRange;
@@ -559,7 +559,7 @@ NtSetUuidSeed(IN PUCHAR Seed)
 
     /* No context to release */
     GotContext = FALSE;
-    _SEH2_TRY
+    __try
     {
         /* Get our caller context and remember to release it */
         SeCaptureSubjectContext(&SubjectContext);

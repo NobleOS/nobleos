@@ -57,7 +57,7 @@ UDFFlush(
     AreWeTopLevel = UDFIsIrpTopLevel(Irp);
     ASSERT(!UDFIsFSDevObj(DeviceObject));
 
-    _SEH2_TRY {
+    __try {
 
         // get an IRP context structure and issue the request
         PtrIrpContext = UDFAllocateIrpContext(Irp, DeviceObject);
@@ -126,7 +126,7 @@ UDFCommonFlush(
 
     UDFPrint(("UDFCommonFlush: \n"));
 
-    _SEH2_TRY {
+    __try {
 
         // Get some of the parameters supplied to us
         CanWait = ((PtrIrpContext->IrpContextFlags & UDF_IRP_CONTEXT_CAN_BLOCK) ? TRUE : FALSE);
@@ -300,7 +300,7 @@ UDFFlushAFile(
     if(!Fcb)
         return 0;
 
-    _SEH2_TRY {
+    __try {
         if(Fcb->Vcb->VCBFlags & UDF_VCB_FLAGS_RAW_DISK)
             return 0;
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
@@ -308,14 +308,14 @@ UDFFlushAFile(
     } _SEH2_END;
 #ifndef UDF_READ_ONLY_BUILD
     // Flush Security if required
-    _SEH2_TRY {
+    __try {
         UDFWriteSecurity(Fcb->Vcb, Fcb, &(Fcb->NTRequiredFCB->SecurityDesc));
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } _SEH2_END;
 #endif //UDF_READ_ONLY_BUILD
     // Flush SDir if any
-    _SEH2_TRY {
+    __try {
         if(UDFHasAStreamDir(Fcb->FileInfo) &&
            Fcb->FileInfo->Dloc->SDirInfo &&
            !UDFIsSDirDeleted(Fcb->FileInfo->Dloc->SDirInfo) ) {
@@ -326,7 +326,7 @@ UDFFlushAFile(
         BrutePoint();
     } _SEH2_END;
     // Flush File
-    _SEH2_TRY {
+    __try {
         if((Fcb->CachedOpenHandleCount || !Fcb->OpenHandleCount) &&
             Fcb->NTRequiredFCB->SectionObject.DataSectionObject) {
             if(!(Fcb->NTRequiredFCB->NtReqFCBFlags & UDF_NTREQ_FCB_DELETED)
@@ -366,7 +366,7 @@ UDFFlushAFile(
         BrutePoint();
     } _SEH2_END;
 
-    _SEH2_TRY {
+    __try {
 #ifndef UDF_READ_ONLY_BUILD
         if(SetArchive &&
            (Fcb->Vcb->CompatFlags & UDF_VCB_IC_UPDATE_ARCH_BIT)) {
@@ -385,7 +385,7 @@ UDFFlushAFile(
     } _SEH2_END;
 
 /*    if(PurgeCache) {
-        _SEH2_TRY {
+        __try {
             MmPrint(("    CcPurgeCacheSection()\n"));
             CcPurgeCacheSection( &(Fcb->NTRequiredFCB->SectionObject), NULL, 0, FALSE );
         } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
@@ -432,13 +432,13 @@ UDFFlushADirectory(
 //    hDI = FI->Dloc->DirIndex;
 
     // Flush Security if required
-    _SEH2_TRY {
+    __try {
         UDFWriteSecurity(Vcb, FI->Fcb, &(FI->Fcb->NTRequiredFCB->SecurityDesc));
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } _SEH2_END;
     // Flush SDir if any
-    _SEH2_TRY {
+    __try {
         if(UDFHasAStreamDir(FI) &&
            FI->Dloc->SDirInfo &&
            !UDFIsSDirDeleted(FI->Dloc->SDirInfo) ) {
@@ -450,14 +450,14 @@ UDFFlushADirectory(
     } _SEH2_END;
 
     // Flush Dir Tree
-    _SEH2_TRY {
+    __try {
         UDF_DIR_SCAN_CONTEXT ScanContext;
         PUDF_FILE_INFO      tempFI;
 
         if(UDFDirIndexInitScan(FI, &ScanContext, 2)) {
             while((DI = UDFDirIndexScan(&ScanContext, &tempFI))) {
                 // Flush Dir entry
-                _SEH2_TRY {
+                __try {
                     if(!tempFI) continue;
                     if(UDFIsADirectory(tempFI)) {
                         UDFFlushADirectory(Vcb, tempFI, PtrIoStatus, FlushFlags);
@@ -478,7 +478,7 @@ UDFFlushADirectory(
     } _SEH2_END;
 SkipFlushDir:
     // Flush Dir
-    _SEH2_TRY {
+    __try {
         UDFFlushFile__( Vcb, FI, FlushFlags );
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
@@ -516,7 +516,7 @@ UDFFlushLogicalVolume(
 
     UDFPrint(("UDFFlushLogicalVolume: \n"));
 
-    _SEH2_TRY {
+    __try {
         if(Vcb->VCBFlags & (UDF_VCB_FLAGS_RAW_DISK/* |
                             UDF_VCB_FLAGS_MEDIA_READ_ONLY*/))
             return 0;

@@ -167,7 +167,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  We only support query on file and directory handles.
@@ -409,7 +409,7 @@ Return Value:
 
     CdAcquireFileShared( IrpContext, Fcb );
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Make sure the Fcb is in a usable condition.  This
@@ -544,7 +544,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Only deal with 'good' Fcb's.
@@ -667,7 +667,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Only deal with 'good' Fcb's.
@@ -800,7 +800,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    _SEH2_TRY {
+    __try {
 
         //
         //  Only deal with 'good' Fcb's.
@@ -1312,7 +1312,7 @@ Return Value:
     //  Use a try-finally to cleanup the structures.
     //
 
-    _SEH2_TRY {
+    __try {
 
         ParentFcb = Fcb->ParentFcb;
         CdAcquireFileShared( IrpContext, ParentFcb );

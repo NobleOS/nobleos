@@ -118,7 +118,7 @@ START_TEST(SHLoadIndirectString)
 
     if (extract_resource(dllpath, (LPCWSTR)101))
     {
-        _SEH2_TRY
+        __try
         {
             execute_test(dllpath);
         }
