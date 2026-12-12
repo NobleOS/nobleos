@@ -13,8 +13,7 @@ list(APPEND SOURCE
     enumlist.cpp
     connectmanager.cpp
     lanconnectui.cpp
-    lanstatusui.cpp
-    setup.cpp)
+    lanstatusui.cpp)
 
 list(APPEND PCH_SKIP_SOURCE
     ${CMAKE_CURRENT_BINARY_DIR}/netshell_stubs.c)

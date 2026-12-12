@@ -76,58 +76,6 @@ BEGIN
     DEFPUSHBUTTON "&Bezárás", IDCANCEL, 120, 155, 60, 14
 END
 
-IDD_NETWORKINITPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "ReactOS Setup"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    ICON IDI_NET_SETUP, IDC_STATIC, 21, 10, 20, 20
-    LTEXT "Please wait while ReactOS installs networking components.", IDC_STATIC, 53, 7, 240, 20
-    CONTROL "", IDC_INSTALL_PROGRESS, "msctls_progress32", PBS_SMOOTH | WS_CHILD | WS_VISIBLE | WS_BORDER, 21, 58, 275, 11
-END
-
-IDD_NETWORKSETTINGSPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "ReactOS telepítő"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    ICON IDI_NET_SETUP, IDC_STATIC, 21, 10, 20, 20
-    LTEXT "Kérjük válasszon hogy tipikus vagy egyedi beállításokat szeretne:", IDC_STATIC, 53, 7, 240, 20
-    AUTORADIOBUTTON "Tipikus beállítások", IDC_NETWORK_TYPICAL, 53, 27, 253, 18, WS_TABSTOP | WS_GROUP
-    AUTORADIOBUTTON "Egyedi beállítások", IDC_NETWORK_CUSTOM, 53, 72, 253, 18, WS_TABSTOP
-    LTEXT "Hálózati kapcsolatokat hoz létre a ReactOS Networks ügyfél, ReactOS Networks fájl- és nyomtatómegosztás, valamint az automatikus címzésű TCP/IP átviteli protokoll használatával.", IDC_STATIC, 65, 45, 240, 30
-    LTEXT "Lehetővé teszi hogy kézzel állítsa be a hálózati összetevőket.", IDC_STATIC, 65, 90, 243, 20
-END
-
-IDD_NETWORKCOMPONENTPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "ReactOS telepítő"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    LTEXT "Ehhez az eszközhöz:", IDC_STATIC, 33, 2, 125, 20
-    LTEXT "n/a", IDC_NETWORK_DEVICE, 100, 2, 253, 20
-    LTEXT "A kijelölt elemeket használja ez a kapcsolat:", IDC_STATIC, 33, 12, 253, 20
-    CONTROL "", IDC_COMPONENT_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOCOLUMNHEADER | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 33, 22, 250, 50
-    PUSHBUTTON "&Telepítés...", IDC_NETWORK_INSTALL, 122, 75, 50, 14, WS_DISABLED | WS_TABSTOP
-    PUSHBUTTON "&Eltávolítás", IDC_NETWORK_UNINSTALL, 177, 75, 50, 14, WS_DISABLED | WS_TABSTOP
-    PUSHBUTTON "T&ulajdonságok", IDC_NETWORK_PROPERTIES, 232, 75, 50, 14, WS_DISABLED | WS_TABSTOP
-    GROUPBOX "Leírás", IDC_STATIC, 33, 90, 250, 50, BS_GROUPBOX
-END
-
-IDD_NETWORKDOMAINPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "ReactOS telepítő"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    LTEXT "Szeretné hogy a számítógép egy tartomány tagja legyen?\n\
-(Ezt az információt a hálózati rendszergazdától kaphatja meg.)", IDC_STATIC, 33, 2, 263, 50
-    AUTORADIOBUTTON "Nem, ez a számítógép egy munkacsoport tagja lesz.", IDC_SELECT_WORKGROUP, 33, 32, 253, 20, WS_TABSTOP | WS_GROUP
-    AUTORADIOBUTTON "Igen, ez a számítógép egy tartomány tagja lesz.", IDC_SELECT_DOMAIN, 33, 47, 253, 20, WS_TABSTOP
-    LTEXT "Munkacsoport vagy tartomány név:", IDC_STATIC, 33, 72, 126, 10
-    EDITTEXT IDC_DOMAIN_NAME, 33, 82, 126, 14, WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL
-    LTEXT "Megjegyzés: Ha a számítógép nem lesz egy hálózat része, nincs megfelelő jogosultsága tartományhoz csatlakozáshoz, vagy nem tudja mit adjon meg, akkor egyelőre válassza a munkacsoportot. Később meg lehet változtatni ezeket a beállításokat.", IDC_STATIC, 33, 107, 263, 50
-END
-
 STRINGTABLE
 BEGIN
     IDS_PHYSICAL_ADDRESS "Fizikai cím"
@@ -172,18 +120,4 @@ BEGIN
     IDS_DURATION_DAYS "%d nap %s"
     IDS_ASSIGNED_DHCP "DHCP-vel kiosztott"
     IDS_ASSIGNED_MANUAL "Kézzel konfigurált"
-END
-
-STRINGTABLE
-BEGIN
-    IDS_NETWORKINITTITLE "Network Install"
-    IDS_NETWORKINITSUBTITLE "Installs required networking components."
-    IDS_NETWORKSETTINGSTITLE "Hálózati beállítások"
-    IDS_NETWORKSETTINGSSUBTITLE "Hálózati szoftverek telepítése, melyek segítségével más hálózatokhoz, számítógépekhez vagy az internethez lehet csatlakozni."
-    IDS_NETWORKCOMPONENTTITLE "Hálózati összetevők"
-    IDS_NETWORKCOMPONENTSUBTITLE "Határozza meg hogy milyen hálózati összetevőket használ a számítógépen.\nÚj összetevő hozzáadásához kattintson a telepítés gombra."
-    IDS_NETWORKDOMAINTITLE "Munkacsoport vagy számítógépes tartomány"
-    IDS_NETWORKDOMAINSUBTITLE "A munkacsoport azonos munkacsoportnévvel rendelkező számítógépekből áll.\nA tartomány a hálózati rendszergazda által megadott számítógépcsoport."
-    IDS_REACTOS_SETUP "ReactOS telepítő"
-    IDS_WZD_DOMAIN_NAME "A telepítő nem tud továbblépni amíg\nnem adja meg a tartomány vagy munkacsoport nevét."
 END

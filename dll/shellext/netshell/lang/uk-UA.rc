@@ -82,58 +82,6 @@ BEGIN
     DEFPUSHBUTTON "&Закрити", IDCANCEL, 120, 155, 60, 14
 END
 
-IDD_NETWORKINITPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "ReactOS Setup"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    ICON IDI_NET_SETUP, IDC_STATIC, 21, 10, 20, 20
-    LTEXT "Please wait while ReactOS installs networking components.", IDC_STATIC, 53, 7, 240, 20
-    CONTROL "", IDC_INSTALL_PROGRESS, "msctls_progress32", PBS_SMOOTH | WS_CHILD | WS_VISIBLE | WS_BORDER, 21, 58, 275, 11
-END
-
-IDD_NETWORKSETTINGSPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "Встановлення ReactOS"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    ICON IDI_NET_SETUP, IDC_STATIC, 21, 10, 20, 20
-    LTEXT "Виберіть режим налаштування мережі:", IDC_STATIC, 53, 7, 240, 20
-    AUTORADIOBUTTON "Звичайні налаштування", IDC_NETWORK_TYPICAL, 53, 27, 253, 18, WS_TABSTOP | WS_GROUP
-    AUTORADIOBUTTON "Розширені налаштування", IDC_NETWORK_CUSTOM, 53, 72, 253, 18, WS_TABSTOP
-    LTEXT "Створює мережеві з'єднання, використовуючи клієнт для мереж ReactOS, загальні файли і принтери для мереж ReactOS і транспортний протокол TCP/IP з автоматичною адресацією.", IDC_STATIC, 65, 45, 240, 30
-    LTEXT "Дозволяє вам налаштувати мережеві компоненти вручну.", IDC_STATIC, 65, 90, 243, 20
-END
-
-IDD_NETWORKCOMPONENTPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "Встановлення ReactOS"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    LTEXT "Обладнання:", IDC_STATIC, 33, 2, 100, 20
-    LTEXT "н/д", IDC_NETWORK_DEVICE, 78, 2, 253, 20
-    LTEXT "Це з'єднання використовує наступні компоненти:", IDC_STATIC, 33, 12, 253, 20
-    CONTROL "", IDC_COMPONENT_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOCOLUMNHEADER | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 33, 22, 250, 50
-    PUSHBUTTON "&Встановити...", IDC_NETWORK_INSTALL, 122, 75, 50, 14, WS_DISABLED | WS_TABSTOP
-    PUSHBUTTON "В&идалити", IDC_NETWORK_UNINSTALL, 177, 75, 50, 14, WS_DISABLED | WS_TABSTOP
-    PUSHBUTTON "Вл&астивості", IDC_NETWORK_PROPERTIES, 232, 75, 50, 14, WS_DISABLED | WS_TABSTOP
-    GROUPBOX "Опис", IDC_STATIC, 33, 90, 250, 50, BS_GROUPBOX
-END
-
-IDD_NETWORKDOMAINPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "Встановлення ReactOS"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    LTEXT "Ви хочете, щоб цей комп'ютер був частиною мережевого домену?\n\
-(Ви можете отримати необхідну інформацію у вашого мережевого адміністратора.)", IDC_STATIC, 33, 2, 263, 50
-    AUTORADIOBUTTON "Ні, цей комп'ютер знаходиться в робочій групі.", IDC_SELECT_WORKGROUP, 33, 32, 253, 20, WS_TABSTOP | WS_GROUP
-    AUTORADIOBUTTON "Так, цей комп'ютер буде частиною мережевого домену.", IDC_SELECT_DOMAIN, 33, 47, 253, 20, WS_TABSTOP
-    LTEXT "Ім'я робочої групи або домену:", IDC_STATIC, 33, 72, 126, 10
-    EDITTEXT IDC_DOMAIN_NAME, 33, 82, 126, 14, WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL
-    LTEXT "Примітка: Якщо цей комп'ютер не треба приєднувати до мережі, або у вас немає прав для приєднання до мережного домену, або ви не знаєте, як до нього приєднатися, тоді виберіть опцію робочої групи. Цю опцію потім можна буде змінити.", IDC_STATIC, 33, 107, 263, 50
-END
-
 STRINGTABLE
 BEGIN
     IDS_PHYSICAL_ADDRESS "Фізична адреса"
@@ -178,18 +126,4 @@ BEGIN
     IDS_DURATION_DAYS "%d Днів %s"
     IDS_ASSIGNED_DHCP "Надано DHCP"
     IDS_ASSIGNED_MANUAL "Налаштовано вручну"
-END
-
-STRINGTABLE
-BEGIN
-    IDS_NETWORKINITTITLE "Network Install"
-    IDS_NETWORKINITSUBTITLE "Installs required networking components."
-    IDS_NETWORKSETTINGSTITLE "Налаштування мережі"
-    IDS_NETWORKSETTINGSSUBTITLE "Встановлює мережеве програмне забезпечення, необхідне для з'єднання з іншими мережами, комп'ютерами або Інтернетом."
-    IDS_NETWORKCOMPONENTTITLE "Мережеві компоненти"
-    IDS_NETWORKCOMPONENTSUBTITLE "Визначає, які мережеві компоненти використовуються на вашому комп'ютері. Щоб додати нові, натисніть кнопку Встановити."
-    IDS_NETWORKDOMAINTITLE "Робоча група або мережевий домен"
-    IDS_NETWORKDOMAINSUBTITLE "Домен - це група комп'ютерів, визначена мережевим адміністратором, а робоча група складається з комп'ютерів з однаковою назвою групи."
-    IDS_REACTOS_SETUP "Встановлення ReactOS"
-    IDS_WZD_DOMAIN_NAME "Неможливо продовжити установку, тому що ви\nне ввели ім'я вашої робочої групи або домену."
 END

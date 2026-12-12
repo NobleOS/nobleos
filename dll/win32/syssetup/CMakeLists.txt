@@ -2,17 +2,10 @@
 spec2def(syssetup.dll syssetup.spec)
 
 list(APPEND SOURCE
-    addons.c
     classinst.c
     dllmain.c
-    install.c
-    logfile.c
-    netinstall.c
     proppage.c
-    security.c
-    wizard.c
-    precomp.h
-    ${CMAKE_CURRENT_BINARY_DIR}/syssetup_stubs.c)
+    precomp.h)
 
 add_library(syssetup MODULE
     ${SOURCE}
