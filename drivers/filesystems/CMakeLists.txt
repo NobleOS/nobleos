@@ -1,7 +1,5 @@
 
-nobleos_desktop_subdirectory(btrfs)
 add_subdirectory(cdfs)
-nobleos_desktop_subdirectory(ext2)
 add_subdirectory(fastfat)
 add_subdirectory(fs_rec)
 add_subdirectory(msfs)
@@ -9,4 +7,3 @@ add_subdirectory(mup)
 nobleos_desktop_subdirectory(nfs)
 add_subdirectory(npfs)
 add_subdirectory(ntfs)
-nobleos_desktop_subdirectory(udfs)
