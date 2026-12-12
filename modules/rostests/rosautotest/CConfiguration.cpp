@@ -13,6 +13,26 @@
 static void (WINAPI *pGetSystemInfo)(LPSYSTEM_INFO);
 static void(NTAPI *pRtlGetVersion)(RTL_OSVERSIONINFOEXW *);
 
+/**
+ * Strips the surrounding spaces and tabs and a trailing carriage return from
+ * a line read out of the exclude file.
+ */
+static void
+TrimExcludeLine(string& Line)
+{
+    string::size_type Start, End;
+
+    Start = Line.find_first_not_of(" \t\r");
+    if(Start == Line.npos)
+    {
+        Line.clear();
+        return;
+    }
+
+    End = Line.find_last_not_of(" \t\r");
+    Line = Line.substr(Start, End - Start + 1);
+}
+
 
 /**
  * Constructs an empty CConfiguration object
@@ -115,6 +135,16 @@ CConfiguration::ParseParameters(int argc, wchar_t* argv[])
                     m_ListModules = true;
                     break;
 
+                case 'x':
+                    ++i;
+                    if (i >= argc)
+                    {
+                        throw CInvalidParameterException(); // NOLINT(bugprone-std-exception-baseclass): caught by type in wmain
+                    }
+
+                    m_ExcludeFile = argv[i];
+                    break;
+
                 default:
                     throw CInvalidParameterException();
             }
@@ -142,6 +172,127 @@ CConfiguration::ParseParameters(int argc, wchar_t* argv[])
     /* The /r and /w options shouldn't be used in conjunction */
     if(m_CrashRecovery && m_Submit)
         throw CInvalidParameterException();
+
+    if(!m_ExcludeFile.empty())
+        LoadExcludeFile();
+}
+
+/**
+ * Reads the exclude list given with /x into m_ExcludedTests.
+ *
+ * The file is plain text, either ANSI or UTF-8, with one module:test key per
+ * line.  Blank lines and lines starting with '#' are ignored, as are spaces
+ * around the key, and CRLF line endings are accepted.
+ */
+void
+CConfiguration::LoadExcludeFile()
+{
+    HANDLE hFile;
+    DWORD FileSize, BytesRead;
+    vector<char> Buffer;
+    const char* pLine;
+    const char* pEnd;
+
+    hFile = CreateFileW(m_ExcludeFile.c_str(), GENERIC_READ, FILE_SHARE_READ, NULL,
+                        OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if(hFile == INVALID_HANDLE_VALUE)
+    {
+        stringstream ss;
+        ss << "Failed to open exclude file \"" << UnicodeToAscii(m_ExcludeFile) << "\"\n";
+        EXCEPTION(ss.str());
+    }
+
+    FileSize = GetFileSize(hFile, NULL);
+    if(FileSize == INVALID_FILE_SIZE)
+    {
+        CloseHandle(hFile);
+        EXCEPTION("Failed to get the size of the exclude file\n");
+    }
+
+    Buffer.resize(FileSize + 1);
+    if(FileSize != 0 &&
+       (!ReadFile(hFile, &Buffer[0], FileSize, &BytesRead, NULL) || BytesRead != FileSize))
+    {
+        CloseHandle(hFile);
+        EXCEPTION("Failed to read the exclude file\n");
+    }
+
+    CloseHandle(hFile);
+    Buffer[FileSize] = '\0';
+
+    pLine = &Buffer[0];
+    pEnd = pLine + FileSize;
+
+    /* Skip a UTF-8 byte order mark, which some editors write */
+    if(FileSize >= 3 &&
+       (unsigned char)pLine[0] == 0xEF &&
+       (unsigned char)pLine[1] == 0xBB &&
+       (unsigned char)pLine[2] == 0xBF)
+    {
+        pLine += 3;
+    }
+
+    while(pLine < pEnd)
+    {
+        const char* pLineEnd = pLine;
+        string Line;
+
+        while(pLineEnd < pEnd && *pLineEnd != '\n')
+            ++pLineEnd;
+
+        Line.assign(pLine, pLineEnd);
+        pLine = (pLineEnd < pEnd) ? pLineEnd + 1 : pEnd;
+
+        TrimExcludeLine(Line);
+
+        /* Ignore blank lines and comments */
+        if(Line.empty() || Line[0] == '#')
+            continue;
+
+        m_ExcludedTests.push_back(Line);
+    }
+
+    {
+        stringstream ss;
+
+        ss << "[ROSAUTOTEST] Excluded " << m_ExcludedTests.size() << " test";
+        if(m_ExcludedTests.size() != 1)
+            ss << "s";
+        ss << " from \"" << UnicodeToAscii(m_ExcludeFile) << "\"" << endl;
+
+        StringOut(ss.str());
+    }
+}
+
+/**
+ * Checks whether a module:test key is in the exclude list.
+ *
+ * The comparison is exact and case-sensitive, matching the keys built in
+ * CWineTest::GetNextTestInfo and used by the JUnit output.
+ *
+ * @param Module
+ * The module key of the test
+ *
+ * @param Test
+ * The name of the test
+ *
+ * @return
+ * true if the test shall be skipped, otherwise false.
+ */
+bool
+CConfiguration::IsTestExcluded(const string& Module, const string& Test) const
+{
+    string Key = Module;
+    Key += ':';
+    Key += Test;
+
+    for(size_t i = 0; i < m_ExcludedTests.size(); i++)
+    {
+        if(m_ExcludedTests[i] == Key)
+            return true;
+    }
+
+    return false;
 }
 
 /**
