@@ -195,12 +195,12 @@ KbdBuildImage(
             pDos->e_lfanew <= 0 || cbRaw < sizeof(IMAGE_NT_HEADERS) ||
             (SIZE_T)pDos->e_lfanew > cbRaw - sizeof(IMAGE_NT_HEADERS) || (pDos->e_lfanew & 3))
         {
-            _SEH2_YIELD(return NULL);
+            return NULL;
         }
 
         pNt = (PIMAGE_NT_HEADERS)(pbRaw + pDos->e_lfanew);
         if (pNt->Signature != IMAGE_NT_SIGNATURE)
-            _SEH2_YIELD(return NULL);
+            return NULL;
 
 #ifdef _M_AMD64
         if (pNt->OptionalHeader.Magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC &&
@@ -219,16 +219,16 @@ KbdBuildImage(
 #endif
         else
         {
-            _SEH2_YIELD(return NULL);
+            return NULL;
         }
 
         cbImage = pNt->OptionalHeader.SizeOfImage;
         if (!cbImage || cbImage > KBDIMG_MAXSIZE)
-            _SEH2_YIELD(return NULL);
+            return NULL;
 
         /* Keep pSec aligned: IMAGE_FIRST_SECTION depends on SizeOfOptionalHeader */
         if (pNt->FileHeader.SizeOfOptionalHeader & 3)
-            _SEH2_YIELD(return NULL);
+            return NULL;
 
         /* The section headers must lie within the file (compare offsets, not pointers) */
         pSec = IMAGE_FIRST_SECTION(pNt);
@@ -236,7 +236,7 @@ KbdBuildImage(
         if (offSec > cbRaw ||
             (cbRaw - offSec) / sizeof(IMAGE_SECTION_HEADER) < pNt->FileHeader.NumberOfSections)
         {
-            _SEH2_YIELD(return NULL);
+            return NULL;
         }
 
         /* Find the .data section. Any other section is ignored. */
@@ -251,7 +251,7 @@ KbdBuildImage(
         if (!pData)
         {
             ERR("No .data section\n");
-            _SEH2_YIELD(return NULL);
+            return NULL;
         }
 
         /* The part beyond SizeOfRawData (if any) is zero-filled, as the loader does */
@@ -262,21 +262,21 @@ KbdBuildImage(
             cbCopy > cbRaw - pData->PointerToRawData)
         {
             ERR("Invalid .data section\n");
-            _SEH2_YIELD(return NULL);
+            return NULL;
         }
 
         /* Retain the .data section only. The buffer starts at the beginning of .data,
          * so an RVA must be converted to an offset by subtracting offData. */
         pbImage = ExAllocatePoolZero(PagedPool, cbVirt, KBDIMG_TAG);
         if (!pbImage)
-            _SEH2_YIELD(return NULL);
+            return NULL;
         RtlCopyMemory(pbImage, pbRaw + pData->PointerToRawData, cbCopy);
 
         pInfo->ImageBase = imageBase;
         pInfo->offData = pData->VirtualAddress;
         pInfo->cbData = cbVirt;
         *pcbImage = cbVirt;
-        _SEH2_YIELD(return pbImage);
+        return pbImage;
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
@@ -1051,14 +1051,14 @@ UserLoadKbdDll(
         {
             ERR("Invalid pointer in the layout tables\n");
             KbdUnloadImage(hModule);
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in UserLoadKbdDll! Status: 0x%lx\n", _SEH2_GetExceptionCode());
         KbdUnloadImage(hModule);
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -1929,7 +1929,7 @@ NtUserGetKeyboardLayoutList(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(goto Quit);
+        goto Quit;
     }
     
 
@@ -1942,7 +1942,7 @@ NtUserGetKeyboardLayoutList(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(goto Quit);
+        goto Quit;
     }
     
 
@@ -1991,7 +1991,7 @@ NtUserGetKeyboardLayoutName(
             if (ustrNameSafe.MaximumLength < KL_NAMELENGTH * sizeof(WCHAR))
             {
                 EngSetLastError(ERROR_INVALID_PARAMETER);
-                _SEH2_YIELD(goto cleanup);
+                goto cleanup;
             }
 
             /* FIXME: Do not use awchKF */
@@ -2068,7 +2068,7 @@ NtUserLoadKeyboardLayoutEx(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return NULL);
+        return NULL;
     }
     
 

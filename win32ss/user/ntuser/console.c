@@ -46,7 +46,7 @@ NtUserConsoleControl(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -128,7 +128,7 @@ NtUserConsoleControl(
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 

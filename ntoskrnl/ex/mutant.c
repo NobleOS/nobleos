@@ -101,7 +101,7 @@ NtCreateMutant(OUT PHANDLE MutantHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -182,7 +182,7 @@ NtOpenMutant(OUT PHANDLE MutantHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -316,7 +316,7 @@ NtReleaseMutant(IN HANDLE MutantHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }

@@ -57,7 +57,7 @@ NtUserGetRawInputDeviceInfo(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return Ret);
+        return Ret;
     }
     
 
@@ -131,7 +131,7 @@ NtUserGetRawInputDeviceInfo(
                 if (prdi->cbSize != cbRequiredSize)
                 {
                     EngSetLastError(ERROR_INVALID_PARAMETER);
-                    _SEH2_YIELD(break);
+                    break;
                 }
 
                 ProbeForWrite(prdi, sizeof(*prdi), sizeof(DWORD));

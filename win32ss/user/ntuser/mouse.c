@@ -562,7 +562,7 @@ NtUserTrackMouseEvent(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -640,7 +640,7 @@ NtUserGetMouseMovePointsEx(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return (DWORD)-1);
+        return (DWORD-1);
     }
     
 
@@ -690,7 +690,7 @@ NtUserGetMouseMovePointsEx(
                 {
                     SetLastNtError(_SEH2_GetExceptionCode());
                     iRet = -1;
-                    _SEH2_YIELD(goto cleanup);
+                    goto cleanup;
                 }
                 
             }

@@ -183,7 +183,7 @@ EngSecureMem(PVOID Address, ULONG Length)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return NULL);
+            return NULL;
         }
         
         return (HANDLE)-1;
@@ -213,7 +213,7 @@ EngSecureMemForRead(PVOID Address, ULONG Length)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return NULL);
+            return NULL;
         }
         
         return (HANDLE)-1;

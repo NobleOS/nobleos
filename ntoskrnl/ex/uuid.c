@@ -362,7 +362,7 @@ NtAllocateLocallyUniqueId(OUT LUID *LocallyUniqueId)
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -493,7 +493,7 @@ NtAllocateUuids(OUT PULARGE_INTEGER Time,
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }

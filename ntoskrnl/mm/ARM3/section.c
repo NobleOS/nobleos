@@ -3154,7 +3154,7 @@ NtCreateSection(OUT PHANDLE SectionHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -3226,7 +3226,7 @@ NtOpenSection(OUT PHANDLE SectionHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -3341,7 +3341,7 @@ NtMapViewOfSection(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -3539,7 +3539,7 @@ NtExtendSection(IN HANDLE SectionHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }

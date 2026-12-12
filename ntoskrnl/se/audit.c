@@ -744,7 +744,7 @@ SepAccessCheckAndAuditAlarm(
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Exception while probing parameters: 0x%lx\n", Status);
-        _SEH2_YIELD(goto Cleanup);
+        goto Cleanup;
     }
     
 
@@ -1722,7 +1722,7 @@ NtOpenObjectAuditAlarm(
             if (PrivilegeCount > SEP_PRIVILEGE_SET_MAX_COUNT)
             {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_YIELD(goto Cleanup);
+                goto Cleanup;
             }
 
             /* Calculate the size of the PrivilegeSet structure */
@@ -1739,7 +1739,7 @@ NtOpenObjectAuditAlarm(
             {
                 DPRINT1("Failed to allocate %u bytes\n", PrivilegeSetSize);
                 Status = STATUS_INSUFFICIENT_RESOURCES;
-                _SEH2_YIELD(goto Cleanup);
+                goto Cleanup;
             }
 
             /* Copy the privileges */
@@ -1758,7 +1758,7 @@ NtOpenObjectAuditAlarm(
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Exception while probing parameters: 0x%lx\n", Status);
-        _SEH2_YIELD(goto Cleanup);
+        goto Cleanup;
     }
     
 
@@ -1975,7 +1975,7 @@ NtPrivilegedServiceAuditAlarm(
         if (PrivilegeCount > SEP_PRIVILEGE_SET_MAX_COUNT)
         {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_YIELD(goto Cleanup);
+            goto Cleanup;
         }
 
         /* Calculate the size of the Privileges structure */
@@ -1992,7 +1992,7 @@ NtPrivilegedServiceAuditAlarm(
         {
             DPRINT1("Failed to allocate %u bytes\n", PrivilegesSize);
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_YIELD(goto Cleanup);
+            goto Cleanup;
         }
 
         /* Copy the privileges */
@@ -2002,7 +2002,7 @@ NtPrivilegedServiceAuditAlarm(
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Got exception 0x%lx\n", Status);
-        _SEH2_YIELD(goto Cleanup);
+        goto Cleanup;
     }
     
 

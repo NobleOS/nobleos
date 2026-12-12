@@ -199,7 +199,7 @@ CmpSetValueKeyNew(IN PHHIVE Hive,
         /* Fail */
         DPRINT1("Invalid user data!\n");
         HvFreeCell(Hive, ValueCell);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -814,7 +814,7 @@ DoAgain:
         {
             /* Return failure code */
             Status = _SEH2_GetExceptionCode();
-            _SEH2_YIELD(goto Quickie);
+            goto Quickie;
         }
         
     }
@@ -1162,7 +1162,7 @@ DoAgain:
 
                 /* Try with exclusive KCB lock */
                 CmpConvertKcbSharedToExclusive(Kcb);
-                _SEH2_YIELD(goto DoAgain);
+                goto DoAgain;
             }
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
@@ -1331,7 +1331,7 @@ DoAgain:
 
             /* Try with exclusive KCB lock */
             CmpConvertKcbSharedToExclusive(Kcb);
-            _SEH2_YIELD(goto DoAgain);
+            goto DoAgain;
         }
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
@@ -1544,16 +1544,16 @@ CmpQueryNameInformation(
     {
         *ResultLength = FIELD_OFFSET(KEY_NAME_INFORMATION, Name) + NeededLength;
         if (Length < RTL_SIZEOF_THROUGH_FIELD(KEY_NAME_INFORMATION, NameLength))
-            _SEH2_YIELD(return STATUS_BUFFER_TOO_SMALL);
+            return STATUS_BUFFER_TOO_SMALL;
         if (Length < *ResultLength)
         {
             KeyNameInfo->NameLength = NeededLength;
-            _SEH2_YIELD(return STATUS_BUFFER_OVERFLOW);
+            return STATUS_BUFFER_OVERFLOW;
         }
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -1596,7 +1596,7 @@ CmpQueryNameInformation(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -1715,7 +1715,7 @@ CmQueryKey(_In_ PCM_KEY_CONTROL_BLOCK Kcb,
     {
         /* Fail with exception code */
         Status = _SEH2_GetExceptionCode();
-        _SEH2_YIELD(goto Quickie);
+        goto Quickie;
     }
     
 
@@ -1804,7 +1804,7 @@ CmEnumerateKey(IN PCM_KEY_CONTROL_BLOCK Kcb,
     {
         /* Fail with exception code */
         Status = _SEH2_GetExceptionCode();
-        _SEH2_YIELD(goto Quickie);
+        goto Quickie;
     }
     
 

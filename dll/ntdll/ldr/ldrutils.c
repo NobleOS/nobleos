@@ -2209,14 +2209,14 @@ lookinhash:
                         /* This is our entry!, unmap and return success */
                         *LdrEntry = CurEntry;
                         NtUnmapViewOfSection(NtCurrentProcess(), ViewBase);
-                        _SEH2_YIELD(return TRUE;)
+                        return TRUE;
                     }
                 }
             }
         }
         __except (EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(break;)
+            break;
         }
         
     }
@@ -2325,7 +2325,7 @@ LdrpGetProcedureAddress(
             /* Invalid base */
             DPRINT1("Invalid base address %p\n", BaseAddress);
             Status = STATUS_DLL_NOT_FOUND;
-            _SEH2_YIELD(goto Quickie;)
+            goto Quickie;
         }
 
         /* Get the pointer to the export directory */
@@ -2339,7 +2339,7 @@ LdrpGetProcedureAddress(
             DPRINT1("Image %wZ has no exports, but were trying to get procedure %Z. BaseAddress asked 0x%p, got entry BA 0x%p\n",
                     &LdrEntry->BaseDllName, Name, BaseAddress, LdrEntry->DllBase);
             Status = STATUS_PROCEDURE_NOT_FOUND;
-            _SEH2_YIELD(goto Quickie;)
+            goto Quickie;
         }
 
         /* Now get the thunk */

@@ -396,7 +396,7 @@ NtCreatePagingFile(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -453,7 +453,7 @@ NtCreatePagingFile(
             ExFreePoolWithTag(Buffer, TAG_MM);
 
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }

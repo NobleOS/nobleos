@@ -599,7 +599,7 @@ BufferLength and WriteToDevice to control the data direction of the device
             TracePrint((TRACE_LEVEL_ERROR, TRACE_FLAG_GENERAL,
                        "DeviceSendSrbSynchronously: Exception %lx locking buffer\n", status));
 
-            _SEH2_YIELD(goto Exit);
+            goto Exit;
         }
         
 

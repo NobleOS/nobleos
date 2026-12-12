@@ -3729,7 +3729,7 @@ NtUserSetInternalWindowPos(
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
       SetLastNtError(_SEH2_GetExceptionCode());
-      _SEH2_YIELD(goto Exit); // Return FALSE
+      goto Exit; // Return FALSE
    }
    
 
@@ -3784,7 +3784,7 @@ NtUserSetWindowPlacement(HWND hWnd,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(goto Exit); // Return FALSE
+        goto Exit; // Return FALSE
     }
     
 

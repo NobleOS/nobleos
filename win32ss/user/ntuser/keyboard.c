@@ -1829,7 +1829,7 @@ NtUserToUnicodeEx(
     {
         ERR("Cannot copy key state\n");
         SetLastNtError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return 0);
+        return 0;
     }
     
 

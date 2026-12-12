@@ -1329,7 +1329,7 @@ ObQueryNameString(IN PVOID Object,
                         sizeof(UNICODE_NULL);
 
         /* Check if we were given enough space */
-        if (*ReturnLength > Length) _SEH2_YIELD(return STATUS_INFO_LENGTH_MISMATCH);
+        if (*ReturnLength > Length) return STATUS_INFO_LENGTH_MISMATCH;
 
         /*
         * Now we will actually create the name. We work backwards because

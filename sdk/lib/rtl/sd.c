@@ -1061,28 +1061,28 @@ RtlValidSecurityDescriptor(IN PSECURITY_DESCRIPTOR SecurityDescriptor)
     __try
     {
         /* Fail on bad revisions */
-        if (Sd->Revision != SECURITY_DESCRIPTOR_REVISION) _SEH2_YIELD(return FALSE);
+        if (Sd->Revision != SECURITY_DESCRIPTOR_REVISION) return FALSE;
 
         /* Owner SID must be valid if present */
         Owner = SepGetOwnerFromDescriptor(Sd);
-        if ((Owner) && (!RtlValidSid(Owner))) _SEH2_YIELD(return FALSE);
+        if ((Owner) && (!RtlValidSid(Owner))) return FALSE;
 
         /* Group SID must be valid if present */
         Group = SepGetGroupFromDescriptor(Sd);
-        if ((Group) && (!RtlValidSid(Group))) _SEH2_YIELD(return FALSE);
+        if ((Group) && (!RtlValidSid(Group))) return FALSE;
 
         /* DACL must be valid if present */
         Dacl = SepGetDaclFromDescriptor(Sd);
-        if ((Dacl) && (!RtlValidAcl(Dacl))) _SEH2_YIELD(return FALSE);
+        if ((Dacl) && (!RtlValidAcl(Dacl))) return FALSE;
 
         /* SACL must be valid if present */
         Sacl = SepGetSaclFromDescriptor(Sd);
-        if ((Sacl) && (!RtlValidAcl(Sacl))) _SEH2_YIELD(return FALSE);
+        if ((Sacl) && (!RtlValidAcl(Sacl))) return FALSE;
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Access fault, bail out */
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 

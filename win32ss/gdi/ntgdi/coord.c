@@ -409,7 +409,7 @@ NtGdiTransformPoints(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Do not set last error */
-        _SEH2_YIELD(goto leave;)
+        goto leave;
     }
     
 

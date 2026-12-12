@@ -544,7 +544,7 @@ FindClose(HANDLE hFindFile)
             default:
             {
                 SetLastError(ERROR_INVALID_HANDLE);
-                _SEH2_YIELD(return FALSE);
+                return FALSE;
             }
         }
 
@@ -553,7 +553,7 @@ FindClose(HANDLE hFindFile)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         BaseSetLastNTError(_SEH2_GetExceptionCode());
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 

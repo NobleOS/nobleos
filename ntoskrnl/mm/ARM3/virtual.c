@@ -2824,7 +2824,7 @@ NtReadVirtualMemory(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -2938,7 +2938,7 @@ NtWriteVirtualMemory(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -3138,7 +3138,7 @@ NtProtectVirtualMemory(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -3550,7 +3550,7 @@ NtLockVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Get exception code
         //
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -3649,7 +3649,7 @@ NtLockVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Get exception code
         //
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -3886,7 +3886,7 @@ NtUnlockVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Get exception code
         //
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -3985,7 +3985,7 @@ NtUnlockVirtualMemory(IN HANDLE ProcessHandle,
         //
         // Get exception code
         //
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -4038,7 +4038,7 @@ NtFlushVirtualMemory(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -4147,7 +4147,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
             //
             // Catch illegal base address
             //
-            if (BaseAddress > MM_HIGHEST_USER_ADDRESS) _SEH2_YIELD(return STATUS_INVALID_PARAMETER_2);
+            if (BaseAddress > MM_HIGHEST_USER_ADDRESS) return STATUS_INVALID_PARAMETER_2;
 
             //
             // Catch illegal region size
@@ -4157,7 +4157,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
                 //
                 // Fail
                 //
-                _SEH2_YIELD(return STATUS_INVALID_PARAMETER_3);
+                return STATUS_INVALID_PARAMETER_3;
             }
 
             //
@@ -4174,7 +4174,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
             //
             // Must have a count
             //
-            if (CapturedEntryCount == 0) _SEH2_YIELD(return STATUS_INVALID_PARAMETER_5);
+            if (CapturedEntryCount == 0) return STATUS_INVALID_PARAMETER_5;
 
             //
             // Can't be larger than the maximum
@@ -4184,7 +4184,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
                 //
                 // Fail
                 //
-                _SEH2_YIELD(return STATUS_INVALID_PARAMETER_5);
+                return STATUS_INVALID_PARAMETER_5;
             }
 
             //
@@ -4199,7 +4199,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
             //
             // Get exception code
             //
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -4585,7 +4585,7 @@ NtAllocateVirtualMemory(IN HANDLE ProcessHandle,
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -5243,7 +5243,7 @@ NtFreeVirtualMemory(IN HANDLE ProcessHandle,
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 

@@ -511,7 +511,7 @@ NtGdiCreatePaletteInternal(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         GDIOBJ_vDeleteObject(&ppal->BaseObject);
-        _SEH2_YIELD(return NULL);
+        return NULL;
     }
     
 
@@ -1120,7 +1120,7 @@ NtGdiDoPalette(
 			__except(EXCEPTION_EXECUTE_HANDLER)
 			{
 				ExFreePoolWithTag(pEntries, TAG_PALETTE);
-				_SEH2_YIELD(return 0);
+				return 0;
 			}
 			
 		}
@@ -1313,7 +1313,7 @@ NtGdiEngCreatePalette(
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         if ( cColors > WINDDI_MAXSETPALETTECOLORS ) ExFreePoolWithTag( pulcSafe, GDITAG_UMPD );
-        _SEH2_YIELD(return hPal);
+        return hPal;
     }
     
 

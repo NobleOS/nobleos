@@ -484,7 +484,7 @@ SeCaptureLuidAndAttributesArray(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -901,7 +901,7 @@ NtPrivilegeCheck(
                              Privilege[PrivilegeCount]) /
                 sizeof(RequiredPrivileges->Privilege[0]) != PrivilegeCount)
             {
-                _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                return STATUS_INVALID_PARAMETER;
             }
 
             /* probe all of the array */
@@ -915,7 +915,7 @@ NtPrivilegeCheck(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }

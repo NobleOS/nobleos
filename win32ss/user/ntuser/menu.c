@@ -222,7 +222,7 @@ PMENU FASTCALL VerifyMenu(PMENU pMenu)
    {
       ERR("Run away LOOP!\n");
       EngSetLastError(Error);
-      _SEH2_YIELD(return NULL);
+      return NULL;
    }
    
 
@@ -5783,7 +5783,7 @@ NtUserGetTitleBarInfo(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         EngSetLastError(ERROR_INVALID_PARAMETER);
-        _SEH2_YIELD(goto Exit);
+        goto Exit;
     }
     
 
@@ -6679,7 +6679,7 @@ NtUserTrackPopupMenuEx(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         { 
-            _SEH2_YIELD(goto Exit);
+            goto Exit;
         }
         
     }

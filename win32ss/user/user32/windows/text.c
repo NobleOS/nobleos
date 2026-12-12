@@ -41,7 +41,7 @@ CharLowerA(LPSTR str)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError( ERROR_INVALID_PARAMETER );
-        _SEH2_YIELD(return NULL);
+        return NULL;
     }
     
 
@@ -268,7 +268,7 @@ LPSTR WINAPI CharUpperA(LPSTR str)
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError( ERROR_INVALID_PARAMETER );
-        _SEH2_YIELD(return NULL);
+        return NULL;
     }
     
 

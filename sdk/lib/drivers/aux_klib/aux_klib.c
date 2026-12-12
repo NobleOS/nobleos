@@ -110,7 +110,7 @@ AuxKlibQueryModuleInformation(
             }
             __except(EXCEPTION_EXECUTE_HANDLER)
             {
-                _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                return _SEH2_GetExceptionCode();
             }
             
 

@@ -136,7 +136,7 @@ IntVideoPortResetDisplayParametersEx(
             if (DeviceExtension->HwResetListEntry.Blink != PrevEntry)
             {
                 Success = FALSE; // We failed: request HAL to perform a full reset.
-                _SEH2_YIELD(goto Quit);
+                goto Quit;
             }
 
             if ((DeviceExtension->DeviceOpened >= 1) &&

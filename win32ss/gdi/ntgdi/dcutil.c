@@ -831,7 +831,7 @@ NtGdiSetBoundsRect(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             DC_UnlockDc(pdc);
-            _SEH2_YIELD(return 0;)
+            return 0;
         }
         
 

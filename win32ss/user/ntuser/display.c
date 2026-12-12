@@ -406,8 +406,8 @@ NtUserEnumDisplayDevices(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-//            _SEH2_YIELD(return _SEH2_GetExceptionCode());
-            _SEH2_YIELD(return NT_SUCCESS(_SEH2_GetExceptionCode()));
+//            return _SEH2_GetExceptionCode();
+            return NT_SUCCESS(_SEH2_GetExceptionCode());
         }
         
 
@@ -619,7 +619,7 @@ NtUserEnumDisplaySettings(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -650,7 +650,7 @@ NtUserEnumDisplaySettings(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(return STATUS_INVALID_PARAMETER_1);
+            return STATUS_INVALID_PARAMETER_1;
         }
         
 
@@ -1001,7 +1001,7 @@ NtUserChangeDisplaySettings(
         {
             /* Set and return error */
             SetLastNtError(_SEH2_GetExceptionCode());
-            _SEH2_YIELD(return DISP_CHANGE_BADPARAM);
+            return DISP_CHANGE_BADPARAM;
         }
         
 
@@ -1027,7 +1027,7 @@ NtUserChangeDisplaySettings(
         {
             /* Set and return error */
             SetLastNtError(_SEH2_GetExceptionCode());
-            _SEH2_YIELD(return DISP_CHANGE_BADPARAM);
+            return DISP_CHANGE_BADPARAM;
         }
         
 

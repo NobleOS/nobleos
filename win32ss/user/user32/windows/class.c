@@ -222,7 +222,7 @@ VersionRegisterClass(
                     if (!NtUserGetAtomName(LOWORD((DWORD_PTR)pszClass), &ClassName))
                     {
                         ERR("Error while verifying ATOM\n");
-                        _SEH2_YIELD(goto Error_Exit);
+                        goto Error_Exit;
                     }
                     pszClass = ClassName.Buffer;
                 }

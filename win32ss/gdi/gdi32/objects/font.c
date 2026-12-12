@@ -2186,7 +2186,7 @@ AddFontResourceExA(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return 0);
+        return 0;
     }
     
 

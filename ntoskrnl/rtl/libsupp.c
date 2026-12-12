@@ -416,7 +416,7 @@ RtlWalkFrameChain(OUT PVOID *Callers,
                 (KeGetCurrentIrql() >= DISPATCH_LEVEL))
             {
                 /* Invalid or unsafe attempt to get the stack */
-                _SEH2_YIELD(return 0;)
+                return 0;
             }
 
             /* Get the stack limits */
@@ -429,7 +429,7 @@ RtlWalkFrameChain(OUT PVOID *Callers,
 #endif
 
             /* Validate them */
-            if (StackEnd <= StackBegin) _SEH2_YIELD(return 0);
+            if (StackEnd <= StackBegin) return 0;
             ProbeForRead((PVOID)StackBegin,
                          StackEnd - StackBegin,
                          sizeof(CHAR));
@@ -786,7 +786,7 @@ RtlpSafeCopyMemory(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 

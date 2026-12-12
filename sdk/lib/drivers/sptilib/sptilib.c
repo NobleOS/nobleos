@@ -117,7 +117,7 @@ SptiCreateIrpContext(
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
-            _SEH2_YIELD(goto Cleanup);
+            goto Cleanup;
         }
         
     }

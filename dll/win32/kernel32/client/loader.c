@@ -358,7 +358,7 @@ LoadLibraryExW(LPCWSTR lpLibFileName,
                 /* It's not loaded yet - so load it up */
                 Status = BasepLoadLibraryAsDatafile(SearchPath, DllName.Buffer, &hInst);
             }
-            _SEH2_YIELD(goto done;)
+            goto done;
         }
 
         /* Call the API Properly */

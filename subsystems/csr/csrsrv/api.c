@@ -1150,7 +1150,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
 #endif
             /* Return failure */
             ApiMessage->Status = STATUS_INVALID_PARAMETER;
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
 
         /* Capture the buffer length */
@@ -1170,7 +1170,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
 #endif
             /* Return failure */
             ApiMessage->Status = STATUS_INVALID_PARAMETER;
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
 
         /* Capture the pointer count */
@@ -1192,7 +1192,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
 #endif
             /* Return failure */
             ApiMessage->Status = STATUS_INVALID_PARAMETER;
-            _SEH2_YIELD(return FALSE);
+            return FALSE;
         }
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
@@ -1203,7 +1203,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
 #endif
         /* Return failure */
         ApiMessage->Status = STATUS_INVALID_PARAMETER;
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 
@@ -1233,7 +1233,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
         /* Failure, free the buffer and return */
         RtlFreeHeap(CsrHeap, 0, ServerCaptureBuffer);
         ApiMessage->Status = STATUS_INVALID_PARAMETER;
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 

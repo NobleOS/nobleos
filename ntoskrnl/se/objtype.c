@@ -75,7 +75,7 @@ SepValidateObjectTypeList(
             if (Level > ACCESS_MAX_LEVEL)
             {
                 DPRINT1("Invalid object level found (level %u, at index %lu)\n", Level, ObjectTypeIndex);
-                _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                return STATUS_INVALID_PARAMETER;
             }
 
             /* Are we past the first position in the list? */
@@ -85,7 +85,7 @@ SepValidateObjectTypeList(
                 if (Level == ACCESS_OBJECT_GUID)
                 {
                     DPRINT1("This list has two roots (at index %lu)\n", ObjectTypeIndex);
-                    _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                    return STATUS_INVALID_PARAMETER;
                 }
 
                 /*
@@ -100,7 +100,7 @@ SepValidateObjectTypeList(
                 {
                     DPRINT1("The object levels are not consistent (current level %u, previous level %u, at index %lu)\n",
                             Level, PrevLevel, ObjectTypeIndex);
-                    _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                    return STATUS_INVALID_PARAMETER;
                 }
             }
             else
@@ -109,7 +109,7 @@ SepValidateObjectTypeList(
                 if (Level != ACCESS_OBJECT_GUID)
                 {
                     DPRINT1("The object is not the root at first index!\n");
-                    _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                    return STATUS_INVALID_PARAMETER;
                 }
             }
 
@@ -126,7 +126,7 @@ SepValidateObjectTypeList(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -357,7 +357,7 @@ SeCaptureObjectTypeList(
     {
         ExFreePoolWithTag(InternalTypeList, TAG_SEPA);
         InternalTypeList = NULL;
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 

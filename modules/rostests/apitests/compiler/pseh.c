@@ -939,17 +939,17 @@ DEFINE_TEST(test_leave_6)
 }
 //}}}
 
-/* _SEH2_YIELD() *///{{{
+/*  *///{{{
 static
 int test_yield_1_helper(void)
 {
 	__try
 	{
-		_SEH2_YIELD(return return_positive());
+		return return_positive();
 	}
 	__except(EXCEPTION_EXECUTE_HANDLER)
 	{
-		_SEH2_YIELD(return return_zero());
+		return return_zero();
 	}
 	
 
@@ -967,11 +967,11 @@ int test_yield_2_helper(void)
 	__try
 	{
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
-		_SEH2_YIELD(return return_zero());
+		return return_zero();
 	}
 	__except(EXCEPTION_EXECUTE_HANDLER)
 	{
-		_SEH2_YIELD(return return_positive());
+		return return_positive();
 	}
 	
 
@@ -990,19 +990,19 @@ int test_yield_3_helper(void)
 	{
 		__try
 		{
-			_SEH2_YIELD(return return_positive());
+			return return_positive();
 		}
 		__except(EXCEPTION_EXECUTE_HANDLER)
 		{
-			_SEH2_YIELD(return return_zero());
+			return return_zero();
 		}
 		
 
-		_SEH2_YIELD(return return_zero());
+		return return_zero();
 	}
 	__except(EXCEPTION_EXECUTE_HANDLER)
 	{
-		_SEH2_YIELD(return return_zero());
+		return return_zero();
 	}
 	
 
@@ -1022,19 +1022,19 @@ int test_yield_4_helper(void)
 		__try
 		{
 			RaiseException(0xE00DEAD0, 0, 0, NULL);
-			_SEH2_YIELD(return return_zero());
+			return return_zero();
 		}
 		__except(EXCEPTION_EXECUTE_HANDLER)
 		{
-			_SEH2_YIELD(return return_positive());
+			return return_positive();
 		}
 		
 
-		_SEH2_YIELD(return return_zero());
+		return return_zero();
 	}
 	__except(EXCEPTION_EXECUTE_HANDLER)
 	{
-		_SEH2_YIELD(return return_zero());
+		return return_zero();
 	}
 	
 
@@ -1055,7 +1055,7 @@ int test_yield_5_helper(void)
 
 	__try
 	{
-		_SEH2_YIELD(return return_positive());
+		return return_positive();
 	}
 	__finally
 	{
@@ -1082,7 +1082,7 @@ int test_yield_6_helper(void)
 	{
 		__try
 		{
-			_SEH2_YIELD(return return_positive());
+			return return_positive();
 		}
 		__finally
 		{
@@ -1154,7 +1154,7 @@ DEFINE_TEST(test_finally_3)
 	__try
 	{
 		ret = return_arg(ret);
-		_SEH2_YIELD(goto leave);
+		goto leave;
 	}
 	__finally
 	{
@@ -1175,7 +1175,7 @@ static int test_finally_4_helper(void)
 	__try
 	{
 		test_finally_4_ret = return_arg(test_finally_4_ret);
-		_SEH2_YIELD(return return_positive());
+		return return_positive();
 	}
 	__finally
 	{
@@ -1289,7 +1289,7 @@ DEFINE_TEST(test_finally_8)
 		__try
 		{
 			ret = return_arg(ret);
-			_SEH2_YIELD(goto leave);
+			goto leave;
 		}
 		__finally
 		{
@@ -1320,7 +1320,7 @@ static int test_finally_9_helper(void)
 		__try
 		{
 			test_finally_9_ret = return_arg(test_finally_9_ret);
-			_SEH2_YIELD(return return_positive());
+			return return_positive();
 		}
 		__finally
 		{
@@ -1471,7 +1471,7 @@ void test_finally_13_helper(void)
 		__try
 		{
 			test_finally_13_ret = return_positive();
-			_SEH2_YIELD(return);
+			return;
 			test_finally_13_ret = return_zero();
 		}
 		__finally
@@ -2091,7 +2091,7 @@ DEFINE_TEST(test_abnorm_3)
 
 	__try
 	{
-		_SEH2_YIELD(goto leave);
+		goto leave;
 	}
 	__finally
 	{
@@ -2195,7 +2195,7 @@ DEFINE_TEST(test_abnorm_7)
 	{
 		__try
 		{
-			_SEH2_YIELD(goto leave);
+			goto leave;
 		}
 		__finally
 		{

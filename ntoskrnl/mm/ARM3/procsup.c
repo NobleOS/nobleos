@@ -685,7 +685,7 @@ MmCreatePeb(IN PEPROCESS Process,
         // Fail
         //
         KeDetachProcess();
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -706,7 +706,7 @@ MmCreatePeb(IN PEPROCESS Process,
         // Fail
         //
         KeDetachProcess();
-        _SEH2_YIELD(return STATUS_INVALID_IMAGE_PROTECT);
+        return STATUS_INVALID_IMAGE_PROTECT;
     }
     
 
@@ -791,7 +791,7 @@ MmCreatePeb(IN PEPROCESS Process,
             // Fail
             //
             KeDetachProcess();
-            _SEH2_YIELD(return STATUS_INVALID_IMAGE_PROTECT);
+            return STATUS_INVALID_IMAGE_PROTECT;
         }
         
     }

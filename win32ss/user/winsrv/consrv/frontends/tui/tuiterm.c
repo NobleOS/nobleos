@@ -509,7 +509,7 @@ TuiSetConsoleOutputCP(
         {
             DPRINT1("Cabinet file '%wZ' has an invalid header\n", &FontFile);
             Status = STATUS_UNSUCCESSFUL;
-            _SEH2_YIELD(goto Exit);
+            goto Exit;
         }
 
         /*
@@ -546,7 +546,7 @@ TuiSetConsoleOutputCP(
             DPRINT("File '%S' not found in cabinet '%wZ'\n",
                    FontName, &FontFile);
             Status = STATUS_OBJECT_NAME_NOT_FOUND;
-            _SEH2_YIELD(goto Exit);
+            goto Exit;
         }
 
         /*
@@ -558,7 +558,7 @@ TuiSetConsoleOutputCP(
             DPRINT1("File of size %lu is not of the expected size %lu\n",
                     FoundFile->FileSize, 256 * 8);
             Status = STATUS_INVALID_BUFFER_SIZE;
-            _SEH2_YIELD(goto Exit);
+            goto Exit;
         }
 
         FontBitField = RtlAllocateHeap(RtlGetProcessHeap(), 0, FoundFile->FileSize);
@@ -566,7 +566,7 @@ TuiSetConsoleOutputCP(
         {
             DPRINT1("ExAllocatePoolWithTag(%lu) failed\n", FoundFile->FileSize);
             Status = STATUS_NO_MEMORY;
-            _SEH2_YIELD(goto Exit);
+            goto Exit;
         }
 
         /* 8 = Size of a CFFOLDER structure (see cabman). As we don't need

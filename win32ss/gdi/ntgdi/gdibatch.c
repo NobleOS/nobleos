@@ -85,7 +85,7 @@ GdiFlushUserBatch(PDC dc, PGDIBATCHHDR pHdr)
   __except(EXCEPTION_EXECUTE_HANDLER)
   {
      DPRINT1("WARNING! GdiBatch Fault!\n");
-     _SEH2_YIELD(return 0;)
+     return 0;
   }
   
 

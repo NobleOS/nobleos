@@ -490,7 +490,7 @@ ObpCaptureObjectCreateInformation(IN POBJECT_ATTRIBUTES ObjectAttributes,
                 (ObjectAttributes->Attributes & ~OBJ_VALID_KERNEL_ATTRIBUTES))
             {
                 /* Invalid combination, fail */
-                _SEH2_YIELD(return STATUS_INVALID_PARAMETER);
+                return STATUS_INVALID_PARAMETER;
             }
 
             /* Set some Create Info and do not allow user-mode kernel handles */
@@ -516,7 +516,7 @@ ObpCaptureObjectCreateInformation(IN POBJECT_ATTRIBUTES ObjectAttributes,
                 {
                     /* Capture failed, quit */
                     ObjectCreateInfo->SecurityDescriptor = NULL;
-                    _SEH2_YIELD(return Status);
+                    return Status;
                 }
 
                 /*
@@ -565,7 +565,7 @@ ObpCaptureObjectCreateInformation(IN POBJECT_ATTRIBUTES ObjectAttributes,
     {
         /* Cleanup and return the exception code */
         ObpReleaseObjectCreateInformation(ObjectCreateInfo);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -978,7 +978,7 @@ ObQueryTypeInfo(
         /* Check if that is too much */
         if (Length < *ReturnLength)
         {
-            _SEH2_YIELD(return STATUS_INFO_LENGTH_MISMATCH);
+            return STATUS_INFO_LENGTH_MISMATCH;
         }
 
         /* Build the data */
@@ -1607,7 +1607,7 @@ NtQueryObject(IN HANDLE ObjectHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -1888,7 +1888,7 @@ NtSetInformationObject(
                 __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Return the exception code */
-                    _SEH2_YIELD(return _SEH2_GetExceptionCode());
+                    return _SEH2_GetExceptionCode();
                 }
                 
             }

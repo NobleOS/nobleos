@@ -43,13 +43,13 @@ NtListenPort(IN HANDLE PortHandle,
                 (LpcpGetMessageType(ConnectMessage) == LPC_CONNECTION_REQUEST))
             {
                 /* Break out */
-                _SEH2_YIELD(break);
+                break;
             }
         }
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
-            _SEH2_YIELD(break);
+            break;
         }
         
     }

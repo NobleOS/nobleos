@@ -865,7 +865,7 @@ IoBuildAsynchronousFsdRequest(IN ULONG MajorFunction,
                 IoFreeIrp(Irp);
 
                 /* Fail */
-                _SEH2_YIELD(return NULL);
+                return NULL;
             }
             
         }
@@ -1060,7 +1060,7 @@ IoBuildDeviceIoControlRequest(IN ULONG IoControlCode,
                     IoFreeIrp(Irp);
 
                     /* Fail */
-                    _SEH2_YIELD(return NULL);
+                    return NULL;
                 }
                 
             }

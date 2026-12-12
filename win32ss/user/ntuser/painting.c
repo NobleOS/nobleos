@@ -1764,7 +1764,7 @@ NtUserFlashWindowEx(IN PFLASHWINFO pfwi)
    __except(EXCEPTION_EXECUTE_HANDLER)
    {
       SetLastNtError(_SEH2_GetExceptionCode());
-      _SEH2_YIELD(goto Exit);
+      goto Exit;
    }
    
 

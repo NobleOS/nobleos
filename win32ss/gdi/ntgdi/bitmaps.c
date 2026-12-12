@@ -249,7 +249,7 @@ NtGdiCreateBitmap(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             GDIOBJ_vDeleteObject(&psurf->BaseObject);
-            _SEH2_YIELD(return NULL;)
+            return NULL;
         }
         
     }
@@ -494,7 +494,7 @@ NtGdiGetBitmapDimension(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return FALSE);
+        return FALSE;
     }
     
 

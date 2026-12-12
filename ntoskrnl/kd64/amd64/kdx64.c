@@ -104,7 +104,7 @@ KdpSysReadMsr(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return STATUS_NO_SUCH_DEVICE);
+        return STATUS_NO_SUCH_DEVICE;
     }
     
 
@@ -124,7 +124,7 @@ KdpSysWriteMsr(
     }
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
-        _SEH2_YIELD(return STATUS_NO_SUCH_DEVICE);
+        return STATUS_NO_SUCH_DEVICE;
     }
     
 

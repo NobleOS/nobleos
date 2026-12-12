@@ -172,7 +172,7 @@ NtCreateProfile(OUT PHANDLE ProfileHandle,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -298,7 +298,7 @@ NtQueryPerformanceCounter(OUT PLARGE_INTEGER PerformanceCounter,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }
@@ -386,7 +386,7 @@ NtStartProfile(IN HANDLE ProfileHandle)
         KeReleaseMutex(&ExpProfileMutex, FALSE);
         ObDereferenceObject(Profile);
         ExFreePoolWithTag(ProfileObject, TAG_PROFILE);
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
@@ -488,7 +488,7 @@ NtQueryIntervalProfile(IN KPROFILE_SOURCE ProfileSource,
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
-            _SEH2_YIELD(return _SEH2_GetExceptionCode());
+            return _SEH2_GetExceptionCode();
         }
         
     }

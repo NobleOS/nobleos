@@ -769,7 +769,7 @@ NtUserClipCursor(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             EngSetLastError(ERROR_INVALID_PARAMETER);
-            _SEH2_YIELD(return FALSE;)
+            return FALSE;
         }
         
 

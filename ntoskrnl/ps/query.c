@@ -758,7 +758,7 @@ NtQueryInformationProcess(
                 {
                     /* Get the exception code */
                     Status = _SEH2_GetExceptionCode();
-                    _SEH2_YIELD(break);
+                    break;
                 }
                 
 
@@ -1509,7 +1509,7 @@ NtSetInformationProcess(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1553,7 +1553,7 @@ NtSetInformationProcess(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1606,7 +1606,7 @@ NtSetInformationProcess(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1633,7 +1633,7 @@ NtSetInformationProcess(
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1672,7 +1672,7 @@ NtSetInformationProcess(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1723,7 +1723,7 @@ NtSetInformationProcess(
             {
                 /* Return the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1786,7 +1786,7 @@ NtSetInformationProcess(
             {
                 /* Return the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1817,7 +1817,7 @@ NtSetInformationProcess(
                 /* Get exception code */
                 Break = 0;
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1881,7 +1881,7 @@ NtSetInformationProcess(
                 /* Get exception code */
                 Break = 0;
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1936,7 +1936,7 @@ NtSetInformationProcess(
                 /* Get exception code */
                 Break = 0;
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -1979,7 +1979,7 @@ NtSetInformationProcess(
                 /* Get exception code */
                 Break = 0;
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2045,7 +2045,7 @@ NtSetInformationProcess(
                 /* Get exception code */
                 Break = 0;
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2102,7 +2102,7 @@ NtSetInformationProcess(
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2145,7 +2145,7 @@ NtSetInformationProcess(
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2215,7 +2215,7 @@ NtSetInformationProcess(
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2242,7 +2242,7 @@ NtSetInformationProcess(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2350,7 +2350,7 @@ NtSetInformationThread(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2415,7 +2415,7 @@ NtSetInformationThread(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2477,7 +2477,7 @@ NtSetInformationThread(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2559,7 +2559,7 @@ NtSetInformationThread(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2602,7 +2602,7 @@ NtSetInformationThread(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2645,7 +2645,7 @@ NtSetInformationThread(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2708,7 +2708,7 @@ NtSetInformationThread(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2752,7 +2752,7 @@ NtSetInformationThread(
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 
@@ -2845,7 +2845,7 @@ NtSetInformationThread(
                 /* Get exception code */
                 Break = 0;
                 Status = _SEH2_GetExceptionCode();
-                _SEH2_YIELD(break);
+                break;
             }
             
 

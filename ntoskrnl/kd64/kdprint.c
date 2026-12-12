@@ -340,7 +340,7 @@ KdpPrompt(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Bad string pointer, bail out */
-            _SEH2_YIELD(return 0);
+            return 0;
         }
         
     }
@@ -387,7 +387,7 @@ KdpPrompt(
         __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* String became invalid after we exited, fail */
-            _SEH2_YIELD(return 0);
+            return 0;
         }
         
     }
@@ -425,7 +425,7 @@ KdpPrintFromUser(
     __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Bad string pointer, bail out */
-        _SEH2_YIELD(return STATUS_ACCESS_VIOLATION);
+        return STATUS_ACCESS_VIOLATION;
     }
     
 

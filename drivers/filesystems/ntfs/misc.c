@@ -181,7 +181,7 @@ NtfsLockUserBuffer(IN PIRP Irp,
     {
         IoFreeMdl(Irp->MdlAddress);
         Irp->MdlAddress = NULL;
-        _SEH2_YIELD(return _SEH2_GetExceptionCode());
+        return _SEH2_GetExceptionCode();
     }
     
 
