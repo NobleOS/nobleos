@@ -2,30 +2,6 @@
 Signature = $Windows NT$
 ClassGUID = {00000000-0000-0000-0000-000000000000}
 
-[DeviceInfsToInstall]
-battery.inf
-cdrom.inf
-cpu.inf
-disk.inf
-display.inf
-hal.inf
-hdc.inf
-input.inf
-keyboard.inf
-legcydrv.inf
-machine.inf
-monitor.inf
-msmouse.inf
-NET_NIC.inf
-ports.inf
-scsi.inf
-unknown.inf
-usbport.inf
-volume.inf
-audio.inf
-ks.inf
-c_image.inf
-
 [Infs.Always]
 syssetup.inf,EarlyPhaseSetup
 
@@ -39,7 +15,6 @@ RegisterDlls = EarlyRegisterDlls
 
 [RegistrationPhase2]
 RegisterDlls = OleControlDlls
-AddReg=Classes
 
 [OleControlDlls]
 11,,activeds.dll,1
@@ -142,18 +117,3 @@ riched20.dll
 stdole2.tlb
 stdole32.tlb
 mshtml.tlb
-
-[Strings]
-MciExtStr="Software\Microsoft\Windows NT\CurrentVersion\MCI Extensions"
-Mci32Str="Software\Microsoft\Windows NT\CurrentVersion\MCI32"
-Desktop="Control Panel\Desktop"
-Metrics="Control Panel\Desktop\WindowMetrics"
-CurrentVersion="Software\Microsoft\Windows\CurrentVersion"
-CurrentVersionNT="Software\Microsoft\Windows NT\CurrentVersion"
-FontSubStr="Software\Microsoft\Windows NT\CurrentVersion\FontSubstitutes"
-Control="System\CurrentControlSet\Control"
-
-[Classes]
-HKLM,%CurrentVersion%\Installer,"InstallerLocation",,"%11%"
-HKLM,Software\Microsoft\.NETFramework,InstallRoot,,"%10%\Microsoft.NET\Framework\"
-

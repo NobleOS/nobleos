@@ -84,58 +84,6 @@ BEGIN
     DEFPUSHBUTTON "&Cerrar", IDCANCEL, 120, 155, 60, 14
 END
 
-IDD_NETWORKINITPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "ReactOS Setup"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    ICON IDI_NET_SETUP, IDC_STATIC, 21, 10, 20, 20
-    LTEXT "Please wait while ReactOS installs networking components.", IDC_STATIC, 53, 7, 240, 20
-    CONTROL "", IDC_INSTALL_PROGRESS, "msctls_progress32", PBS_SMOOTH | WS_CHILD | WS_VISIBLE | WS_BORDER, 21, 58, 275, 11
-END
-
-IDD_NETWORKSETTINGSPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "Instalador de ReactOS"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    ICON IDI_NET_SETUP, IDC_STATIC, 21, 10, 20, 20
-    LTEXT "Elija entre usar una configuración típica o personalizada:", IDC_STATIC, 53, 7, 240, 20
-    AUTORADIOBUTTON "Configuración típica", IDC_NETWORK_TYPICAL, 53, 27, 253, 18, WS_TABSTOP | WS_GROUP
-    AUTORADIOBUTTON "Configuración personalizada", IDC_NETWORK_CUSTOM, 53, 72, 253, 18, WS_TABSTOP
-    LTEXT "Crea conexiones de red usando el Cliente para Redes de ReactOS, Archivos e Impresoras Compartidas para Redes de ReactOS, y el protocolo TCP/IP con direccionamiento automático.", IDC_STATIC, 65, 45, 240, 30
-    LTEXT "Le permite configurar manualmente componentes de red.", IDC_STATIC, 65, 90, 243, 20
-END
-
-IDD_NETWORKCOMPONENTPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "Instalador de ReactOS"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    LTEXT "Dispositivo:", IDC_STATIC, 33, 2, 100, 20
-    LTEXT "n/d", IDC_NETWORK_DEVICE, 75, 2, 253, 20
-    LTEXT "Los componentes marcados son usados por esta conexión:", IDC_STATIC, 33, 12, 253, 20
-    CONTROL "", IDC_COMPONENT_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOCOLUMNHEADER | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 33, 22, 250, 50
-    PUSHBUTTON "&Instalar...", IDC_NETWORK_INSTALL, 122, 75, 50, 14, WS_DISABLED | WS_TABSTOP
-    PUSHBUTTON "&Desinstalar", IDC_NETWORK_UNINSTALL, 177, 75, 50, 14, WS_DISABLED | WS_TABSTOP
-    PUSHBUTTON "&Propiedades", IDC_NETWORK_PROPERTIES, 232, 75, 50, 14, WS_DISABLED | WS_TABSTOP
-    GROUPBOX "Descripción", IDC_STATIC, 33, 90, 250, 50, BS_GROUPBOX
-END
-
-IDD_NETWORKDOMAINPAGE DIALOGEX 0, 0, 317, 143
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
-CAPTION "Instalador de ReactOS"
-FONT 8, "MS Shell Dlg"
-BEGIN
-    LTEXT "¿Desea que este equipo sea miembro de un dominio?\n\
-(Puede obtener más información de su administrador de red.)", IDC_STATIC, 33, 2, 263, 50
-    AUTORADIOBUTTON "No, este equipo será parte de un grupo de trabajo.", IDC_SELECT_WORKGROUP, 33, 32, 253, 20, WS_TABSTOP | WS_GROUP
-    AUTORADIOBUTTON "Sí, este equipo será parte de un dominio.", IDC_SELECT_DOMAIN, 33, 47, 253, 20, WS_TABSTOP
-    LTEXT "Nombre del dominio o grupo de trabajo:", IDC_STATIC, 33, 72, 152, 10
-    EDITTEXT IDC_DOMAIN_NAME, 33, 82, 126, 14, WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL
-    LTEXT "NOTA: Si este equipo no va a formar parte de una red, o no se tienen los suficientes privilegios como para unirse a un dominio, o ante cualquier duda, lo mejor es elegir «Grupo de trabajo». Se puede cambiar la elección en cualquier momento.", IDC_STATIC, 33, 107, 263, 50
-END
-
 STRINGTABLE
 BEGIN
     IDS_PHYSICAL_ADDRESS "Dirección física"
@@ -180,18 +128,4 @@ BEGIN
     IDS_DURATION_DAYS "%d días %s"
     IDS_ASSIGNED_DHCP "Asignado por DHCP"
     IDS_ASSIGNED_MANUAL "Configurado manualmente"
-END
-
-STRINGTABLE
-BEGIN
-    IDS_NETWORKINITTITLE "Network Install"
-    IDS_NETWORKINITSUBTITLE "Installs required networking components."
-    IDS_NETWORKSETTINGSTITLE "Configuración de red"
-    IDS_NETWORKSETTINGSSUBTITLE "Instala aplicaciones de red necesarias para conectarse a otras redes, equipos, y la Internet."
-    IDS_NETWORKCOMPONENTTITLE "Componetes de red"
-    IDS_NETWORKCOMPONENTSUBTITLE "Determina cuáles componentes de red se usarán en su equipo. Para añadir nuevos componentes, haga click en Instalar."
-    IDS_NETWORKDOMAINTITLE "Grupo de trabajo o dominio del equipo"
-    IDS_NETWORKDOMAINSUBTITLE "Un dominio es un grupo de equipos definido por un administrador de red. Un grupo de trabajo es un grupo de equipos que comparten el mismo nombre."
-    IDS_REACTOS_SETUP "Instalador de ReactOS"
-    IDS_WZD_DOMAIN_NAME "La instalación no puede continuar\nhasta que ingrese el nombre de\nsu dominio o grupo de trabajo."
 END
