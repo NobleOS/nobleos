@@ -84,7 +84,7 @@ KiInitializeUserApc(
         ApcFrame->MachineFrame.Rip = TrapFrame->Rip;
         ApcFrame->MachineFrame.Rsp = TrapFrame->Rsp;
     }
-    __except(ExceptionRecord = *GetExceptionInformation()->ExceptionRecord, EXCEPTION_EXECUTE_HANDLER)
+    __except(ExceptionRecord = *(GetExceptionInformation())->ExceptionRecord, EXCEPTION_EXECUTE_HANDLER)
     {
         /* Dispatch the exception */
         ExceptionRecord.ExceptionAddress = (PVOID)TrapFrame->Rip;
