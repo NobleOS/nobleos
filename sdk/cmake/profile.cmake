@@ -130,10 +130,7 @@ set(NOBLEOS_DESKTOP_DIRS
     dll/win32/xinput1_2
     dll/win32/xinput1_3
     dll/win32/xinput9_1_0
-    drivers/filesystems/btrfs
-    drivers/filesystems/ext2
     drivers/filesystems/nfs
-    drivers/filesystems/udfs
     drivers/multimedia
     win32ss/printing/base/ntprint
     win32ss/printing/base/printui
