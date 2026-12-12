@@ -56,10 +56,8 @@ list(APPEND FREELDR_NTLDR_SOURCE
     ntldr/advopts.c
     ntldr/conversion.c
     ntldr/headless.c
-    ntldr/inffile.c
     ntldr/ntldropts.c
     ntldr/registry.c
-    ntldr/setupldr.c
     ntldr/winldr.c
     ntldr/wlmemory.c
     ntldr/wlregistry.c)

@@ -124,8 +124,7 @@ WinLdrLoadSystemHive(
 BOOLEAN
 WinLdrInitSystemHive(
     IN OUT PLOADER_PARAMETER_BLOCK LoaderBlock,
-    IN PCSTR SystemRoot,
-    IN BOOLEAN Setup)
+    IN PCSTR SystemRoot)
 {
     CHAR SearchPath[1024];
     PVOID ChunkBase;
@@ -133,18 +132,9 @@ WinLdrInitSystemHive(
     BOOLEAN Success;
     BAD_HIVE_REASON Reason;
 
-    /* Load the corresponding text-mode setup system hive or the standard hive */
-    if (Setup)
-    {
-        RtlStringCbCopyA(SearchPath, sizeof(SearchPath), SystemRoot);
-        HiveName = "SETUPREG.HIV";
-    }
-    else
-    {
-        RtlStringCbCopyA(SearchPath, sizeof(SearchPath), SystemRoot);
-        RtlStringCbCatA(SearchPath, sizeof(SearchPath), "system32\\config\\");
-        HiveName = "SYSTEM";
-    }
+    RtlStringCbCopyA(SearchPath, sizeof(SearchPath), SystemRoot);
+    RtlStringCbCatA(SearchPath, sizeof(SearchPath), "system32\\config\\");
+    HiveName = "SYSTEM";
 
     TRACE("WinLdrInitSystemHive: loading hive %s%s\n", SearchPath, HiveName);
     Success = WinLdrLoadSystemHive(LoaderBlock, SearchPath, HiveName, &Reason);

@@ -37,5 +37,4 @@ EditCustomBootLinux(
 
 VOID
 EditCustomBootReactOS(
-    IN OUT OperatingSystemItem* OperatingSystem,
-    IN BOOLEAN IsSetup);
+    IN OUT OperatingSystemItem* OperatingSystem);

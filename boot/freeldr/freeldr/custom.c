@@ -97,13 +97,6 @@ static const PCSTR ReactOSOptionsPrompt =
     "/FASTDETECT /SOS /NOGUIBOOT\n"
     "/BASEVIDEO /MAXMEM=64\n"
     "/KERNEL=NTKRNLMP.EXE /HAL=HALMPS.DLL";
-static const PCSTR ReactOSSetupOptionsPrompt =
-    "Enter additional load options you want passed to the ReactOS Setup.\n"
-    "These options will supplement those obtained from the TXTSETUP.SIF\n"
-    "file, unless you also specify the /SIFOPTIONSOVERRIDE option switch.\n"
-    "\n"
-    "Example:\n"
-    "/DEBUG /DEBUGPORT=COM1 /BAUDRATE=115200 /NOGUIBOOT";
 
 static const PCSTR CustomBootPrompt =
     "Press ENTER to boot your custom boot setup.";
@@ -119,14 +112,13 @@ VOID OptionMenuCustomBoot(VOID)
         "Boot Sector (Disk/Partition/File)",
         "Linux",
 #endif
-        "ReactOS",
-        "ReactOS Setup"
+        "ReactOS"
     };
     static ULONG MenuActionsMap[RTL_NUMBER_OF(CustomBootMenuList)] = {
 #if defined(_M_IX86) || defined(_M_AMD64)
         0, 1,
 #endif
-        2, 3
+        2
     };
 
     ULONG SelectedMenuItem;
@@ -157,10 +149,7 @@ VOID OptionMenuCustomBoot(VOID)
             break;
 #endif /* _M_IX86 || _M_AMD64 */
         case 2: // ReactOS
-            EditCustomBootReactOS(&OperatingSystem, FALSE);
-            break;
-        case 3: // ReactOS Setup
-            EditCustomBootReactOS(&OperatingSystem, TRUE);
+            EditCustomBootReactOS(&OperatingSystem);
             break;
     }
 
@@ -483,8 +472,7 @@ EditCustomBootLinux(
 
 VOID
 EditCustomBootReactOS(
-    IN OUT OperatingSystemItem* OperatingSystem,
-    IN BOOLEAN IsSetup)
+    IN OUT OperatingSystemItem* OperatingSystem)
 {
     TIMEINFO* TimeInfo;
     ULONG_PTR SectionId = OperatingSystem->SectionId;
@@ -526,7 +514,7 @@ EditCustomBootReactOS(
             return;
     }
 
-    if (!UiEditBox(IsSetup ? ReactOSSetupOptionsPrompt : ReactOSOptionsPrompt, ReactOSOptions, sizeof(ReactOSOptions)))
+    if (!UiEditBox(ReactOSOptionsPrompt, ReactOSOptions, sizeof(ReactOSOptions)))
         return;
 
     /* Modify the settings values and return if we were in edit mode */
@@ -549,7 +537,7 @@ EditCustomBootReactOS(
         return;
 
     /* Add the BootType */
-    if (!IniAddSettingValueToSection(SectionId, "BootType", IsSetup ? "ReactOSSetup" : "Windows2003"))
+    if (!IniAddSettingValueToSection(SectionId, "BootType", "Windows2003"))
         return;
 
     /* Construct the ReactOS ARC system path */

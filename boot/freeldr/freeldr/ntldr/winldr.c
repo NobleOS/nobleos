@@ -633,7 +633,7 @@ NtLdrDetectBootVid(
          PSTR BootVidName,
     _In_ SIZE_T BootVidNameSize)
 {
-    /* NOTE: The following array should instead be read from txtsetup.sif */
+    /* NOTE: The following array should instead be read from the SYSTEM hive */
     static const struct
     {
         PCSTR SystemSubId;
@@ -1340,7 +1340,7 @@ LoadAndBootWindows(
 
     /* Load the system hive */
     UiUpdateProgressBar(15, "Loading system hive...");
-    Success = WinLdrInitSystemHive(LoaderBlock, BootPath, FALSE);
+    Success = WinLdrInitSystemHive(LoaderBlock, BootPath);
     TRACE("SYSTEM hive %s\n", (Success ? "loaded" : "not loaded"));
     /* Bail out if failure */
     if (!Success)
