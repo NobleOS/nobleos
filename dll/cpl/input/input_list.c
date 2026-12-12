@@ -15,7 +15,7 @@ typedef struct
     PWCHAR SubFontName;
 } MUI_SUBFONT;
 
-#include "../../../base/setup/lib/muifonts.h"
+#include "muifonts.h"
 
 BOOL UpdateRegistryForFontSubstitutes(MUI_SUBFONT *pSubstitutes)
 {
