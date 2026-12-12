@@ -271,7 +271,7 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
         set(CMAKE_PDB_OUTPUT_DIRECTORY "${REACTOS_BINARY_DIR}/symbols")
     endif()
 
-    #begin with boot so reactos_cab target is defined before all other modules
+    #begin with boot so the bootcd target is defined before all other modules
     add_subdirectory(boot)
     add_subdirectory(base)
     add_subdirectory(dll)

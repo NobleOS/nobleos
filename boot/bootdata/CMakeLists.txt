@@ -1,6 +1,4 @@
 
-add_subdirectory(packages)
-
 # Setup settings file
 nobleos_profile_inf("${CMAKE_CURRENT_SOURCE_DIR}/txtsetup.sif"
     "${CMAKE_CURRENT_BINARY_DIR}/txtsetup.sif_profile.inf"
