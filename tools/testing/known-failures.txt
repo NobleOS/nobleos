@@ -583,8 +583,6 @@ msi:install
 msi:msi
 # reason: live image: MiniNT differences (object root ACL, SYSTEM token with TCB, no domain role or BITS service)
 kmtest:ObSecurity
-netapi32:DsRoleGetPrimaryDomainInformation
-netapi32:ds
 ntdll:NtSetInformationToken
 qmgr:job
 # reason: live image: the system root is on CDFS (X:) and the test disk is the system drive (C:)
