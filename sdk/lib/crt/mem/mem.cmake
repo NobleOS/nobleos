@@ -22,6 +22,7 @@ list(APPEND LIBCNTPR_MEM_SOURCE
 #    ${LIBCNTPR_MEM_SOURCE}
 #)
 
-# Needed by ext2fs. Should use RtlCompareMemory instead?
+# Kernel-mode drivers such as fastfat and cdfs link their own memcmp.
+# Should use RtlCompareMemory instead?
 add_library(memcmp mem/memcmp.c)
 add_dependencies(memcmp psdk)
