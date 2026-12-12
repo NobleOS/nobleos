@@ -337,7 +337,7 @@ KdpPrompt(
             ProbeForWrite(ResponseString, MaximumResponseLength, 1);
             SafeResponseString = SafeResponseBuffer;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Bad string pointer, bail out */
             _SEH2_YIELD(return 0);
@@ -384,7 +384,7 @@ KdpPrompt(
                           ResponseBuffer.Buffer,
                           ResponseBuffer.Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* String became invalid after we exited, fail */
             _SEH2_YIELD(return 0);
@@ -422,7 +422,7 @@ KdpPrintFromUser(
         KdpMoveMemory(CapturedString, String, Length);
         String = CapturedString;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Bad string pointer, bail out */
         _SEH2_YIELD(return STATUS_ACCESS_VIOLATION);

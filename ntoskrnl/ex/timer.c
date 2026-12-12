@@ -269,7 +269,7 @@ NtCancelTimer(IN HANDLE TimerHandle,
             /* Make sure the pointer is valid */
             ProbeForWriteBoolean(CurrentState);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -354,7 +354,7 @@ NtCancelTimer(IN HANDLE TimerHandle,
                 /* Return the Timer State */
                 *CurrentState = State;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Do nothing */
                 (void)0;
@@ -396,7 +396,7 @@ NtCreateTimer(OUT PHANDLE TimerHandle,
             /* Make sure the pointer is valid */
             ProbeForWriteHandle(TimerHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -445,7 +445,7 @@ NtCreateTimer(OUT PHANDLE TimerHandle,
                 /* Return the Timer Handle */
                 *TimerHandle = hTimer;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Do nothing */
                 (void)0;
@@ -477,7 +477,7 @@ NtOpenTimer(OUT PHANDLE TimerHandle,
             /* Make sure the pointer is valid */
             ProbeForWriteHandle(TimerHandle);
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -501,7 +501,7 @@ NtOpenTimer(OUT PHANDLE TimerHandle,
             /* Return the Timer Handle */
             *TimerHandle = hTimer;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Do nothing */
             (void)0;
@@ -563,7 +563,7 @@ NtQueryTimer(IN HANDLE TimerHandle,
             /* Return the buffer length if requested */
             if (ReturnLength) *ReturnLength = sizeof(TIMER_BASIC_INFORMATION);
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -613,7 +613,7 @@ NtSetTimer(IN HANDLE TimerHandle,
             /* Probe the state pointer if one was passed */
             if (PreviousState) ProbeForWriteBoolean(PreviousState);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -746,7 +746,7 @@ NtSetTimer(IN HANDLE TimerHandle,
                 /* Return the Timer State */
                 *PreviousState = State;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Do nothing */
                 (void)0;

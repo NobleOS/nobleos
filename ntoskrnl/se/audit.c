@@ -740,7 +740,7 @@ SepAccessCheckAndAuditAlarm(
         ProbeForRead(GenericMapping, sizeof(*GenericMapping), sizeof(ULONG));
         LocalGenericMapping = * GenericMapping;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Exception while probing parameters: 0x%lx\n", Status);
@@ -898,7 +898,7 @@ SepAccessCheckAndAuditAlarm(
 
         *GenerateOnClose = LocalGenerateOnClose;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Exception while copying back data: 0x%lx\n", Status);
@@ -1754,7 +1754,7 @@ NtOpenObjectAuditAlarm(
 
         ProbeForWrite(GenerateOnClose, sizeof(BOOLEAN), sizeof(BOOLEAN));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Exception while probing parameters: 0x%lx\n", Status);
@@ -1814,7 +1814,7 @@ NtOpenObjectAuditAlarm(
     {
         *GenerateOnClose = LocalGenerateOnClose;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Exception while copying back data: 0x%lx\n", Status);
@@ -1998,7 +1998,7 @@ NtPrivilegedServiceAuditAlarm(
         /* Copy the privileges */
         RtlCopyMemory(CapturedPrivileges, Privileges, PrivilegesSize);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Got exception 0x%lx\n", Status);

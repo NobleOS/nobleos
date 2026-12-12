@@ -382,7 +382,7 @@ SepCaptureAcl(
                          AclSize,
                          sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -403,7 +403,7 @@ SepCaptureAcl(
         {
             RtlCopyMemory(NewAcl, InputAcl, AclSize);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Free the ACL and return the exception code */
             ExFreePoolWithTag(NewAcl, TAG_ACL);

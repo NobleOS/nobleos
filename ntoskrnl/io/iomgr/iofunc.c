@@ -102,7 +102,7 @@ IopFinalizeAsynchronousIo(IN NTSTATUS SynchStatus,
     {
         *IoStatusBlock = *KernelIosb;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the exception code */
         FinalStatus = _SEH2_GetExceptionCode();
@@ -270,7 +270,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                 }
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -385,7 +385,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                         ProbeForWrite(OutputBuffer, OutputBufferLength, sizeof(CHAR));
                     }
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Cleanup after exception and return */
                     IopCleanupAfterException(FileObject, NULL, EventObject, NULL);
@@ -421,7 +421,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                     *IoStatusBlock = KernelIosb;
 
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     KernelIosb.Status = _SEH2_GetExceptionCode();
                 }
@@ -553,7 +553,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                     Irp->UserBuffer = NULL;
                 }
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Cleanup after exception and return */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
@@ -609,7 +609,7 @@ IopDeviceFsIoControl(IN HANDLE DeviceHandle,
                                         IoReadAccess : IoWriteAccess);
                 }
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Cleanup after exception and return */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
@@ -1508,7 +1508,7 @@ NtFlushBuffersFile(IN HANDLE FileHandle,
             /* Probe the I/O Status block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1652,7 +1652,7 @@ NtNotifyChangeDirectoryFile(IN HANDLE FileHandle,
             /* Probe the buffer */
             if (BufferSize) ProbeForWrite(Buffer, BufferSize, sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1827,7 +1827,7 @@ NtLockFile(IN HANDLE FileHandle,
             CapturedByteOffset = ProbeForReadLargeInteger(ByteOffset);
             CapturedLength = ProbeForReadLargeInteger(Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Dereference the object and return exception code */
             ObDereferenceObject(FileObject);
@@ -1880,7 +1880,7 @@ NtLockFile(IN HANDLE FileHandle,
             {
                 *IoStatusBlock = KernelIosb;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 KernelIosb.Status = _SEH2_GetExceptionCode();
             }
@@ -2061,7 +2061,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
                 SearchPattern->MaximumLength = CapturedFileName.Length;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Free buffer and return the exception code */
             if (AuxBuffer) ExFreePoolWithTag(AuxBuffer, TAG_IOBUF);
@@ -2183,7 +2183,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
             Irp->AssociatedIrp.SystemBuffer =
                 ExAllocatePoolWithQuotaTag(NonPagedPool, Length, TAG_IOBUF);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Allocating failed, clean up and return the exception code */
             IopCleanupAfterException(FileObject, Irp, Event, NULL);
@@ -2209,7 +2209,7 @@ NtQueryDirectoryFile(IN HANDLE FileHandle,
             if (!Mdl) ExRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
             MmProbeAndLockPages(Mdl, PreviousMode, IoWriteAccess);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Allocating failed, clean up and return the exception code */
             IopCleanupAfterException(FileObject, Irp, Event, NULL);
@@ -2332,7 +2332,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
             /* Probe the information */
             ProbeForWrite(FileInformation, Length, sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -2407,7 +2407,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
                 IoStatusBlock->Information = sizeof(FILE_POSITION_INFORMATION);
                 Status = IoStatusBlock->Status = STATUS_SUCCESS;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2464,7 +2464,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
             {
                 *IoStatusBlock = KernelIosb;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 KernelIosb.Status = _SEH2_GetExceptionCode();
             }
@@ -2519,7 +2519,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
         Irp->AssociatedIrp.SystemBuffer =
             ExAllocatePoolWithQuotaTag(NonPagedPool, Length, TAG_IOBUF);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Allocating failed, clean up and return the exception code */
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
@@ -2614,7 +2614,7 @@ NtQueryInformationFile(IN HANDLE FileHandle,
                 /* Write it back to the caller */
                 *IoStatusBlock = KernelIosb;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -2811,7 +2811,7 @@ NtReadFile(IN HANDLE FileHandle,
             /* Capture and probe the key */
             if (Key) CapturedKey = ProbeForReadUlong(Key);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Release the file object and return the exception code */
             ObDereferenceObject(FileObject);
@@ -2909,7 +2909,7 @@ NtReadFile(IN HANDLE FileHandle,
                     /* Write it back to the caller */
                     *IoStatusBlock = KernelIosb;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* The caller's IOSB was invalid, so fail */
                     if (EventObject) ObDereferenceObject(EventObject);
@@ -2987,7 +2987,7 @@ NtReadFile(IN HANDLE FileHandle,
                 Irp->AssociatedIrp.SystemBuffer =
                     ExAllocatePoolWithQuotaTag(NonPagedPool, Length, TAG_IOBUF);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Allocating failed, clean up and return the exception code */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
@@ -3020,7 +3020,7 @@ NtReadFile(IN HANDLE FileHandle,
                     ExRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
                 MmProbeAndLockPages(Mdl, PreviousMode, IoWriteAccess);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Allocating failed, clean up and return the exception code */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
@@ -3150,7 +3150,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
                          (Length == sizeof(BOOLEAN)) ?
                          sizeof(BOOLEAN) : sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -3227,7 +3227,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
                 IoStatusBlock->Information = 0;
                 Status = IoStatusBlock->Status = STATUS_SUCCESS;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3293,7 +3293,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
                       FileInformation,
                       Length);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Allocating failed, clean up and return the exception code */
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
@@ -3460,7 +3460,7 @@ NtSetInformationFile(IN HANDLE FileHandle,
                 /* Write it back to the caller */
                 *IoStatusBlock = KernelIosb;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -3602,7 +3602,7 @@ NtUnlockFile(IN HANDLE FileHandle,
             CapturedByteOffset = ProbeForReadLargeInteger(ByteOffset);
             CapturedLength = ProbeForReadLargeInteger(Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Dereference the object and return exception code */
             ObDereferenceObject(FileObject);
@@ -3644,7 +3644,7 @@ NtUnlockFile(IN HANDLE FileHandle,
             {
                 *IoStatusBlock = KernelIosb;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 KernelIosb.Status = _SEH2_GetExceptionCode();
             }
@@ -3715,7 +3715,7 @@ NtUnlockFile(IN HANDLE FileHandle,
         Irp->Tail.Overlay.AuxiliaryBuffer = (PVOID)LocalLength;
         StackPtr->Parameters.LockControl.Length = LocalLength;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Allocating failed, clean up and return the exception code */
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
@@ -3874,7 +3874,7 @@ NtWriteFile(IN HANDLE FileHandle,
             /* Capture and probe the key */
             if (Key) CapturedKey = ProbeForReadUlong(Key);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Release the file object and return the exception code */
             ObDereferenceObject(FileObject);
@@ -3980,7 +3980,7 @@ NtWriteFile(IN HANDLE FileHandle,
                     /* Write it back to the caller */
                     *IoStatusBlock = KernelIosb;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* The caller's IOSB was invalid, so fail */
                     if (EventObject) ObDereferenceObject(EventObject);
@@ -4063,7 +4063,7 @@ NtWriteFile(IN HANDLE FileHandle,
                 /* Copy the data into it */
                 RtlCopyMemory(Irp->AssociatedIrp.SystemBuffer, Buffer, Length);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Allocating failed, clean up and return the exception code */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
@@ -4093,7 +4093,7 @@ NtWriteFile(IN HANDLE FileHandle,
                     ExRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
                 MmProbeAndLockPages(Mdl, PreviousMode, IoReadAccess);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Allocating failed, clean up and return the exception code */
                 IopCleanupAfterException(FileObject, Irp, EventObject, NULL);
@@ -4194,7 +4194,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
             /* Probe the information */
             ProbeForWrite(FsInformation, Length, sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -4256,7 +4256,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
             IoStatusBlock->Information = sizeof(FILE_FS_DEVICE_INFORMATION);
             IoStatusBlock->Status = STATUS_SUCCESS;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Check if we had a file lock */
             if (BooleanFlagOn(FileObject->Flags, FO_SYNCHRONOUS_IO))
@@ -4315,7 +4315,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
             IoStatusBlock->Information = sizeof(FILE_FS_DRIVER_PATH_INFORMATION);
             IoStatusBlock->Status = STATUS_SUCCESS;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -4387,7 +4387,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
         Irp->AssociatedIrp.SystemBuffer =
             ExAllocatePoolWithQuotaTag(NonPagedPool, Length, TAG_IOBUF);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Allocating failed, clean up and return the exception code */
         IopCleanupAfterException(FileObject, Irp, NULL, Event);
@@ -4482,7 +4482,7 @@ NtSetVolumeInformationFile(IN HANDLE FileHandle,
             /* Probe the information */
             ProbeForRead(FsInformation, Length, sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -4571,7 +4571,7 @@ NtSetVolumeInformationFile(IN HANDLE FileHandle,
         /* Copy the data into it */
         RtlCopyMemory(Irp->AssociatedIrp.SystemBuffer, FsInformation, Length);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Allocating failed, clean up and return the exception code */
         IopCleanupAfterException(FileObject, Irp, NULL, Event);

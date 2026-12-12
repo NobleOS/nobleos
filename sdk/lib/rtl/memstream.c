@@ -486,7 +486,7 @@ RtlCopyMappedMemory(
     {
         RtlCopyMemory(Destination, Source, Size);
     }
-    _SEH2_EXCEPT(_SEH2_GetExceptionCode() == STATUS_IN_PAGE_ERROR
+    __except(_SEH2_GetExceptionCode() == STATUS_IN_PAGE_ERROR
                     ? EXCEPTION_EXECUTE_HANDLER
                     : EXCEPTION_CONTINUE_SEARCH)
     {

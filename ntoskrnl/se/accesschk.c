@@ -1671,7 +1671,7 @@ SepAccessCheck(
         /* Capture the privilege set length and the mapping */
         CapturedPrivilegeSetLength = *PrivilegeSetLength;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());

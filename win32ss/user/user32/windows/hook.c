@@ -658,7 +658,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
          {
             Result = Proc(Common->Code, wParam, lParam);
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             Hit = TRUE;
          }
@@ -700,7 +700,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
       {
          Result = Proc(Common->Code, Common->wParam, (LPARAM) pMHook);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Hit = TRUE;
       }
@@ -753,7 +753,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
       {
          Result = Proc(Common->Code, Common->wParam, (LPARAM) pcMsg);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Hit = TRUE;
       }
@@ -771,7 +771,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
       {
          Result = Proc(Common->Code, Common->wParam, Common->lParam);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Hit = TRUE;
       }

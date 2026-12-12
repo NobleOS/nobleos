@@ -579,7 +579,7 @@ DbgkpPostFakeModuleMessages(IN PEPROCESS Process,
             i++;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         NOTHING;
     }
@@ -1588,7 +1588,7 @@ NtCreateDebugObject(OUT PHANDLE DebugHandle,
             /* Probe the handle */
             ProbeForWriteHandle(DebugHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1643,7 +1643,7 @@ NtCreateDebugObject(OUT PHANDLE DebugHandle,
                 /* Return the handle */
                 *DebugHandle = hDebug;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -1688,7 +1688,7 @@ NtDebugContinue(IN HANDLE DebugHandle,
             ClientId = *AppClientId;
             AppClientId = &ClientId;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1950,7 +1950,7 @@ NtSetInformationDebugObject(IN HANDLE DebugHandle,
             ProbeForWriteUlong(ReturnLength);
             *ReturnLength = sizeof(*DebugInfo);
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -2042,7 +2042,7 @@ NtWaitForDebugEvent(IN HANDLE DebugHandle,
             /* Probe the state change structure */
             ProbeForWrite(StateChange, sizeof(*StateChange), sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -2221,7 +2221,7 @@ NtWaitForDebugEvent(IN HANDLE DebugHandle,
         /* Return our wait state change structure */
         *StateChange = WaitStateChange;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get SEH Exception code */
         Status = _SEH2_GetExceptionCode();

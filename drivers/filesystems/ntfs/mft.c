@@ -1259,7 +1259,7 @@ SetResidentAttributeDataLength(PDEVICE_EXTENSION Vcb,
                 {
                     FsRtlInitializeLargeMcb(&AttrContext->DataRunsMCB, NonPagedPool);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     DPRINT1("Unable to create LargeMcb!\n");
                     if (AttribDataSize.QuadPart > 0)

@@ -445,7 +445,7 @@ NTSTATUS FileOpenAddress(
       Teb = PsGetCurrentThreadTeb();
       if (Teb != NULL)
          AddrFile->SubProcessTag = Teb->SubProcessTag;
-  } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+  } __except(EXCEPTION_EXECUTE_HANDLER) {
       AddrFile->SubProcessTag = 0;
   } 
 

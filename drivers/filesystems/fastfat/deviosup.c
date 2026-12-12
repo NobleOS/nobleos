@@ -2671,7 +2671,7 @@ Return Value:
                 FatFsdPostRequest( IrpContext, Irp );
                 Status = STATUS_MORE_PROCESSING_REQUIRED;
 
-            } _SEH2_EXCEPT( FatExceptionFilter(NULL, _SEH2_GetExceptionInformation()) ) {
+            } __except( FatExceptionFilter(NULL, _SEH2_GetExceptionInformation()) ) {
 
                 //
                 // If we failed to post the IRP, we just have to return the failure
@@ -3252,7 +3252,7 @@ Return Value:
             FatFsdPostRequest( IrpContext, Irp );
             Status = STATUS_MORE_PROCESSING_REQUIRED;
 
-        } _SEH2_EXCEPT( FatExceptionFilter(NULL, _SEH2_GetExceptionInformation()) ) {
+        } __except( FatExceptionFilter(NULL, _SEH2_GetExceptionInformation()) ) {
 
             //
             // If we failed to post the IRP, we just have to return the failure
@@ -3335,7 +3335,7 @@ Return Value:
                                  Irp->RequestorMode,
                                  Operation );
 
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
 
             NTSTATUS Status;
 
@@ -3477,7 +3477,7 @@ Return Value:
                            UserBuffer,
                            BufferLength );
 
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
 
               NTSTATUS Status;
 

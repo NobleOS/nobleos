@@ -85,7 +85,7 @@ FatOverflowPagingFileRead (
 #define SafeZeroMemory(AT,BYTE_COUNT) {                            \
     __try {                                                    \
         RtlZeroMemory((AT), (BYTE_COUNT));                         \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                    \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                    \
          FatRaiseStatus( IrpContext, STATUS_INVALID_USER_BUFFER ); \
     }                                                    \
 }
@@ -248,7 +248,7 @@ Return Value:
         Status = FatCommonRead( IrpContext, Irp );
 
     try_exit: NOTHING;
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -478,7 +478,7 @@ Return Value:
 
         (VOID) FatCommonRead( IrpContext, IrpContext->OriginatingIrp );
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         NTSTATUS ExceptionCode;
 

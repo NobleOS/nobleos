@@ -405,7 +405,7 @@ IsValidRangeList(
         if (pRangeList->ulMagic != RANGE_LIST_MAGIC)
             bValid = FALSE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bValid = FALSE;
     }
@@ -429,7 +429,7 @@ IsValidLogConf(
         if (pLogConfInfo->ulMagic != LOG_CONF_MAGIC)
             bValid = FALSE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bValid = FALSE;
     }
@@ -453,7 +453,7 @@ IsValidResDes(
         if (pResDesInfo->ulMagic != RES_DES_MAGIC)
             bValid = FALSE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bValid = FALSE;
     }
@@ -477,7 +477,7 @@ IsValidConflictData(
         if (pConflictData->ulMagic != CONFLICT_MAGIC)
             bValid = FALSE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bValid = FALSE;
     }

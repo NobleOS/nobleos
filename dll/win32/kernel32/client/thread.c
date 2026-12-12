@@ -72,7 +72,7 @@ BaseThreadStartup(
         /* Get the exit code from the Thread Start */
         ExitThread(lpStartAddress(lpParameter));
     }
-    _SEH2_EXCEPT(UnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+    __except(UnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
     {
         /* Get the Exit code from the SEH Handler */
         if (!BaseRunningInServerProcess)
@@ -117,7 +117,7 @@ BaseDispatchApc(IN PAPCFUNC ApcRoutine,
     {
         ApcRoutine((ULONG_PTR)Data);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
 
     }

@@ -559,7 +559,7 @@ NtUserTrackMouseEvent(
         ProbeForRead(lpEventTrack, sizeof(TRACKMOUSEEVENT), 1);
         RtlCopyMemory(&SafeTME, lpEventTrack, sizeof(TRACKMOUSEEVENT));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);
@@ -588,7 +588,7 @@ NtUserTrackMouseEvent(
             ProbeForWrite(lpEventTrack, sizeof(TRACKMOUSEEVENT), 1);
             RtlCopyMemory(lpEventTrack, &SafeTME, sizeof(TRACKMOUSEEVENT));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
             bRet = FALSE;
@@ -637,7 +637,7 @@ NtUserGetMouseMovePointsEx(
         ProbeForRead(lpptIn, cbSize, 1);
         RtlCopyMemory(&Safeppt, lpptIn, cbSize);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return (DWORD)-1);
@@ -686,7 +686,7 @@ NtUserGetMouseMovePointsEx(
                 {
                     ProbeForWrite(lpptOut, cbSize, 1);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     SetLastNtError(_SEH2_GetExceptionCode());
                     iRet = -1;

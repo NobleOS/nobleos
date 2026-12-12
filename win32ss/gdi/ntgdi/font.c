@@ -510,7 +510,7 @@ NtGdiAddFontResourceW(
  
         RtlCopyMemory(SafeFileName.Buffer, pwcFiles, SafeFileName.Length);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(SafeFileName.Buffer, TAG_STRING);
         _SEH2_YIELD(return 0);
@@ -564,7 +564,7 @@ NtGdiRemoveFontResourceW(
 
         RtlCopyMemory(SafeFileName.Buffer, pwszFiles, SafeFileName.Length);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(SafeFileName.Buffer, TAG_STRING);
         _SEH2_YIELD(return FALSE);
@@ -605,7 +605,7 @@ NtGdiAddFontMemResourceEx(
         Buffer = ExAllocatePoolWithQuotaTag(PagedPool, cjBuffer, TAG_FONT);
         RtlCopyMemory(Buffer, pvBuffer, cjBuffer);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         if (Buffer != NULL)
         {
@@ -623,7 +623,7 @@ NtGdiAddFontMemResourceEx(
         ProbeForWrite(pNumFonts, sizeof(NumFonts), 1);
         *pNumFonts = NumFonts;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Leak it? */
         _SEH2_YIELD(return NULL);
@@ -692,7 +692,7 @@ NtGdiGetFontData(
      {
          ProbeForRead(Buffer, Size, 1);
      }
-     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+     __except(EXCEPTION_EXECUTE_HANDLER)
      {
          Status = _SEH2_GetExceptionCode();
      }
@@ -784,7 +784,7 @@ NtGdiGetFontUnicodeRanges(
             ProbeForWrite(pgs, Size, 1);
             RtlCopyMemory(pgs, pgsSafe, Size);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
            Status = _SEH2_GetExceptionCode();
         }
@@ -851,7 +851,7 @@ NtGdiGetGlyphOutline(
          ProbeForWrite(UnsafeBuf, cjBuf, 1);
          RtlCopyMemory(UnsafeBuf, pvBuf, cjBuf);
      }
-     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+     __except(EXCEPTION_EXECUTE_HANDLER)
      {
          Status = _SEH2_GetExceptionCode();
      }
@@ -867,7 +867,7 @@ NtGdiGetGlyphOutline(
          ProbeForWrite(pgm, sizeof(GLYPHMETRICS), 1);
          RtlCopyMemory(pgm, &gm, sizeof(GLYPHMETRICS));
      }
-     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+     __except(EXCEPTION_EXECUTE_HANDLER)
      {
          Status = _SEH2_GetExceptionCode();
      }
@@ -941,7 +941,7 @@ NtGdiGetKerningPairs(
         ProbeForWrite(krnpair, Count * sizeof(KERNINGPAIR), 1);
         RtlCopyMemory(krnpair, pKP, Count * sizeof(KERNINGPAIR));
      }
-     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+     __except(EXCEPTION_EXECUTE_HANDLER)
      {
         Status = _SEH2_GetExceptionCode();
      }
@@ -1021,7 +1021,7 @@ NtGdiGetOutlineTextMetricsInternalW(
       ProbeForWrite(otm, Size, 1);
       RtlCopyMemory(otm, potm, Size);
   }
-  _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+  __except(EXCEPTION_EXECUTE_HANDLER)
   {
       Status = _SEH2_GetExceptionCode();
   }
@@ -1099,7 +1099,7 @@ NtGdiGetFontResourceInfoInternalW(
             Buffer = ExAllocatePoolWithTag(PagedPool, sizeof(DWORD), TAG_FINF);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -1129,7 +1129,7 @@ NtGdiGetFontResourceInfoInternalW(
                 RtlCopyMemory(pvBuf, Buffer, min(dwBytesRequested, dwBytes));
             *pdwBytes = dwBytes;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1189,7 +1189,7 @@ NtGdiGetRealizationInfo(
             ProbeForWrite(pri, sizeof(REALIZATION_INFO), 1);
             RtlCopyMemory(pri, &ri, sizeof(REALIZATION_INFO));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1334,7 +1334,7 @@ NtGdiHfontCreate(
       ProbeForRead(pelfw, sizeof(ENUMLOGFONTEXDVW), 1);
       RtlCopyMemory(&SafeLogfont, pelfw, sizeof(ENUMLOGFONTEXDVW));
   }
-  _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+  __except(EXCEPTION_EXECUTE_HANDLER)
   {
       Status = _SEH2_GetExceptionCode();
   }

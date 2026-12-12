@@ -124,7 +124,7 @@ SepValidateObjectTypeList(
             PrevLevel = Level;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
@@ -353,7 +353,7 @@ SeCaptureObjectTypeList(
         /* Give the captured list to caller */
         *CapturedObjectTypeList = InternalTypeList;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(InternalTypeList, TAG_SEPA);
         InternalTypeList = NULL;

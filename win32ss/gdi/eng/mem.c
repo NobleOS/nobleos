@@ -134,7 +134,7 @@ HackSecureVirtualMemory(
     {
         MmProbeAndLockPages(pmdl, UserMode, Operation);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -181,7 +181,7 @@ EngSecureMem(PVOID Address, ULONG Length)
         {
             ProbeForWrite(Address, Length, 1);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return NULL);
         }
@@ -211,7 +211,7 @@ EngSecureMemForRead(PVOID Address, ULONG Length)
                 pjProbe += PAGE_SIZE;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return NULL);
         }

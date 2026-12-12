@@ -46,7 +46,7 @@ PVOID LockRequest( PIRP Irp,
             if( Irp->MdlAddress ) {
                 __try {
                     MmProbeAndLockPages( Irp->MdlAddress, Irp->RequestorMode, IoModifyAccess );
-                } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+                } __except(EXCEPTION_EXECUTE_HANDLER) {
                     LockFailed = TRUE;
                 } 
 
@@ -117,7 +117,7 @@ PVOID LockRequest( PIRP Irp,
 
                 __try {
                     MmProbeAndLockPages( Irp->MdlAddress, Irp->RequestorMode, IoModifyAccess );
-                } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+                } __except(EXCEPTION_EXECUTE_HANDLER) {
                     LockFailed = TRUE;
                 } 
 
@@ -232,7 +232,7 @@ PAFD_WSABUF LockBuffers( PAFD_WSABUF Buf, UINT Count,
                 }
                 Count += 2;
             }
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             AFD_DbgPrint(MIN_TRACE,("Access violation copying buffer info "
                                     "from userland (%p %p)\n",
                                     Buf, AddressLen));
@@ -262,7 +262,7 @@ PAFD_WSABUF LockBuffers( PAFD_WSABUF Buf, UINT Count,
                 __try {
                     MmProbeAndLockPages( MapBuf[i].Mdl, LockMode,
                                          Write ? IoModifyAccess : IoReadAccess );
-                } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+                } __except(EXCEPTION_EXECUTE_HANDLER) {
                     LockFailed = TRUE;
                 } 
                 AFD_DbgPrint(MID_TRACE,("MmProbeAndLock finished\n"));

@@ -61,7 +61,7 @@ TestStackWalk4(VOID)
     {
         RtlCaptureStackBackTrace(0, 5, NULL, NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExceptionStatus = _SEH2_GetExceptionCode();
     }
@@ -194,7 +194,7 @@ TestRtlPcToFileHeader(VOID)
         ok_eq_pointer(ImageBase, NULL);
 #endif
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(FALSE, "Got an exception!\n");
     }

@@ -25,7 +25,7 @@ static void test_SheRemoveQuotesA(void)
     {
         pSheRemoveQuotesA(NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bGotException = TRUE;
     }
@@ -53,7 +53,7 @@ static void test_SheRemoveQuotesW(void)
     {
         pSheRemoveQuotesW(NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bGotException = TRUE;
     }

@@ -234,7 +234,7 @@ VersionRegisterClass(
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Got exception while trying to call RegisterClassNameW!\n");
     }
@@ -845,7 +845,7 @@ GetClassLongA(HWND hWnd, int nIndex)
             WARN("Invalid class for hwnd 0x%p!\n", hWnd);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Ret = 0;
     }
@@ -901,7 +901,7 @@ GetClassLongW(HWND hWnd, int nIndex)
             WARN("Invalid class for hwnd 0x%p!\n", hWnd);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Ret = 0;
     }
@@ -941,7 +941,7 @@ GetClassLongPtrA(HWND hWnd,
             WARN("Invalid class for hwnd 0x%p!\n", hWnd);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Ret = 0;
     }
@@ -980,7 +980,7 @@ GetClassLongPtrW(HWND hWnd,
             WARN("Invalid class for hwnd 0x%p!\n", hWnd);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Ret = 0;
     }

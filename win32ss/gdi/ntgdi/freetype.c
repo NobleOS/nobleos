@@ -2211,7 +2211,7 @@ IntGdiAddFontResourceEx(
         {
             cchFile = wcslen(pchFile);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return FALSE);
         }
@@ -2352,7 +2352,7 @@ IntGdiRemoveFontResource(
         {
             cchFile = wcslen(pchFile);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return FALSE);
         }
@@ -7322,7 +7322,7 @@ NtGdiExtTextOutW(
                 RtlCopyMemory(SafeDx, UnsafeDx, DxSize);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -7341,7 +7341,7 @@ NtGdiExtTextOutW(
             ProbeForRead(UnsafeRect, sizeof(RECT), 1);
             SafeRect = *UnsafeRect;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }

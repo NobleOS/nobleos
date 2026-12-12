@@ -54,7 +54,7 @@ NtUserGetRawInputDeviceInfo(
         ProbeForRead(pcbSize, sizeof(*pcbSize), sizeof(DWORD));
         cbSize = *pcbSize;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return Ret);
@@ -176,7 +176,7 @@ NtUserGetRawInputDeviceInfo(
         }
         Ret = cbRequiredSize;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
@@ -671,7 +671,7 @@ NtUserGetRawInputDeviceList(
         }
         Ret = cDevices;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
@@ -785,7 +785,7 @@ NtUserGetRegisteredRawInputDevices(
         RtlCopyMemory(pRawInputDevices, Registrations, cDevices * sizeof(*pRawInputDevices));
         Ret = cDevices;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }

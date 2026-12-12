@@ -110,7 +110,7 @@ CsrCallServerFromServer(IN PCSR_API_MESSAGE ReceiveMsg,
         /* Call the API, get the reply code and return the result */
         ReplyMsg->Status = ServerDll->DispatchTable[ApiId](ReceiveMsg, &ReplyCode);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* If we got an exception, return access violation */
         ReplyMsg->Status = STATUS_ACCESS_VIOLATION;
@@ -602,7 +602,7 @@ CsrApiRequestThread(
                     /* Increase the static thread count */
                     InterlockedIncrementUL(&CsrpStaticThreadCount);
                 }
-                _SEH2_EXCEPT(CsrUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+                __except(CsrUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
                 {
                     ReplyMsg = NULL;
                     ReplyPort = CsrApiPort;
@@ -868,7 +868,7 @@ CsrApiRequestThread(
                 CsrDereferenceThread(CsrThread);
             }
         }
-        _SEH2_EXCEPT(CsrUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+        __except(CsrUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
         {
             ReplyMsg = NULL;
             ReplyPort = CsrApiPort;
@@ -1057,7 +1057,7 @@ CsrConnectToUser(VOID)
     {
         Connected = CsrClientThreadSetup();
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Connected = FALSE;
     }
@@ -1195,7 +1195,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
             _SEH2_YIELD(return FALSE);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
 #ifdef CSR_DBG
         DPRINT1("*** CSRSS: Took exception during capture %x\n", _SEH2_GetExceptionCode());
@@ -1224,7 +1224,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
     {
         RtlMoveMemory(ServerCaptureBuffer, ClientCaptureBuffer, Length);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
 #ifdef CSR_DBG
         DPRINT1("*** CSRSS: Took exception during capture %x\n", _SEH2_GetExceptionCode());
@@ -1386,7 +1386,7 @@ CsrReleaseCapturedArguments(IN PCSR_API_MESSAGE ApiMessage)
     {
         RtlMoveMemory(ClientCaptureBuffer, ServerCaptureBuffer, ServerCaptureBuffer->Size);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
 #ifdef CSR_DBG
         DPRINT1("*** CSRSS: Took exception during release %x\n", _SEH2_GetExceptionCode());

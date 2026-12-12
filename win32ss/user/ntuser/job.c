@@ -127,7 +127,7 @@ IntSetProcessRestricted(
             if (pti->pClientInfo != NULL)
                 pti->pClientInfo->dwTIFlags = pti->TIF_flags;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do nothing, the kernel side copy still stands */
            NOTHING;

@@ -186,7 +186,7 @@ Return Value:
                     CdCompleteRequest( IrpContext, Irp, Status );
                 }
 
-            } _SEH2_EXCEPT( CdExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+            } __except( CdExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
                 Status = CdProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
             } 

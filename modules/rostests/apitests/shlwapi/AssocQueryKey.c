@@ -473,7 +473,7 @@ static void TEST_InvalidArgs(void)
         {
             hr = AssocQueryKeyW(ASSOCF_NONE, ASSOCKEY_CLASS, L".txt", NULL, NULL);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             hr = 0xDEADFACE;
             threw = TRUE;
@@ -494,7 +494,7 @@ static void TEST_InvalidArgs(void)
         {
             hr = AssocQueryKeyW(ASSOCF_NONE, ASSOCKEY_CLASS, NULL, NULL, &hKey);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             hr = 0xDEADFACE;
             threw = TRUE;
@@ -528,7 +528,7 @@ static void TEST_InvalidArgs(void)
         {
             hr = AssocQueryKeyW(ASSOCF_NONE, (ASSOCKEY)0xFFFF, L".txt", NULL, &hKey);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             hr = 0xDEADFACE;
             threw = TRUE;

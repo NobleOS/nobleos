@@ -1213,7 +1213,7 @@ NtUserSBGetParms(
       RtlCopyMemory(&psi, lpsi, sizeof(SCROLLINFO));
       RtlCopyMemory(&SBDataSafe, pSBData, sizeof(SBDATA));
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       ERR("NtUserGetScrollInfo Failed size\n");
       SetLastNtError(_SEH2_GetExceptionCode());
@@ -1235,7 +1235,7 @@ NtUserSBGetParms(
    {
       RtlCopyMemory(lpsi, &psi, sizeof(SCROLLINFO));
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       ERR("NtUserGetScrollInfo Failed copy to user\n");
       SetLastNtError(_SEH2_GetExceptionCode());

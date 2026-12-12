@@ -367,7 +367,7 @@ LoadLibraryExW(LPCWSTR lpLibFileName,
                             &DllName,
                             (PVOID*)&hInst);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     } 
@@ -650,7 +650,7 @@ GetModuleFileNameW(HINSTANCE hModule,
             Entry = Entry->Flink;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         BaseSetLastNTError(_SEH2_GetExceptionCode());
         Length = 0;
@@ -688,7 +688,7 @@ GetModuleHandleForUnicodeString(PUNICODE_STRING ModuleName)
         {
             Status = LdrGetDllHandle(DllPath, NULL, ModuleName, &Module);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Fail with the SEH error */
             Status = _SEH2_GetExceptionCode();

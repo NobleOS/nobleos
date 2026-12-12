@@ -461,7 +461,7 @@ NtGdiExtCreatePen(
                           pUnsafeStyle,
                           dwStyleCount * sizeof(DWORD));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -480,7 +480,7 @@ NtGdiExtCreatePen(
         {
             ProbeForRead((PVOID)ulHatch, cjDIB, 1);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }

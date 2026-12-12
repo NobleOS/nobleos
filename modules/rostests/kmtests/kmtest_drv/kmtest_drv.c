@@ -421,7 +421,7 @@ DriverIoControl(
             {
                 MmProbeAndLockPages(DeviceExtension->Mdl, UserMode, IoModifyAccess);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
                 IoFreeMdl(DeviceExtension->Mdl);

@@ -681,7 +681,7 @@ static void testCharPrev(void)
         {
             pchW = CharPrevW(pEntry->wszStart, pEntry->wszCurrent);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -695,7 +695,7 @@ static void testCharPrev(void)
         {
             pchA = CharPrevA(pEntry->szStart, pEntry->szCurrent);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -708,7 +708,7 @@ static void testCharPrev(void)
         {
             pchA = CharPrevExA(TEST_ACP, pEntry->szStart, pEntry->szCurrent, 0);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -773,7 +773,7 @@ static void testCharNext(void)
         {
             pchW = CharNextW(pEntry->wszString);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -787,7 +787,7 @@ static void testCharNext(void)
         {
             pchA = CharNextA(pEntry->szString);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -800,7 +800,7 @@ static void testCharNext(void)
         {
             pchA = CharNextExA(TEST_ACP, pEntry->szString, 0);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }

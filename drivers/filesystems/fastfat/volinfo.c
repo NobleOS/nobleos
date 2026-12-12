@@ -149,7 +149,7 @@ Return Value:
 
         Status = FatCommonQueryVolumeInfo( IrpContext, Irp );
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -230,7 +230,7 @@ Return Value:
 
         Status = FatCommonSetVolumeInfo( IrpContext, Irp );
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested

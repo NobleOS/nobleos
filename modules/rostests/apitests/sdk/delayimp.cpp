@@ -494,7 +494,7 @@ START_TEST(delayimp_runtimehook)
     {
         err = midiOutClose((HMIDIOUT)INVALID_HANDLE_VALUE);
     }
-    _SEH2_EXCEPT(ExceptionFilter(_SEH2_GetExceptionInformation(), _SEH2_GetExceptionCode()))
+    __except(ExceptionFilter(_SEH2_GetExceptionInformation(), _SEH2_GetExceptionCode()))
     {
         err = _SEH2_GetExceptionCode();
     }
@@ -511,7 +511,7 @@ START_TEST(delayimp_runtimehook)
     {
         err = mixerClose((HMIXER)INVALID_HANDLE_VALUE);
     }
-    _SEH2_EXCEPT(ExceptionFilter(_SEH2_GetExceptionInformation(), _SEH2_GetExceptionCode()))
+    __except(ExceptionFilter(_SEH2_GetExceptionInformation(), _SEH2_GetExceptionCode()))
     {
         err = _SEH2_GetExceptionCode();
     }
@@ -601,7 +601,7 @@ START_TEST(delayimp_runtimehook)
         {
             ret = MapAndLoad("some_not_existing_file.aabbcc", NULL, &img, FALSE, TRUE);
         }
-        _SEH2_EXCEPT(ExceptionFilter(_SEH2_GetExceptionInformation(), _SEH2_GetExceptionCode()))
+        __except(ExceptionFilter(_SEH2_GetExceptionInformation(), _SEH2_GetExceptionCode()))
         {
             ;
         }

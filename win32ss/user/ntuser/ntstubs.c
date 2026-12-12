@@ -127,7 +127,7 @@ NtUserInitializeClientPfnArrays(
       hModClient = hmodUser;
       ClientPfnInit = TRUE;
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Status =_SEH2_GetExceptionCode();
    }
@@ -312,7 +312,7 @@ NtUserSetSysColors(
 
       IntSetSysColors(cElements, lpaElements, lpaRgbValues);
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       SetLastNtError(_SEH2_GetExceptionCode());
       Ret = FALSE;
@@ -481,7 +481,7 @@ NtUserProcessConnect(
         }
 #undef SERVER_TO_CLIENT
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -632,7 +632,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
                 ProbeForWrite(ThreadInformation, sizeof(CapturedFlags), __alignof(CapturedFlags));
                 CapturedFlags = *(PULONG)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
@@ -646,7 +646,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
             {
                 *(PULONG)ThreadInformation = CapturedFlags;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
             }
@@ -674,7 +674,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
                 ProbeForRead(ThreadInformation, sizeof(ShutdownStatus), __alignof(ShutdownStatus));
                 ShutdownStatus = *(NTSTATUS*)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
@@ -704,7 +704,7 @@ NtUserSetInformationThread(IN HANDLE ThreadHandle,
                 ProbeForRead(ThreadInformation, sizeof(CsrPortHandle), __alignof(CsrPortHandle));
                 CsrPortHandle = *(PHANDLE)ThreadInformation;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);

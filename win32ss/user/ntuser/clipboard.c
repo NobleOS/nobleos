@@ -761,7 +761,7 @@ NtUserGetClipboardFormatName(UINT fmt, LPWSTR lpszFormatName, INT cchMaxCount)
                               cchMaxCount * sizeof(WCHAR));
         iRet /= sizeof(WCHAR);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
@@ -852,7 +852,7 @@ NtUserGetPriorityClipboardFormat(UINT *paFormatPriorityList, INT cFormats)
                 }
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }
@@ -1002,7 +1002,7 @@ NtUserGetClipboardData(UINT fmt, PGETCLIPBDATA pgcd)
 
         hRet = pElement->hData;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
@@ -1093,7 +1093,7 @@ NtUserSetClipboardData(UINT fmt, HANDLE hData, PSETCLIPBDATA pUnsafeScd)
         ProbeForRead(pUnsafeScd, sizeof(*pUnsafeScd), 1);
         RtlCopyMemory(&scd, pUnsafeScd, sizeof(scd));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return NULL;)
@@ -1207,7 +1207,7 @@ NtUserConvertMemHandle(
         ProbeForRead(pData, cbData, 1);
         memcpy(pMemObj->Data, pData, cbData);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -1265,7 +1265,7 @@ NtUserCreateLocalMemHandle(
         ProbeForWrite(pData, cbData, 1);
         memcpy(pData, pMemObj->Data, cbData);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

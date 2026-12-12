@@ -159,7 +159,7 @@ WmipCaptureGuidObjectAttributes(
         CapturedObjectName->Buffer = ObjectNameBuffer;
         GuidObjectAttributes->ObjectName = CapturedObjectName;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Got exception!\n");
         _SEH2_YIELD(return _SEH2_GetExceptionCode());

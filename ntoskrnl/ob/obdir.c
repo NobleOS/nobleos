@@ -407,7 +407,7 @@ NtOpenDirectoryObject(OUT PHANDLE DirectoryHandle,
             /* Probe the return handle */
             ProbeForWriteHandle(DirectoryHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -430,7 +430,7 @@ NtOpenDirectoryObject(OUT PHANDLE DirectoryHandle,
             /* Write back the handle to the caller */
             *DirectoryHandle = Directory;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -530,7 +530,7 @@ NtQueryDirectoryObject(IN HANDLE DirectoryHandle,
             /* Probe the return length if the caller specified one */
             if (ReturnLength) ProbeForWriteUlong(ReturnLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -722,7 +722,7 @@ Quickie:
         /* Check if the caller requested the return length and return it*/
         if (ReturnLength) *ReturnLength = TotalLength;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
@@ -780,7 +780,7 @@ NtCreateDirectoryObject(OUT PHANDLE DirectoryHandle,
             /* Probe the return handle */
             ProbeForWriteHandle(DirectoryHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -819,7 +819,7 @@ NtCreateDirectoryObject(OUT PHANDLE DirectoryHandle,
         /* Return the handle back to the caller */
         *DirectoryHandle = NewHandle;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();

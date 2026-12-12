@@ -2762,7 +2762,7 @@ NtGdiGetMiterLimit(
         ProbeForWrite(pdwOut, sizeof(DWORD), 1);
         *pdwOut = worker.l;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         bResult = FALSE;
@@ -2791,7 +2791,7 @@ NtGdiGetPath(
         ProbeForWrite(Points, nSize * sizeof(*Points), sizeof(ULONG));
         ProbeForWrite(Types, nSize, 1);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return -1);
@@ -2845,7 +2845,7 @@ NtGdiGetPath(
 
             ret = pPath->numEntriesUsed;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }
@@ -2971,7 +2971,7 @@ NtGdiSetMiterLimit(
             ProbeForWrite(pdwOut, sizeof(DWORD), 1);
             *pdwOut = worker1.l;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
             bResult = FALSE;

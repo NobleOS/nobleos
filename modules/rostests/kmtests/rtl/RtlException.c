@@ -73,7 +73,7 @@ OuterFunction(
         ok_eq_ulong(*State, 5);
         *State = 6;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok_eq_int(Var, 456);
         ok_eq_pointer(&Var, AddressOfVar);

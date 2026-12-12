@@ -212,7 +212,7 @@ CcPerformReadAhead(
             Success = CcRosEnsureVacbResident(Vacb, TRUE, FALSE,
                     CurrentOffset % VACB_MAPPING_GRANULARITY, PartialLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Success = FALSE;
         }
@@ -248,7 +248,7 @@ CcPerformReadAhead(
         {
             Success = CcRosEnsureVacbResident(Vacb, TRUE, FALSE, 0, PartialLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Success = FALSE;
         }
@@ -537,7 +537,7 @@ CcCopyRead (
             {
                 RtlCopyMemory(Buffer, (PUCHAR)Vacb->BaseAddress + VacbOffset, CopyLength);
             }
-            _SEH2_EXCEPT(CcpCheckInvalidUserBuffer(_SEH2_GetExceptionInformation(), Buffer, VacbLength))
+            __except(CcpCheckInvalidUserBuffer(_SEH2_GetExceptionInformation(), Buffer, VacbLength))
             {
                 ExRaiseStatus(STATUS_INVALID_USER_BUFFER);
             }
@@ -643,7 +643,7 @@ CcCopyWrite (
             {
                 RtlCopyMemory((PVOID)((ULONG_PTR)Vacb->BaseAddress + VacbOffset), Buffer, VacbLength);
             }
-            _SEH2_EXCEPT(CcpCheckInvalidUserBuffer(_SEH2_GetExceptionInformation(), Buffer, VacbLength))
+            __except(CcpCheckInvalidUserBuffer(_SEH2_GetExceptionInformation(), Buffer, VacbLength))
             {
                 ExRaiseStatus(STATUS_INVALID_USER_BUFFER);
             }

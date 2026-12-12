@@ -270,7 +270,7 @@ CmpQueryKeyName(IN PVOID ObjectBody,
         /* Null terminate it */
         ObjectNameInfo->Name.Buffer[BytesToCopy / sizeof(WCHAR)] = UNICODE_NULL;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the status */
         Status = _SEH2_GetExceptionCode();

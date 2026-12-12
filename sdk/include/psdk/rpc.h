@@ -119,7 +119,7 @@ typedef int RPC_STATUS;
     #include <winerror.h>
 
     #define RpcTryExcept __try
-    #define RpcExcept(expr) _SEH2_EXCEPT((expr))
+    #define RpcExcept(expr) __except((expr))
     #define RpcEndExcept 
     #define RpcTryFinally __try
     #define RpcFinally __finally

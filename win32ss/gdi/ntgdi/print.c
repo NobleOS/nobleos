@@ -179,7 +179,7 @@ NtGdiExtEscape(
          ProbeForRead(UnsafeInData, InSize, 1);
          RtlCopyMemory(SafeInData, UnsafeInData, InSize);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Status = _SEH2_GetExceptionCode();
          SetLastNtError(Status);
@@ -196,7 +196,7 @@ NtGdiExtEscape(
          {
             ProbeForWrite(UnsafeOutData, OutSize, 1);
          }
-         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+         __except(EXCEPTION_EXECUTE_HANDLER)
          {
             Status = _SEH2_GetExceptionCode();
             SetLastNtError(Status);
@@ -228,7 +228,7 @@ NtGdiExtEscape(
       {
          RtlCopyMemory(UnsafeOutData, SafeOutData, OutSize);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Status = _SEH2_GetExceptionCode();
          SetLastNtError(Status);

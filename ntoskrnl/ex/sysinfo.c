@@ -225,7 +225,7 @@ ExLockUserBuffer(
     {
         MmProbeAndLockPages(Mdl, AccessMode, Operation);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(Mdl, TAG_MDL);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -408,7 +408,7 @@ NtQuerySystemEnvironmentValue(IN PUNICODE_STRING VariableName,
             ProbeForWrite(ValueBuffer, ValueBufferLength, sizeof(WCHAR));
             if (ReturnLength != NULL) ProbeForWriteUlong(ReturnLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -464,7 +464,7 @@ NtQuerySystemEnvironmentValue(IN PUNICODE_STRING VariableName,
             if (ReturnLength != NULL)
                 *ReturnLength = WValue.Length;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1130,7 +1130,7 @@ Skip:
             ObDereferenceObject(Process);
           Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         if(Process != NULL)
             ObDereferenceObject(Process);
@@ -1984,7 +1984,7 @@ SSI_DEF(SystemExtendServiceTableInformation)
                 _SEH2_YIELD(return STATUS_PRIVILEGE_NOT_HELD);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -3165,7 +3165,7 @@ NtQuerySystemInformation(
                 *ReturnLength = CapturedResultLength;
         }
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -3213,7 +3213,7 @@ NtSetSystemInformation(
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

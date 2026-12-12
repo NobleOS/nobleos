@@ -82,7 +82,7 @@ Ext2CreateMdl (
                 MmProbeAndLockPages(Mdl, KernelMode, op);
             }
             Status = STATUS_SUCCESS;
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
             IoFreeMdl (Mdl);
             Mdl = NULL;
             DbgBreak();
@@ -131,7 +131,7 @@ Ext2LockUserBuffer (IN PIRP     Irp,
         MmProbeAndLockPages(Irp->MdlAddress, Irp->RequestorMode, Operation);
         Status = STATUS_SUCCESS;
 
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
 
         DbgBreak();
         IoFreeMdl(Irp->MdlAddress);

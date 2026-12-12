@@ -1528,7 +1528,7 @@ static NTSTATUS scrub_extent(device_extension* Vcb, chunk* c, ULONG type, uint64
 
                 __try {
                     MmProbeAndLockPages(context.stripes[i].Irp->MdlAddress, KernelMode, IoWriteAccess);
-                } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+                } __except (EXCEPTION_EXECUTE_HANDLER) {
                     Status = _SEH2_GetExceptionCode();
                 } 
 
@@ -2708,7 +2708,7 @@ static NTSTATUS scrub_chunk_raid56_stripe_run(device_extension* Vcb, chunk* c, u
 
                     __try {
                         MmProbeAndLockPages(context.stripes[i].Irp->MdlAddress, KernelMode, IoWriteAccess);
-                    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+                    } __except (EXCEPTION_EXECUTE_HANDLER) {
                         Status = _SEH2_GetExceptionCode();
                     } 
 

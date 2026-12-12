@@ -2610,7 +2610,7 @@ NtUserGetKeyboardState(LPBYTE lpKeyState)
                lpKeyState[i] |= KS_LOCK_BIT;
        }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
        SetLastNtError(_SEH2_GetExceptionCode());
        ret = FALSE;
@@ -2645,7 +2645,7 @@ NtUserSetKeyboardState(LPBYTE pKeyState)
             SET_KEY_LOCKED(MessageQueue->afKeyState, i, pKeyState[i] & KS_LOCK_BIT);
        }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
        SetLastNtError(_SEH2_GetExceptionCode());
        bRet = FALSE;

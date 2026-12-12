@@ -74,7 +74,7 @@ LpcpCreatePort(OUT PHANDLE PortHandle,
             if (ObjectName)
                 CapturedObjectName = ProbeForReadUnicodeString(ObjectName);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -198,7 +198,7 @@ LpcpCreatePort(OUT PHANDLE PortHandle,
             /* Write back the handle, pointer was already probed */
             *PortHandle = Handle;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* An exception happened, close the opened handle */
             ObCloseHandle(Handle, PreviousMode);

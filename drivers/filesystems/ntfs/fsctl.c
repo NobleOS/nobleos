@@ -538,7 +538,7 @@ NtfsMountVolume(PDEVICE_OBJECT DeviceObject,
                              &(NtfsGlobalData->CacheMgrCallbacks),
                              Fcb);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         goto ByeBye;
@@ -788,7 +788,7 @@ GetVolumeBitmap(PDEVICE_EXTENSION DeviceExt,
             ProbeForWrite(BitmapBuffer, Stack->Parameters.FileSystemControl.OutputBufferLength,
                           sizeof(CHAR));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -840,7 +840,7 @@ GetVolumeBitmap(PDEVICE_EXTENSION DeviceExt,
         Irp->IoStatus.Information += (ULONG_PTR)ToCopy;
         Status = (Overflow ? STATUS_BUFFER_OVERFLOW : STATUS_SUCCESS);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

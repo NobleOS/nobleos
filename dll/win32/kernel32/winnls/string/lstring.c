@@ -83,7 +83,7 @@ lstrcpynA(LPSTR lpString1, LPCSTR lpString2, int iMaxLength)
 
         Ret = lpString1;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -106,7 +106,7 @@ lstrcpyA(LPSTR lpString1, LPCSTR lpString2)
         memmove(lpString1, lpString2, strlen(lpString2) + 1);
         Ret = lpString1;
      }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -128,7 +128,7 @@ lstrcatA(LPSTR lpString1, LPCSTR lpString2)
     {
         Ret = strcat(lpString1, lpString2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -153,7 +153,7 @@ lstrlenA(LPCSTR lpString)
     {
         Ret = strlen(lpString);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -235,7 +235,7 @@ lstrcpynW(LPWSTR lpString1, LPCWSTR lpString2, int iMaxLength)
 
         Ret = lpString1;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -257,7 +257,7 @@ lstrcpyW(LPWSTR lpString1, LPCWSTR lpString2)
     {
         Ret = wcscpy(lpString1, lpString2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -279,7 +279,7 @@ lstrcatW(LPWSTR lpString1, LPCWSTR lpString2)
     {
         Ret = wcscat(lpString1, lpString2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -304,7 +304,7 @@ lstrlenW(LPCWSTR lpString)
     {
         Ret = wcslen(lpString);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     

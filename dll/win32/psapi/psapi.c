@@ -362,7 +362,7 @@ EnumDeviceDrivers(LPVOID *lpImageBase,
 
         *lpcbNeeded = Information->NumberOfModules * sizeof(LPVOID);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
         _SEH2_YIELD(return FALSE);
@@ -444,7 +444,7 @@ EnumProcesses(DWORD *lpidProcess,
 
         *lpcbNeeded = Count * sizeof(DWORD);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
         LocalFree(ProcInfoArray);
@@ -526,7 +526,7 @@ EnumProcessModules(HANDLE hProcess,
             {
                 lphModule[Count] = CurrentModule.DllBase;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
                 _SEH2_YIELD(return FALSE);
@@ -549,7 +549,7 @@ EnumProcessModules(HANDLE hProcess,
     {
         *lpcbNeeded = Count * sizeof(HMODULE);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
         _SEH2_YIELD(return FALSE);
@@ -1031,7 +1031,7 @@ GetModuleInformation(HANDLE hProcess,
     {
         memcpy(lpmodinfo, &LocalInfo, sizeof(LocalInfo));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
         _SEH2_YIELD(return FALSE);
@@ -1533,7 +1533,7 @@ GetProcessMemoryInfo(HANDLE Process,
             ((PPROCESS_MEMORY_COUNTERS_EX)ppsmemCounters)->PrivateUsage = Counters.PrivateUsage;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
         _SEH2_YIELD(return FALSE);

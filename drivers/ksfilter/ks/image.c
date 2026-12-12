@@ -73,7 +73,7 @@ KsLoadResource(
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Exception, get the error code */
         Status = _SEH2_GetExceptionCode();

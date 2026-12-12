@@ -204,7 +204,7 @@ Test_PageFileSection(void)
     {
         *(PULONG)BaseAddress = 1;
     }
-    _SEH2_EXCEPT(1)
+    __except(1)
     {
         ok(FALSE, "Got an exception\n");
     }
@@ -432,7 +432,7 @@ Test_PageFileSection(void)
     {
         *(PUCHAR)BaseAddress = 1;
     }
-    _SEH2_EXCEPT(1)
+    __except(1)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -445,7 +445,7 @@ Test_PageFileSection(void)
     {
         *((PUCHAR)BaseAddress + PAGE_SIZE) = 1;
     }
-    _SEH2_EXCEPT(1)
+    __except(1)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -492,7 +492,7 @@ Test_PageFileSection(void)
     {
         *((PUCHAR)BaseAddress + PAGE_SIZE) = 2;
     }
-    _SEH2_EXCEPT(1)
+    __except(1)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -650,7 +650,7 @@ Test_PageFileSection(void)
     {
         (void)(*(volatile char*)BaseAddress2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -701,7 +701,7 @@ Test_PageFileSection(void)
     {
         (void)(*(volatile char*)BaseAddress2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -714,7 +714,7 @@ Test_PageFileSection(void)
     {
         *(char*)BaseAddress2 = 1;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -733,7 +733,7 @@ Test_PageFileSection(void)
     {
         *(char*)BaseAddress2 = 1;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

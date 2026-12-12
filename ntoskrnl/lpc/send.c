@@ -459,7 +459,7 @@ NtRequestPort(IN HANDLE PortHandle,
             ProbeForRead(LpcRequest, sizeof(*LpcRequest), sizeof(ULONG));
             CapturedLpcRequest = *(volatile PORT_MESSAGE*)LpcRequest;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -528,7 +528,7 @@ NtRequestPort(IN HANDLE PortHandle,
                         MessageType,
                         &Thread->Cid);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Cleanup and return the exception code */
         LpcpFreeToPortZone(Message, 0);
@@ -735,7 +735,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
                 _SEH2_YIELD(return Status);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             DPRINT1("Got exception\n");
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -865,7 +865,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
                             MessageType,
                             &Thread->Cid);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Cleanup and return the exception code */
             DPRINT1("Got exception!\n");
@@ -1005,7 +1005,7 @@ NtRequestWaitReplyPort(IN HANDLE PortHandle,
                                 0,
                                 NULL);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 DPRINT1("Got exception!\n");
                 Status = _SEH2_GetExceptionCode();

@@ -1579,7 +1579,7 @@ NtUserBuildHwndList(
                      *phwndList = UserHMGetHandle(Window);
                      phwndList++;
                   }
-                  _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                  __except(EXCEPTION_EXECUTE_HANDLER)
                   {
                      Status = _SEH2_GetExceptionCode();
                   }
@@ -1657,7 +1657,7 @@ NtUserBuildHwndList(
                      *phwndList = UserHMGetHandle(Window);
                      phwndList++;
                   }
-                  _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                  __except(EXCEPTION_EXECUTE_HANDLER)
                   {
                      Status = _SEH2_GetExceptionCode();
                   }
@@ -2625,7 +2625,7 @@ ProbeAndCaptureLargeString(
         ProbeForRead(plstrUnsafe, sizeof(LARGE_STRING), sizeof(ULONG));
         lstrTemp = *plstrUnsafe;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail */
         _SEH2_YIELD(return _SEH2_GetExceptionCode();)
@@ -2647,7 +2647,7 @@ ProbeAndCaptureLargeString(
             ProbeForRead(lstrTemp.Buffer, lstrTemp.Length, sizeof(WCHAR));
             RtlCopyMemory(pvBuffer, lstrTemp.Buffer, lstrTemp.Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Cleanup and fail */
             ExFreePoolWithTag(pvBuffer, TAG_STRING);
@@ -3197,7 +3197,7 @@ NtUserFindWindowEx(HWND hwndParent,
                }
            }
        }
-       _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+       __except(EXCEPTION_EXECUTE_HANDLER)
        {
            SetLastNtError(_SEH2_GetExceptionCode());
            _SEH2_YIELD(goto Exit); // Return NULL
@@ -3325,7 +3325,7 @@ NtUserFindWindowEx(HWND hwndParent,
           }
        }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
        SetLastNtError(_SEH2_GetExceptionCode());
        Ret = NULL;
@@ -3489,7 +3489,7 @@ NtUserGetComboBoxInfo(
    {
         ProbeForWrite(pcbi, sizeof(COMBOBOXINFO), 1);
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
        SetLastNtError(_SEH2_GetExceptionCode());
        Ret = FALSE;
@@ -3532,7 +3532,7 @@ NtUserGetComboBoxInfo(
       pcbi->hwndItem = lphc->hWndEdit;
       pcbi->hwndList = lphc->hWndLBox;
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Ret = FALSE;
       SetLastNtError(_SEH2_GetExceptionCode());
@@ -3615,7 +3615,7 @@ NtUserGetListBoxInfo(
       // See Controls ListBox.c:LB_GETLISTBOXINFO must match...
       Ret = descr->page_size;
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Ret = 0;
       SetLastNtError(_SEH2_GetExceptionCode());
@@ -4470,7 +4470,7 @@ NtUserDefSetText(HWND hWnd, PLARGE_STRING WindowText)
       {
          SafeText = ProbeForReadLargeString(WindowText);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Ret = FALSE;
          SetLastNtError(_SEH2_GetExceptionCode());
@@ -4505,7 +4505,7 @@ NtUserDefSetText(HWND hWnd, PLARGE_STRING WindowText)
             ProbeForRead(SafeText.Buffer, SafeText.Length, sizeof(WCHAR));
          Ret = RtlLargeStringToUnicodeString(&UnicodeString, &SafeText);
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Ret = FALSE;
          SetLastNtError(_SEH2_GetExceptionCode());

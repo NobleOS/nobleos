@@ -416,7 +416,7 @@ KeGetBugMessageText(IN ULONG BugCheckCode,
     }
 
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     
@@ -469,7 +469,7 @@ KiDoBugCheckCallbacks(VOID)
                                                  CurrentRecord->Length);
                 CurrentRecord->State = BufferFinished;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 CurrentRecord->State = BufferIncomplete;
             }
@@ -496,7 +496,7 @@ DoBreak:
         /* Breakpoint */
         DbgBreakPointWithStatus(StatusCode);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* No debugger, halt the CPU */
         HalHaltSystem();

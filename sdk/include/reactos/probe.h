@@ -207,7 +207,7 @@ ProbeAndCaptureUnicodeString(OUT PUNICODE_STRING Dest,
                 Dest->MaximumLength = 0;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Free allocated resources and zero the destination string */
             if (Buffer != NULL)

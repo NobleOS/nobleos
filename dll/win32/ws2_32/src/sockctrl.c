@@ -306,7 +306,7 @@ getsockopt(IN SOCKET s,
                 *(DWORD*)optval = Thread->OpenType;
                 *optlen = sizeof(DWORD);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = SOCKET_ERROR;
                 SetLastError(WSAEFAULT);
@@ -345,7 +345,7 @@ getsockopt(IN SOCKET s,
                     optval = (PCHAR)&ProtocolInfo;
                     optname = SO_PROTOCOL_INFOW;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     ErrorCode = WSAEFAULT;
                 }
@@ -388,7 +388,7 @@ getsockopt(IN SOCKET s,
                 {
                     *optlen = OldOptLen;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     ErrorCode = WSAEFAULT;
                 }
@@ -451,7 +451,7 @@ setsockopt(IN SOCKET s,
             {
                 Thread->OpenType = *(DWORD*)optval;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = SOCKET_ERROR;
                 SetLastError(WSAEFAULT);

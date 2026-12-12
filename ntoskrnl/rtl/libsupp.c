@@ -483,7 +483,7 @@ RtlWalkFrameChain(OUT PVOID *Callers,
             Stack = NewStack;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* No index */
         i = 0;
@@ -712,7 +712,7 @@ RtlImageNtHeaderEx(
     {
         Status = RtlpImageNtHeaderEx(Flags, Base, Size, OutHeaders);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail with the SEH error */
         Status = _SEH2_GetExceptionCode();
@@ -784,7 +784,7 @@ RtlpSafeCopyMemory(
     {
         RtlCopyMemory(Destination, Source, Length);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }

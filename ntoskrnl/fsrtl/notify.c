@@ -184,7 +184,7 @@ FsRtlCancelNotify(IN PDEVICE_OBJECT DeviceObject,
                        NotifyChange->ThisBufferLength = BufferLength;
                        NotifyChange->Buffer = Buffer;
                    }
-                   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                   __except(EXCEPTION_EXECUTE_HANDLER)
                    {
                        /* Something went wrong, have we charged quotas? */
                        if (PoolQuotaCharged)
@@ -382,7 +382,7 @@ CopyAndComplete:
     {
         RtlCopyMemory(Buffer, NotifyChange->AllocatedBuffer, DataLength);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Do nothing */
     }
@@ -567,7 +567,7 @@ FsRtlNotifyUpdateBuffer(OUT PFILE_NOTIFY_INFORMATION OutputBuffer,
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Succeed = FALSE;
     }
@@ -1362,7 +1362,7 @@ FsRtlNotifyFilterReportChange(IN PNOTIFY_SYNC NotifySync,
                                 NotifyChange->AllocatedBuffer = OutputBuffer;
                             }
                             /* If something went wrong during allocation, notify immediately instead of outputing */
-                            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                            __except(EXCEPTION_EXECUTE_HANDLER)
                             {
                                 if (PoolQuotaCharged)
                                 {

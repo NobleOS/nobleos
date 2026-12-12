@@ -87,7 +87,7 @@ NtCreateSemaphore(OUT PHANDLE SemaphoreHandle,
             /* Check handle pointer */
             ProbeForWriteHandle(SemaphoreHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -140,7 +140,7 @@ NtCreateSemaphore(OUT PHANDLE SemaphoreHandle,
                 /* Return the handle */
                 *SemaphoreHandle = hSemaphore;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -176,7 +176,7 @@ NtOpenSemaphore(OUT PHANDLE SemaphoreHandle,
             /* Check handle pointer */
             ProbeForWriteHandle(SemaphoreHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -202,7 +202,7 @@ NtOpenSemaphore(OUT PHANDLE SemaphoreHandle,
             /* Return the handle */
             *SemaphoreHandle = hSemaphore;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -272,7 +272,7 @@ NtQuerySemaphore(IN HANDLE SemaphoreHandle,
             /* Return the length */
             if (ReturnLength) *ReturnLength = sizeof(*BasicInfo);
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -310,7 +310,7 @@ NtReleaseSemaphore(IN HANDLE SemaphoreHandle,
             /* Make sure the state pointer is valid */
             ProbeForWriteLong(PreviousCount);
          }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -348,7 +348,7 @@ NtReleaseSemaphore(IN HANDLE SemaphoreHandle,
             /* Return the old count if requested */
             if (PreviousCount) *PreviousCount = PrevCount;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();

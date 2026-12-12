@@ -39,7 +39,7 @@ START_TEST(clientimc)
     {
         ImmUnlockClientImc(pClientImc);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         dwCode = _SEH2_GetExceptionCode();
     }

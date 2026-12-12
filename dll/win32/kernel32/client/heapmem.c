@@ -591,7 +591,7 @@ GlobalFlags(HGLOBAL hMem)
         /* Check if by now, we still haven't gotten any useful flags */
         if (uFlags == GMEM_INVALID_HANDLE) SetLastError(ERROR_INVALID_HANDLE);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Set the exception code */
         BaseSetLastNTError(_SEH2_GetExceptionCode());
@@ -685,7 +685,7 @@ GlobalFree(HGLOBAL hMem)
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Set the exception code */
         BaseSetLastNTError(_SEH2_GetExceptionCode());
@@ -735,7 +735,7 @@ GlobalHandle(LPCVOID pMem)
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Set the exception code */
         BaseSetLastNTError(_SEH2_GetExceptionCode());
@@ -808,7 +808,7 @@ GlobalLock(HGLOBAL hMem)
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_HANDLE);
         Ptr = NULL;
@@ -1150,7 +1150,7 @@ GlobalSize(HGLOBAL hMem)
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Set failure for later */
         dwSize = MAXULONG_PTR;
@@ -1230,7 +1230,7 @@ GlobalUnlock(HGLOBAL hMem)
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_PARAMETER);
         RetVal = FALSE;
@@ -1849,7 +1849,7 @@ LocalUnlock(HLOCAL hMem)
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError(ERROR_INVALID_PARAMETER);
         RetVal = FALSE;

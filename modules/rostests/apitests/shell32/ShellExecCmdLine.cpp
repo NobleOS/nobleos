@@ -573,7 +573,7 @@ static void DoEntry(const TEST_ENTRY *pEntry)
                                         SW_SHOWNORMAL, NULL, dwSeclFlags);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         hr = 0xBADFACE;
     }

@@ -61,13 +61,13 @@ void print_acl_args(SECURITY_INFORMATION info);
 #define DbgEx() DbgPrintEx(DPFLTR_IHVNETWORK_ID, DPFLTR_ERROR_LEVEL, \
         "<-- [%s] [%04x] %s status = %08lx\n", _DRIVER_NAME_, PsGetCurrentProcessId(), \
         __FUNCTION__, status); \
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) { \
+        } __except (EXCEPTION_EXECUTE_HANDLER) { \
             status = _SEH2_GetExceptionCode() ; \
             DbgP("Exception encountered with value = Ox%x\n", status); \
         } 
 #define DbgR() DbgPrintEx(DPFLTR_IHVNETWORK_ID, DPFLTR_ERROR_LEVEL, \
         "<-- [%s] [%04x] %s\n", _DRIVER_NAME_, PsGetCurrentProcessId(), __FUNCTION__); \
-        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) { \
+        } __except (EXCEPTION_EXECUTE_HANDLER) { \
             NTSTATUS status; \
             status = _SEH2_GetExceptionCode() ; \
             DbgP("Exception encountered with value = Ox%x\n", status); \

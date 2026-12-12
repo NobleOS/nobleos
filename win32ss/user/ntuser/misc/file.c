@@ -198,7 +198,7 @@ UserLoadImage(PCWSTR pwszName)
 		ProbeForRead(&pbmfh->bfSize, sizeof(DWORD), 1);
 		ProbeForRead(pbmfh, pbmfh->bfSize, 1);
 	}
-	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+	__except(EXCEPTION_EXECUTE_HANDLER)
 	{
 		Status = _SEH2_GetExceptionCode();
 	}

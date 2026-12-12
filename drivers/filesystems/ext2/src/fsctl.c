@@ -1021,7 +1021,7 @@ Ext2GetRetrievalPointers (
                 ProbeForRead (SVIB, InputSize,  sizeof(UCHAR));
                 ProbeForWrite(RPSB, OutputSize, sizeof(UCHAR));
             }
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             Status = STATUS_INVALID_USER_BUFFER;
         } 
 
@@ -1256,7 +1256,7 @@ Ext2GetRetrievalPointerBase (
                 ProbeForWrite(FileAreaOffset, OutputSize, sizeof(UCHAR));
             }
 
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
 
             Status = STATUS_INVALID_USER_BUFFER;
         } 

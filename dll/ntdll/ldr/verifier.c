@@ -625,7 +625,7 @@ AVrfpLoadAndInitializeProvider(PVERIFIER_PROVIDER Provider)
             Status = STATUS_DLL_INIT_FAILED;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -657,7 +657,7 @@ AVrfpLoadAndInitializeProvider(PVERIFIER_PROVIDER Provider)
         }
 
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

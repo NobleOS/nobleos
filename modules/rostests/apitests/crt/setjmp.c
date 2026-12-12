@@ -75,7 +75,7 @@ static void TEST_setjmp_normal(void)
             {
                 longjmp(g_jmp_buf, 444);
             }
-            _SEH2_EXCEPT(exception = GetExceptionCode(), EXCEPTION_EXECUTE_HANDLER)
+            __except(exception = GetExceptionCode(), EXCEPTION_EXECUTE_HANDLER)
             {
                 exception = -1;
             }

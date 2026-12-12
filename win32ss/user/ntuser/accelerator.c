@@ -207,7 +207,7 @@ NtUserCopyAcceleratorTable(
             Entries[Ret].cmd = Accel->Table[Ret].cmd;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         Ret = 0;
@@ -291,7 +291,7 @@ NtUserCreateAcceleratorTable(
             Accel->Table[Index].cmd = Entries[Index].cmd;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -390,7 +390,7 @@ NtUserTranslateAccelerator(
         ProbeForRead(pUnsafeMessage, sizeof(MSG), 4);
         RtlCopyMemory(&Message, pUnsafeMessage, sizeof(MSG));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(goto Cleanup); // Return 0

@@ -443,7 +443,7 @@ NtGdiPolyPolyDraw( IN HDC hDC,
             nMaxPoints = max(nMaxPoints, UnsafeCounts[i]);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -488,7 +488,7 @@ NtGdiPolyPolyDraw( IN HDC hDC,
         RtlCopyMemory(SafeCounts, UnsafeCounts, Count * sizeof(ULONG));
         RtlCopyMemory(SafePoints, UnsafePoints, nPoints * sizeof(POINT));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -1139,7 +1139,7 @@ NtGdiGradientFill(
         RtlCopyMemory(SafeVertex, pVertex, cbVertex);
         RtlCopyMemory(SafeMesh, pMesh, cbMesh);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExFreePoolWithTag(SafeVertex, TAG_SHAPE);
         SetLastNtError(_SEH2_GetExceptionCode());

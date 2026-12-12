@@ -578,7 +578,7 @@ TuiSetConsoleOutputCP(
         RtlCopyMemory(FontBitField, Data.Buffer, FoundFile->FileSize);
         Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         DPRINT1("TuiSetConsoleOutputCP - Caught an exception, Status = 0x%08lx\n", Status);

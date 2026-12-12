@@ -291,7 +291,7 @@ KspPropertyHandler(
             /* call property handler */
             Status = PropertyHandler(Irp, Property, (OutputBufferLength > 0 ? Irp->AssociatedIrp.SystemBuffer : NULL));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -316,7 +316,7 @@ KspPropertyHandler(
                     /* re-call property handler */
                     Status = PropertyHandler(Irp, Property, Irp->AssociatedIrp.SystemBuffer);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Status =  _SEH2_GetExceptionCode();
                 }
@@ -464,7 +464,7 @@ KsFastPropertyHandler(
             ProbeForRead(Property, sizeof(KSPROPERTY), sizeof(UCHAR));
             RtlMoveMemory(&PropRequest, Property, sizeof(KSPROPERTY));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();

@@ -28,7 +28,7 @@ static void TEST_GUIDFromStringA(void)
     {
         ret = GUIDFromStringA(NULL, &guid);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ret = 0xDEADBEEF;
     }
@@ -74,7 +74,7 @@ static void TEST_GUIDFromStringW(void)
     {
         ret = GUIDFromStringW(NULL, &guid);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ret = 0xDEADBEEF;
     }

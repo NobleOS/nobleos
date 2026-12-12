@@ -436,7 +436,7 @@ ObpCaptureObjectName(IN OUT PUNICODE_STRING CapturedName,
             }
         }
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Handle exception and free the string buffer */
         Status = _SEH2_GetExceptionCode();
@@ -561,7 +561,7 @@ ObpCaptureObjectCreateInformation(IN POBJECT_ATTRIBUTES ObjectAttributes,
             LocalObjectName = NULL;
         }
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Cleanup and return the exception code */
         ObpReleaseObjectCreateInformation(ObjectCreateInfo);
@@ -1021,7 +1021,7 @@ ObQueryTypeInfo(
         /* Null-terminate it */
         (InfoBuffer)[ObjectType->Name.Length / sizeof(WCHAR)] = UNICODE_NULL;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Otherwise, get the exception code */
         Status = _SEH2_GetExceptionCode();
@@ -1604,7 +1604,7 @@ NtQueryObject(IN HANDLE ObjectHandle,
             /* If we have a result length, probe it too */
             if (ResultLength) ProbeForWriteUlong(ResultLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1792,7 +1792,7 @@ NtQueryObject(IN HANDLE ObjectHandle,
             *ResultLength = InfoLength;
         }
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Otherwise, get the exception code */
         Status = _SEH2_GetExceptionCode();
@@ -1885,7 +1885,7 @@ NtSetInformationObject(
                     ProbeForRead(ObjectInformation, sizeof(HandleFlags), sizeof(BOOLEAN));
                     HandleFlags = *(POBJECT_HANDLE_FLAG_INFORMATION)ObjectInformation;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Return the exception code */
                     _SEH2_YIELD(return _SEH2_GetExceptionCode());

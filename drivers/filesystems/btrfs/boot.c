@@ -306,7 +306,7 @@ static void check_boot_options() {
 
             s++;
         }
-    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
         return;
     } 
 

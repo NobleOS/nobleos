@@ -185,7 +185,7 @@ UDFCommonGetSecurity(
                                           (PSECURITY_DESCRIPTOR)PtrSystemBuffer,
                                           &BufferLength,
                                           &(NtReqFcb->SecurityDesc) );
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             RC = STATUS_BUFFER_TOO_SMALL;
         }
 
@@ -373,7 +373,7 @@ UDFCommonSetSecurity(
 
             KdDump(NtReqFcb->SecurityDesc, RtlLengthSecurityDescriptor(NtReqFcb->SecurityDesc));
 
-        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+        } __except(EXCEPTION_EXECUTE_HANDLER) {
             RC = STATUS_INVALID_PARAMETER;
         }
         if(NT_SUCCESS(RC)) {
@@ -545,7 +545,7 @@ UDFConvertToSelfRelative(
         return STATUS_INSUFFICIENT_RESOURCES;
     __try {
         RC = SeQuerySecurityDescriptorInfo(&SecurityInformation, NewSD, &Len, SecurityDesc);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         RC = STATUS_INSUFFICIENT_RESOURCES;
     }
 
@@ -583,7 +583,7 @@ UDFInheritAcl(
         return STATUS_INSUFFICIENT_RESOURCES;
     __try {
         RC = SeQuerySecurityDescriptorInfo(&SecurityInformation, *SecurityDesc, &Len, ParentSecurityDesc);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         RC = STATUS_INSUFFICIENT_RESOURCES;
     }
 

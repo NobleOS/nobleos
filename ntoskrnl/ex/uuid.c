@@ -360,7 +360,7 @@ NtAllocateLocallyUniqueId(OUT LUID *LocallyUniqueId)
                           sizeof(LUID),
                           sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -491,7 +491,7 @@ NtAllocateUuids(OUT PULARGE_INTEGER Time,
                           SEED_BUFFER_SIZE,
                           sizeof(UCHAR));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
@@ -529,7 +529,7 @@ NtAllocateUuids(OUT PULARGE_INTEGER Time,
 
         Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -593,7 +593,7 @@ NtSetUuidSeed(IN PUCHAR Seed)
 
         Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

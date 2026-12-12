@@ -145,7 +145,7 @@ NtImpersonateClientOfPort(IN HANDLE PortHandle,
             ClientId  = ((volatile PORT_MESSAGE*)ClientMessage)->ClientId;
             MessageId = ((volatile PORT_MESSAGE*)ClientMessage)->MessageId;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }

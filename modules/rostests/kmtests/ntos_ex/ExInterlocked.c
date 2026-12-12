@@ -101,7 +101,7 @@ Large(
         Ret##Type = Function(&Value##Type, Xchg, Cmp);                      \
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                             \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
         Status = _SEH2_GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
@@ -123,7 +123,7 @@ Large(
                                 &Compare##Type, ##__VA_ARGS__);             \
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                             \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
         Status = _SEH2_GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
@@ -144,7 +144,7 @@ Large(
         Ret##Type = Function(&Value##Type, Op, ##__VA_ARGS__);              \
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                             \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
         Status = _SEH2_GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
@@ -163,7 +163,7 @@ Large(
         Ret##Type = Function(&Value##Type, ##__VA_ARGS__);                  \
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                             \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
         Status = _SEH2_GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
@@ -182,7 +182,7 @@ Large(
         Ret##Type = Function(&Value##Type, Op, ##__VA_ARGS__);              \
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                             \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
         Status = _SEH2_GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \
@@ -200,7 +200,7 @@ Large(
         Function(&Value##Type, Op);                                         \
         SaveState(NewState);                                                \
         CheckState(&OldState, &NewState);                                   \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                             \
+    } __except(EXCEPTION_EXECUTE_HANDLER) {                             \
         Status = _SEH2_GetExceptionCode();                                  \
     }                                                             \
     ok_eq_hex(Status, STATUS_SUCCESS);                                      \

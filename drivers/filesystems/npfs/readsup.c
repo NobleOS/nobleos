@@ -85,7 +85,7 @@ NpReadDataQueue(IN PNP_DATA_QUEUE DataQueue,
                               (PVOID)((ULONG_PTR)DataBuffer + DataSize - Offset),
                               DataLength);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 ASSERT(FALSE);
             }

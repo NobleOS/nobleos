@@ -264,7 +264,7 @@ MsgMemorySize(PMSGMEMORY MsgMemoryEntry, WPARAM wParam, LPARAM lParam)
             Size = MsgMemoryEntry->Size;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception caught in MsgMemorySize()! Status: 0x%x\n", _SEH2_GetExceptionCode());
         Size = 0;
@@ -493,7 +493,7 @@ CopyMsgToKernelMem(MSG *KernelModeMsg, MSG *UserModeMsg, PMSGMEMORY MsgMemoryEnt
                 {
                     RtlCopyMemory(lParamMsg, (WCHAR*)UserModeMsg->lParam, sizeof(lParamMsg));
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     _SEH2_YIELD(return STATUS_ACCESS_VIOLATION);
                 }
@@ -2371,7 +2371,7 @@ NtUserGetMessage(PMSG pMsg,
             ProbeForWrite(pMsg, sizeof(MSG), 1);
             RtlCopyMemory(pMsg, &Msg, sizeof(MSG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
             Ret = FALSE;
@@ -2416,7 +2416,7 @@ NtUserPeekMessage( PMSG pMsg,
             ProbeForWrite(pMsg, sizeof(MSG), 1);
             RtlCopyMemory(pMsg, &Msg, sizeof(MSG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
             Ret = FALSE;
@@ -2438,7 +2438,7 @@ NtUserCallMsgFilter( LPMSG lpmsg, INT code)
         ProbeForRead(lpmsg, sizeof(MSG), 1);
         RtlCopyMemory( &Msg, lpmsg, sizeof(MSG));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return FALSE);
     }
@@ -2453,7 +2453,7 @@ NtUserCallMsgFilter( LPMSG lpmsg, INT code)
         ProbeForWrite(lpmsg, sizeof(MSG), 1);
         RtlCopyMemory(lpmsg, &Msg, sizeof(MSG));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Ret = FALSE;
     }
@@ -2473,7 +2473,7 @@ NtUserDispatchMessage(PMSG UnsafeMsgInfo)
         ProbeForRead(UnsafeMsgInfo, sizeof(MSG), 1);
         RtlCopyMemory(&SafeMsg, UnsafeMsgInfo, sizeof(MSG));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);
@@ -2500,7 +2500,7 @@ NtUserTranslateMessage(LPMSG lpMsg, UINT flags)
         ProbeForRead(lpMsg, sizeof(MSG), 1);
         RtlCopyMemory(&SafeMsg, lpMsg, sizeof(MSG));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);
@@ -2609,7 +2609,7 @@ NtUserMessageCall( HWND hWnd,
                     ProbeForWrite((PVOID)ResultInfo, sizeof(BROADCASTPARM), 1);
                     RtlCopyMemory(&parm, (PVOID)ResultInfo, sizeof(BROADCASTPARM));
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     _SEH2_YIELD(break);
                 }
@@ -2702,7 +2702,7 @@ NtUserMessageCall( HWND hWnd,
                            retparam->hDesk = hDesk;
                            retparam->hWnd = hwndDenied;
                         }
-                        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                        __except(EXCEPTION_EXECUTE_HANDLER)
                         {
                            _SEH2_YIELD(break);
                         }
@@ -2846,7 +2846,7 @@ NtUserMessageCall( HWND hWnd,
                         retparam->hDesk = hDesk;
                         retparam->hWnd = hwndDenied;
                      }
-                     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                     __except(EXCEPTION_EXECUTE_HANDLER)
                      {
                         _SEH2_YIELD(break);
                      }
@@ -2918,7 +2918,7 @@ NtUserMessageCall( HWND hWnd,
                 ProbeForRead((PVOID)ResultInfo, sizeof(CALL_BACK_INFO), 1);
                 RtlCopyMemory(&CallBackInfo, (PVOID)ResultInfo, sizeof(CALL_BACK_INFO));
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 _SEH2_YIELD(break);
             }
@@ -2949,7 +2949,7 @@ NtUserMessageCall( HWND hWnd,
                     ProbeForWrite((PVOID)ResultInfo, sizeof(ULONG_PTR), 1);
                     RtlCopyMemory((PVOID)ResultInfo, &lResult, sizeof(ULONG_PTR));
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Ret = FALSE;
                     _SEH2_YIELD(break);
@@ -2969,7 +2969,7 @@ NtUserMessageCall( HWND hWnd,
                     ProbeForRead(pdsm, sizeof(DOSENDMESSAGE), 1);
                     RtlCopyMemory(&dsm, pdsm, sizeof(DOSENDMESSAGE));
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     _SEH2_YIELD(break);
                 }
@@ -2985,7 +2985,7 @@ NtUserMessageCall( HWND hWnd,
                     ProbeForWrite(pdsm, sizeof(DOSENDMESSAGE), 1);
                     RtlCopyMemory(pdsm, &dsm, sizeof(DOSENDMESSAGE));
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Ret = FALSE;
                     _SEH2_YIELD(break);
@@ -3014,7 +3014,7 @@ NtUserMessageCall( HWND hWnd,
             {
                 ClientInfo->phkCurrent = NextObj;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 ClientInfo = NULL;
             }
@@ -3081,7 +3081,7 @@ NtUserMessageCall( HWND hWnd,
                 ProbeForWrite((PVOID)ResultInfo, sizeof(LRESULT), 1);
                 RtlCopyMemory((PVOID)ResultInfo, &lResult, sizeof(LRESULT));
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Ret = FALSE;
             }

@@ -365,7 +365,7 @@ NtfsCachedRead(
         Done = CcCopyRead(FileObject, ReadOffset, Length, CanWait, Buffer, &IoStatus);
         Status = Done ? IoStatus.Status : STATUS_PENDING;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Done = TRUE;
         Status = _SEH2_GetExceptionCode();
@@ -924,7 +924,7 @@ NtfsCachedWrite(
 
         *LengthWritten = Length;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

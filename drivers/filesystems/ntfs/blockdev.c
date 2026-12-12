@@ -343,7 +343,7 @@ NtfsIssueIoRuns(IN PDEVICE_OBJECT DeviceObject,
                                 KernelMode,
                                 (MajorFunction == IRP_MJ_READ) ? IoWriteAccess : IoReadAccess);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }

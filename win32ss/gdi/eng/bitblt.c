@@ -311,7 +311,7 @@ NtGdiEngBitBlt(
         RtlCopyMemory(&ptlBrush, pptlBrush, sizeof(POINTL));
 
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return FALSE);
     }

@@ -23,7 +23,7 @@ START_TEST(GuardedMemory)
     {
         RtlFillMemory(NULL, 1, 0);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     } 
@@ -41,7 +41,7 @@ START_TEST(GuardedMemory)
     {
         RtlFillMemory(Buffer, Size, 0);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     } 
@@ -53,7 +53,7 @@ START_TEST(GuardedMemory)
     {
         RtlFillMemory(Buffer + Size, 1, 0);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     } 

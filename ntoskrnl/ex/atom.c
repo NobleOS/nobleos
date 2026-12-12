@@ -143,7 +143,7 @@ NtAddAtom(IN PWSTR AtomName,
                 /* Probe the atom too */
                 if (Atom) ProbeForWriteUshort(Atom);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -167,7 +167,7 @@ NtAddAtom(IN PWSTR AtomName,
             /* Return the atom */
             *Atom = SafeAtom;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -292,7 +292,7 @@ NtFindAtom(IN PWSTR AtomName,
                 if (Atom) ProbeForWriteUshort(Atom);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             if (CapturedName != AtomName)
             {
@@ -315,7 +315,7 @@ NtFindAtom(IN PWSTR AtomName,
             /* Return the atom */
             *Atom = SafeAtom;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -475,7 +475,7 @@ NtQueryInformationAtom(RTL_ATOM Atom,
             *ReturnLength = RequiredLength;
         }
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         Status = _SEH2_GetExceptionCode();
     }

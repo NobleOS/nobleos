@@ -170,7 +170,7 @@ KsReadFile(
             ProbeForWrite(Buffer, Length, sizeof(UCHAR));
             Status = STATUS_SUCCESS;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
@@ -281,7 +281,7 @@ KsWriteFile(
             ProbeForRead(Buffer, Length, sizeof(UCHAR));
             Status = STATUS_SUCCESS;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
@@ -495,7 +495,7 @@ KsSetInformationFile(
         RtlMoveMemory(Buffer, FileInformation, Length);
         Status = STATUS_SUCCESS;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Exception, get the error code */
         Status = _SEH2_GetExceptionCode();
@@ -751,7 +751,7 @@ ProbeMdl:
 
                             }while(Mdl);
                         }
-                        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                        __except(EXCEPTION_EXECUTE_HANDLER)
                         {
                             /* Exception, get the error code */
                             Status = _SEH2_GetExceptionCode();
@@ -811,7 +811,7 @@ ProbeMdl:
 
                         }while(Mdl);
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         /* Exception, get the error code */
                         Status = _SEH2_GetExceptionCode();
@@ -924,7 +924,7 @@ ProbeMdl:
                 StreamHeader = (PKSSTREAM_HEADER)((ULONG_PTR)StreamHeader + StreamHeader->Size);
             }while(Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
@@ -976,7 +976,7 @@ ProbeMdl:
             /* copy stream buffer */
             RtlMoveMemory(Irp->AssociatedIrp.SystemBuffer, Irp->UserBuffer, Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
@@ -1086,7 +1086,7 @@ ProbeMdl:
                 StreamHeader = (PKSSTREAM_HEADER)((ULONG_PTR)StreamHeader + StreamHeader->Size);
             }while(Length);
 
-        }_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        }__except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
@@ -1148,7 +1148,7 @@ KsAllocateExtraData(
             Buffer += sizeof(KSSTREAM_HEADER) + ExtraSize;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Exception, get the error code */
         Status = _SEH2_GetExceptionCode();

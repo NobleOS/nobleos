@@ -225,7 +225,7 @@ NTSTATUS TdiQueryMaxDatagramLength(
     {
          MmProbeAndLockPages(Mdl, KernelMode, IoModifyAccess);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
          Status = _SEH2_GetExceptionCode();
     }
@@ -968,7 +968,7 @@ NTSTATUS TdiSend(
 
     __try {
         MmProbeAndLockPages(Mdl, (*Irp)->RequestorMode, IoReadAccess);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         DPRINT("MmProbeAndLockPages() failed.\n");
         IoFreeMdl(Mdl);
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
@@ -1044,7 +1044,7 @@ NTSTATUS TdiReceive(
         DPRINT("probe and lock\n");
         MmProbeAndLockPages(Mdl, (*Irp)->RequestorMode, IoModifyAccess);
         DPRINT("probe and lock done\n");
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         DPRINT("MmProbeAndLockPages() failed.\n");
         IoFreeMdl(Mdl);
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
@@ -1134,7 +1134,7 @@ NTSTATUS TdiReceiveDatagram(
 
     __try {
         MmProbeAndLockPages(Mdl, (*Irp)->RequestorMode, IoModifyAccess);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         DPRINT("MmProbeAndLockPages() failed.\n");
         IoFreeMdl(Mdl);
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);
@@ -1233,7 +1233,7 @@ NTSTATUS TdiSendDatagram(
 
     __try {
         MmProbeAndLockPages(Mdl, (*Irp)->RequestorMode, IoReadAccess);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         DPRINT("MmProbeAndLockPages() failed.\n");
         IoFreeMdl(Mdl);
         IoCompleteRequest(*Irp, IO_NO_INCREMENT);

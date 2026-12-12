@@ -105,7 +105,7 @@ TestCreateSection(
     {
         Status = MmCreateSection(NULL, 0, NULL, NULL, 0, SEC_RESERVE, NULL, NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExceptionStatus = _SEH2_GetExceptionCode();
     }
@@ -139,7 +139,7 @@ TestCreateSection(
     {
         Status = MmCreateSection(&SectionObject, 0, NULL, NULL, 0, SEC_RESERVE, NULL, NULL);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ExceptionStatus = _SEH2_GetExceptionCode();
     }

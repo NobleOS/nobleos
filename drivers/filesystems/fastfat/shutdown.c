@@ -85,7 +85,7 @@ Return Value:
 
         Status = FatCommonShutdown( IrpContext, Irp );
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -233,7 +233,7 @@ Return Value:
                     FatMarkVolume( IrpContext, Vcb, VolumeClean );
                 }
 
-            } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {
+            } __except( EXCEPTION_EXECUTE_HANDLER ) {
 
                   FatResetExceptionState( IrpContext );
             } 
@@ -269,7 +269,7 @@ Return Value:
                     }
                 }
 
-            } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {
+            } __except( EXCEPTION_EXECUTE_HANDLER ) {
 
                   FatResetExceptionState( IrpContext );
             } 

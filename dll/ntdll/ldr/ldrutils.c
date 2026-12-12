@@ -496,7 +496,7 @@ LdrpCallTlsInitializers(IN PLDR_DATA_TABLE_ENTRY LdrEntry,
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("LDR: Exception 0x%x during Tls Callback(%u) for %wZ\n",
                 _SEH2_GetExceptionCode(), Reason, &LdrEntry->BaseDllName);
@@ -2214,7 +2214,7 @@ lookinhash:
                 }
             }
         }
-        _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
+        __except (EXCEPTION_EXECUTE_HANDLER)
         {
             _SEH2_YIELD(break;)
         }
@@ -2372,7 +2372,7 @@ LdrpGetProcedureAddress(
                 {
                     Status = LdrpRunInitializeRoutines(NULL);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Get the exception code */
                     Status = _SEH2_GetExceptionCode();
@@ -2397,7 +2397,7 @@ LdrpGetProcedureAddress(
             *ProcedureAddress = (PVOID)Thunk.u1.Function;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Just ignore exceptions */
     }
@@ -2747,7 +2747,7 @@ LdrpRunShimEngineInitRoutine(IN ULONG Reason)
                 {
                     LdrpCallInitRoutine(LdrEntry->EntryPoint, LdrEntry->DllBase, Reason, NULL);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     DPRINT1("WARNING: Exception 0x%x during LdrpRunShimEngineInitRoutine(%u)\n",
                             _SEH2_GetExceptionCode(), Reason);

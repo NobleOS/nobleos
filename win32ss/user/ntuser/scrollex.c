@@ -506,7 +506,7 @@ NtUserScrollDC(
          ProbeForWrite(prcUnsafeUpdate, sizeof(*prcUnsafeUpdate), 1);
       }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Status = _SEH2_GetExceptionCode();
    }
@@ -538,7 +538,7 @@ NtUserScrollDC(
       {
          *prcUnsafeUpdate = rcUpdate;
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Status = _SEH2_GetExceptionCode();
       }
@@ -609,7 +609,7 @@ NtUserScrollWindowEx(
          rcClip = *prcUnsafeClip;
       }
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       Status = _SEH2_GetExceptionCode();
    }
@@ -637,7 +637,7 @@ NtUserScrollWindowEx(
          ProbeForWrite(prcUnsafeUpdate, sizeof(*prcUnsafeUpdate), 1);
          *prcUnsafeUpdate = rcUpdate;
       }
-      _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      __except(EXCEPTION_EXECUTE_HANDLER)
       {
          Status = _SEH2_GetExceptionCode();
       }

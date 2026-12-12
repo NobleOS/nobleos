@@ -480,7 +480,7 @@ NtSetSystemTime(IN PLARGE_INTEGER SystemTime,
             NewSystemTime = ProbeForReadLargeInteger(SystemTime);
             if (PreviousTime) ProbeForWriteLargeInteger(PreviousTime);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -519,7 +519,7 @@ NtSetSystemTime(IN PLARGE_INTEGER SystemTime,
             /* Return the previous time */
             *PreviousTime = OldSystemTime;
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -580,7 +580,7 @@ NtQuerySystemTime(OUT PLARGE_INTEGER SystemTime)
              */
             KeQuerySystemTime(SystemTime);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -651,7 +651,7 @@ NtQueryTimerResolution(OUT PULONG MinimumResolution,
             *MaximumResolution = KeMinimumIncrement;
             *ActualResolution  = KeTimeIncrement;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -692,7 +692,7 @@ NtSetTimerResolution(IN ULONG DesiredResolution,
             /* Probe the parameter */
             ProbeForWriteUlong(CurrentResolution);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -709,7 +709,7 @@ NtSetTimerResolution(IN ULONG DesiredResolution,
         {
             *CurrentResolution = NewResolution;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());

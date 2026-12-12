@@ -1907,7 +1907,7 @@ IopGetSetSecurityObject(IN PVOID ObjectBody,
             /* Return length */
             *BufferLength = (ULONG)IoStatusBlock.Information;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -2364,7 +2364,7 @@ IopQueryAttributesFile(IN POBJECT_ATTRIBUTES ObjectAttributes,
             /* Probe the buffer */
             ProbeForWrite(FileInformation, FileInformationSize, sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -2432,7 +2432,7 @@ IopQueryAttributesFile(IN POBJECT_ATTRIBUTES ObjectAttributes,
                           &NetworkOpenInfo,
                           FileInformationSize);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get exception code */
             Status = _SEH2_GetExceptionCode();
@@ -2778,7 +2778,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
                 }
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             if (OpenPacket->EaBuffer != NULL) ExFreePool(OpenPacket->EaBuffer);
@@ -2910,7 +2910,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
                     IoStatusBlock->Information = OpenPacket->Information;
                     IoStatusBlock->Status = OpenPacket->FinalStatus;
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Get exception code */
                     Status = _SEH2_GetExceptionCode();
@@ -2953,7 +2953,7 @@ IopCreateFile(OUT PHANDLE FileHandle,
             /* Get the Io status */
             Status = OpenPacket->FinalStatus;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the exception status */
             Status = _SEH2_GetExceptionCode();
@@ -3809,7 +3809,7 @@ NtCreateMailslotFile(OUT PHANDLE FileHandle,
                 /* Probe the timeout */
                 Buffer.ReadTimeout = ProbeForReadLargeInteger(TimeOut);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -3885,7 +3885,7 @@ NtCreateNamedPipeFile(OUT PHANDLE FileHandle,
                 Buffer.DefaultTimeout =
                     ProbeForReadLargeInteger(DefaultTimeout);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Return the exception code */
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -4039,7 +4039,7 @@ NtCancelIoFile(IN HANDLE FileHandle,
             /* Probe the I/O Status Block */
             ProbeForWriteIoStatusBlock(IoStatusBlock);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -4131,7 +4131,7 @@ NtCancelIoFile(IN HANDLE FileHandle,
         IoStatusBlock->Status = STATUS_SUCCESS;
         IoStatusBlock->Information = 0;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Ignore exception */
     }

@@ -702,7 +702,7 @@ OutputDebugStringA(IN LPCSTR _OutputString)
         /* send the string to the user-mode debugger */
         RaiseException(DBG_PRINTEXCEPTION_C, 0, 2, a_nArgs);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* no user-mode debugger: try the systemwide debug message monitor, or the
            kernel debugger as a last resort */
@@ -873,7 +873,7 @@ OutputDebugStringA(IN LPCSTR _OutputString)
                 while (nOutputStringLen > 0);
             }
             /* ignore access violations and let other exceptions fall through */
-            _SEH2_EXCEPT((_SEH2_GetExceptionCode() == STATUS_ACCESS_VIOLATION) ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
+            __except((_SEH2_GetExceptionCode() == STATUS_ACCESS_VIOLATION) ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
             {
                 if (a_cBuffer)
                     HeapFree(GetProcessHeap(), 0, a_cBuffer);

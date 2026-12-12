@@ -263,7 +263,7 @@ WdmAudGetDeviceInterface(
             ProbeForWrite(DeviceInfo->u.Interface.DeviceInterfaceString, Length, sizeof(WCHAR));
             RtlMoveMemory(DeviceInfo->u.Interface.DeviceInterfaceString, Device, Length);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             FreeItem(Device);
             return SetIrpIoStatus(Irp, _SEH2_GetExceptionCode(), 0);

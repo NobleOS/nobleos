@@ -151,7 +151,7 @@ ProbeAndCaptureObjectAttributes(
             LocalObjectName = NULL;
         }
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Cleanup and return the exception code */
         ReleaseCapturedObjectAttributes(CapturedObjectAttributes, AccessMode);
@@ -285,7 +285,7 @@ NtCreateKey(OUT PHANDLE KeyHandle,
             if (Disposition)
                 ProbeForWriteUlong(Disposition);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -317,7 +317,7 @@ NtCreateKey(OUT PHANDLE KeyHandle,
         if (NT_SUCCESS(Status)) *KeyHandle = Handle;
         if (Disposition) *Disposition = ParseContext.Disposition;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Get the status */
         Status = _SEH2_GetExceptionCode();
@@ -362,7 +362,7 @@ NtOpenKey(OUT PHANDLE KeyHandle,
                          sizeof(OBJECT_ATTRIBUTES),
                          sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -387,7 +387,7 @@ NtOpenKey(OUT PHANDLE KeyHandle,
             /* Return the handle to caller */
             *KeyHandle = Handle;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Get the status */
             Status = _SEH2_GetExceptionCode();
@@ -496,7 +496,7 @@ NtEnumerateKey(IN HANDLE KeyHandle,
                           Length,
                           sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Dereference and return status */
             ObDereferenceObject(KeyObject);
@@ -585,7 +585,7 @@ NtEnumerateValueKey(IN HANDLE KeyHandle,
                           Length,
                           sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Dereference and return status */
             ObDereferenceObject(KeyObject);
@@ -700,7 +700,7 @@ NtQueryKey(IN HANDLE KeyHandle,
                           Length,
                           sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Dereference and return status */
             ObDereferenceObject(KeyObject);
@@ -789,7 +789,7 @@ NtQueryValueKey(IN HANDLE KeyHandle,
                           Length,
                           sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Dereference and return status */
             ObDereferenceObject(KeyObject);
@@ -895,7 +895,7 @@ NtSetValueKey(IN HANDLE KeyHandle,
         {
             ProbeForRead(Data, DataSize, 1);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -920,7 +920,7 @@ NtSetValueKey(IN HANDLE KeyHandle,
         {
             RtlCopyMemory(DataCopy, Data, DataSize);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -1189,7 +1189,7 @@ NtLoadKeyEx(IN POBJECT_ATTRIBUTES TargetKey,
                          sizeof(OBJECT_ATTRIBUTES),
                          sizeof(ULONG));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -1434,7 +1434,7 @@ NtLockProductActivationKeys(IN PULONG pPrivateVer,
             *pSafeMode = InitSafeBootMode;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
@@ -1515,7 +1515,7 @@ NtQueryOpenSubKeys(IN POBJECT_ATTRIBUTES TargetKey,
             /* Probe handle count */
             ProbeForWriteUlong(HandleCount);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -1577,7 +1577,7 @@ NtQueryOpenSubKeys(IN POBJECT_ATTRIBUTES TargetKey,
     {
         *HandleCount = SubKeys;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -1834,7 +1834,7 @@ NtUnloadKey2(IN POBJECT_ATTRIBUTES TargetKey,
 
             CapturedTargetKey.ObjectName = &ObjectName;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());

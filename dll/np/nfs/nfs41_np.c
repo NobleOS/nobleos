@@ -307,7 +307,7 @@ SendTo_NFS41Driver(
             *pOutputDataLen,
             pOutputDataLen,
             NULL );
-        } _SEH2_EXCEPT(_SEH2_GetExceptionCode()) {
+        } __except(_SEH2_GetExceptionCode()) {
             DbgP((L"#### In except\n"));
         } 
         DbgP((L"[aglo] returned from DeviceIoControl %08lx\n", rc));

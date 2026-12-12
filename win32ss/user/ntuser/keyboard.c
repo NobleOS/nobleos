@@ -1825,7 +1825,7 @@ NtUserToUnicodeEx(
                 SET_KEY_LOCKED(afKeyState, i, TRUE);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Cannot copy key state\n");
         SetLastNtError(_SEH2_GetExceptionCode());
@@ -1970,7 +1970,7 @@ NtUserGetKeyNameText(LONG lParam, LPWSTR lpString, int cchSize)
             lpString[cchKeyName] = UNICODE_NULL;
             dwRet = cchKeyName;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }

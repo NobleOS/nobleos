@@ -281,7 +281,7 @@ PlaySoundRoutine(
         if (Play)
             Ret = Play(FileName, NULL, Flags);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("WL: Exception while playing sound '%S', Status 0x%08lx\n",
             FileName ? FileName : L"(n/a)", _SEH2_GetExceptionCode());

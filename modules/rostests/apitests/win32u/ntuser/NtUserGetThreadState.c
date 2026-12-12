@@ -37,7 +37,7 @@ static VOID PrintThreadState(INT lineno, HWND hWnd)
         {
             trace("ThreadState[%d]: %p\n", i, (LPVOID)NtUserGetThreadState(i));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             trace("ThreadState[%d]: exception\n", i);
         }
@@ -56,7 +56,7 @@ static VOID CheckThreadState(INT lineno, INT i, DWORD_PTR dwState)
     {
         dwValue = (DWORD_PTR)NtUserGetThreadState(i);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         dwValue = RAISED;
     }

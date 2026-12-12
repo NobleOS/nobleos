@@ -162,7 +162,7 @@ BasepCheckForReadOnlyResource(IN PVOID Ptr)
                 }
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
         }
         
@@ -787,7 +787,7 @@ IsBadReadPtr(IN LPCVOID lp,
             *Current;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* We hit an exception, so return true */
         Result = TRUE;
@@ -865,7 +865,7 @@ IsBadWritePtr(IN LPVOID lp,
             *Current = *Current;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* We hit an exception, so return true */
         Result = TRUE;
@@ -916,7 +916,7 @@ IsBadStringPtrW(IN LPCWSTR lpsz,
         Char = *Current++;
         while ((Char) && (Current != Last)) Char = *Current++;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* We hit an exception, so return true */
         Result = TRUE;
@@ -955,7 +955,7 @@ IsBadStringPtrA(IN LPCSTR lpsz,
         Char = *Current++;
         while ((Char) && (Current != Last)) Char = *Current++;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* We hit an exception, so return true */
         Result = TRUE;

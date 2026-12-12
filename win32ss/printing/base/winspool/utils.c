@@ -120,7 +120,7 @@ IntProtectHandle( HANDLE hSpooler, BOOL Close )
             Bad = FALSE; // Not bad.
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
     }
     

@@ -112,7 +112,7 @@ static void execute_test(void)
         if (g_dwWinVer > _WIN32_WINNT_WS03 || g_TlsCalled)
             ok_hex(g_TlsCalled, 2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(0, "Unable to load it normally\n");
     }
@@ -146,7 +146,7 @@ static void execute_test(void)
                 ok_hex(g_TlsCalled, 1);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(0, "Unable to execute test\n");
     }
@@ -173,7 +173,7 @@ static void execute_test(void)
         if (g_dwWinVer > _WIN32_WINNT_WS03 || g_TlsCalled)
             ok_hex(g_TlsCalled, 2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(0, "Unable to execute test\n");
     }
@@ -200,7 +200,7 @@ static void execute_test(void)
         if (g_dwWinVer > _WIN32_WINNT_WS03 || g_TlsCalled)
             ok_hex(g_TlsCalled, 2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(0, "Unable to execute test\n");
     }
@@ -227,7 +227,7 @@ static void execute_test(void)
         if (g_dwWinVer > _WIN32_WINNT_WS03 || g_TlsCalled)
             ok_hex(g_TlsCalled, 2);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ok(0, "Unable to execute test\n");
     }
@@ -317,7 +317,7 @@ START_TEST(load_notifications)
         {
             execute_test();
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ok(0, "Ldr didnt handle exception\n");
         }

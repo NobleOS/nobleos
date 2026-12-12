@@ -699,7 +699,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
             /* Probe the return handle */
             ProbeForWriteHandle(LinkHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -767,7 +767,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
                           CapturedLinkTarget.Buffer,
                           CapturedLinkTarget.MaximumLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ObDereferenceObject(SymbolicLink);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -793,7 +793,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
                 /* Return the handle to caller */
                 *LinkHandle = hLink;
             }
-            _SEH2_EXCEPT(ExSystemExceptionFilter())
+            __except(ExSystemExceptionFilter())
             {
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
@@ -845,7 +845,7 @@ NtOpenSymbolicLinkObject(OUT PHANDLE LinkHandle,
             /* Probe the return handle */
             ProbeForWriteHandle(LinkHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -867,7 +867,7 @@ NtOpenSymbolicLinkObject(OUT PHANDLE LinkHandle,
         /* Return the handle to caller */
         *LinkHandle = hLink;
     }
-    _SEH2_EXCEPT(ExSystemExceptionFilter())
+    __except(ExSystemExceptionFilter())
     {
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();
@@ -929,7 +929,7 @@ NtQuerySymbolicLinkObject(IN HANDLE LinkHandle,
             /* Probe the return length */
             if (ResultLength) ProbeForWriteUlong(ResultLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -992,7 +992,7 @@ NtQuerySymbolicLinkObject(IN HANDLE LinkHandle,
                 *ResultLength = SymlinkObject->LinkTarget.MaximumLength;
             }
         }
-        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        __except(ExSystemExceptionFilter())
         {
             /* Get the error code */
             Status = _SEH2_GetExceptionCode();

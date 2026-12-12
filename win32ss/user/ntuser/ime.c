@@ -65,7 +65,7 @@ IntGetImeHotKeyLanguageScore(
     {
         lcid = NtCurrentTeb()->CurrentLocale;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in IntGetImeHotKeyLanguageScore: TEB=%p, hKL=%p, HotKeyLangId=0x%04x\n", NtCurrentTeb(), hKL, HotKeyLangId);
         lcid = MAKELCID(LANGID_NEUTRAL, SORT_DEFAULT);
@@ -443,7 +443,7 @@ NtUserGetImeHotKey(
         if (lphKL)
             ProbeForWrite(lphKL, sizeof(HKL), 1);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserGetImeHotKey: %p, %p, %p\n", lpuModifiers, lpuVirtualKey, lphKL);
         _SEH2_YIELD(goto Quit);
@@ -461,7 +461,7 @@ NtUserGetImeHotKey(
         if (lphKL)
             *lphKL = pNode->hKL;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserGetImeHotKey: %p, %p, %p, %p\n", pNode, lpuModifiers, lpuVirtualKey, lphKL);
         pNode = NULL;
@@ -770,7 +770,7 @@ NtUserBuildHimcList(
         ProbeForWrite(pdwCount, sizeof(DWORD), 1);
         *pdwCount = dwRealCount = UserBuildHimcList(pti, dwCount, phList);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserBuildHimcList: %p, %p\n", phList, pdwCount);
         _SEH2_YIELD(goto Quit);
@@ -1088,7 +1088,7 @@ NtUserGetImeInfoEx(
         ProbeForRead(pImeInfoEx, sizeof(*pImeInfoEx), 1);
         ImeInfoEx = *pImeInfoEx;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserGetImeInfoEx: %p\n", pImeInfoEx);
         _SEH2_YIELD(goto Quit);
@@ -1105,7 +1105,7 @@ NtUserGetImeInfoEx(
         ProbeForWrite(pImeInfoEx, sizeof(*pImeInfoEx), 1);
         *pImeInfoEx = ImeInfoEx;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserGetImeInfoEx: %p\n", pImeInfoEx);
         ret = FALSE;
@@ -1226,7 +1226,7 @@ NtUserSetImeInfoEx(_In_ const IMEINFOEX *pImeInfoEx)
         ProbeForRead(pImeInfoEx, sizeof(*pImeInfoEx), 1);
         ImeInfoEx = *pImeInfoEx;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in NtUserSetImeInfoEx: pImeInfoEx=%p\n", pImeInfoEx);
         _SEH2_YIELD(goto Quit);
@@ -2114,7 +2114,7 @@ co_IntCreateDefaultImeWindow(
             if (IS_WND_CHILD(pwndTarget) && pwndTarget->spwndParent->head.pti != pti)
                 pimeui->fChildThreadDef = TRUE;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ERR("Exception in co_IntCreateDefaultImeWindow: %p\n", pimeui);
         }
@@ -2147,7 +2147,7 @@ IntImeCanDestroyDefIMEforChild(
         if (!SafeImeUI.fChildThreadDef)
             return FALSE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in IntImeCanDestroyDefIMEforChild: %p\n", pimeui);
     }
@@ -2194,7 +2194,7 @@ IntImeCanDestroyDefIME(
         if (SafeImeUI.fDestroy)
             return FALSE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in IntImeCanDestroyDefIME: %p\n", pimeui);
     }
@@ -2305,7 +2305,7 @@ IntCheckImeShowStatus(
                 pwndIMC = NULL;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ERR("Exception in IntCheckImeShowStatus: %p\n", pimeui);
             pwndIMC = NULL;
@@ -2365,7 +2365,7 @@ IntSendMessageToUI(
         SafeImeUI = *pimeui;
         pwndUI = ValidateHwndNoErr(SafeImeUI.hwndUI);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in IntSendMessageToUI: %p\n", pimeui);
         pwndUI = NULL;
@@ -2382,7 +2382,7 @@ IntSendMessageToUI(
         ProbeForWrite(&pimeui->nCntInIMEProc, sizeof(LONG), 1);
         InterlockedIncrement(&pimeui->nCntInIMEProc);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in IntSendMessageToUI: %p\n", pimeui);
         _SEH2_YIELD(goto Quit);
@@ -2407,7 +2407,7 @@ IntSendMessageToUI(
         ProbeForWrite(&pimeui->nCntInIMEProc, sizeof(LONG), 1);
         InterlockedDecrement(&pimeui->nCntInIMEProc);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in IntSendMessageToUI: %p\n", pimeui);
         _SEH2_YIELD(goto Quit);
@@ -2487,7 +2487,7 @@ IntNotifyImeShowStatus(_In_ PWND pImeWnd)
             pimeui->fShowStatus = bShow;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Exception in IntNotifyImeShowStatus: %p, %p, %p, %d, %d\n",
             pImeWnd, pimeui, ptiIME, SafeImeUI.fCtrlShowStatus, gfIMEShowStatus);

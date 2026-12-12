@@ -230,7 +230,7 @@ CsrLoadServerDll(IN PCHAR DllString,
         {
             Status = ServerDllInitProcedure(ServerDll);
         }
-        _SEH2_EXCEPT(CsrUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
+        __except(CsrUnhandledExceptionFilter(_SEH2_GetExceptionInformation()))
         {
             Status = _SEH2_GetExceptionCode();
 #ifdef CSR_DBG

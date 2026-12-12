@@ -2762,7 +2762,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
         if (iIndex >= 0)
             _SEH2_YIELD(return dir->idEntries[iIndex].wResId);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ERR("Invalid resource (0x%p)\n", presbits);
     }
@@ -3075,7 +3075,7 @@ HCURSOR WINAPI CreateCursor(
                               Stride);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         HeapFree(GetProcessHeap(), 0, pBuffer);
         _SEH2_YIELD(return NULL;)

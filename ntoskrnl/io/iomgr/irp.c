@@ -271,7 +271,7 @@ IopWriteAsyncUserIosb(PIRP Irp)
                 *Irp->UserIosb = Irp->IoStatus;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Ignore any error */
         }
@@ -339,7 +339,7 @@ IopCompleteRequest(IN PKAPC Apc,
                               Irp->AssociatedIrp.SystemBuffer,
                               Irp->IoStatus.Information);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Fail the IRP */
                 Irp->IoStatus.Status = _SEH2_GetExceptionCode();
@@ -858,7 +858,7 @@ IoBuildAsynchronousFsdRequest(IN ULONG MajorFunction,
                                     MajorFunction == IRP_MJ_READ ?
                                     IoWriteAccess : IoReadAccess);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Free the IRP and its MDL */
                 IoFreeMdl(Irp->MdlAddress);
@@ -1050,7 +1050,7 @@ IoBuildDeviceIoControlRequest(IN ULONG IoControlCode,
                                         METHOD_IN_DIRECT ?
                                         IoReadAccess : IoWriteAccess);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     /* Free the MDL */
                     IoFreeMdl(Irp->MdlAddress);

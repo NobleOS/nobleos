@@ -18,7 +18,7 @@
 #include <pseh/pseh2.h>
 
 #define try     __try
-#define except  _SEH2_EXCEPT
+#define except  __except
 #define finally __finally
 #define leave   __leave
 #define endtry  

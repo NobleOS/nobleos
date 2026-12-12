@@ -1363,7 +1363,7 @@ NtGdiExtGetObjectW(
             ProbeForWrite(lpBuffer, cjMaxSize, sizeof(WORD));
             RtlCopyMemory(lpBuffer, &object, cjMaxSize);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Clear the return value.
              * Do *NOT* set last error here! */

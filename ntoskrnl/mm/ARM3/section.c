@@ -1789,7 +1789,7 @@ MiQueryMemorySectionName(IN HANDLE ProcessHandle,
                 if (ReturnLength) *ReturnLength = ModuleFileName.Length + sizeof(MEMORY_SECTION_NAME);
 
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
             }
@@ -3151,7 +3151,7 @@ NtCreateSection(OUT PHANDLE SectionHandle,
             MaximumSize = &SafeMaximumSize;
             ProbeForWriteHandle(SectionHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -3192,7 +3192,7 @@ NtCreateSection(OUT PHANDLE SectionHandle,
             /* Return the handle safely */
             *SectionHandle = Handle;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Nothing here */
         }
@@ -3223,7 +3223,7 @@ NtOpenSection(OUT PHANDLE SectionHandle,
             /* Safely check user-mode parameters */
             ProbeForWriteHandle(SectionHandle);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -3246,7 +3246,7 @@ NtOpenSection(OUT PHANDLE SectionHandle,
         /* Return the handle safely */
         *SectionHandle = Handle;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Nothing here */
     }
@@ -3338,7 +3338,7 @@ NtMapViewOfSection(
         SafeBaseAddress = *BaseAddress;
         SafeViewSize = *ViewSize;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -3470,7 +3470,7 @@ NtMapViewOfSection(
             *ViewSize = SafeViewSize;
             if (SectionOffset) *SectionOffset = SafeSectionOffset;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Nothing to do */
         }
@@ -3536,7 +3536,7 @@ NtExtendSection(IN HANDLE SectionHandle,
             ProbeForWriteLargeInteger(NewMaximumSize);
             SafeNewMaximumSize = *NewMaximumSize;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -3570,7 +3570,7 @@ NtExtendSection(IN HANDLE SectionHandle,
             /* Write back the new size */
             *NewMaximumSize = SafeNewMaximumSize;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }

@@ -162,7 +162,7 @@ MapAndLockUserBuffer(
         {
             MmProbeAndLockPages(Mdl, Irp->RequestorMode, IoWriteAccess);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             IoFreeMdl(Mdl);
             Irp->MdlAddress = NULL;
@@ -424,7 +424,7 @@ TestIrpHandler(
                     Ret = CcCopyWrite(IoStack->FileObject, &Offset, Length, TRUE, Buffer);
                     ok_bool_true(Ret, "CcCopyWrite");
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     Irp->IoStatus.Status = _SEH2_GetExceptionCode();
                 }

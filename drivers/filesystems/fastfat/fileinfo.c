@@ -249,7 +249,7 @@ Return Value:
 
         Status = FatCommonQueryInformation( IrpContext, Irp );
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -330,7 +330,7 @@ Return Value:
 
         Status = FatCommonSetInformation( IrpContext, Irp );
 
-    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+    } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -4303,7 +4303,7 @@ Return Value:
                     CcSetFileSizes( FileObject, (PCC_FILE_SIZES)&Fcb->Header.AllocationSize );
 
 #if DBG
-                } _SEH2_EXCEPT(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
+                } __except(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
 
                       NOTHING;
                 } 
@@ -5053,7 +5053,7 @@ FatRenameEAs (
                 CcFlushCache( Vcb->VirtualEaFile->SectionObjectPointer, NULL, 0, NULL );
             }
 
-        } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
+        } __except(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
             //
             //  We catch all exceptions that Fat catches, but don't do

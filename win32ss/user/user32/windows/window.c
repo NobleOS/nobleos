@@ -636,7 +636,7 @@ GetDesktopWindow(VOID)
         if (Wnd != NULL)
             Ret = UserHMGetHandle(Wnd);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Do nothing */
     }
@@ -946,7 +946,7 @@ GetAncestor(_In_ HWND hwnd, _In_ UINT uType)
                     hwndAncestor = UserHMGetHandle(pwndAncestor);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do nothing */
         }
@@ -1016,7 +1016,7 @@ GetLastActivePopup(HWND hWnd)
                Ret = UserHMGetHandle(LastActive);
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do nothing */
         }
@@ -1055,7 +1055,7 @@ GetParent(HWND hWnd)
             if (WndParent != NULL)
                 Ret = UserHMGetHandle(WndParent);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do nothing */
         }
@@ -1147,7 +1147,7 @@ GetWindow(HWND hWnd,
         if (FoundWnd != NULL)
             Ret = UserHMGetHandle(FoundWnd);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Do nothing */
     }
@@ -1224,7 +1224,7 @@ GetWindowInfo(HWND hWnd,
 
        Ret = TRUE;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Do nothing */
     }
@@ -1317,7 +1317,7 @@ GetWindowTextA(HWND hWnd, LPSTR lpString, int nMaxCount)
         {
             Length = DefWindowProcA(hWnd, WM_GETTEXT, nMaxCount, (LPARAM)lpString);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Length = 0;
         }
@@ -1399,7 +1399,7 @@ GetWindowTextW(HWND hWnd, LPWSTR lpString, int nMaxCount)
         {
             Length = DefWindowProcW(hWnd, WM_GETTEXT, nMaxCount, (LPARAM)lpString);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Length = 0;
         }
@@ -1485,7 +1485,7 @@ IsChild(HWND hWndParent,
                 break;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Do nothing */
     }
@@ -1597,7 +1597,7 @@ IsWindowVisible(HWND hWnd)
 
             } while (Wnd != NULL);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Ret = FALSE;
         }

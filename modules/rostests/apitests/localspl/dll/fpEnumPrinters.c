@@ -92,7 +92,7 @@ START_TEST(fpEnumPrinters)
             dwReturned = 0;
             pp.fpEnumPrinters(PRINTER_ENUM_LOCAL, NULL, i, NULL, 0, NULL, NULL);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             dwReturned = _SEH2_GetExceptionCode();
         }
@@ -118,7 +118,7 @@ START_TEST(fpEnumPrinters)
             dwReturned = 0;
             pp.fpEnumPrinters(PRINTER_ENUM_LOCAL, NULL, i, NULL, cbNeeded, &cbTemp, &dwReturned);
         }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
         {
             dwReturned = _SEH2_GetExceptionCode();
         }

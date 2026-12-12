@@ -132,7 +132,7 @@ MapAndLockUserBuffer(
         {
             MmProbeAndLockPages(Mdl, Irp->RequestorMode, IoWriteAccess);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             IoFreeMdl(Mdl);
             Irp->MdlAddress = NULL;

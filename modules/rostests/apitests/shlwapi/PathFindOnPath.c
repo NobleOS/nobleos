@@ -270,7 +270,7 @@ static void DoEntry(INT EntryNumber, const ENTRY *pEntry, const WCHAR *PathVar)
         }
         Error = GetLastError();
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Ret = RAISED;
         Error = DEAD;

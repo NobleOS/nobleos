@@ -242,7 +242,7 @@ NtGdiGetRasterizerCaps(
                 1);
                 RtlCopyMemory(praststat, &rsSafe, cjBytes );
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 Status = _SEH2_GetExceptionCode();
             }
@@ -296,7 +296,7 @@ NtGdiGetTextCharsetInfo(
             1);
             RtlCopyMemory(lpSig, pfsSafe, sizeof(FONTSIGNATURE));
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -602,7 +602,7 @@ NtGdiGetTextMetricsW(
                 ProbeForWrite(pUnsafeTmwi, cj, 1);
                 RtlCopyMemory(pUnsafeTmwi, &Tmwi, cj);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 SetLastNtError(_SEH2_GetExceptionCode());
                 _SEH2_YIELD(return FALSE);

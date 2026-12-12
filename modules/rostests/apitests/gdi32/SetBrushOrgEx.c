@@ -19,7 +19,7 @@ void Test_Set(ULONG ulLine, HDC hdc, INT x, INT y, LPPOINT ppt, BOOL bExp, DWORD
     {
         bResult = SetBrushOrgEx(hdc, x, y, ppt);
     }
-    _SEH2_EXCEPT(1)
+    __except(1)
     {
         bResult = -1;
     }

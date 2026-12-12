@@ -225,7 +225,7 @@ RtlpExecuteWorkItem(IN OUT PVOID NormalContext,
         /* Execute the function */
         WorkItem.Function(WorkItem.Context);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception 0x%x while executing IO work item 0x%p\n", _SEH2_GetExceptionCode(), WorkItem.Function);
     }
@@ -342,7 +342,7 @@ RtlpExecuteIoWorkItem(IN OUT PVOID NormalContext,
         /* Execute the function */
         WorkItem.Function(WorkItem.Context);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("Exception 0x%x while executing IO work item 0x%p\n", _SEH2_GetExceptionCode(), WorkItem.Function);
     }
@@ -722,7 +722,7 @@ RtlpWorkerThreadProc(IN PVOID Parameter)
                            (PVOID)IoStatusBlock.Information,
                            SystemArgument2);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 (void)0;
             }

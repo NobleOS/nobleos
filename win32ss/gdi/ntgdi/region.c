@@ -3829,7 +3829,7 @@ NtGdiExtCreateRegion(
         dwSize = RgnData->rdh.dwSize;
         rects = (RECT*)RgnData->Buffer;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -3899,7 +3899,7 @@ NtGdiExtCreateRegion(
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -3946,7 +3946,7 @@ NtGdiGetRgnBox(
         ProbeForWrite(pRect, sizeof(RECT), 1);
         *pRect = SafeRect;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -4035,7 +4035,7 @@ NtGdiRectInRegion(
         ProbeForRead(prclUnsafe, sizeof(RECT), 1);
         rcTemp = *prclUnsafe;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         DPRINT1("NtGdiRectInRegion: Exception accessing the rect\n");
         return FALSE;
@@ -4121,7 +4121,7 @@ NtGdiGetRegionData(
                 lpRgnData->rdh.iType = RDH_RECTANGLES;
                 lpRgnData->rdh.nRgnSize = cjRects;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 EngSetLastError(ERROR_INVALID_PARAMETER);
                 cjSize = 0;

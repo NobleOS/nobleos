@@ -775,7 +775,7 @@ BuildMessage:
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* An exception occurred, use a default string with the original parameters */
         cszBuffer = _scwprintf(pszExceptionHardError,
@@ -855,7 +855,7 @@ BuildMessage:
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* An exception occurred, use a default string with the original parameters */
         DPRINT1("Exception 0x%08lx occurred while building hard-error message, fall back to default message.\n",

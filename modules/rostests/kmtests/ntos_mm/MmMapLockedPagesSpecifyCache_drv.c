@@ -66,7 +66,7 @@ TestCleanEverything(VOID)
         {
             MmUnmapLockedPages(CurrentUser, CurrentMdl);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             SehStatus = _SEH2_GetExceptionCode();
         }
@@ -80,7 +80,7 @@ TestCleanEverything(VOID)
     {
         MmUnlockPages(CurrentMdl);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SehStatus = _SEH2_GetExceptionCode();
     }
@@ -165,7 +165,7 @@ TestMessageHandler(
                             {
                                 MmProbeAndLockPages(CurrentMdl, KernelMode, IoWriteAccess);
                             }
-                            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                            __except(EXCEPTION_EXECUTE_HANDLER)
                             {
                                 SehStatus = _SEH2_GetExceptionCode();
                             }
@@ -180,7 +180,7 @@ TestMessageHandler(
                             {
                                 CurrentUser = MmMapLockedPagesSpecifyCache(CurrentMdl, UserMode, CacheType, QueryBuffer->Buffer, FALSE, NormalPagePriority);
                             }
-                            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                            __except(EXCEPTION_EXECUTE_HANDLER)
                             {
                                 SehStatus = _SEH2_GetExceptionCode();
                             }

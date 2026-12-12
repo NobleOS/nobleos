@@ -35,7 +35,7 @@ RtlValidSid(IN PSID Sid_)
             _SEH2_YIELD(return FALSE);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Access violation, SID is not valid */
         _SEH2_YIELD(return FALSE);

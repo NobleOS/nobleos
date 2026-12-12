@@ -246,7 +246,7 @@ NtGdiCreateBitmap(
             ProbeForRead(pUnsafeBits, (SIZE_T)cjSize, 1);
             UnsafeSetBitmapBits(psurf, cjSize, pUnsafeBits);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             GDIOBJ_vDeleteObject(&psurf->BaseObject);
             _SEH2_YIELD(return NULL;)
@@ -492,7 +492,7 @@ NtGdiGetBitmapDimension(
         ProbeForWrite(psizDim, sizeof(*psizDim), 1);
         *psizDim = dim;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         _SEH2_YIELD(return FALSE);
     }
@@ -598,7 +598,7 @@ NtGdiGetBitmapBits(
         ProbeForWrite(pUnsafeBits, cjBuffer, 1);
         ret = UnsafeGetBitmapBits(psurf, cjBuffer, pUnsafeBits);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ret = 0;
     }
@@ -653,7 +653,7 @@ NtGdiSetBitmapBits(
         ProbeForWrite(pUnsafeBits, Bytes, 1);
         ret = UnsafeSetBitmapBits(psurf, Bytes, pUnsafeBits);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         ret = 0;
     }
@@ -691,7 +691,7 @@ NtGdiSetBitmapDimension(
             ProbeForWrite(Size, sizeof(SIZE), 1);
             *Size = psurf->sizlDim;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Ret = FALSE;
         }

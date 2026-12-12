@@ -564,7 +564,7 @@ UDFLogEvent(
         // will free memory for the entry once the write completes (which in actuality
         // is an asynchronous operation).
 
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         // nothing really we can do here, just do not wish to crash ...
         NOTHING;
     } 
@@ -811,7 +811,7 @@ UDFCleanUpCCB(
         }
 
         UDFReleaseCCB(Ccb);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 } // end UDFCleanUpCCB()
@@ -936,7 +936,7 @@ UDFCleanUpFCB(
 
         // Free memory
         UDFReleaseFCB(Fcb);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 } // end UDFCleanUpFCB()
@@ -1328,7 +1328,7 @@ UDFCommonDispatch(
             // Note: PtrIrpContext is invalid here
             UDFPrint(("  *** Thr: %x  Done!\n", PsGetCurrentThread()));
 
-        } _SEH2_EXCEPT(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
+        } __except(UDFExceptionFilter(PtrIrpContext, _SEH2_GetExceptionInformation())) {
 
             RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
@@ -2136,7 +2136,7 @@ UDFReleaseVCB(
         WCacheFlushAll__(&(Vcb->FastCache),Vcb);
         WCacheRelease__(&(Vcb->FastCache));
 
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 
@@ -2147,14 +2147,14 @@ UDFReleaseVCB(
             UDFPrint(("UDF: UDFGlobalData\n"));
             BrutePoint();
         }
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 #endif
 
     __try {
         RemoveEntryList(&(Vcb->NextVCB));
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 
@@ -2162,7 +2162,7 @@ UDFReleaseVCB(
         if(Vcb->VCBFlags & UDF_VCB_FLAGS_STOP_WAITER_EVENT)
             KeWaitForSingleObject(&(Vcb->WaiterStopped), Executive, KernelMode, FALSE, NULL);
             Vcb->VCBFlags &= ~UDF_VCB_FLAGS_STOP_WAITER_EVENT;
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     }*/
 
@@ -2177,7 +2177,7 @@ UDFReleaseVCB(
         UDFDeleteResource(&(Vcb->FlushResource));
         UDFDeleteResource(&(Vcb->PreallocResource));
         UDFDeleteResource(&(Vcb->IoResource));
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 
@@ -2186,14 +2186,14 @@ UDFReleaseVCB(
         ASSERT(IsListEmpty(&(Vcb->NextNotifyIRP)));
         FsRtlNotifyUninitializeSync(&(Vcb->NotifyIRPMutex));
         UDFCleanupVCB(Vcb);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 
     __try {
         UDFPrint(("UDF: Delete DO\n"));
         IoDeleteDevice(Vcb->VCBDeviceObject);
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
+    } __except(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
     } 
 

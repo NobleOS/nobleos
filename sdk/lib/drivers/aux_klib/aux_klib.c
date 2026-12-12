@@ -108,7 +108,7 @@ AuxKlibQueryModuleInformation(
                 // allocate the new one
                 processModules = ExAllocatePoolWithQuotaTag(PagedPool, resultLength, TAG_AUXK);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 _SEH2_YIELD(return _SEH2_GetExceptionCode());
             }

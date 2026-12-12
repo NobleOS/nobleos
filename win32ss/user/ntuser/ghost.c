@@ -123,7 +123,7 @@ HWND FASTCALL IntHungWindowFromGhostWindow(PWND pGhostWnd)
             ProbeForRead(UserData, sizeof(GHOST_DATA), 1);
             hwndTarget = UserData->hwndTarget;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             DPRINT1("Exception!\n");
             hwndTarget = NULL;

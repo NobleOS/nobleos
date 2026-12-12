@@ -500,7 +500,7 @@ NtAdjustPrivilegesToken(
                 ProbeForWrite(ReturnLength, sizeof(ULONG), sizeof(ULONG));
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -530,7 +530,7 @@ NtAdjustPrivilegesToken(
                                                      &CapturedPrivileges,
                                                      &CapturedLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -587,7 +587,7 @@ NtAdjustPrivilegesToken(
         {
             *ReturnLength = RequiredLength;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do cleanup and return the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -616,7 +616,7 @@ NtAdjustPrivilegesToken(
                                      &ChangeCount,
                                      &ChangesMade);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Do cleanup and return the exception code */
         Status = _SEH2_GetExceptionCode();
@@ -750,7 +750,7 @@ NtAdjustGroupsToken(
                 ProbeForWrite(ReturnLength, sizeof(*ReturnLength), sizeof(ULONG));
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -784,7 +784,7 @@ NtAdjustGroupsToken(
                                                     &CapturedGroups,
                                                     &CapturedLength);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -843,7 +843,7 @@ NtAdjustGroupsToken(
         {
             *ReturnLength = RequiredLength;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Bail out and return the exception code */
             Status = _SEH2_GetExceptionCode();
@@ -876,7 +876,7 @@ NtAdjustGroupsToken(
                                  PreviousState,
                                  &ChangeCount);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Bail out and return the exception code */
         Status = _SEH2_GetExceptionCode();

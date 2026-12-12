@@ -172,7 +172,7 @@ LdrpSnapIAT(IN PLDR_DATA_TABLE_ENTRY ExportLdrEntry,
 
                 /* Move to the next thunk */
                 FirstThunk++;
-            } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            } __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Fail with the SEH error */
                 Status = _SEH2_GetExceptionCode();
@@ -229,7 +229,7 @@ LdrpSnapIAT(IN PLDR_DATA_TABLE_ENTRY ExportLdrEntry,
                 /* Next thunks */
                 OriginalThunk++;
                 FirstThunk++;
-            } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            } __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 /* Fail with the SEH error */
                 Status = _SEH2_GetExceptionCode();

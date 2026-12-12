@@ -122,7 +122,7 @@ START_TEST(SHLoadIndirectString)
         {
             execute_test(dllpath);
         }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
         {
             ok(0, "Ldr didnt handle exception\n");
         }

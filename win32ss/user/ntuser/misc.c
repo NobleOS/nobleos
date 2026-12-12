@@ -66,7 +66,7 @@ IntTID2PTI(HANDLE id)
       if (pti && !(pti->TIF_flags & TIF_GUITHREADINITIALIZED)) pti = NULL;
       if (PsGetThreadId(Thread) != id) pti = NULL;
    }
-   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+   __except(EXCEPTION_EXECUTE_HANDLER)
    {
       pti = NULL;
    }

@@ -407,7 +407,7 @@ NpAddDataQueueEntry(IN ULONG NamedPipeEnd,
                                   Irp ? Irp->UserBuffer: Buffer,
                                   DataSize);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     NpFreeClientSecurityContext(ClientContext);
                     _SEH2_YIELD(return _SEH2_GetExceptionCode());

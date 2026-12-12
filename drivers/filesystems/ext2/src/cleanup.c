@@ -241,7 +241,7 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
                                            &Fcb->Header.ValidDataLength,
                                            &Fcb->Header.AllocationSize,
                                            TRUE);
-                            } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+                            } __except (EXCEPTION_EXECUTE_HANDLER) {
                                 DbgBreak();
                             } 
                         #endif

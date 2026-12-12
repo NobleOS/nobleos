@@ -3468,7 +3468,7 @@ NtDuplicateObject(IN HANDLE SourceProcessHandle,
             ProbeForWriteHandle(TargetHandle);
             *TargetHandle = NULL;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -3532,7 +3532,7 @@ NtDuplicateObject(IN HANDLE SourceProcessHandle,
             /* Write the new handle */
             *TargetHandle = hTarget;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Otherwise, get the exception code */
             Status = _SEH2_GetExceptionCode();

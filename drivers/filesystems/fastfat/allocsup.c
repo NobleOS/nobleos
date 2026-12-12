@@ -2834,7 +2834,7 @@ Return Value:
 
             NOTHING;
 
-        } _SEH2_EXCEPT(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
+        } __except(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
 
             //
             // If we failed to zero for some reason, still go ahead and deallocate

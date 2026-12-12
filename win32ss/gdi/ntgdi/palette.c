@@ -508,7 +508,7 @@ NtGdiCreatePaletteInternal(
             ppal->IndexedColors[i] = plogpalUser->palPalEntry[i];
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         GDIOBJ_vDeleteObject(&ppal->BaseObject);
         _SEH2_YIELD(return NULL);
@@ -1117,7 +1117,7 @@ NtGdiDoPalette(
 				ProbeForRead(pUnsafeEntries, cjSize, 1);
 				memcpy(pEntries, pUnsafeEntries, cjSize);
 			}
-			_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+			__except(EXCEPTION_EXECUTE_HANDLER)
 			{
 				ExFreePoolWithTag(pEntries, TAG_PALETTE);
 				_SEH2_YIELD(return 0);
@@ -1173,7 +1173,7 @@ NtGdiDoPalette(
 				ProbeForWrite(pUnsafeEntries, cjSize, 1);
 				memcpy(pUnsafeEntries, pEntries, cjSize);
 			}
-			_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+			__except(EXCEPTION_EXECUTE_HANDLER)
 			{
 				ret = 0;
 			}
@@ -1309,7 +1309,7 @@ NtGdiEngCreatePalette(
         ProbeForRead( pulColors, cColors * sizeof(ULONG), 1);
         RtlCopyMemory( pulcSafe, pulColors, cColors * sizeof(ULONG) );
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         if ( cColors > WINDDI_MAXSETPALETTECOLORS ) ExFreePoolWithTag( pulcSafe, GDITAG_UMPD );

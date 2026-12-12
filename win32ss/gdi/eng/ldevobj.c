@@ -798,7 +798,7 @@ LDEVOBJ_bProbeAndCaptureDevmode(
             dmSearch.dmPelsHeight = dmSearch.dmPanningHeight;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         bResult = FALSE;
     }
@@ -831,7 +831,7 @@ LDEVOBJ_bProbeAndCaptureDevmode(
                 if (!(RequestedMode->dmFields & DM_DISPLAYFREQUENCY) || RequestedMode->dmDisplayFrequency == 0)
                     dmSearch.dmDisplayFrequency = pdmSelected->dmDisplayFrequency;
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 bResult = FALSE;
             }

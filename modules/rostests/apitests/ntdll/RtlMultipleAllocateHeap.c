@@ -20,7 +20,7 @@ static FN_RtlMultipleFreeHeap g_free = NULL;
     __try { \
         ret = g_alloc((HeapHandle), (Flags), (Size), (Count), (Array)); \
         err = GetLastError(); \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) { \
+    } __except(EXCEPTION_EXECUTE_HANDLER) { \
         threw = _SEH2_GetExceptionCode(); \
     } \
      \
@@ -34,7 +34,7 @@ static FN_RtlMultipleFreeHeap g_free = NULL;
     __try { \
         ret = g_alloc((HeapHandle), (Flags), (Size), (Count), (Array)); \
         err = GetLastError(); \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) { \
+    } __except(EXCEPTION_EXECUTE_HANDLER) { \
         threw = _SEH2_GetExceptionCode(); \
     } \
      \
@@ -47,7 +47,7 @@ static FN_RtlMultipleFreeHeap g_free = NULL;
     __try { \
         ret = g_free((HeapHandle), (Flags), (Count), (Array)); \
         err = GetLastError(); \
-    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) { \
+    } __except(EXCEPTION_EXECUTE_HANDLER) { \
         threw = _SEH2_GetExceptionCode(); \
     } \
      \

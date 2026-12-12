@@ -595,7 +595,7 @@ LdrpInitializeThread(IN PCONTEXT Context)
                                                 NULL);
                         }
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_THREAD_ATTACH) for %wZ\n",
                                 _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
@@ -629,7 +629,7 @@ LdrpInitializeThread(IN PCONTEXT Context)
             /* Do TLS callbacks */
             LdrpCallTlsInitializers(LdrpImageEntry, DLL_THREAD_ATTACH);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do nothing */
         }
@@ -859,7 +859,7 @@ LdrpRunInitializeRoutines(IN PCONTEXT Context OPTIONAL)
                                                 DLL_PROCESS_ATTACH,
                                                 Context);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 DllStatus = FALSE;
                 DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_PROCESS_ATTACH) for %wZ\n",
@@ -920,7 +920,7 @@ LdrpRunInitializeRoutines(IN PCONTEXT Context OPTIONAL)
             /* Do TLS callbacks */
             LdrpCallTlsInitializers(LdrpImageEntry, DLL_PROCESS_ATTACH);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do nothing */
         }
@@ -1038,7 +1038,7 @@ LdrShutdownProcess(VOID)
                                         DLL_PROCESS_DETACH,
                                         (PVOID)1);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                __except(EXCEPTION_EXECUTE_HANDLER)
                 {
                     DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_PROCESS_DETACH) for %wZ\n",
                             _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
@@ -1068,7 +1068,7 @@ LdrShutdownProcess(VOID)
             /* Do TLS callbacks */
             LdrpCallTlsInitializers(LdrpImageEntry, DLL_PROCESS_DETACH);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do nothing */
         }
@@ -1173,7 +1173,7 @@ LdrShutdownThread(VOID)
                                                 NULL);
                         }
                     }
-                    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                    __except(EXCEPTION_EXECUTE_HANDLER)
                     {
                         DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_THREAD_DETACH) for %wZ\n",
                                 _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
@@ -1204,7 +1204,7 @@ LdrShutdownThread(VOID)
             /* Do TLS callbacks */
             LdrpCallTlsInitializers(LdrpImageEntry, DLL_THREAD_DETACH);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Do nothing */
         }
@@ -2674,7 +2674,7 @@ LdrpInit(PCONTEXT Context,
                 UNIMPLEMENTED;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Fail with the SEH error */
             LoaderStatus = _SEH2_GetExceptionCode();

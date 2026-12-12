@@ -154,7 +154,7 @@ LdrUnlockLoaderLock(
             /* Leave the lock */
             RtlLeaveCriticalSection(&LdrpLoaderLock);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* We should use the LDR Filter instead */
             Status = _SEH2_GetExceptionCode();
@@ -291,7 +291,7 @@ LdrLockLoaderLock(
                 *Cookie = LdrpMakeCookie();
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* We should use the LDR Filter instead */
             Status = _SEH2_GetExceptionCode();
@@ -941,7 +941,7 @@ LdrVerifyImageMatchesChecksum(
             }
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Fail the request returning STATUS_IMAGE_CHECKSUM_MISMATCH */
         Result = FALSE;
@@ -1069,7 +1069,7 @@ LdrQueryProcessModuleInformationEx(
         if (ReturnedSize)
             *ReturnedSize = UsedSize;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Ignoring the exception */
     } 
@@ -1132,7 +1132,7 @@ LdrEnumerateLoadedModules(
         {
             EnumProc(LdrEntry, Context, &Stop);
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* Ignoring the exception */
         } 
@@ -1473,7 +1473,7 @@ LdrUnloadDll(
                                     DLL_PROCESS_DETACH,
                                     NULL);
             }
-            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            __except(EXCEPTION_EXECUTE_HANDLER)
             {
                 DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_PROCESS_DETACH) for %wZ\n",
                         _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);

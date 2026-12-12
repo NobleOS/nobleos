@@ -82,7 +82,7 @@ GdiFlushUserBatch(PDC dc, PGDIBATCHHDR pHdr)
      Cmd = pHdr->Cmd;
      Size = pHdr->Size; // Return the full size of the structure.
   }
-  _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+  __except(EXCEPTION_EXECUTE_HANDLER)
   {
      DPRINT1("WARNING! GdiBatch Fault!\n");
      _SEH2_YIELD(return 0;)

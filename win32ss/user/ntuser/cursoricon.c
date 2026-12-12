@@ -478,7 +478,7 @@ NtUserGetIconInfo(
                 *pbpp = colorBpp;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -517,7 +517,7 @@ NtUserGetIconInfo(
                 lpModule->Length = BufLen;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -557,7 +557,7 @@ NtUserGetIconInfo(
                 lpResName->Length = CurIcon->strName.Length;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             Status = _SEH2_GetExceptionCode();
         }
@@ -621,7 +621,7 @@ NtUserGetIconSize(
         ProbeForWrite(plcy, sizeof(LONG), 1);
         *plcy = CurIcon->cy;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -681,7 +681,7 @@ NtUserGetCursorInfo(
             EngSetLastError(ERROR_INVALID_PARAMETER);
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -766,7 +766,7 @@ NtUserClipCursor(
             ProbeForRead(prcl, sizeof(RECTL), 1);
             rclLocal = *prcl;
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             EngSetLastError(ERROR_INVALID_PARAMETER);
             _SEH2_YIELD(return FALSE;)
@@ -880,7 +880,7 @@ NtUserFindExistingCursorIcon(
         ProbeForRead(param, sizeof(*param), 1);
         RtlCopyMemory(&paramSafe, param, sizeof(paramSafe));
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }
@@ -1601,7 +1601,7 @@ NtUserSetCursorIconData(
             cursordata.ajifRate = NULL;
         }
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
         goto Exit;
@@ -2174,7 +2174,7 @@ NtUserGetCursorFrameInfo(
         *rate_jiffies = jiffies;
         *num_steps = steps;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
     }

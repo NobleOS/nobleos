@@ -113,7 +113,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
                 }
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             /* There was an exception, return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
@@ -220,7 +220,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
     {
         RtlCopyMemory(ConnectMessage + 1, ReplyMessage + 1, ConnectionInfoLength);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Cleanup);
@@ -355,7 +355,7 @@ NtAcceptConnectPort(OUT PHANDLE PortHandle,
         /* Return the handle to user mode */
         *PortHandle = Handle;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         /* Cleanup and return the exception code */
         ObCloseHandle(Handle, PreviousMode);

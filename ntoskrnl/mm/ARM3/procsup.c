@@ -679,7 +679,7 @@ MmCreatePeb(IN PEPROCESS Process,
         //
         if (Process->Session) Peb->SessionId = MmGetSessionId(Process);
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         //
         // Fail
@@ -700,7 +700,7 @@ MmCreatePeb(IN PEPROCESS Process,
         NtHeaders = RtlImageNtHeader(Peb->ImageBaseAddress);
         Characteristics = NtHeaders->FileHeader.Characteristics;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         //
         // Fail
@@ -785,7 +785,7 @@ MmCreatePeb(IN PEPROCESS Process,
                 MmRotatingUniprocessorNumber = (MmRotatingUniprocessorNumber + 1) % KeNumberProcessors;
             }
         }
-        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+        __except(EXCEPTION_EXECUTE_HANDLER)
         {
             //
             // Fail
@@ -892,7 +892,7 @@ MmCreateTeb(IN PEPROCESS Process,
         Teb->StaticUnicodeString.MaximumLength = sizeof(Teb->StaticUnicodeBuffer);
         Teb->StaticUnicodeString.Buffer = Teb->StaticUnicodeBuffer;
     }
-    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    __except(EXCEPTION_EXECUTE_HANDLER)
     {
         //
         // Get error code
