@@ -1,5 +1,5 @@
 /* NFSv4.1 client for Windows
- * Copyright ï¿½ 2012 The Regents of the University of Michigan
+ * Copyright © 2012 The Regents of the University of Michigan
  *
  * Olga Kornievskaia <aglo@umich.edu>
  * Casey Bodley <cbodley@umich.edu>
@@ -56,22 +56,22 @@ void print_acl_args(SECURITY_INFORMATION info);
 
 #define DbgEn() DbgPrintEx(DPFLTR_IHVNETWORK_ID, DPFLTR_ERROR_LEVEL, \
         "--> [%s] [%04x] %s\n", _DRIVER_NAME_, PsGetCurrentProcessId(), \
-        __FUNCTION__); __try {
+        __FUNCTION__); _SEH2_TRY {
 
 #define DbgEx() DbgPrintEx(DPFLTR_IHVNETWORK_ID, DPFLTR_ERROR_LEVEL, \
         "<-- [%s] [%04x] %s status = %08lx\n", _DRIVER_NAME_, PsGetCurrentProcessId(), \
         __FUNCTION__, status); \
-        } __except (EXCEPTION_EXECUTE_HANDLER) { \
-            status = GetExceptionCode() ; \
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) { \
+            status = _SEH2_GetExceptionCode() ; \
             DbgP("Exception encountered with value = Ox%x\n", status); \
-        } 
+        } _SEH2_END;
 #define DbgR() DbgPrintEx(DPFLTR_IHVNETWORK_ID, DPFLTR_ERROR_LEVEL, \
         "<-- [%s] [%04x] %s\n", _DRIVER_NAME_, PsGetCurrentProcessId(), __FUNCTION__); \
-        } __except (EXCEPTION_EXECUTE_HANDLER) { \
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) { \
             NTSTATUS status; \
-            status = GetExceptionCode() ; \
+            status = _SEH2_GetExceptionCode() ; \
             DbgP("Exception encountered with value = Ox%x\n", status); \
-        } 
+        } _SEH2_END;
 
 /* These are for ToasterDebugPrint */
 

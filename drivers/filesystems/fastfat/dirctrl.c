@@ -113,13 +113,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
         Status = FatCommonDirectoryControl( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -128,8 +128,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -412,7 +412,7 @@ Return Value:
         }
     }
 
-    __try {
+    _SEH2_TRY {
 
         ULONG BaseLength;
         ULONG BytesConverted;
@@ -820,7 +820,7 @@ Return Value:
             //  such trickery.
             //
 
-            __try {
+            _SEH2_TRY {
 
                 Fat8dot3ToString( IrpContext, Dirent, TRUE, &Fat8Dot3String );
 
@@ -899,18 +899,18 @@ Return Value:
                         //  to abort the directory query.
                         //
 
-                        __try {
+                        _SEH2_TRY {
 
                             FatGetEaLength( IrpContext,
                                             Vcb,
                                             Dirent,
                                             &FullDirInfo->EaSize );
 
-                        } __except(EXCEPTION_EXECUTE_HANDLER) {
+                        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
 
                               FatResetExceptionState( IrpContext );
                               FullDirInfo->EaSize = 0;
-                        } 
+                        } _SEH2_END;
 
                     case FileDirectoryInformation:
 
@@ -1117,18 +1117,18 @@ Return Value:
                         //  to abort the directory query.
                         //
 
-                        __try {
+                        _SEH2_TRY {
 
                             FatGetEaLength( IrpContext,
                                             Vcb,
                                             Dirent,
                                             &FullDirInfo->EaSize );
 
-                        } __except(EXCEPTION_EXECUTE_HANDLER) {
+                        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
 
                               FatResetExceptionState( IrpContext );
                               FullDirInfo->EaSize = 0;
-                        } 
+                        } _SEH2_END;
 
                     case FileDirectoryInformation:
 
@@ -1249,7 +1249,7 @@ Return Value:
                     break;
                 }
 
-            }  __except (EXCEPTION_EXECUTE_HANDLER) {
+            }  _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
 
                   //
                   //  We had a problem filling in the user's buffer, so stop and
@@ -1259,8 +1259,8 @@ Return Value:
 
                   Irp->IoStatus.Information = 0;
                   UpdateCcb = FALSE;
-                  try_return( Status = GetExceptionCode());
-            } 
+                  try_return( Status = _SEH2_GetExceptionCode());
+            } _SEH2_END;
 
             //
             //  Set ourselves up for the next iteration
@@ -1273,7 +1273,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatQueryDirectory );
 
@@ -1316,7 +1316,7 @@ Return Value:
 
         DebugTrace(-1, Dbg, "FatQueryDirectory -> %08lx\n", Status);
 
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -1546,7 +1546,7 @@ Return Value:
         return Status;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Make sure the Fcb is still good
@@ -1589,7 +1589,7 @@ Return Value:
 
         CompleteRequest = TRUE;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatNotifyChangeDirectory );
 
@@ -1606,7 +1606,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatNotifyChangeDirectory -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }

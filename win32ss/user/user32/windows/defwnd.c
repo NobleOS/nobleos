@@ -1241,15 +1241,15 @@ DefWindowProcA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
    if (!Hook || !msgOverride)
       return RealDefWindowProcA(hWnd, Msg, wParam, lParam);
 
-   __try
+   _SEH2_TRY
    {
       Result = guah.DefWindowProcA(hWnd, Msg, wParam, lParam);
    }
-   __except(EXCEPTION_EXECUTE_HANDLER)
+   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
    {
        ERR("Got exception in hooked DefWindowProcA\n");
    }
-   
+   _SEH2_END;
 
    EndUserApiHook();
 
@@ -1278,15 +1278,15 @@ DefWindowProcW(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
    if (!Hook || !msgOverride)
       return RealDefWindowProcW(hWnd, Msg, wParam, lParam);
 
-   __try
+   _SEH2_TRY
    {
       Result = guah.DefWindowProcW(hWnd, Msg, wParam, lParam);
    }
-   __except(EXCEPTION_EXECUTE_HANDLER)
+   _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
    {
        ERR("Got exception in hooked DefWindowProcW\n");
    }
-   
+   _SEH2_END;
 
    EndUserApiHook();
 

@@ -143,13 +143,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
         Status = FatCommonQueryVolumeInfo( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -158,8 +158,8 @@ Return Value:
         //  exception code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -224,13 +224,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
         Status = FatCommonSetVolumeInfo( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -239,8 +239,8 @@ Return Value:
         //  exception code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -327,7 +327,7 @@ Return Value:
     NT_ASSERT( Vcb != NULL );
     _Analysis_assume_( Vcb != NULL );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Make sure the vcb is in a usable condition.  This will raise
@@ -414,7 +414,7 @@ Return Value:
             Irp->IoStatus.Information = IrpSp->Parameters.QueryVolume.Length - Length;
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonQueryVolumeInfo );
 
@@ -429,7 +429,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonQueryVolumeInfo -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -522,7 +522,7 @@ Return Value:
         return Status;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Make sure the vcb is in a usable condition.  This will raise
@@ -555,7 +555,7 @@ Return Value:
 
         FatUnpinRepinnedBcbs( IrpContext );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonSetVolumeInfo );
 
@@ -567,7 +567,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonSetVolumeInfo -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -1150,7 +1150,7 @@ Return Value:
 
     SetFlag( IrpContext->Flags, IRP_CONTEXT_FLAG_WRITE_THROUGH );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Are we setting or removing the label?  Note that shaving spaces could
@@ -1299,14 +1299,14 @@ Return Value:
         Status = STATUS_SUCCESS;
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatSetFsALabelInfo );
 
         FatUnpinBcb( IrpContext, DirentBcb );
 
         DebugTrace(-1, Dbg, "FatSetFsALabelInfo -> STATUS_SUCCESS\n", 0);
-    } 
+    } _SEH2_END;
 
     return Status;
 }

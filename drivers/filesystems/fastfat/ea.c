@@ -131,13 +131,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
         Status = FatCommonQueryEa( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -146,8 +146,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -212,13 +212,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
         Status = FatCommonSetEa( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -227,8 +227,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 

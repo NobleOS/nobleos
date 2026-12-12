@@ -110,7 +110,7 @@ Return Value:
     //  Use a try to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         PDIRENT EaDirent;
         OEM_STRING ThisFilename;
@@ -175,7 +175,7 @@ Return Value:
         DebugTrace(0, Dbg, "FatGetEaLength:  Length of Ea is -> %08lx\n",
                    *EaLength);
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatGetEaLength );
 
@@ -197,7 +197,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatGetEaLength:  Ea length -> %08lx\n", *EaLength);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -259,7 +259,7 @@ Return Value:
     //  Use a try to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         PDIRENT EaDirent;
         OEM_STRING ThisFilename;
@@ -322,7 +322,7 @@ Return Value:
 
         *NeedEaCount = EaSetHeader->NeedEaCount;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatGetNeedEaCount );
 
@@ -344,7 +344,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatGetNeedEaCount:  NeedEaCount -> %08lx\n", *NeedEaCount);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -410,7 +410,7 @@ Return Value:
     //  Use 'try' to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         PDIRENT EaDirent;
 
@@ -618,7 +618,7 @@ Return Value:
             *EaHandle = 0;
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCreateEa );
 
@@ -648,7 +648,7 @@ Return Value:
         FatUnpinEaRange( IrpContext, &EaSetRange );
 
         DebugTrace(-1, Dbg, "FatCreateEa -> Exit\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -708,7 +708,7 @@ Return Value:
     //  Use a try statement to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         PDIRENT EaDirent;
 
@@ -754,7 +754,7 @@ Return Value:
 
         CcFlushCache( Vcb->VirtualEaFile->SectionObjectPointer, NULL, 0, NULL );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatDeleteEa );
 
@@ -774,7 +774,7 @@ Return Value:
         FatUnpinBcb( IrpContext, EaBcb );
 
         DebugTrace(-1, Dbg, "FatDeleteEa -> Exit\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -856,7 +856,7 @@ Return Value:
     //  Use a try to facilitate cleanup
     //
 
-    __try {
+    _SEH2_TRY {
 
         OEM_STRING EaFileName;
         LARGE_INTEGER SectionSize;
@@ -1221,7 +1221,7 @@ Return Value:
             }
         }
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatGetEaFile );
 
@@ -1296,7 +1296,7 @@ Return Value:
         FatUnpinEaRange( IrpContext, &EaFileRange );
 
         DebugTrace(-1, Dbg, "FatGetEaFile:  Exit\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -1399,7 +1399,7 @@ Return Value:
     //  Use a try statement to clean up on exit.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Pin down the EA file header.
@@ -1514,7 +1514,7 @@ Return Value:
                            STATUS_DATA_ERROR );
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatReadEaSet );
 
@@ -1526,7 +1526,7 @@ Return Value:
         FatUnpinEaRange( IrpContext, &EaOffsetRange );
 
         DebugTrace(-1, Dbg, "FatReadEaSet:  Exit\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -1650,7 +1650,7 @@ Return Value:
     //  Use a try to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Pin down the EA file header.
@@ -1983,7 +1983,7 @@ Return Value:
                                 &DataMcb,
                                 FALSE );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatDeleteEaSet );
 
@@ -2081,7 +2081,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatDeleteEaSet -> Exit\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -2209,7 +2209,7 @@ Return Value:
     //  Use a try statement to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Pin down the file header.
@@ -2790,7 +2790,7 @@ Return Value:
         DebugTrace(0, Dbg, "FatAddEaSet: New Handle -> %x\n",
                    *EaHandle);
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatAddEaSet );
 
@@ -2957,7 +2957,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatAddEaSet ->  Exit\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }

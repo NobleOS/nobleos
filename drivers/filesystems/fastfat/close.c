@@ -164,7 +164,7 @@ Return Value:
         SetFlag( Ccb->Flags, CCB_FLAG_READ_ONLY );
     }
 
-    __try {
+    _SEH2_TRY {
 
         PCLOSE_CONTEXT CloseContext = NULL;
 
@@ -294,7 +294,7 @@ Return Value:
         FatCompleteRequest( FatNull, Irp, Status );
 
     }
-    __except(FatExceptionFilter( NULL, GetExceptionInformation() )) {
+    _SEH2_EXCEPT(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -302,8 +302,8 @@ Return Value:
         //  error status that we get back from the exception code.
         //
 
-        Status = FatProcessException( NULL, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( NULL, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -489,7 +489,7 @@ Return Value:
         //  Call the common Close routine.  Protected in a try {} except {}
         //
 
-        __try {
+        _SEH2_TRY {
 
             //
             //  The close context either is in the CCB, automatically freed,
@@ -508,14 +508,14 @@ Return Value:
                                   TopLevel,
                                   NULL );
 
-        } __except(FatExceptionFilter( NULL, GetExceptionInformation() )) {
+        } _SEH2_EXCEPT(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
 
             //
             //  Ignore anything we expect.
             //
 
             NOTHING;
-        } 
+        } _SEH2_END;
 
         //
         //  Drop the context if it came from pool.
@@ -975,7 +975,7 @@ Return Value:
         Vcb->OpenFileCount += 1;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Case on the type of open that we are trying to close.
@@ -1180,7 +1180,7 @@ Return Value:
         Status = STATUS_SUCCESS;
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonClose );
 
@@ -1282,7 +1282,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonClose -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }

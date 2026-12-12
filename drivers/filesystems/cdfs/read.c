@@ -36,20 +36,20 @@ Abstract:
 
 #ifndef __REACTOS__
 #define SafeZeroMemory(IC,AT,BYTE_COUNT) {                  \
-    __try {                                             \
+    _SEH2_TRY {                                             \
         RtlZeroMemory( (AT), (BYTE_COUNT) );                \
 __pragma(warning(suppress: 6320))                           \
-    } __except( EXCEPTION_EXECUTE_HANDLER ) {           \
+    } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {           \
          CdRaiseStatus( IC, STATUS_INVALID_USER_BUFFER );   \
-    }                                             \
+    } _SEH2_END;                                            \
 }
 #else
 #define SafeZeroMemory(IC,AT,BYTE_COUNT) {                  \
-    __try {                                             \
+    _SEH2_TRY {                                             \
         RtlZeroMemory( (AT), (BYTE_COUNT) );                \
-    } __except( EXCEPTION_EXECUTE_HANDLER ) {           \
+    } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {           \
          CdRaiseStatus( IC, STATUS_INVALID_USER_BUFFER );   \
-    }                                             \
+    } _SEH2_END;                                            \
 }
 #endif
 
@@ -196,7 +196,7 @@ Return Value:
     //  Use a try-finally to facilitate cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Verify the Fcb.  Allow reads if this is a DASD handle that is
@@ -540,7 +540,7 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Release the Fcb.
@@ -550,7 +550,7 @@ Return Value:
 
             CdReleaseFile( IrpContext, Fcb );
         }
-    } 
+    } _SEH2_END;
 
     //
     //  Post the request if we got CANT_WAIT.

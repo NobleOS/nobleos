@@ -83,11 +83,11 @@ FatOverflowPagingFileRead (
 //
 
 #define SafeZeroMemory(AT,BYTE_COUNT) {                            \
-    __try {                                                    \
+    _SEH2_TRY {                                                    \
         RtlZeroMemory((AT), (BYTE_COUNT));                         \
-    } __except(EXCEPTION_EXECUTE_HANDLER) {                    \
+    } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                    \
          FatRaiseStatus( IrpContext, STATUS_INVALID_USER_BUFFER ); \
-    }                                                    \
+    } _SEH2_END;                                                   \
 }
 
 //
@@ -217,7 +217,7 @@ Return Value:
         }
     }
 
-    __try {
+    _SEH2_TRY {
 
         TopLevel = FatIsIrpTopLevel( Irp );
 
@@ -248,7 +248,7 @@ Return Value:
         Status = FatCommonRead( IrpContext, Irp );
 
     try_exit: NOTHING;
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -257,8 +257,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -357,7 +357,7 @@ Return Value:
         Vcb = Fcb->Vcb;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Make the Irp just like a regular post request and
@@ -389,13 +389,13 @@ Return Value:
 
         KeWaitForSingleObject( &Event, Executive, KernelMode, FALSE, NULL );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (Resource) {
 
             ExReleaseResourceLite( Resource );
         }
-    } 
+    } _SEH2_END;
 
     return STATUS_PENDING;
 }
@@ -474,11 +474,11 @@ Return Value:
     //  Do the read operation protected by a try-except clause
     //
 
-    __try {
+    _SEH2_TRY {
 
         (VOID) FatCommonRead( IrpContext, IrpContext->OriginatingIrp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         NTSTATUS ExceptionCode;
 
@@ -489,7 +489,7 @@ Return Value:
         //  execption code
         //
 
-        ExceptionCode = GetExceptionCode();
+        ExceptionCode = _SEH2_GetExceptionCode();
 
         if (ExceptionCode == STATUS_FILE_DELETED) {
 
@@ -498,7 +498,7 @@ Return Value:
         }
 
         (VOID) FatProcessException( IrpContext, IrpContext->OriginatingIrp, ExceptionCode );
-    } 
+    } _SEH2_END;
 
     //
     //  Restore the original VerifyVolumeThread
@@ -775,7 +775,7 @@ Return Value:
 
                 (VOID)ExAcquireResourceExclusiveLite( &Vcb->Resource, TRUE );
 
-                __try {
+                _SEH2_TRY {
 
                     //
                     //  If the volume isn't locked, flush it.
@@ -786,10 +786,10 @@ Return Value:
                         FatFlushVolume( IrpContext, Vcb, Flush );
                     }
 
-                } __finally {
+                } _SEH2_FINALLY {
 
                     ExReleaseResourceLite( &Vcb->Resource );
-                } 
+                } _SEH2_END;
 
                 SetFlag( Ccb->Flags, CCB_FLAG_DASD_FLUSH_DONE );
             }
@@ -940,7 +940,7 @@ Return Value:
     //  Use a try-finally to free Fcb/Dcb and buffers on the way out.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         // This case corresponds to a normal user read file.
@@ -1634,7 +1634,7 @@ Return Value:
             }
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonRead );
 
@@ -1692,7 +1692,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "CommonRead -> %08lx\n", Status );
-    } 
+    } _SEH2_END;
 
     return Status;
 }

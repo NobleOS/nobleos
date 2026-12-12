@@ -34,16 +34,16 @@ CharLowerA(LPSTR str)
         return (LPSTR)(UINT_PTR)(BYTE)ch;
     }
 
-    __try
+    _SEH2_TRY
     {
         CharLowerBuffA( str, strlen(str) );
     }
-    __except(EXCEPTION_EXECUTE_HANDLER)
+    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError( ERROR_INVALID_PARAMETER );
-        return NULL;
+        _SEH2_YIELD(return NULL);
     }
-    
+    _SEH2_END;
 
     return str;
 }
@@ -261,16 +261,16 @@ LPSTR WINAPI CharUpperA(LPSTR str)
         return (LPSTR)(UINT_PTR)(BYTE)ch;
     }
 
-    __try
+    _SEH2_TRY
     {
         CharUpperBuffA( str, strlen(str) );
     }
-    __except(EXCEPTION_EXECUTE_HANDLER)
+    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
         SetLastError( ERROR_INVALID_PARAMETER );
-        return NULL;
+        _SEH2_YIELD(return NULL);
     }
-    
+    _SEH2_END;
 
     return str;
 }

@@ -38,15 +38,15 @@ FxProbeAndLockForRead(
     __in  KPROCESSOR_MODE AccessMode
     )
 {
-    __try
+    _SEH2_TRY
     {
         MmProbeAndLockPages(Mdl, AccessMode, IoReadAccess);
     }
-    __except(EXCEPTION_EXECUTE_HANDLER)
+    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    
+    _SEH2_END;
 
     return STATUS_SUCCESS;
 }
@@ -57,15 +57,15 @@ FxProbeAndLockForWrite(
     __in  KPROCESSOR_MODE AccessMode
     )
 {
-    __try
+    _SEH2_TRY
     {
         MmProbeAndLockPages(Mdl, AccessMode, IoWriteAccess);
     }
-    __except(EXCEPTION_EXECUTE_HANDLER)
+    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    
+    _SEH2_END;
 
     return STATUS_SUCCESS;
 }
@@ -77,15 +77,15 @@ FxProbeAndLockWithAccess(
     __in  LOCK_OPERATION Operation
     )
 {
-    __try
+    _SEH2_TRY
     {
         MmProbeAndLockPages(Mdl, AccessMode, Operation);
     }
-    __except(EXCEPTION_EXECUTE_HANDLER)
+    _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    
+    _SEH2_END;
 
     return STATUS_SUCCESS;
 }

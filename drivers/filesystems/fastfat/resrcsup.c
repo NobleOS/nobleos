@@ -73,17 +73,17 @@ Return Value:
 
         if (!NoOpCheck) {
 
-            __try {
+            _SEH2_TRY {
 
                 FatVerifyOperationIsLegal( IrpContext );
 
-            } __finally {
+            } _SEH2_FINALLY {
 
                 if ( _SEH2_AbnormalTermination() ) {
 
                     FatReleaseVcb( IrpContext, Vcb );
                 }
-            } 
+            } _SEH2_END;
         }
 
         return TRUE;
@@ -126,17 +126,17 @@ Return Value:
     if (ExAcquireResourceSharedLite( &Vcb->Resource,
                                      BooleanFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT))) {
 
-        __try {
+        _SEH2_TRY {
 
             FatVerifyOperationIsLegal( IrpContext );
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             if ( _SEH2_AbnormalTermination() ) {
 
                 FatReleaseVcb( IrpContext, Vcb );
             }
-        } 
+        } _SEH2_END;
 
         return TRUE;
     }
@@ -206,17 +206,17 @@ RetryFcbExclusive:
             goto RetryFcbExclusive;
         }
 
-        __try {
+        _SEH2_TRY {
 
             FatVerifyOperationIsLegal( IrpContext );
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             if ( _SEH2_AbnormalTermination() ) {
 
                 FatReleaseFcb( IrpContext, Fcb );
             }
-        } 
+        } _SEH2_END;
 
         return TRUE;
     }
@@ -284,17 +284,17 @@ RetryFcbShared:
             goto RetryFcbShared;
         }
 
-        __try {
+        _SEH2_TRY {
 
             FatVerifyOperationIsLegal( IrpContext );
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             if ( _SEH2_AbnormalTermination() ) {
 
                 FatReleaseFcb( IrpContext, Fcb );
             }
-        } 
+        } _SEH2_END;
 
 
         return TRUE;
@@ -365,17 +365,17 @@ RetryFcbSharedWaitEx:
             goto RetryFcbSharedWaitEx;
         }
 
-        __try {
+        _SEH2_TRY {
 
             FatVerifyOperationIsLegal( IrpContext );
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             if ( _SEH2_AbnormalTermination() ) {
 
                 FatReleaseFcb( IrpContext, Fcb );
             }
-        } 
+        } _SEH2_END;
 
 
         return TRUE;

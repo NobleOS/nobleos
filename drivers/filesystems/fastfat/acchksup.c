@@ -80,7 +80,7 @@ Return Value:
 
     Result = TRUE;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Check for Volume ID or Device Dirents, these are not allowed user
@@ -159,12 +159,12 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCheckFileAccess );
 
         DebugTrace(-1, Dbg, "FatCheckFileAccess -> %08lx\n", Result);
-    } 
+    } _SEH2_END;
 
     UNREFERENCED_PARAMETER( IrpContext );
 

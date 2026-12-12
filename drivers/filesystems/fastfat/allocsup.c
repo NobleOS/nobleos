@@ -448,7 +448,7 @@ Arguments:
         }
     }
 
-    __try {
+    _SEH2_TRY {
 
         if (FatIsFat32(Vcb) &&
             Vcb->AllocationSupport.NumberOfClusters > MAX_CLUSTER_BITMAP_SIZE) {
@@ -527,7 +527,7 @@ Arguments:
             (BitIndex = RtlFindClearBits( &Vcb->FreeClusterBitMap, 1, 0 )) != -1 ?
                 BitIndex + 2 : 2;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatSetupAllocationSupport );
 
@@ -539,7 +539,7 @@ Arguments:
 
             FatTearDownAllocationSupport( IrpContext, Vcb );
         }
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -806,7 +806,7 @@ Arguments:
 
     *Allocated = FALSE;
 
-    __try {
+    _SEH2_TRY {
 
         FatEntry = (FAT_ENTRY)FatGetIndexFromLbo( Vcb, CurrentLbo );
 
@@ -1060,7 +1060,7 @@ Arguments:
 
     try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatLookupFileAllocation );
 
@@ -1072,7 +1072,7 @@ Arguments:
         FatUnpinBcb( IrpContext, Context.Bcb );
 
         DebugTrace(-1, Dbg, "FatLookupFileAllocation -> (VOID)\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -1163,7 +1163,7 @@ Arguments:
     //  it to the one in the FcbOrDcb.
     //
 
-    __try {
+    _SEH2_TRY {
 
         if (FcbOrDcb->Header.AllocationSize.LowPart == 0) {
 
@@ -1312,7 +1312,7 @@ Arguments:
                                 &NewMcb );
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatAddFileAllocation );
 
@@ -1371,7 +1371,7 @@ Arguments:
 
             FatUnpinBcb( IrpContext, Bcb );
 
-            __try {
+            _SEH2_TRY {
 
                 //
                 //  Note this can re-raise.
@@ -1382,7 +1382,7 @@ Arguments:
                     FatDeallocateDiskSpace( IrpContext, Vcb, McbToCleanup, FALSE );
                 }
 
-            } __finally {
+            } _SEH2_FINALLY {
 
                 //
                 //  We always want to clean up the non-initial allocation temporary Mcb,
@@ -1405,11 +1405,11 @@ Arguments:
                         FsRtlTruncateLargeMcb( McbToCleanup, 0 );
                     }
                 }
-            } 
+            } _SEH2_END;
         }
 
         DebugTrace(-1, Dbg, "FatAddFileAllocation -> (VOID)\n", 0);
-    } 
+    } _SEH2_END;
 
     //
     //  Non-exceptional cleanup we always want to do.  In handling the re-raise possibilities
@@ -1556,7 +1556,7 @@ Return Value:
     //  Thus FatDeallocateDiskSpace must be the final dangerous operation.
     //
 
-    __try {
+    _SEH2_TRY {
 
         FcbOrDcb->Header.AllocationSize.QuadPart = DesiredAllocationSize;
 
@@ -1612,7 +1612,7 @@ Return Value:
             FsRtlUninitializeLargeMcb( &RemainingMcb );
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatTruncateFileAllocation );
 
@@ -1676,7 +1676,7 @@ Return Value:
         SetFlag(FcbOrDcb->FcbState, FCB_STATE_FLUSH_FAT);
 
         DebugTrace(-1, Dbg, "FatTruncateFileAllocation -> (VOID)\n", 0);
-    } 
+    } _SEH2_END;
 }
 
 
@@ -1938,7 +1938,7 @@ Arguments:
 
                 if (Window != Vcb->CurrentWindow)  {
 
-                    __try {
+                    _SEH2_TRY {
 
                         Wait = BooleanFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT);
                         SetFlag(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT);
@@ -1955,7 +1955,7 @@ Arguments:
                                               Window,
                                               NULL);
 
-                    } __finally {
+                    } _SEH2_FINALLY {
 
                         if (!Wait) {
 
@@ -1975,7 +1975,7 @@ Arguments:
                             FatUnlockFreeClusterBitMap( Vcb );
                             ExReleaseResourceLite(&Vcb->ChangeBitMapResource);
                         }
-                    } 
+                    } _SEH2_END;
                 }
             }
 
@@ -2077,7 +2077,7 @@ Arguments:
                         0,
                         FatGetLboFromIndex( Vcb, StartingCluster ),
                         *ByteCount);
-        __try {
+        _SEH2_TRY {
 
             //
             //  Update the fat.
@@ -2087,7 +2087,7 @@ Arguments:
                                 StartingCluster,
                                 ClusterCount);
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             DebugUnwind( FatAllocateDiskSpace );
 
@@ -2121,7 +2121,7 @@ Arguments:
             }
 
             ExReleaseResourceLite(&Vcb->ChangeBitMapResource);
-        } 
+        } _SEH2_END;
 
     } else {
 
@@ -2154,7 +2154,7 @@ Arguments:
         FatLockFreeClusterBitMap(Vcb);
         LockedBitMap = TRUE;
 
-        __try {
+        _SEH2_TRY {
 
             if ( ExactMatchRequired && (1 == Vcb->NumberOfWindows))  {
 
@@ -2492,7 +2492,7 @@ Arguments:
                 }
             }  // while (clustersremaining)
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             DebugUnwind( FatAllocateDiskSpace );
 
@@ -2566,7 +2566,7 @@ Arguments:
                     FatUnlockFreeClusterBitMap( Vcb );
                 }
 
-                __try {
+                _SEH2_TRY {
 
                     //
                     //  Now we have tidied up, we are ready to just send the Mcb
@@ -2575,19 +2575,19 @@ Arguments:
 
                     FatDeallocateDiskSpace( IrpContext, Vcb, Mcb, FALSE );
 
-                } __finally {
+                } _SEH2_FINALLY {
 
                     //
                     //  Now finally (really), remove all the entries from the mcb
                     //
 
                     FatRemoveMcbEntry( Vcb, Mcb, 0, 0xFFFFFFFF );
-                } 
+                } _SEH2_END;
             }
 
             DebugTrace(-1, Dbg, "FatAllocateDiskSpace -> (VOID)\n", 0);
 
-        }  // finally
+        } _SEH2_END; // finally
     }
 
     return;
@@ -2680,7 +2680,7 @@ Return Value:
 
     if (ZeroOnDeallocate) {
 
-        __try {
+        _SEH2_TRY {
 
             PIRP IoIrp;
             KEVENT IoEvent;
@@ -2723,7 +2723,7 @@ Return Value:
                     goto try_exit;
                 }
 
-                __try {
+                _SEH2_TRY {
 
                     //
                     // Map the MDL.
@@ -2818,7 +2818,7 @@ Return Value:
 
                     NOTHING;
 
-                } __finally {
+                } _SEH2_FINALLY {
 
                     if (!FlagOn( Mdl->MdlFlags, MDL_SOURCE_IS_NONPAGED_POOL) &&
                         FlagOn( Mdl->MdlFlags, MDL_MAPPED_TO_SYSTEM_VA )) {
@@ -2826,7 +2826,7 @@ Return Value:
                         MmUnmapLockedPages( Mdl->MappedSystemVa, Mdl );
                     }
                     IoFreeMdl( Mdl );
-                } 
+                } _SEH2_END;
 
             }
 
@@ -2834,22 +2834,22 @@ Return Value:
 
             NOTHING;
 
-        } __except(FatExceptionFilter( NULL, GetExceptionInformation() )) {
+        } _SEH2_EXCEPT(FatExceptionFilter( NULL, _SEH2_GetExceptionInformation() )) {
 
             //
             // If we failed to zero for some reason, still go ahead and deallocate
             // the clusters. Otherwise we'll leak space from the volume.
             //
 
-            ZeroingStatus = GetExceptionCode();
+            ZeroingStatus = _SEH2_GetExceptionCode();
 
-        } 
+        } _SEH2_END;
 
     }
 
     NT_ASSERT( NT_SUCCESS(ZeroingStatus) );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Run though the Mcb, freeing all the runs in the fat.
@@ -3068,7 +3068,7 @@ Return Value:
         FatUnlockFreeClusterBitMap( Vcb );
 
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatDeallocateDiskSpace );
 
@@ -3150,7 +3150,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatDeallocateDiskSpace -> (VOID)\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -3268,7 +3268,7 @@ Return Value:
     //  NT_ASSERT( FsRtlNumberOfRunsInMcb( RemainingMcb ) == 0 );
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Move the runs after SplitAtVbo from the souce to the target
@@ -3311,7 +3311,7 @@ Return Value:
                             FAT_CLUSTER_LAST );
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatSplitAllocation );
 
@@ -3336,7 +3336,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSplitAllocation -> (VOID)\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -3410,7 +3410,7 @@ Return Value:
     DebugTrace( 0, Dbg, "  Mcb       = %p\n", Mcb);
     DebugTrace( 0, Dbg, "  SecondMcb = %p\n", SecondMcb);
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Append the runs from SecondMcb to Mcb
@@ -3440,7 +3440,7 @@ Return Value:
                         FatGetIndexFromLbo( Vcb, SpliceLbo ),
                         (FAT_ENTRY)FatGetIndexFromLbo( Vcb, Lbo ) );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatMergeAllocation );
 
@@ -3459,7 +3459,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatMergeAllocation -> (VOID)\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -3896,7 +3896,7 @@ Arguments:
     //  DEAL WITH 12 BIT CASE
     //
 
-    __try {
+    _SEH2_TRY {
 
         if (Vcb->AllocationSupport.FatIndexBitSize == 12) {
 
@@ -4074,7 +4074,7 @@ Arguments:
 #endif // ALPHA
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatSetFatEntry );
 
@@ -4125,7 +4125,7 @@ Arguments:
         }
 
         DebugTrace(-1, Dbg, "FatSetFatEntry -> (VOID)\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -4236,7 +4236,7 @@ Return Value:
     //  DEAL WITH 12 BIT CASE
     //
 
-    __try {
+    _SEH2_TRY {
 
         if (Vcb->AllocationSupport.FatIndexBitSize == 12) {
 
@@ -4574,7 +4574,7 @@ Return Value:
 #endif // ALPHA
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         ULONG i;
 
@@ -4641,7 +4641,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSetFatRun -> (VOID)\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -4919,7 +4919,7 @@ Return Value:
 
     NT_ASSERT( StartIndex >= 2 );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Pick up the initial chunk of the FAT and first entry.
@@ -5276,7 +5276,7 @@ Return Value:
 
         NT_ASSERT(Vcb->AllocationSupport.NumberOfFreeClusters <= Vcb->AllocationSupport.NumberOfClusters);
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Unpin the last bcb and drop the temporary bitmap buffer if it exists.
@@ -5288,6 +5288,6 @@ Return Value:
 
             ExFreePool( NewBitMapBuffer );
         }
-    } 
+    } _SEH2_END;
 }
 

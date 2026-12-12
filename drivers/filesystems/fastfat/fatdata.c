@@ -399,7 +399,7 @@ Return Value:
     //  Also unpin any repinned Bcbs, protected by the try {} except {} filter.
     //
 
-    __try {
+    _SEH2_TRY {
 
         SavedFlags = IrpContext->Flags;
 
@@ -434,13 +434,13 @@ Return Value:
             ExceptionCode = FatFsdPostRequest( IrpContext, Irp );
         }
 
-    } __except( FatExceptionFilter( IrpContext, GetExceptionInformation() ) ) {
+    } _SEH2_EXCEPT( FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() ) ) {
 
         ExceptionCode = IrpContext->ExceptionStatus;
         IrpContext->ExceptionStatus = 0;
 
         IrpContext->Flags = SavedFlags;
-    } 
+    } _SEH2_END;
 
     //
     //  If we posted the request, just return here.
@@ -707,17 +707,17 @@ Return Value:
 
             FatAcquireExclusiveVcbNoOpCheck( IrpContext, Vcb);
 
-            __try {
+            _SEH2_TRY {
 
                 if (VcbGood == Vcb->VcbCondition) {
 
                     FatMarkVolume( IrpContext, Vcb, TransitionState );
                 }
             }
-            __except( FatExceptionFilter( IrpContext, GetExceptionInformation() ) ) {
+            _SEH2_EXCEPT( FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() ) ) {
 
                 NOTHING;
-            } 
+            } _SEH2_END;
 
             FatReleaseVcb( IrpContext, Vcb);
         }
@@ -1057,7 +1057,7 @@ Return Value:
         FcbAcquired = TRUE;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  If the Fcb is not in a good state, return FALSE.
@@ -1128,12 +1128,12 @@ Return Value:
         Results = TRUE;
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (FcbAcquired) { ExReleaseResourceLite( Fcb->Header.Resource ); }
 
         FsRtlExitFileSystem();
-    } 
+    } _SEH2_END;
 
     //
     //  And return to our caller
@@ -1238,7 +1238,7 @@ Return Value:
         FcbAcquired = TRUE;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  If the Fcb is not in a good state, return FALSE.
@@ -1289,12 +1289,12 @@ Return Value:
         Results = TRUE;
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (FcbAcquired) { ExReleaseResourceLite( Fcb->Header.Resource ); }
 
         FsRtlExitFileSystem();
-    } 
+    } _SEH2_END;
 
     //
     //  And return to our caller
@@ -1399,7 +1399,7 @@ Return Value:
         FcbAcquired = TRUE;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  If the Fcb is not in a good state, return FALSE.
@@ -1489,12 +1489,12 @@ Return Value:
         Results = TRUE;
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (FcbAcquired) { ExReleaseResourceLite( Fcb->Header.Resource ); }
 
         FsRtlExitFileSystem();
-    } 
+    } _SEH2_END;
 
     //
     //  And return to our caller

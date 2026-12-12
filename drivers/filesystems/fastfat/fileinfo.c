@@ -243,13 +243,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
         Status = FatCommonQueryInformation( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -258,8 +258,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -324,13 +324,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
         Status = FatCommonSetInformation( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -339,8 +339,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -435,7 +435,7 @@ Return Value:
 
     Status = STATUS_SUCCESS;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Case on the type of open we're dealing with
@@ -639,7 +639,7 @@ Return Value:
         Irp->IoStatus.Information = IrpSp->Parameters.QueryFile.Length - Length;
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonQueryInformation );
 
@@ -652,7 +652,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonQueryInformation -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -727,7 +727,7 @@ Return Value:
 
     TypeOfOpen = FatDecodeFileObject( FileObject, &Vcb, &Fcb, &Ccb );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Case on the type of open we're dealing with
@@ -1016,7 +1016,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonSetInformation );
 
@@ -1030,7 +1030,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonSetInformation -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -1275,7 +1275,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatQueryInternalInfo...\n", 0);
 
-    __try {
+    _SEH2_TRY {
 
         Buffer->IndexNumber.QuadPart = FatGenerateFileIdFromFcb( Fcb );
 
@@ -1285,14 +1285,14 @@ Return Value:
 
         *Length -= sizeof( FILE_INTERNAL_INFORMATION );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatQueryInternalInfo );
 
         DebugTrace( 0, Dbg, "*Length = %08lx\n", *Length);
 
         DebugTrace(-1, Dbg, "FatQueryInternalInfo -> VOID\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -1344,7 +1344,7 @@ Return Value:
 
     Bcb = NULL;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Zero out the output buffer
@@ -1392,7 +1392,7 @@ Return Value:
 
         *Length -= sizeof( FILE_EA_INFORMATION );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatQueryEaInfo );
 
@@ -1405,7 +1405,7 @@ Return Value:
         DebugTrace( 0, Dbg, "*Length = %08lx\n", *Length);
 
         DebugTrace(-1, Dbg, "FatQueryEaInfo -> VOID\n", 0);
-    } 
+    } _SEH2_END;
 }
 
 
@@ -2010,7 +2010,7 @@ Return Value:
 
     Status = STATUS_SUCCESS;
 
-    __try {
+    _SEH2_TRY {
 
         LARGE_INTEGER FatLocalDecThirtyOne1979;
         LARGE_INTEGER FatLocalJanOne1980;
@@ -2412,14 +2412,14 @@ Return Value:
 #endif
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatSetBasicInfo );
 
         FatUnpinBcb( IrpContext, DirentBcb );
 
         DebugTrace(-1, Dbg, "FatSetBasicInfo -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -2557,7 +2557,7 @@ Return Value:
                                &LocalBcb,
                                (PVOID *)&LocalBuffer );
 
-            __try {
+            _SEH2_TRY {
 
                 if (!CcPinMappedData( Vcb->VirtualVolumeFile,
                                       &FatLargeZero,
@@ -2587,13 +2587,13 @@ Return Value:
                                 FatReservedBytes( &Vcb->Bpb ),
                                 Vcb->Bpb.BytesPerSector );
 
-            } __finally {
+            } _SEH2_FINALLY {
 
                 if (_SEH2_AbnormalTermination() && (LocalBcb != NULL)) {
 
                     FatUnpinBcb( IrpContext, LocalBcb );
                 }
-            } 
+            } _SEH2_END;
 
             CcRepinBcb( LocalBcb );
             CcSetDirtyPinnedData( LocalBcb, NULL );
@@ -2631,14 +2631,14 @@ Return Value:
             //  volume synch).
             //
 
-            __try {
+            _SEH2_TRY {
 
                 FatSetDirtyBcb( IrpContext, Bcb, Fcb->Vcb, TRUE );
 
-            } __finally {
+            } _SEH2_FINALLY {
 
                 FatUnpinBcb( IrpContext, Bcb );
-            } 
+            } _SEH2_END;
         }
 
         //
@@ -2907,7 +2907,7 @@ Return Value:
     //  Test if rename is legal.  Only small side-effects are not undone.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Can't rename the root directory
@@ -3441,7 +3441,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (!ContinueWithRename) {
 
@@ -3453,7 +3453,7 @@ Return Value:
             FatUnpinBcb( IrpContext, TargetDirentBcb );
 
         }
-    } 
+    } _SEH2_END;
 
     //
     //  Now, if we are already done, return here.
@@ -3468,7 +3468,7 @@ Return Value:
     //  P H A S E  2: Actually perform the rename.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Report the fact that we are going to remove this entry.
@@ -3494,7 +3494,7 @@ Return Value:
                                 : FILE_NOTIFY_CHANGE_DIR_NAME ),
                                NotifyAction );
 
-        __try {
+        _SEH2_TRY {
 
             //
             //  Capture a copy of the source dirent.
@@ -3690,7 +3690,7 @@ Return Value:
 
             Dirent = *ShortDirent;
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             //
             //  Remove the entry from the splay table, and then remove the
@@ -3717,7 +3717,7 @@ Return Value:
             FatUnpinBcb( IrpContext, TargetDirentBcb );
             FatUnpinBcb( IrpContext, NewDirentBcb );
             FatUnpinBcb( IrpContext, SecondPageBcb );
-        } 
+        } _SEH2_END;
 
         //
         //  Now we need to update the location of the file's directory
@@ -3948,7 +3948,7 @@ Return Value:
 
         Status = STATUS_SUCCESS;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatSetRenameInfo );
 
@@ -3996,7 +3996,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSetRenameInfo -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -4208,7 +4208,7 @@ Return Value:
 
     SetFlag( FileObject->Flags, FO_FILE_MODIFIED );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Increase or decrease the allocation size.
@@ -4297,16 +4297,16 @@ Return Value:
                 //
 
 #if DBG
-                __try {
+                _SEH2_TRY {
 #endif
 
                     CcSetFileSizes( FileObject, (PCC_FILE_SIZES)&Fcb->Header.AllocationSize );
 
 #if DBG
-                } __except(FatBugCheckExceptionFilter( GetExceptionInformation() )) {
+                } _SEH2_EXCEPT(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
 
                       NOTHING;
-                } 
+                } _SEH2_END;
 #endif
 
                 NT_ASSERT( FileObject->DeleteAccess || FileObject->WriteAccess );
@@ -4339,7 +4339,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         if ( _SEH2_AbnormalTermination() && FileSizeTruncated ) {
 
@@ -4370,7 +4370,7 @@ Return Value:
 
         }
 
-    } 
+    } _SEH2_END;
 
     DebugTrace(-1, Dbg, "FatSetAllocationInfo -> %08lx\n", STATUS_SUCCESS);
 
@@ -4438,7 +4438,7 @@ Return Value:
 
     Buffer = Irp->AssociatedIrp.SystemBuffer;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  File Size changes are only allowed on a file and not a directory
@@ -4560,7 +4560,7 @@ Return Value:
                                           FALSE,
                                           &Dirent,
                                           &DirentBcb );
-                __try {
+                _SEH2_TRY {
 
 
                     if ( NewFileSize > Dirent->FileSize ) {
@@ -4580,10 +4580,10 @@ Return Value:
 
                     }
 
-                } __finally {
+                } _SEH2_FINALLY {
 
                     FatUnpinBcb( IrpContext, DirentBcb );
-                } 
+                } _SEH2_END;
 
             } else {
 
@@ -4725,7 +4725,7 @@ Return Value:
 
         FatUnpinRepinnedBcbs( IrpContext );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatSetEndOfFileInfo );
 
@@ -4769,7 +4769,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSetEndOfFileInfo -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -4831,7 +4831,7 @@ Return Value:
 
     Buffer = Irp->AssociatedIrp.SystemBuffer;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  User must have manage volume privilege to explicitly tweak the VDL
@@ -4947,7 +4947,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatSetValidDataLengthInfo );
 
@@ -4957,7 +4957,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSetValidDataLengthInfo -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -4992,13 +4992,13 @@ FatRenameEAs (
 
     Vcb = Fcb->Vcb;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Use a try-except to catch any errors.
         //
 
-        __try {
+        _SEH2_TRY {
 
 
             //
@@ -5053,15 +5053,15 @@ FatRenameEAs (
                 CcFlushCache( Vcb->VirtualEaFile->SectionObjectPointer, NULL, 0, NULL );
             }
 
-        } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+        } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
             //
             //  We catch all exceptions that Fat catches, but don't do
             //  anything with them.
             //
-        } 
+        } _SEH2_END;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Unpin the EaDirent and the EaSetHeader if pinned.
@@ -5078,7 +5078,7 @@ FatRenameEAs (
 
             FatReleaseFcb( IrpContext, Vcb->EaFcb );
         }
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -5171,16 +5171,16 @@ FatDeleteFile (
 
     Fcb->Header.FileSize.LowPart = 0;
 
-    __try {
+    _SEH2_TRY {
 
         FatTruncateFileAllocation( IrpContext, Fcb, 0 );
 
         FatDeleteDirent( IrpContext, Fcb, NULL, TRUE );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         FatDeleteFcb( IrpContext, &Fcb );
-    } 
+    } _SEH2_END;
 }
 
 

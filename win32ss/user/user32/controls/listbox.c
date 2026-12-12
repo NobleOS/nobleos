@@ -979,7 +979,7 @@ static LRESULT LISTBOX_GetText( LB_DESCR *descr, INT index, LPWSTR buffer, BOOL 
 
         TRACE("index %d (0x%04x) %s\n", index, index, debugstr_w(str));
 
-        __try  /* hide a Delphi bug that passes a read-only buffer */
+        _SEH2_TRY  /* hide a Delphi bug that passes a read-only buffer */
         {
             if(unicode)
             {
@@ -992,13 +992,13 @@ static LRESULT LISTBOX_GetText( LB_DESCR *descr, INT index, LPWSTR buffer, BOOL 
                                           0x7FFFFFFF, NULL, NULL) - 1;
             }
         }
-        __except(EXCEPTION_EXECUTE_HANDLER)
+        _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
         {
             ERR( "got an invalid buffer (Delphi bug?)\n" );
             SetLastError( ERROR_INVALID_PARAMETER );
             len = LB_ERR;
         }
-        
+        _SEH2_END
     } else
     {
         if (buffer)

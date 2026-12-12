@@ -1257,7 +1257,7 @@ Return Value:
         //  OK, now do the I/O.
         //
 
-        __try {
+        _SEH2_TRY {
 
             DebugTrace( 0, Dbg, "Passing Multiple Irps on to Disk Driver\n", 0 );
 
@@ -1267,13 +1267,13 @@ Return Value:
                               NextRun,
                               IoRuns );
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             if (IoRuns != StackIoRuns) {
 
                 ExFreePool( IoRuns );
             }
-        } 
+        } _SEH2_END;
     }
 
     if (!Wait) {
@@ -1400,7 +1400,7 @@ Return Value:
     //  fill in the correct byte count in the Iosb.Information field.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  If the beginning of the request was not aligned correctly, read in
@@ -1577,7 +1577,7 @@ Return Value:
         //  Try to read in the pages.
         //
 
-        __try {
+        _SEH2_TRY {
 
             FatNonCachedIo( IrpContext,
                             Irp,
@@ -1587,17 +1587,17 @@ Return Value:
                             ByteCount,
                             0 );
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             IoFreeMdl( Irp->MdlAddress );
 
             Irp->MdlAddress = SavedMdl;
             Irp->UserBuffer = SavedUserBuffer;
-        } 
+        } _SEH2_END;
 
     try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         ExFreePool( DiskBuffer );
 
@@ -1611,7 +1611,7 @@ Return Value:
 
             KeFlushIoBuffers( Irp->MdlAddress, TRUE, FALSE );
         }
-    } 
+    } _SEH2_END;
 
     DebugTrace(-1, Dbg, "FatNonCachedNonAlignedRead -> VOID\n", 0);
     return;
@@ -1731,7 +1731,7 @@ Return Value:
     Length = IrpSp->Parameters.Read.Length;
 #endif
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Itterate through the runs, doing everything that can fail
@@ -1931,7 +1931,7 @@ Return Value:
             FatUpdateIOCountersPCW( IsAWrite, Length );
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         ULONG i;
 
@@ -1980,7 +1980,7 @@ Return Value:
         //
 
         DebugTrace(-1, Dbg, "FatMultipleAsync -> VOID\n", 0);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -2254,18 +2254,18 @@ Return Value:
     //  Lock the new Mdl in memory.
     //
 
-    __try {
+    _SEH2_TRY {
 
         MmProbeAndLockPages( Mdl, KernelMode, IoWriteAccess );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         if ( _SEH2_AbnormalTermination() ) {
 
             IoFreeMdl( Mdl );
             Irp->MdlAddress = SavedMdl;
         }
-    } 
+    } _SEH2_END;
 
     //
     // Set up the completion routine address in our stack frame.
@@ -2328,7 +2328,7 @@ Return Value:
     //  and dealt with as a normal IO error.
     //
 
-    __try {
+    _SEH2_TRY {
 
         (VOID)FatLowLevelReadWrite( IrpContext,
                                     Vcb->TargetDeviceObject,
@@ -2337,12 +2337,12 @@ Return Value:
 
         FatWaitSync( IrpContext );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         MmUnlockPages( Mdl );
         IoFreeMdl( Mdl );
         Irp->MdlAddress = SavedMdl;
-    } 
+    } _SEH2_END;
 
     //
     //  We just issued an IO to the storage stack, update the counters indicating so.
@@ -2664,14 +2664,14 @@ Return Value:
 
             PIRP_CONTEXT IrpContext = NULL;
 
-            __try {
+            _SEH2_TRY {
 
                 IrpContext = FatCreateIrpContext(Irp, TRUE );
                 ClearFlag(IrpContext->Flags, IRP_CONTEXT_FLAG_RECURSIVE_CALL);
                 FatFsdPostRequest( IrpContext, Irp );
                 Status = STATUS_MORE_PROCESSING_REQUIRED;
 
-            } __except( FatExceptionFilter(NULL, GetExceptionInformation()) ) {
+            } _SEH2_EXCEPT( FatExceptionFilter(NULL, _SEH2_GetExceptionInformation()) ) {
 
                 //
                 // If we failed to post the IRP, we just have to return the failure
@@ -2679,7 +2679,7 @@ Return Value:
                 //
 
                 NOTHING;
-            } 
+            } _SEH2_END;
         }
     }
 
@@ -3245,14 +3245,14 @@ Return Value:
 
         PIRP_CONTEXT IrpContext = NULL;
 
-        __try {
+        _SEH2_TRY {
 
             IrpContext = FatCreateIrpContext(Irp, TRUE );
             ClearFlag(IrpContext->Flags, IRP_CONTEXT_FLAG_RECURSIVE_CALL);
             FatFsdPostRequest( IrpContext, Irp );
             Status = STATUS_MORE_PROCESSING_REQUIRED;
 
-        } __except( FatExceptionFilter(NULL, GetExceptionInformation()) ) {
+        } _SEH2_EXCEPT( FatExceptionFilter(NULL, _SEH2_GetExceptionInformation()) ) {
 
             //
             // If we failed to post the IRP, we just have to return the failure
@@ -3260,7 +3260,7 @@ Return Value:
             //
 
             NOTHING;
-        } 
+        } _SEH2_END;
     }
 
 
@@ -3329,24 +3329,24 @@ Return Value:
         // deallocate the Mdl and return the appropriate "expected" status.
         //
 
-        __try {
+        _SEH2_TRY {
 
             MmProbeAndLockPages( Mdl,
                                  Irp->RequestorMode,
                                  Operation );
 
-        } __except(EXCEPTION_EXECUTE_HANDLER) {
+        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
 
             NTSTATUS Status;
 
-            Status = GetExceptionCode();
+            Status = _SEH2_GetExceptionCode();
 
             IoFreeMdl( Mdl );
             Irp->MdlAddress = NULL;
 
             FatRaiseStatus( IrpContext,
                             FsRtlIsNtstatusExpected(Status) ? Status : STATUS_INVALID_USER_BUFFER );
-        } 
+        } _SEH2_END;
     }
 
     UNREFERENCED_PARAMETER( IrpContext );
@@ -3471,20 +3471,20 @@ Return Value:
 
         Irp->Flags |= (IRP_BUFFERED_IO | IRP_DEALLOCATE_BUFFER);
 
-        __try {
+        _SEH2_TRY {
 
             RtlCopyMemory( Irp->AssociatedIrp.SystemBuffer,
                            UserBuffer,
                            BufferLength );
 
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
 
               NTSTATUS Status;
 
-              Status = GetExceptionCode();
+              Status = _SEH2_GetExceptionCode();
               FatRaiseStatus( IrpContext,
                               FsRtlIsNtstatusExpected(Status) ? Status : STATUS_INVALID_USER_BUFFER );
-        } 
+        } _SEH2_END;
     }
 
     return Irp->AssociatedIrp.SystemBuffer;

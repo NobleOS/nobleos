@@ -407,7 +407,7 @@ Return Value:
     //  Use a try-finally to perform the final cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Loop while there are more bytes to transfer.
@@ -568,7 +568,7 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Perform final cleanup on the IoRuns if necessary.
@@ -578,7 +578,7 @@ Return Value:
 
             CdFinishBuffers( IrpContext, IoRuns, CleanupRunCount, TRUE, FALSE );
         }
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -677,7 +677,7 @@ Return Value:
     //  Use a try-finally to perform the final cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  If the initial offset lies within the RIFF header then copy the
@@ -979,7 +979,7 @@ Return Value:
         KeFlushIoBuffers( IrpContext->Irp->MdlAddress, TRUE, FALSE );
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Perform final cleanup on the IoRuns if necessary.
@@ -989,7 +989,7 @@ Return Value:
 
             CdFinishBuffers( IrpContext, IoRuns, CleanupRunCount, TRUE, FALSE );
         }
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -1282,7 +1282,7 @@ Return Value:
         //  deallocate the Mdl and return the appropriate "expected" status.
         //
 
-        __try {
+        _SEH2_TRY {
 
             MmProbeAndLockPages( Mdl, IrpContext->Irp->RequestorMode, IoWriteAccess );
 
@@ -1291,9 +1291,9 @@ Return Value:
 #ifdef _MSC_VER
 #pragma warning(suppress: 6320)
 #endif
-        } __except(EXCEPTION_EXECUTE_HANDLER) {
+        } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
 
-            Status = GetExceptionCode();
+            Status = _SEH2_GetExceptionCode();
 
             IoFreeMdl( Mdl );
             IrpContext->Irp->MdlAddress = NULL;
@@ -1302,7 +1302,7 @@ Return Value:
 
                 Status = STATUS_INVALID_USER_BUFFER;
             }
-        } 
+        } _SEH2_END;
     }
 
     //
@@ -2519,7 +2519,7 @@ Return Value:
 
     CdAcquireCacheForRead( IrpContext);
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Check the cache hasn't gone away due to volume verify failure (which
@@ -2670,7 +2670,7 @@ Return Value:
             //  pages and update the MDL with physical page information.
             //
 
-            __try {
+            _SEH2_TRY {
 
                 MmProbeAndLockPages( Vcb->SectorCacheIrp->MdlAddress,
                                      KernelMode,
@@ -2679,11 +2679,11 @@ Return Value:
 #ifdef _MSC_VER
 #pragma warning(suppress: 6320)
 #endif
-            __except(EXCEPTION_EXECUTE_HANDLER) {
+            _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
 
                 IoFreeMdl( Vcb->SectorCacheIrp->MdlAddress );
                 Vcb->SectorCacheIrp->MdlAddress = NULL;
-            } 
+            } _SEH2_END;
 
             if (NULL == Vcb->SectorCacheIrp->MdlAddress) {
 
@@ -2754,10 +2754,10 @@ Return Value:
 
         Result = TRUE;
     }
-    __finally {
+    _SEH2_FINALLY {
 
         CdReleaseCache( IrpContext);
-    } 
+    } _SEH2_END;
 
     return Result;
 }

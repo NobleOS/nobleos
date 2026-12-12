@@ -615,7 +615,7 @@ FatRemoveMcbEntry (
     Vbo >>= MCB_SCALE_LOG2;
 
 #if DBG
-    __try {
+    _SEH2_TRY {
 #endif
 
         FsRtlRemoveLargeMcbEntry( Mcb,
@@ -623,10 +623,10 @@ FatRemoveMcbEntry (
                                   (LONGLONG) SectorCount);
 
 #if DBG
-    } __except(FatBugCheckExceptionFilter( GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
 
           NOTHING;
-    } 
+    } _SEH2_END;
 #endif
 
 }
@@ -693,7 +693,7 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         PIO_STACK_LOCATION IrpSp;
 
@@ -720,7 +720,7 @@ Return Value:
             Status = FatCommonFileSystemControl( IrpContext, Irp );
         }
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -729,8 +729,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -1043,7 +1043,7 @@ Return Value:
     VolDo = NULL;
     MountNewVolume = FALSE;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Synchronize with FatCheckForDismount(), which modifies the vpb.
@@ -1188,7 +1188,7 @@ Return Value:
         //  and even data media may not be universally readable on sector zero.
         //
 
-        __try {
+        _SEH2_TRY {
 
             FatReadVolumeFile( IrpContext,
                                Vcb,
@@ -1197,11 +1197,11 @@ Return Value:
                                &BootBcb,
                                (PVOID *)&BootSector );
 
-        } __except( Vpb->RealDevice->DeviceType == FILE_DEVICE_CD_ROM ?
+        } _SEH2_EXCEPT( Vpb->RealDevice->DeviceType == FILE_DEVICE_CD_ROM ?
                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
               NOTHING;
-        } 
+        } _SEH2_END;
 
         //
         //  Call a routine to check the boot sector to see if it is fat
@@ -1381,11 +1381,11 @@ Return Value:
         //  exception handling to do it for us, at which point everything will have vanished.
         //
 
-        __try {
+        _SEH2_TRY {
 
             FatCreateRootDcb( IrpContext, Vcb );
 
-        } __except (GetExceptionCode() == STATUS_FILE_CORRUPT_ERROR ? EXCEPTION_EXECUTE_HANDLER :
+        } _SEH2_EXCEPT (_SEH2_GetExceptionCode() == STATUS_FILE_CORRUPT_ERROR ? EXCEPTION_EXECUTE_HANDLER :
                                                                     EXCEPTION_CONTINUE_SEARCH) {
 
             //
@@ -1412,7 +1412,7 @@ Return Value:
             //
 
             FatRaiseStatus( IrpContext, STATUS_FILE_CORRUPT_ERROR );
-        } 
+        } _SEH2_END;
 
         FatLocateVolumeLabel( IrpContext,
                               Vcb,
@@ -1747,7 +1747,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatMountVolume );
 
@@ -1807,7 +1807,7 @@ Return Value:
         FatReleaseGlobal( IrpContext );
 
         DebugTrace(-1, Dbg, "FatMountVolume -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     //
     //  Now send mount notification. Note that since this is outside of any
@@ -1975,7 +1975,7 @@ Return Value:
 
     (VOID)FatAcquireExclusiveVcb( IrpContext, Vcb );
 
-    __try {
+    _SEH2_TRY {
 
         BOOLEAN AllowRawMount = BooleanFlagOn( IrpSp->Flags, SL_ALLOW_RAW_MOUNT );
 
@@ -2472,7 +2472,7 @@ Return Value:
             ClearFlag( Vpb->RealDevice->Flags, DO_VERIFY_VOLUME );
         }
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatVerifyVolume );
 
@@ -2508,7 +2508,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatVerifyVolume -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -3070,7 +3070,7 @@ Return Value:
     //  Use a try finally to free the Fcb/Vcb
     //
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We grab the Fcb exclusively for oplock requests, shared for oplock
@@ -3194,7 +3194,7 @@ Return Value:
 
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatOplockRequest );
 
@@ -3213,7 +3213,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOplockRequest -> %08lx\n", Status );
-    } 
+    } _SEH2_END;
 
     FatCompleteRequest( IrpContext, Irp, Status );
 
@@ -3307,11 +3307,11 @@ Return Value:
         return Status;
     }
 
-    __try {
+    _SEH2_TRY {
 
         Status = FatLockVolumeInternal( IrpContext, Vcb, IrpSp->FileObject );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         //
         //  Since we drop and release the vcb while trying to punch the volume
@@ -3336,7 +3336,7 @@ Return Value:
 
             FsRtlNotifyVolumeEvent( IrpSp->FileObject, FSRTL_VOLUME_LOCK_FAILED );
         }
-    } 
+    } _SEH2_END;
 
     FatCompleteRequest( IrpContext, Irp, Status );
 
@@ -3782,7 +3782,7 @@ Return Value:
 #pragma prefast( pop )
 #endif
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Guess what? This can raise if a cleanup on the fileobject we
@@ -3831,7 +3831,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
@@ -3860,7 +3860,7 @@ Return Value:
 
             FsRtlNotifyVolumeEvent( IrpSp->FileObject, FSRTL_VOLUME_DISMOUNT_FAILED );
         }
-    } 
+    } _SEH2_END;
 
     fn_return:
 
@@ -4792,7 +4792,7 @@ Return Value:
 
     FatAcquireExclusiveFcb( IrpContext, Fcb );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Verify the Fcb is still OK
@@ -4859,7 +4859,7 @@ Return Value:
 
         Status = STATUS_SUCCESS;
     }
-    __finally {
+    _SEH2_FINALLY {
 
         DebugUnwind( FatQueryRetrievalPointers );
 
@@ -4878,7 +4878,7 @@ Return Value:
 
             FatCompleteRequest( IrpContext, Irp, Status );
         }
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -5104,7 +5104,7 @@ Return Value:
     //  Check for valid buffers
     //
 
-    __try {
+    _SEH2_TRY {
 
         if (Irp->RequestorMode != KernelMode) {
 
@@ -5117,14 +5117,14 @@ Return Value:
 
         StartingLcn = ((PSTARTING_LCN_INPUT_BUFFER)IrpSp->Parameters.FileSystemControl.Type3InputBuffer)->StartingLcn;
 
-    } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+    } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-          Status = GetExceptionCode();
+          Status = _SEH2_GetExceptionCode();
 
           FatRaiseStatus( IrpContext,
                           FsRtlIsNtstatusExpected(Status) ?
                           Status : STATUS_INVALID_USER_BUFFER );
-    } 
+    } _SEH2_END;
 
     if (StartingLcn.HighPart || StartingLcn.LowPart >= TotalClusters) {
 
@@ -5160,9 +5160,9 @@ Return Value:
     //  Use try/finally for cleanup.
     //
 
-    __try {
+    _SEH2_TRY {
 
-        __try {
+        _SEH2_TRY {
 
             //
             //  Verify the Vcb is still OK
@@ -5222,19 +5222,19 @@ Return Value:
                                       (PULONG)&OutputBuffer->Buffer[0] );
             }
 
-        } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+        } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-            Status = GetExceptionCode();
+            Status = _SEH2_GetExceptionCode();
 
             FatRaiseStatus( IrpContext,
                             FsRtlIsNtstatusExpected(Status) ?
                             Status : STATUS_INVALID_USER_BUFFER );
-        } 
+        } _SEH2_END;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         FatReleaseVcb( IrpContext, Vcb );
-    } 
+    } _SEH2_END;
 
     Irp->IoStatus.Information = FIELD_OFFSET(VOLUME_BITMAP_BUFFER, Buffer) +
                                 BytesToCopy;
@@ -5386,7 +5386,7 @@ Return Value:
         (VOID)FatAcquireExclusiveVcb(IrpContext, Vcb);
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Verify the Fcb is still OK, or if it is a volume handle, the VCB.
@@ -5464,7 +5464,7 @@ Return Value:
         //  Check if a starting cluster was specified.
         //
 
-        __try {
+        _SEH2_TRY {
 
             if (Irp->RequestorMode != KernelMode) {
 
@@ -5477,14 +5477,14 @@ Return Value:
 
             StartingVcn = ((PSTARTING_VCN_INPUT_BUFFER)IrpSp->Parameters.FileSystemControl.Type3InputBuffer)->StartingVcn;
 
-        } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+        } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-              Status = GetExceptionCode();
+              Status = _SEH2_GetExceptionCode();
 
               FatRaiseStatus( IrpContext,
                               FsRtlIsNtstatusExpected(Status) ?
                               Status : STATUS_INVALID_USER_BUFFER );
-        } 
+        } _SEH2_END;
 
         if (StartingVcn.HighPart ||
             StartingVcn.LowPart >= (AllocationSize >> ClusterShift)) {
@@ -5537,18 +5537,18 @@ Return Value:
                 //  number of runs that we did have room for.
                 //
 
-                __try {
+                _SEH2_TRY {
 
                     OutputBuffer->ExtentCount = Index;
 
-                } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+                } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-                    Status = GetExceptionCode();
+                    Status = _SEH2_GetExceptionCode();
 
                     FatRaiseStatus( IrpContext,
                                     FsRtlIsNtstatusExpected(Status) ?
                                     Status : STATUS_INVALID_USER_BUFFER );
-                } 
+                } _SEH2_END;
 
                 Irp->IoStatus.Information = FIELD_OFFSET(RETRIEVAL_POINTERS_BUFFER, Extents[Index]);
                 try_return( Status = STATUS_BUFFER_OVERFLOW );
@@ -5570,7 +5570,7 @@ Return Value:
             //  Fill in the next array element.
             //
 
-            __try {
+            _SEH2_TRY {
 
                 OutputBuffer->Extents[Index].NextVcn.QuadPart = ((LONGLONG)Vcn + ByteLength) >> ClusterShift;
                 OutputBuffer->Extents[Index].Lcn.QuadPart = FatGetIndexFromLbo( Vcb, Lbo ) - 2;
@@ -5584,14 +5584,14 @@ Return Value:
                     OutputBuffer->StartingVcn.QuadPart = Vcn >> ClusterShift;
                 }
 
-            } __except( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
+            } _SEH2_EXCEPT( Irp->RequestorMode != KernelMode ? EXCEPTION_EXECUTE_HANDLER: EXCEPTION_CONTINUE_SEARCH ) {
 
-                Status = GetExceptionCode();
+                Status = _SEH2_GetExceptionCode();
 
                 FatRaiseStatus( IrpContext,
                                 FsRtlIsNtstatusExpected(Status) ?
                                 Status : STATUS_INVALID_USER_BUFFER );
-            } 
+            } _SEH2_END;
         }
 
         //
@@ -5603,7 +5603,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatGetRetrievalPointers );
 
@@ -5629,7 +5629,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatGetRetrievalPointers -> VOID\n", 0);
-    } 
+    } _SEH2_END;
 
     return Status;
 }
@@ -5944,7 +5944,7 @@ Return Value:
 
     ClusterShift = Vcb->AllocationSupport.LogOfBytesPerCluster;
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Initialize our state variables and the event.
@@ -6502,7 +6502,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatMoveFile );
 
@@ -6524,7 +6524,7 @@ Return Value:
         //  encounters write-through errors.  This may even be a re-raise.
         //
 
-        __try {
+        _SEH2_TRY {
 
             //
             //  If we have some new allocation hanging around, remove it.  The
@@ -6537,7 +6537,7 @@ Return Value:
                 FatUnpinRepinnedBcbs( IrpContext );
             }
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             LocalAbnormalTermination |= _SEH2_AbnormalTermination();
 
@@ -6619,8 +6619,8 @@ Return Value:
 
             ObDereferenceObject( FileObject );
 
-        } 
-    } 
+        } _SEH2_END;
+    } _SEH2_END;
 
     //
     //  Complete the irp if we terminated normally.
@@ -7501,7 +7501,7 @@ Return Value:
 
     }
 
-    __try {
+    _SEH2_TRY {
 
         FatAcquireExclusiveFcb(IrpContext, Fcb);
         ReleaseFcb = TRUE;
@@ -7526,14 +7526,14 @@ Return Value:
 
         try_exit: NOTHING;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (ReleaseFcb) {
 
             FatReleaseFcb(IrpContext, Fcb);
         }
 
-    } 
+    } _SEH2_END;
 
     FatCompleteRequest( IrpContext, Irp, Status );
     return Status;
@@ -7990,7 +7990,7 @@ FatVerifyLookupFatEntry (
     OffsetIntoVolumeFile =  FatReservedBytes(&Vcb->Bpb) + FatIndex * sizeof(ULONG);
     PageEntryOffset = (OffsetIntoVolumeFile % PAGE_SIZE) / sizeof(ULONG);
 
-    __try {
+    _SEH2_TRY {
 
         FatPerformVerifyDiskRead( IrpContext,
                                   Vcb,
@@ -8001,10 +8001,10 @@ FatVerifyLookupFatEntry (
 
         *FatEntry = ((PULONG)(Buffer))[PageEntryOffset];
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         ExFreePool( Buffer );
-    } 
+    } _SEH2_END;
 }
 
 //
@@ -8171,17 +8171,17 @@ FatSetZeroOnDeallocate (
     FatAcquireExclusiveFcb(IrpContext, FcbOrDcb);
     ReleaseFcb = TRUE;
 
-    __try {
+    _SEH2_TRY {
 
         SetFlag( FcbOrDcb->FcbState, FCB_STATE_ZERO_ON_DEALLOCATION );
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (ReleaseFcb) {
             FatReleaseFcb(IrpContext, FcbOrDcb);
         }
 
-    } 
+    } _SEH2_END;
 
     FatCompleteRequest( IrpContext, Irp, Status );
     return Status;

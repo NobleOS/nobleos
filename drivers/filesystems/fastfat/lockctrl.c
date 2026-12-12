@@ -79,13 +79,13 @@ Return Value:
 
     TopLevel = FatIsIrpTopLevel( Irp );
 
-    __try {
+    _SEH2_TRY {
 
         IrpContext = FatCreateIrpContext( Irp, CanFsdWait( Irp ) );
 
         Status = FatCommonLockControl( IrpContext, Irp );
 
-    } __except(FatExceptionFilter( IrpContext, GetExceptionInformation() )) {
+    } _SEH2_EXCEPT(FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
         //
         //  We had some trouble trying to perform the requested
@@ -94,8 +94,8 @@ Return Value:
         //  execption code
         //
 
-        Status = FatProcessException( IrpContext, Irp, GetExceptionCode() );
-    } 
+        Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
+    } _SEH2_END;
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -193,7 +193,7 @@ Return Value:
     FsRtlEnterFileSystem();
     ExAcquireResourceSharedLite( Fcb->Header.Resource, TRUE );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We check whether we can proceed
@@ -235,7 +235,7 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatFastLock );
 
@@ -247,7 +247,7 @@ Return Value:
         FsRtlExitFileSystem();
 
         DebugTrace(-1, Dbg, "FatFastLock -> %08lx\n", Results);
-    } 
+    } _SEH2_END;
 
     return Results;
 }
@@ -325,7 +325,7 @@ Return Value:
 
     FsRtlEnterFileSystem();
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -358,7 +358,7 @@ Return Value:
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatFastUnlockSingle );
 
@@ -369,7 +369,7 @@ Return Value:
         FsRtlExitFileSystem();
 
         DebugTrace(-1, Dbg, "FatFastUnlockSingle -> %08lx\n", Results);
-    } 
+    } _SEH2_END;
 
     return Results;
 }
@@ -440,7 +440,7 @@ Return Value:
 
     (VOID) ExAcquireResourceSharedLite( Fcb->Header.Resource, TRUE );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -469,7 +469,7 @@ Return Value:
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatFastUnlockAll );
 
@@ -482,7 +482,7 @@ Return Value:
         FsRtlExitFileSystem();
 
         DebugTrace(-1, Dbg, "FatFastUnlockAll -> %08lx\n", Results);
-    } 
+    } _SEH2_END;
 
     return Results;
 }
@@ -556,7 +556,7 @@ Return Value:
 
     (VOID) ExAcquireResourceSharedLite( Fcb->Header.Resource, TRUE );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We check whether we can proceed based on the state of the file oplocks.
@@ -586,7 +586,7 @@ Return Value:
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatFastUnlockAllByKey );
 
@@ -599,7 +599,7 @@ Return Value:
         FsRtlExitFileSystem();
 
         DebugTrace(-1, Dbg, "FatFastUnlockAllByKey -> %08lx\n", Results);
-    } 
+    } _SEH2_END;
 
     return Results;
 }
@@ -685,7 +685,7 @@ Return Value:
         return Status;
     }
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We check whether we can proceed
@@ -742,7 +742,7 @@ Return Value:
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
     try_exit:  NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCommonLockControl );
 
@@ -763,7 +763,7 @@ Return Value:
         FatReleaseFcb( IrpContext, Fcb );
 
         DebugTrace(-1, Dbg, "FatCommonLockControl -> %08lx\n", Status);
-    } 
+    } _SEH2_END;
 
     return Status;
 }

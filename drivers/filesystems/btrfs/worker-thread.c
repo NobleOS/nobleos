@@ -39,11 +39,11 @@ NTSTATUS do_read_job(PIRP Irp) {
         acquired_fcb_lock = true;
     }
 
-    __try {
+    _SEH2_TRY {
         Status = do_read(Irp, true, &bytes_read);
-    } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Status = GetExceptionCode();
-    } 
+    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        Status = _SEH2_GetExceptionCode();
+    } _SEH2_END;
 
     if (acquired_fcb_lock)
         ExReleaseResourceLite(fcb->Header.Resource);
@@ -69,11 +69,11 @@ NTSTATUS do_write_job(device_extension* Vcb, PIRP Irp) {
     bool top_level = is_top_level(Irp);
     NTSTATUS Status;
 
-    __try {
+    _SEH2_TRY {
         Status = write_file(Vcb, Irp, true, true);
-    } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Status = GetExceptionCode();
-    } 
+    } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+        Status = _SEH2_GetExceptionCode();
+    } _SEH2_END;
 
     if (!NT_SUCCESS(Status))
         ERR("write_file returned %08lx\n", Status);
@@ -144,17 +144,17 @@ bool add_thread_job(device_extension* Vcb, PIRP Irp) {
             return false;
         }
 
-        __try {
+        _SEH2_TRY {
             MmProbeAndLockPages(Mdl, Irp->RequestorMode, op);
-        } __except (EXCEPTION_EXECUTE_HANDLER) {
-            ERR("MmProbeAndLockPages raised status %08lx\n", GetExceptionCode());
+        } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
+            ERR("MmProbeAndLockPages raised status %08lx\n", _SEH2_GetExceptionCode());
 
             IoFreeMdl(Mdl);
             Irp->MdlAddress = NULL;
             ExFreePool(ji);
 
-            return FALSE;
-        } 
+            _SEH2_YIELD(return FALSE);
+        } _SEH2_END;
     }
 
     ExInitializeWorkItem(&ji->item, do_job, ji);

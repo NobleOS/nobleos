@@ -284,7 +284,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatInitializeVcb, Vcb = %p\n", Vcb);
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  We start by first zeroing out all of the VCB, this will guarantee
@@ -615,7 +615,7 @@ Return Value:
 
         IrpContext->Vcb = Vcb;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatInitializeVcb );
 
@@ -668,7 +668,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatInitializeVcb -> VOID\n", 0);
-    } 
+    } _SEH2_END;
 
     //
     //  and return to our caller
@@ -1031,7 +1031,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatCreateRootDcb, Vcb = %p\n", Vcb);
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Make sure we don't already have a root dcb for this vcb
@@ -1213,7 +1213,7 @@ Return Value:
         FsRtlInitializeOplock( FatGetFcbOplock(Dcb) );
 #endif
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCreateRootDcb );
 
@@ -1242,7 +1242,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCreateRootDcb -> %p\n", Dcb);
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -1320,7 +1320,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatCreateFcb\n", 0);
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Determine the pool type we should be using for the fcb and the
@@ -1584,7 +1584,7 @@ Return Value:
 
         Fcb->ShortName.FileNameDos = TRUE;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCreateFcb );
 
@@ -1609,7 +1609,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCreateFcb -> %p\n", Fcb);
-    } 
+    } _SEH2_END;
 
     //
     //  return and tell the caller
@@ -1682,7 +1682,7 @@ Return Value:
 
     DebugTrace(+1, Dbg, "FatCreateDcb\n", 0);
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  assert that the only time we are called is if wait is true
@@ -1912,7 +1912,7 @@ Return Value:
 
         Dcb->ShortName.FileNameDos = TRUE;
 
-    } __finally {
+    } _SEH2_FINALLY {
 
         DebugUnwind( FatCreateDcb );
 
@@ -1936,7 +1936,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCreateDcb -> %p\n", Dcb);
-    } 
+    } _SEH2_END;
 
     //
     //  return and tell the caller
@@ -3117,7 +3117,7 @@ Return Value:
 
     NT_ASSERT( ShortName->Buffer == NULL );
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  First do the short name.
@@ -3433,7 +3433,7 @@ Return Value:
         SetFlag(Fcb->FcbState, FCB_STATE_HAS_UNICODE_LONG_NAME);
 
     try_exit: NOTHING;
-    } __finally {
+    } _SEH2_FINALLY {
 
         if (_SEH2_AbnormalTermination()) {
 
@@ -3476,7 +3476,7 @@ Return Value:
 
             SetFlag(Fcb->FcbState, FCB_STATE_NAMES_IN_SPLAY_TREE);
         }
-    } 
+    } _SEH2_END;
 
     return;
 }
@@ -3531,7 +3531,7 @@ Return Value:
 
         FatAcquireDirectoryFileMutex( Dcb->Vcb );
 
-        __try {
+        _SEH2_TRY {
 
             PULONG OldBitmapBuffer;
             PULONG BitmapBuffer;
@@ -3602,10 +3602,10 @@ Return Value:
                                      NewNumberOfDirents );
             }
 
-        } __finally {
+        } _SEH2_FINALLY {
 
             FatReleaseDirectoryFileMutex( Dcb->Vcb );
-        } 
+        } _SEH2_END;
     }
 }
 
@@ -3872,7 +3872,7 @@ Return Value:
 
     RtlZeroMemory( CdromToc, sizeof( CDROM_TOC ));
 
-    __try {
+    _SEH2_TRY {
 
         //
         //  Go ahead and read the table of contents
@@ -3934,10 +3934,10 @@ Return Value:
 
         Result = BooleanFlagOn( CdromToc->TrackData[ 0].Control, 0x04 );
     }
-    __finally {
+    _SEH2_FINALLY {
 
         ExFreePool( CdromToc);
-    } 
+    } _SEH2_END;
 
     return Result;
 }
