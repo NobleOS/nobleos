@@ -428,13 +428,39 @@ CWineTest::GetNextTestInfo()
         {
             while(GetNextTest())
             {
+                string Module;
+                size_t UnderscorePosition;
+
+                /* Store the Module name */
+                UnderscorePosition = m_CurrentFile.find_last_of('_');
+
+                if(UnderscorePosition == m_CurrentFile.npos)
+                {
+                    /* Use the entire name (without .exe extendion) */
+                    UnderscorePosition = m_CurrentFile.find_first_of('.');
+                    if(UnderscorePosition == m_CurrentFile.npos)
+                        UnderscorePosition = m_CurrentFile.length();
+                }
+
+                Module = UnicodeToAscii(m_CurrentFile.substr(0, UnderscorePosition));
+
                 /* If the user specified a test through the command line, check this here */
                 if(!Configuration.GetTest().empty() && Configuration.GetTest() != m_CurrentTest)
                     continue;
 
+                /* Skip the tests in the exclude list given with /x */
+                if(Configuration.IsTestExcluded(Module, m_CurrentTest))
+                {
+                    stringstream ss;
+
+                    ss << "[ROSAUTOTEST] Excluded test: " << Module << ":" << m_CurrentTest << endl;
+                    StringOut(ss.str());
+
+                    continue;
+                }
+
                 {
                     auto_ptr<CTestInfo> TestInfo(new CTestInfo());
-                    size_t UnderscorePosition;
 
                     /* Build the command line */
                     TestInfo->CommandLine = m_TestPath;
@@ -442,18 +468,7 @@ CWineTest::GetNextTestInfo()
                     TestInfo->CommandLine += ' ';
                     TestInfo->CommandLine += AsciiToUnicode(m_CurrentTest);
 
-                    /* Store the Module name */
-                    UnderscorePosition = m_CurrentFile.find_last_of('_');
-
-                    if(UnderscorePosition == m_CurrentFile.npos)
-                    {
-                        /* Use the entire name (without .exe extendion) */
-                        UnderscorePosition = m_CurrentFile.find_first_of('.');
-                        if(UnderscorePosition == m_CurrentFile.npos)
-                            UnderscorePosition = m_CurrentFile.length();
-                    }
-
-                    TestInfo->Module = UnicodeToAscii(m_CurrentFile.substr(0, UnderscorePosition));
+                    TestInfo->Module = Module;
 
                     /* Store the test */
                     TestInfo->Test = m_CurrentTest;

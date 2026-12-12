@@ -20,9 +20,13 @@ private:
     wstring m_JournalFolder;
     wstring m_Module;
     string m_Test;
+    wstring m_ExcludeFile;
+    vector<string> m_ExcludedTests;
 
     string m_AuthenticationRequestString;
     string m_SystemInfoRequestString;
+
+    void LoadExcludeFile();
 
 public:
     CConfiguration();
@@ -42,6 +46,9 @@ public:
     const wstring& GetJournalFolder() const { return m_JournalFolder; }
     const wstring& GetModule() const { return m_Module; }
     const string& GetTest() const { return m_Test; }
+    const wstring& GetExcludeFile() const { return m_ExcludeFile; }
+    size_t GetExcludedTestCount() const { return m_ExcludedTests.size(); }
+    bool IsTestExcluded(const string& Module, const string& Test) const;
 
     const string& GetAuthenticationRequestString() const { return m_AuthenticationRequestString; }
     const string& GetSystemInfoRequestString() const { return m_SystemInfoRequestString; }
