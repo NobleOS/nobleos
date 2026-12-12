@@ -2009,7 +2009,7 @@ RxCommonCleanup(
     LeftForDelete = FALSE;
     OneLeft = (Fcb->UncleanCount == 1);
 
-    _SEH2_TRY
+    __try
     {
         /* Unclean count and delete on close? Verify whether we're the one */
         if (OneLeft && BooleanFlagOn(Fcb->FcbState, FCB_STATE_DELETE_ON_CLOSE))
@@ -2261,7 +2261,7 @@ RxCommonCleanup(
         FcbAcquired = FALSE;
         RxReleaseFcb(Context, Fcb);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (FcbAcquired)
         {
@@ -2273,7 +2273,7 @@ RxCommonCleanup(
             RxReleaseFcbTableLock(&NetRoot->FcbTable);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 #undef BugCheckFileId
@@ -2305,7 +2305,7 @@ RxCommonClose(
     }
 
     AcquiredFcb = TRUE;
-    _SEH2_TRY
+    __try
     {
         BOOLEAN Freed;
 
@@ -2411,9 +2411,9 @@ RxCommonClose(
             AcquiredFcb = FALSE;
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
-        if (_SEH2_AbnormalTermination())
+        if (AbnormalTermination())
         {
             if (AcquiredFcb)
             {
@@ -2425,7 +2425,7 @@ RxCommonClose(
             ASSERT(!AcquiredFcb);
         }
     }
-    _SEH2_END;
+    
 
     DPRINT("Status: %x\n", Status);
     return Status;
@@ -2941,7 +2941,7 @@ RxCommonQueryInformation(
     FileInfoClass = Stack->Parameters.QueryFile.FileInformationClass;
 
     Locked  = FALSE;
-    _SEH2_TRY
+    __try
     {
         PVOID Buffer;
 
@@ -2950,7 +2950,7 @@ RxCommonQueryInformation(
         if (Buffer == NULL)
         {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
         /* Zero it */
         RtlZeroMemory(Buffer, Context->Info.Length);
@@ -2961,7 +2961,7 @@ RxCommonQueryInformation(
             if (NodeType(Fcb) < RDBSS_NTC_STORAGE_TYPE_DIRECTORY)
             {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
             else if (NodeType(Fcb) > RDBSS_NTC_STORAGE_TYPE_FILE)
             {
@@ -2974,7 +2974,7 @@ RxCommonQueryInformation(
                     Status = STATUS_INVALID_PARAMETER;
                 }
 
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -2994,11 +2994,11 @@ RxCommonQueryInformation(
             if (Status == STATUS_LOCK_NOT_GRANTED)
             {
                 Status = STATUS_PENDING;
-                _SEH2_LEAVE;
+                __leave;
             }
             else if (!NT_SUCCESS(Status))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Locked = TRUE;
@@ -3099,14 +3099,14 @@ RxCommonQueryInformation(
 
         Irp->IoStatus.Information = Stack->Parameters.QueryFile.Length - Context->Info.Length;
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (Locked)
         {
             RxReleaseFcb(Context, Fcb);
         }
     }
-    _SEH2_END;
+    
 
     DPRINT("Status: %x\n", Status);
     return Status;
@@ -3287,7 +3287,7 @@ RxCommonRead(
     ReadCachingEnabled = BooleanFlagOn(Fcb->FcbState, FCB_STATE_READCACHING_ENABLED);
     FileObject = Stack->FileObject;
     NetRoot = (PNET_ROOT)Fcb->pNetRoot;
-    _SEH2_TRY
+    __try
     {
         LONGLONG FileSize;
 
@@ -3298,11 +3298,11 @@ RxCommonRead(
             if (Status == STATUS_LOCK_NOT_GRANTED)
             {
                 PostRequest = TRUE;
-                _SEH2_LEAVE;
+                __leave;
             }
             else if (Status != STATUS_SUCCESS)
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ExAcquireResourceSharedLite(Fcb->Header.PagingIoResource, TRUE);
@@ -3312,7 +3312,7 @@ RxCommonRead(
             if (!NT_SUCCESS(Irp->IoStatus.Status))
             {
                 Status = Irp->IoStatus.Status;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             RxAcquirePagingIoResource(RxContext, Fcb);
@@ -3327,7 +3327,7 @@ RxCommonRead(
             if (!ExAcquireResourceSharedLite(Fcb->Header.PagingIoResource, CanWait))
             {
                 PostRequest = TRUE;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (!CanWait)
@@ -3346,12 +3346,12 @@ RxCommonRead(
                     {
                         DPRINT1("RdAsyLNG %x\n", RxContext);
                         PostRequest = TRUE;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                     if (Status != STATUS_SUCCESS)
                     {
                         DPRINT1("RdAsyOthr %x\n", RxContext);
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     if (RxIsFcbAcquiredShared(Fcb) <= 0xF000)
@@ -3361,7 +3361,7 @@ RxCommonRead(
                     else
                     {
                         PostRequest = TRUE;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
                 else
@@ -3370,11 +3370,11 @@ RxCommonRead(
                     if (Status == STATUS_LOCK_NOT_GRANTED)
                     {
                         PostRequest = TRUE;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                     else if (Status != STATUS_SUCCESS)
                     {
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
             }
@@ -3396,7 +3396,7 @@ RxCommonRead(
             if (!FsRtlCheckLockForReadAccess(&Fcb->Specific.Fcb.FileLock, Irp))
             {
                 Status = STATUS_FILE_LOCK_CONFLICT;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -3406,7 +3406,7 @@ RxCommonRead(
             if (ByteOffset.QuadPart >= FileSize)
             {
                 Status = STATUS_END_OF_FILE;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (ReadLength > FileSize - ByteOffset.QuadPart)
@@ -3425,7 +3425,7 @@ RxCommonRead(
                 if (BooleanFlagOn(FileObject->Flags, FO_CLEANUP_COMPLETE))
                 {
                     Status = STATUS_FILE_CLOSED;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 RxAdjustAllocationSizeforCC(Fcb);
@@ -3463,7 +3463,7 @@ RxCommonRead(
                 if (SystemBuffer == NULL)
                 {
                     Status = STATUS_INSUFFICIENT_RESOURCES;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 SetFlag(Fcb->FcbState, FCB_STATE_READCACHING_ENABLED);
@@ -3481,7 +3481,7 @@ RxCommonRead(
                     RxItsTheSameContext();
 
                     PostRequest = TRUE;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (!ReadCachingEnabled)
@@ -3529,7 +3529,7 @@ RxCommonRead(
                 {
                     ReadLength = 0;
                     Irp->IoStatus.Information = ReadLength;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (ByteOffset.QuadPart + ReadLength > FileSize)
@@ -3543,7 +3543,7 @@ RxCommonRead(
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         RxItsTheSameContext();
 
@@ -3575,7 +3575,7 @@ RxCommonRead(
         }
 
         /* In case we're done (not expected any further processing */
-        if (_SEH2_AbnormalTermination() || Status != STATUS_PENDING || PostRequest)
+        if (AbnormalTermination() || Status != STATUS_PENDING || PostRequest)
         {
             /* Release everything that can be */
             if (ReadCachingDisabled)
@@ -3630,7 +3630,7 @@ RxCommonRead(
             RxDereferenceAndDeleteRxContext(RxContext);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -3680,9 +3680,9 @@ RxCommonSetInformation(
     FcbAcquired = FALSE;
     NetRoot = (PNET_ROOT)Fcb->pNetRoot;
 
-#define _SEH2_TRY_RETURN(S) S; goto try_exit
+#define _TRY_RETURN(S) S; goto try_exit
 
-    _SEH2_TRY
+    __try
     {
         /* Valide the node type first */
         if (NodeType(Fcb) != RDBSS_NTC_STORAGE_TYPE_UNKNOWN &&
@@ -3699,12 +3699,12 @@ RxCommonSetInformation(
             {
                 if (NodeType(Fcb) == RDBSS_NTC_MAILSLOT)
                 {
-                    _SEH2_TRY_RETURN(Status = STATUS_NOT_IMPLEMENTED);
+                    _TRY_RETURN(Status = STATUS_NOT_IMPLEMENTED);
                 }
                 else
                 {
                     DPRINT1("Illegal type of file provided: %x\n", NodeType(Fcb));
-                    _SEH2_TRY_RETURN(Status = STATUS_INVALID_PARAMETER);
+                    _TRY_RETURN(Status = STATUS_INVALID_PARAMETER);
                 }
             }
         }
@@ -3714,7 +3714,7 @@ RxCommonSetInformation(
         {
             DPRINT1("Not allowed\n");
 
-            _SEH2_TRY_RETURN(Status = STATUS_SUCCESS);
+            _TRY_RETURN(Status = STATUS_SUCCESS);
         }
 
         /* For these to classes, we'll have to deal with the FCB table (removal)
@@ -3728,7 +3728,7 @@ RxCommonSetInformation(
             if (!RxAcquireFcbTableLockExclusive(&NetRoot->FcbTable, CanWait))
             {
                 Context->PostRequest = TRUE;
-                _SEH2_TRY_RETURN(Status = STATUS_PENDING);
+                _TRY_RETURN(Status = STATUS_PENDING);
             }
 
             FcbTableAcquired = TRUE;
@@ -3741,11 +3741,11 @@ RxCommonSetInformation(
             if (Status == STATUS_LOCK_NOT_GRANTED)
             {
                 Context->PostRequest = TRUE;
-                _SEH2_TRY_RETURN(Status = STATUS_SUCCESS);
+                _TRY_RETURN(Status = STATUS_SUCCESS);
             }
             else if (Status != STATUS_SUCCESS)
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FcbAcquired = TRUE;
@@ -3831,13 +3831,13 @@ RxCommonSetInformation(
                         ASSERT(FcbAcquired && FcbTableAcquired);
                         RxRemoveNameNetFcb(Fcb);
                     }
-                    _SEH2_TRY_RETURN(Status);
+                    _TRY_RETURN(Status);
                 }
                 /* Can't wait? Post for async retry */
                 else
                 {
                     Status = RxFsdPostRequest(Context);
-                    _SEH2_TRY_RETURN(Status);
+                    _TRY_RETURN(Status);
                 }
                 break;
 
@@ -3869,7 +3869,7 @@ try_exit: NOTHING;
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Release any acquired lock */
         if (FcbAcquired)
@@ -3882,9 +3882,9 @@ try_exit: NOTHING;
             RxReleaseFcbTableLock(&NetRoot->FcbTable);
         }
     }
-    _SEH2_END;
+    
 
-#undef _SEH2_TRY_RETURN
+#undef _TRY_RETURN
 
     return Status;
 }
@@ -4101,9 +4101,9 @@ RxCommonWrite(
     PostIrp = FALSE;
     ContextReferenced = FALSE;
 
-#define _SEH2_TRY_RETURN(S) S; goto try_exit
+#define _TRY_RETURN(S) S; goto try_exit
 
-    _SEH2_TRY
+    __try
     {
         /* No volume FCB here! */
         ASSERT((NodeTypeCode == RDBSS_NTC_STORAGE_TYPE_FILE) ||
@@ -4145,13 +4145,13 @@ RxCommonWrite(
                 {
                     PostIrp = TRUE;
                     DPRINT1("Failed to acquire lock!\n");
-                    _SEH2_TRY_RETURN(Status);
+                    _TRY_RETURN(Status);
                 }
 
                 /* We'll just fail */
                 if (Status != STATUS_SUCCESS)
                 {
-                    _SEH2_TRY_RETURN(Status);
+                    _TRY_RETURN(Status);
                 }
 
                 /* Resource acquired */
@@ -4191,12 +4191,12 @@ RxCommonWrite(
                         {
                             PostIrp = TRUE;
                             DPRINT1("Failed to acquire lock!\n");
-                            _SEH2_TRY_RETURN(Status);
+                            _TRY_RETURN(Status);
                         }
 
                         if (Status != STATUS_SUCCESS)
                         {
-                            _SEH2_TRY_RETURN(Status);
+                            _TRY_RETURN(Status);
                         }
 
                         RxContext->FcbResourceAcquired = TRUE;
@@ -4246,7 +4246,7 @@ RxCommonWrite(
         if (IsPipe)
         {
             UNIMPLEMENTED;
-            _SEH2_TRY_RETURN(Status = STATUS_NOT_IMPLEMENTED);
+            _TRY_RETURN(Status = STATUS_NOT_IMPLEMENTED);
         }
 
         /* If it's a non cached write, or if caching is disallowed */
@@ -4272,12 +4272,12 @@ RxCommonWrite(
                     {
                         PostIrp = TRUE;
                         DPRINT1("Failed to acquire lock for flush!\n");
-                        _SEH2_TRY_RETURN(Status);
+                        _TRY_RETURN(Status);
                     }
 
                     if (Status != STATUS_SUCCESS)
                     {
-                        _SEH2_TRY_RETURN(Status);
+                        _TRY_RETURN(Status);
                     }
 
                     RxContext->FcbResourceAcquired = TRUE;
@@ -4302,7 +4302,7 @@ RxCommonWrite(
                 /* Cannot continue if flushing failed */
                 if (!NT_SUCCESS(Irp->IoStatus.Status))
                 {
-                    _SEH2_TRY_RETURN(Status = Irp->IoStatus.Status);
+                    _TRY_RETURN(Status = Irp->IoStatus.Status);
                 }
 
                 /* Synchronize */
@@ -4320,7 +4320,7 @@ RxCommonWrite(
         {
             if (!FsRtlCheckLockForWriteAccess(&Fcb->Specific.Fcb.FileLock, Irp))
             {
-                _SEH2_TRY_RETURN(Status = STATUS_FILE_LOCK_CONFLICT);
+                _TRY_RETURN(Status = STATUS_FILE_LOCK_CONFLICT);
             }
         }
 
@@ -4336,7 +4336,7 @@ RxCommonWrite(
         {
             if (ByteOffset.QuadPart >= FileSize)
             {
-                _SEH2_TRY_RETURN(Status = STATUS_SUCCESS);
+                _TRY_RETURN(Status = STATUS_SUCCESS);
             }
 
             if (WriteLength > FileSize - ByteOffset.QuadPart)
@@ -4358,7 +4358,7 @@ RxCommonWrite(
                 {
                     if (ByteOffset.QuadPart + WriteLength > ((ValidDataLength + PAGE_SIZE - 1) & ~(PAGE_SIZE - 1)))
                     {
-                        _SEH2_TRY_RETURN(Status = STATUS_FILE_LOCK_CONFLICT);
+                        _TRY_RETURN(Status = STATUS_FILE_LOCK_CONFLICT);
                     }
                 }
             }
@@ -4417,12 +4417,12 @@ RxCommonWrite(
             {
                 PostIrp = TRUE;
                 DPRINT1("Failed to acquire lock for extension!\n");
-                _SEH2_TRY_RETURN(Status);
+                _TRY_RETURN(Status);
             }
 
             if (Status != STATUS_SUCCESS)
             {
-                _SEH2_TRY_RETURN(Status);
+                _TRY_RETURN(Status);
             }
 
             RxContext->FcbResourceAcquired = TRUE;
@@ -4446,7 +4446,7 @@ RxCommonWrite(
             {
                 if (ByteOffset.QuadPart >= FileSize)
                 {
-                    _SEH2_TRY_RETURN(Status = STATUS_SUCCESS);
+                    _TRY_RETURN(Status = STATUS_SUCCESS);
                 }
 
                 if (WriteLength > FileSize - ByteOffset.QuadPart)
@@ -4470,7 +4470,7 @@ RxCommonWrite(
         {
             if (!FsRtlCheckLockForWriteAccess(&Fcb->Specific.Fcb.FileLock, Irp ))
             {
-                _SEH2_TRY_RETURN(Status = STATUS_FILE_LOCK_CONFLICT);
+                _TRY_RETURN(Status = STATUS_FILE_LOCK_CONFLICT);
             }
 
             /* Do we have to extend? */
@@ -4508,7 +4508,7 @@ RxCommonWrite(
 
                 if (!NT_SUCCESS(Status))
                 {
-                    _SEH2_TRY_RETURN(Status);
+                    _TRY_RETURN(Status);
                 }
 
                 if (FileSize > NewAllocationSize.QuadPart)
@@ -4621,7 +4621,7 @@ RxCommonWrite(
             {
                 if (BooleanFlagOn(FileObject->Flags, FO_CLEANUP_COMPLETE))
                 {
-                    _SEH2_TRY_RETURN(Status = STATUS_FILE_CLOSED);
+                    _TRY_RETURN(Status = STATUS_FILE_CLOSED);
                 }
 
                 RxAdjustAllocationSizeforCC(Fcb);
@@ -4654,7 +4654,7 @@ RxCommonWrite(
                 SystemBuffer = RxNewMapUserBuffer(RxContext);
                 if (SystemBuffer == NULL)
                 {
-                    _SEH2_TRY_RETURN(Status = STATUS_INSUFFICIENT_RESOURCES);
+                    _TRY_RETURN(Status = STATUS_INSUFFICIENT_RESOURCES);
                 }
 
                 RxSaveAndSetExceptionNoBreakpointFlag(RxContext, BreakpointsSave);
@@ -4774,10 +4774,10 @@ try_exit: NOTHING;
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Finally, if we failed while extension was required */
-        if (_SEH2_AbnormalTermination() && (ExtendingFile || ExtendingValidData))
+        if (AbnormalTermination() && (ExtendingFile || ExtendingValidData))
         {
             /* Rollback! */
             if (!IsPipe)
@@ -4806,7 +4806,7 @@ try_exit: NOTHING;
         }
 
         /* And now, cleanup everything */
-        if (_SEH2_AbnormalTermination() || Status != STATUS_PENDING || PostIrp)
+        if (AbnormalTermination() || Status != STATUS_PENDING || PostIrp)
         {
             /* If we didn't post, release every lock (for posting, it's already done) */
             if (!PostIrp)
@@ -4842,9 +4842,9 @@ try_exit: NOTHING;
             RxDereferenceAndDeleteRxContext(RxContext);
         }
     }
-    _SEH2_END;
+    
 
-#undef _SEH2_TRY_RETURN
+#undef _TRY_RETURN
 
     return Status;
 }
@@ -5267,7 +5267,7 @@ RxCreateFromNetRoot(
         UNIMPLEMENTED;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Find a SRV_OPEN that suits the opening */
         Status = RxCollapseOrCreateSrvOpen(Context);
@@ -5289,7 +5289,7 @@ RxCreateFromNetRoot(
                     ++SrvOpen->UncleanFobxCount;
                     RxDereferenceNetFobx(Fobx, LHS_LockNotHeld);
 
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
             else
@@ -5376,7 +5376,7 @@ RxCreateFromNetRoot(
             Status = STATUS_SUCCESS;
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (Fcb->OpenCount == 0)
         {
@@ -5397,7 +5397,7 @@ RxCreateFromNetRoot(
             RxDereferenceNetFcb(Fcb);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -5510,7 +5510,7 @@ RxDriverEntry(
 
     DPRINT("RxDriverEntry(%p, %p)\n", DriverObject, RegistryPath);
 
-    _SEH2_TRY
+    __try
     {
         RxCheckFcbStructuresForAlignment();
 
@@ -5540,7 +5540,7 @@ RxDriverEntry(
         Status = RxInitializeRegistrationStructures();
         if (!NT_SUCCESS(Status))
         {
-            _SEH2_LEAVE;
+            __leave;
         }
         State = 1;
 
@@ -5575,14 +5575,14 @@ RxDriverEntry(
 
         RxInitializeRxTimer();
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (!NT_SUCCESS(Status))
         {
             RxLogFailure(RxFileSystemDeviceObject, NULL, 0x80000BC4, Status);
             RxInitUnwind(DriverObject, State);
         }
-    } _SEH2_END;
+    } 
 
     /* There are still bits to init - be consider it's fine for now */
 #if 0
@@ -5946,7 +5946,7 @@ RxFindOrCreateFcb(
     }
 
     /* Allocate the FCB */
-    _SEH2_TRY
+    __try
     {
         if (Fcb == NULL)
         {
@@ -5962,9 +5962,9 @@ RxFindOrCreateFcb(
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
-        if (_SEH2_AbnormalTermination())
+        if (AbnormalTermination())
         {
             RxReleaseFcbTableLock(&NetRoot->FcbTable);
             TableAcquired = FALSE;
@@ -5981,7 +5981,7 @@ RxFindOrCreateFcb(
             }
         }
     }
-    _SEH2_END;
+    
 
     if (TableAcquired)
     {
@@ -6198,7 +6198,7 @@ RxFsdCommonDispatch(
 
     TopLevel = RxTryToBecomeTheTopLevelIrp(&TopLevelContext, Irp, RxDeviceObject, FALSE);
 
-    _SEH2_TRY
+    __try
     {
         CanWait = TRUE;
         Closing = FALSE;
@@ -6337,7 +6337,7 @@ RxFsdCommonDispatch(
                 IoCompleteRequest(Irp, IO_NO_INCREMENT);
             }
 
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* No? Allocate a context to deal with the mini-rdr */
@@ -6346,7 +6346,7 @@ RxFsdCommonDispatch(
         {
             Status = STATUS_INSUFFICIENT_RESOURCES;
             RxCompleteRequest_Real(RxNull, Irp, STATUS_INSUFFICIENT_RESOURCES);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Set cancel routine if required */
@@ -6400,7 +6400,7 @@ RxFsdCommonDispatch(
                                 RxCompleteAsynchronousRequest(Context, Status);
                             }
 
-                            _SEH2_LEAVE;
+                            __leave;
                         }
                     }
                 }
@@ -6427,7 +6427,7 @@ RxFsdCommonDispatch(
 
                 if (Status == STATUS_PENDING)
                 {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* Sanity check: did someone mess with our context? */
@@ -6449,7 +6449,7 @@ RxFsdCommonDispatch(
             Status = STATUS_NOT_IMPLEMENTED;
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (TopLevel)
         {
@@ -6458,7 +6458,7 @@ RxFsdCommonDispatch(
 
         FsRtlExitFileSystem();
     }
-    _SEH2_END;
+    
 
     DPRINT("RxFsdDispatch, Status: %lx\n", Status);
     return Status;
@@ -7568,7 +7568,7 @@ RxNotifyChangeDirectory(
     /* Initialize its lowio */
     RxInitializeLowIoContext(&RxContext->LowIoContext, LOWIO_OP_NOTIFY_CHANGE_DIRECTORY);
 
-    _SEH2_TRY
+    __try
     {
         /* Lock user buffer */
         Stack = RxContext->CurrentIrpSp;
@@ -7599,11 +7599,11 @@ RxNotifyChangeDirectory(
             Status = STATUS_INVALID_PARAMETER;
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* All correct */
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -8162,7 +8162,7 @@ RxQueryDirectory(
         return STATUS_FILE_CLOSED;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Set index */
         if (!RxContext->QueryDirectory.IndexSpecified && RxContext->QueryDirectory.RestartScan)
@@ -8252,11 +8252,11 @@ RxQueryDirectory(
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         RxReleaseFcb(RxContext, Fcb);
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -9083,7 +9083,7 @@ RxSetRenameInfo(
         return STATUS_INSUFFICIENT_RESOURCES;
     }
 
-    _SEH2_TRY
+    __try
     {
         /* Copy the data */
         UserInfo = RxContext->CurrentIrp->AssociatedIrp.SystemBuffer;
@@ -9100,12 +9100,12 @@ RxSetRenameInfo(
         /* And call the mini-rdr */
         MINIRDR_CALL(Status, RxContext, Fcb->MRxDispatch, MRxSetFileInfo, (RxContext));
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Free */
         RxFreePoolWithTag(RenameInfo, '??xR');
     }
-    _SEH2_END;
+    
 
     /* Done! */
     return Status;
@@ -9265,14 +9265,14 @@ RxStartMinirdr(
 
     AlreadyStarted = FALSE;
     DeviceObject = RxContext->RxDeviceObject;
-    _SEH2_TRY
+    __try
     {
         /* MUP handle set, means already registered */
         if (DeviceObject->MupHandle != NULL)
         {
             AlreadyStarted = TRUE;
             Status = STATUS_REDIRECTOR_STARTED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* If we're asked to register to MUP, then do it */
@@ -9286,7 +9286,7 @@ RxStartMinirdr(
         if (!NT_SUCCESS(Status))
         {
             DeviceObject->MupHandle = NULL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Register as file system */
@@ -9304,9 +9304,9 @@ RxStartMinirdr(
             Status = RxInitializeMRxDispatcher(DeviceObject);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
-        if (_SEH2_AbnormalTermination() || !NT_SUCCESS(Status))
+        if (AbnormalTermination() || !NT_SUCCESS(Status))
         {
             if (!AlreadyStarted)
             {
@@ -9317,7 +9317,7 @@ RxStartMinirdr(
         RxReleasePrefixTableLock(RxContext->RxDeviceObject->pRxNetNameTable);
         ExReleaseResourceLite(&RxData.Resource);
     }
-    _SEH2_END;
+    
 
     return Status;
 }
