@@ -119,6 +119,11 @@ def build_qemu_command(
         cmd.extend(["-drive",
                     f"file={extra_iso_path},format=raw,media=cdrom,if=ide,index=3"])
 
+    # The default NIC follows the machine type: pc emulates an e1000 and q35
+    # an e1000e, which ReactOS does not drive.  Pin the model so a BIOS/UEFI
+    # comparison does not also compare network adapters.
+    cmd.extend(["-nic", "user,model=e1000"])
+
     if boot is None:
         boot = "d" if iso_path is not None and disk_path is None else "c"
     cmd.extend(["-boot", boot])
