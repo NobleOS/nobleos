@@ -63,9 +63,12 @@ typedef struct _FREELDR_MEMORY_DESCRIPTOR
 #define MM_PAGE_SIZE    4096
 #define MM_PAGE_MASK    0xFFF
 #define MM_PAGE_SHIFT    12
-//HACK: ReactOS AMD64 can't handle the full memory range yet CORE-20265
-//#define MM_MAX_PAGE        0xFFFFFFFFF /* 36 bits for the PFN */
-#define MM_MAX_PAGE        0x1FFFFF
+/* Highest PFN the loader describes in the memory allocation descriptors.
+ * The kernel's PFN database is indexed by the full 64-bit PFN_NUMBER on
+ * amd64; the old 8 GB (0x1FFFFF) cap silently dropped every descriptor
+ * above it. Use the same 36-bit PFN limit as the i386 PAE path, which the
+ * 64-bit page tables can address. */
+#define MM_MAX_PAGE        0xFFFFFFFFF /* 36 bits for the PFN */
 #define MM_MAX_PAGE_LOADER 0x3FFFF /* on x64 freeldr only maps 1 GB */
 
 #define MM_SIZE_TO_PAGES(a)  \
