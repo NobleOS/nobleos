@@ -17,6 +17,8 @@ rem belong to another shard; they are renamed in the writable copy.
 rem \nobleos-shard\subset.txt, when present, selects the modules or tests to
 rem run.  A selector of the form module:test gets its own rosautotest
 rem invocation; selecting whole modules keeps one journaled pass.
+rem \nobleos-shard\exclude.txt, when present, holds module:test lines that
+rem rosautotest must not run; it is passed as /x to every invocation.
 
 setlocal EnableExtensions
 
@@ -55,6 +57,11 @@ if exist "%SHARDDIR%skip.txt" (
         if exist "%TESTBIN%\%%f" ren "%TESTBIN%\%%f" "%%f.skip"
     )
 )
+
+rem An exclude list filters single test cases out of every rosautotest
+rem invocation; the file is optional.
+set "EXCLUDE="
+if exist "%SHARDDIR%exclude.txt" set "EXCLUDE=/x "%SHARDDIR%exclude.txt""
 
 rem The rest matches regtest.cmd, so a shard runs under the same conditions
 rem as the single full run.
@@ -104,7 +111,7 @@ echo %SEL% | find ":" >nul && set "SUBSET_SELECTORS=1"
 exit /b 0
 
 :run_journaled
-start "" "%SystemRoot%\system32\rosautotest.exe" /r /s /n /j "%JOURNAL%"
+start "" "%SystemRoot%\system32\rosautotest.exe" /r /s /n /j "%JOURNAL%" %EXCLUDE%
 exit /b 0
 
 :run_selector
@@ -112,9 +119,9 @@ set "SELECTOR=%~1"
 if "%SELECTOR%"=="" exit /b 0
 for /f "tokens=1,2 delims=:" %%a in ("%SELECTOR%") do (
     if "%%b"=="" (
-        "%SystemRoot%\system32\rosautotest.exe" /n %%a
+        "%SystemRoot%\system32\rosautotest.exe" /n %EXCLUDE% %%a
     ) else (
-        "%SystemRoot%\system32\rosautotest.exe" /n %%a %%b
+        "%SystemRoot%\system32\rosautotest.exe" /n %EXCLUDE% %%a %%b
     )
 )
 set /a DONE+=1

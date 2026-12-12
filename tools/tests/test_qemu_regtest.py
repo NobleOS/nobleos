@@ -8,6 +8,7 @@
 
 import importlib.util
 import os
+import shutil
 import tempfile
 import threading
 import time
@@ -388,6 +389,86 @@ class RestartReasonEntryTest(unittest.TestCase):
         for reason in ("hang", "crash", "reboot"):
             self.assertEqual(regtest.restart_reason_entry({"reason": reason}),
                              reason)
+
+
+class ExcludeOptionsTest(unittest.TestCase):
+    def test_exclude_takes_a_file(self):
+        args = regtest.parse_args(
+            ["testcd.iso", "--out", "o", "--exclude", "exclude.txt"])
+        self.assertEqual(args.exclude, "exclude.txt")
+        self.assertFalse(args.exclude_known)
+
+    def test_exclude_known_is_a_flag(self):
+        args = regtest.parse_args(
+            ["testcd.iso", "--out", "o", "--exclude-known"])
+        self.assertTrue(args.exclude_known)
+        self.assertIsNone(args.exclude)
+
+
+class ExcludeListTest(unittest.TestCase):
+    def _write(self, tmp, text):
+        path = os.path.join(tmp, "exclude.txt")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+        return path
+
+    def test_comments_blank_lines_and_duplicates_are_dropped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(
+                tmp,
+                "# the gating set\n\nkernel32:Version\nkernel32:Version\n"
+                "ntdll:NtOpenKey\n")
+            self.assertEqual(regtest.load_exclude_file(path),
+                             ["kernel32:Version", "ntdll:NtOpenKey"])
+
+    def test_malformed_entry_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp, "kernel32\n")
+            with self.assertRaises(regtest.gate.KnownFailuresError):
+                regtest.load_exclude_file(path)
+
+    def test_known_failures_file_is_read_with_every_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(
+                tmp,
+                "# reason: fails everywhere\n"
+                "kernel32:Version\n"
+                "# reason (core): desktop-only component\n"
+                "winspool:OpenPrinter\n"
+                "# absent-on-core: advpack\n")
+            self.assertEqual(
+                regtest.load_known_failures_exclusions(path),
+                ["kernel32:Version", "winspool:OpenPrinter"])
+
+    def test_no_options_means_no_exclusions(self):
+        self.assertEqual(regtest.resolve_exclusions(None, False), ([], None))
+
+    def test_both_options_are_rejected(self):
+        with self.assertRaises(ValueError):
+            regtest.resolve_exclusions("a.txt", True)
+
+    def test_exclude_known_reads_the_default_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp, "# reason: r\nkernel32:Version\n")
+            with mock.patch.object(regtest, "DEFAULT_KNOWN_FAILURES", path):
+                entries, source = regtest.resolve_exclusions(None, True)
+        self.assertEqual(entries, ["kernel32:Version"])
+        self.assertEqual(source, path)
+
+
+class ExcludeOnTestDiskTest(unittest.TestCase):
+    def test_exclude_file_lands_on_the_test_disk(self):
+        for tool in ("mkfs.vfat", "mmd", "mcopy", "mtype"):
+            if shutil.which(tool) is None:
+                self.skipTest("%s is not installed" % tool)
+        entries = ["kernel32:Version", "ntdll:NtOpenKey"]
+        with tempfile.TemporaryDirectory() as tmp:
+            disk = os.path.join(tmp, "testdisk.img")
+            regtest.make_test_disk(disk, exclude_list=entries,
+                                   size=64 * 1024 * 1024)
+            text = regtest.read_test_disk_file(disk, "exclude.txt")
+        self.assertEqual(text.split(), entries)
+        self.assertEqual(text.count("\n"), len(entries))
 
 
 if __name__ == "__main__":
