@@ -3,21 +3,34 @@
 # PURPOSE:     Build the regression-test CD and gate the suite on known failures
 # COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
 #
-# The job builds the Debug testcd ISO in the pinned toolchain
-# container.  The tests themselves run on the runner with the distribution's
-# QEMU.  A hosted runner has no /dev/kvm, so the guest runs under TCG
-# (-cpu max).
+# A pull request runs the gating set: every test case that is not in
+# tools/testing/known-failures.txt, on two shards.  It runs the full suite on
+# four shards when it changes the regression harness (tools/testing/**,
+# modules/rostests/rosautotest/** or this file) or carries the `regtest-full`
+# label.  A pull request whose changed files are all documentation skips the
+# build and the shards; the gate still runs and passes, so the required check
+# always reports.  The nightly schedule runs the full suite on four shards and
+# files an issue when the gate fails or when the comparison with the previous
+# nightly finds a listed test that got worse.  A manual dispatch chooses the
+# mode and may select modules or single tests for a bisect.
 #
-# Four shard jobs boot the read-only live CD in parallel, each with its own
-# writable FAT test disk holding the launcher, the shard's skip list, the
-# work folder and the rosautotest journal.  Each shard runs a deterministic
-# slice of the modules; a guest bugcheck, a silent hang or a test that runs
+# The plan job decides the mode, whether to skip and the shard matrix
+# (tools/testing/plan-regtest.py, unit-tested in tools/tests).
+#
+# The build job builds the Debug testcd ISO in the pinned toolchain container.
+# The shard jobs boot the read-only live CD in parallel with the distribution's
+# QEMU; a hosted runner has no /dev/kvm, so the guest runs under TCG
+# (-cpu max).  Each shard has its own writable FAT test disk holding the
+# launcher, the shard's skip list, the exclude list, the work folder and the
+# rosautotest journal.  A guest bugcheck, a silent hang or a test that runs
 # past its 1200 s limit restarts the VM with the same ISO and test disk, and
 # rosautotest resumes from the journal.  Nothing installs.
-# The final job merges the shard reports and compares the result with
+# The gate job merges the shard reports and compares the result with
 # tools/testing/known-failures.txt, failing on any unlisted test that did not
-# pass.  Keeping the merge and the gate in the job named
-# "Regression tests (Debug, bios)" keeps the required check name unchanged.
+# pass.  In gating mode it excludes the listed cases and tolerates the modules
+# that have no gating cases left.  Keeping the merge and the gate in the job
+# named "Regression tests (Debug, bios)" keeps the required check name
+# unchanged.
 #
 # A shard retries once when its tests never started; the failed attempt's
 # result and serial log are kept with the artifacts.
@@ -28,26 +41,93 @@
 
 name: Regression tests
 
-# Run by hand only (Actions tab, or `gh workflow run test.yml --ref <branch>`)
-# until the core profile and sharded runs make it fast enough for every pull
-# request.
 on:
+  pull_request:
+    branches: [main]
+    # Label events re-plan the run, so adding regtest-full upgrades a queued
+    # or running gating run to the full suite (and removing it downgrades it).
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  # A quiet UTC hour.  The CodeQL schedule runs at 01:30 UTC.
+  schedule:
+    - cron: "30 2 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Which test set to run
+        type: choice
+        options:
+          - gating
+          - full
+        default: gating
+      only:
+        description: >-
+          Optional module or module:test selectors for a bisect, separated by
+          commas or whitespace
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  # One run per branch at a time; a second request is queued.
-  group: regtest-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  # A newer commit supersedes a running pull request run.  The nightly and a
+  # manual run are queued, never cancelled.
+  group: regtest-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   TOOLCHAIN_IMAGE: ghcr.io/nobleos/toolchain:latest
 
 jobs:
+  plan:
+    name: Plan the regression run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      skip: ${{ steps.plan.outputs.skip }}
+      shard_count: ${{ steps.plan.outputs.shard_count }}
+      shards: ${{ steps.plan.outputs.shards }}
+      only: ${{ steps.plan.outputs.only }}
+    steps:
+      - name: Check out the tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The docs-only check diffs the pull request's base and head, which
+          # needs the commits and their history.
+          fetch-depth: 0
+
+      - name: Compute the plan
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_ONLY: ${{ inputs.only }}
+        run: |
+          set -euo pipefail
+          args=(--event "${EVENT_NAME}" --github-output "${GITHUB_OUTPUT}")
+          case "${EVENT_NAME}" in
+            pull_request)
+              args+=(--base "${BASE_SHA}" --head "${HEAD_SHA}")
+              args+=(--labels "${LABELS}")
+              ;;
+            workflow_dispatch)
+              args+=(--mode "${INPUT_MODE:-gating}")
+              if [ -n "${INPUT_ONLY:-}" ]; then
+                args+=(--only "${INPUT_ONLY}")
+              fi
+              ;;
+          esac
+          python3 tools/testing/plan-regtest.py "${args[@]}"
+
   build:
     name: Build the regression-test CD
+    needs: plan
+    if: needs.plan.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -152,14 +232,15 @@ jobs:
           if-no-files-found: error
 
   shards:
-    name: Shard ${{ matrix.shard }} of 4
-    needs: build
+    name: Shard ${{ matrix.shard }} of ${{ needs.plan.outputs.shard_count }}
+    needs: [plan, build]
+    if: needs.plan.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - name: Check out the tree
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -186,6 +267,11 @@ jobs:
 
       - name: Run the shard
         id: shard
+        env:
+          MODE: ${{ needs.plan.outputs.mode }}
+          SHARD: ${{ matrix.shard }}
+          SHARD_COUNT: ${{ needs.plan.outputs.shard_count }}
+          ONLY: ${{ needs.plan.outputs.only }}
         run: |
           set -euo pipefail
           out=shard
@@ -203,6 +289,24 @@ jobs:
           sys.exit(0 if d.get("pass") or d.get("totals", {}).get("tests") else 1)' \
               "${out}/result.json"
           }
+          # qemu-regtest.py rejects --shard together with --only, so a
+          # dispatch with selectors runs the subset on its single shard.
+          shard_args=(--shard "${SHARD}/${SHARD_COUNT}")
+          only_args=()
+          if [ "${ONLY}" != "[]" ]; then
+            shard_args=()
+            while IFS= read -r selector; do
+              if [ -n "${selector}" ]; then
+                only_args+=(--only "${selector}")
+              fi
+            done < <(python3 -c \
+              'import json, sys; print("\n".join(json.loads(sys.argv[1])))' \
+              "${ONLY}")
+          fi
+          exclude_args=()
+          if [ "${MODE}" = "gating" ]; then
+            exclude_args=(--exclude-known)
+          fi
           while :; do
             if [ "${first}" -eq 1 ]; then
               rm -rf "${out}"
@@ -211,7 +315,9 @@ jobs:
             mkdir -p "${out}"
             rc=0
             python3 tools/testing/qemu-regtest.py iso/testcd.iso \
-              --shard "${{ matrix.shard }}/4" \
+              "${shard_args[@]}" \
+              "${exclude_args[@]}" \
+              "${only_args[@]}" \
               --out "${out}" \
               --firmware bios --accel tcg --timeout 7200 || rc=$?
             if [ "${rc}" -eq 0 ] || tests_started; then
@@ -233,7 +339,7 @@ jobs:
             attempt=$((attempt + 1))
           done
           seconds=$(( $(date +%s) - start ))
-          echo "Shard ${{ matrix.shard }}: ${seconds} s (${attempt} attempt(s))" \
+          echo "Shard ${SHARD}: ${seconds} s (${attempt} attempt(s))" \
             >> "${GITHUB_STEP_SUMMARY}"
           if [ -f "${out}/serial.log" ]; then
             xz -T0 -f "${out}/serial.log"
@@ -257,7 +363,7 @@ jobs:
   gate:
     # Keep the required-check name of the old single-run job.
     name: Regression tests (Debug, bios)
-    needs: shards
+    needs: [plan, build, shards]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -265,9 +371,41 @@ jobs:
       - name: Check out the tree
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Decide what this gate run is.  A docs-only pull request succeeds
+      # without running anything; a failed plan or build fails the required
+      # check.  A failed shard is left to the merge and the gate below, as
+      # before, so its missing results are reported with the rest.
+      - name: Read the plan and build results
+        id: check
+        env:
+          PLAN_RESULT: ${{ needs.plan.result }}
+          SKIP: ${{ needs.plan.outputs.skip }}
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: |
+          set -euo pipefail
+          run=false
+          skipped=false
+          reason=""
+          if [ "${PLAN_RESULT}" != "success" ]; then
+            reason="the plan job did not succeed (${PLAN_RESULT})"
+          elif [ "${SKIP}" = "true" ]; then
+            skipped=true
+            reason="documentation-only change; the regression run was skipped"
+          elif [ "${BUILD_RESULT}" != "success" ]; then
+            reason="the regression-test CD build did not succeed (${BUILD_RESULT})"
+          else
+            run=true
+          fi
+          {
+            echo "run=${run}"
+            echo "skipped=${skipped}"
+            echo "reason=${reason}"
+          } >> "${GITHUB_OUTPUT}"
+
       # A failed shard leaves fewer artifacts; the merge below reports that
       # instead of hiding it, so a missing artifact is not fatal here.
       - name: Download the shard results
+        if: steps.check.outputs.run == 'true'
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -276,7 +414,11 @@ jobs:
 
       - name: Merge the results
         id: merge
+        if: steps.check.outputs.run == 'true'
         continue-on-error: true
+        env:
+          MODE: ${{ needs.plan.outputs.mode }}
+          ONLY: ${{ needs.plan.outputs.only }}
         run: |
           set -euo pipefail
           rm -rf merged
@@ -299,6 +441,12 @@ jobs:
             echo "::error::no shard results to merge"
             exit 1
           fi
+          # A dispatch with --only ran a subset: the modules outside it are
+          # not missing, so they are not required to produce results.
+          if [ "${ONLY}" != "[]" ]; then
+            python3 tools/testing/merge-regtest.py merged "${dirs[@]}"
+            exit 0
+          fi
           # The test binaries come from the shared ISO, so any shard's list
           # describes what the suite was expected to run.
           extra=()
@@ -308,12 +456,19 @@ jobs:
               break
             fi
           done
+          # In gating mode the listed cases were excluded, so a module whose
+          # every listed case was excluded is not required to produce results.
+          if [ "${MODE}" = "gating" ]; then
+            extra+=(--excluded tools/testing/known-failures.txt)
+          fi
           python3 tools/testing/merge-regtest.py merged "${dirs[@]}" \
             --expected-modules tools/testing/module-durations.json \
             "${extra[@]}"
 
       - name: Gate the results
-        if: always()
+        if: always() && steps.check.outputs.run == 'true'
+        env:
+          MODE: ${{ needs.plan.outputs.mode }}
         run: |
           set -euo pipefail
           summary="merged/gate-summary.md"
@@ -322,15 +477,33 @@ jobs:
             exit 1
           fi
           rc=0
+          gate=(--known-failures tools/testing/known-failures.txt
+                --profile core
+                --summary "${summary}")
+          if [ "${MODE}" = "gating" ]; then
+            gate+=(--excluded tools/testing/known-failures.txt)
+          fi
           python3 tools/testing/check-known-failures.py merged/junit.xml \
-            --result merged/result.json \
-            --known-failures tools/testing/known-failures.txt \
-            --profile core \
-            --summary "${summary}" || rc=$?
+            --result merged/result.json "${gate[@]}" || rc=$?
           if [ -f "${summary}" ]; then
             cat "${summary}" >> "${GITHUB_STEP_SUMMARY}"
           fi
           exit "${rc}"
+
+      - name: Report the skipped or failed run
+        if: always() && steps.check.outputs.run != 'true'
+        env:
+          SKIPPED: ${{ steps.check.outputs.skipped }}
+          REASON: ${{ steps.check.outputs.reason }}
+        run: |
+          set -euo pipefail
+          if [ "${SKIPPED}" = "true" ]; then
+            echo "Documentation-only change; regression tests skipped." \
+              >> "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+          echo "::error::${REASON:-the regression run could not start}"
+          exit 1
 
       - name: Upload the merged results
         if: always()
@@ -343,3 +516,155 @@ jobs:
             merged/gate-summary.md
           retention-days: 7
           if-no-files-found: warn
+
+  # The nightly is allowed to file issues.  It runs after the gate and only on
+  # the schedule event; the nightly and a manual run may open or comment on an
+  # issue, and the run needs to read old artifacts for the comparison.
+  nightly-issue:
+    name: File the nightly regression issue
+    needs: [plan, gate]
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - name: Check out the tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download this run's merged results
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: regtest-merged
+          path: artifacts/current
+
+      - name: Check the result and compare with the previous nightly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GATE_RESULT: ${{ needs.gate.result }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_SHA: ${{ github.sha }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p issue
+
+          # A cancelled nightly is not a regression; a timed-out job is a
+          # failure, so only "failure" files an issue on its own.
+          gate_failed=false
+          if [ "${GATE_RESULT}" = "failure" ]; then
+            gate_failed=true
+          fi
+
+          # The gate summary keeps the new failures under one heading.
+          summary=artifacts/current/gate-summary.md
+          if [ -f "${summary}" ]; then
+            new_failures=$(python3 - "${summary}" <<'PY'
+          import re
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as f:
+              text = f.read()
+          match = re.search(r"^### New failures[ \t]*\n(.*?)(?=^### |\Z)",
+                            text, re.MULTILINE | re.DOTALL)
+          print(match.group(1).strip() if match else "")
+          PY
+          )
+          else
+            new_failures="This run produced no gate summary (gate result: ${GATE_RESULT})."
+          fi
+          if [ -z "${new_failures}" ]; then
+            new_failures="None."
+          fi
+
+          # compare-regtest.py reports listed tests that got worse than the
+          # previous successful nightly.  Same branch (main) and same mode
+          # (the schedule is always the full suite).
+          findings=false
+          comparison="No previous successful nightly run was found; there is nothing to compare."
+          current_junit=artifacts/current/junit.xml
+          if [ ! -f "${current_junit}" ]; then
+            comparison="This run produced no merged JUnit report; there is nothing to compare."
+          else
+            run_ids=$(gh run list --workflow test.yml --branch main \
+              --event schedule --status success --limit 50 \
+              --json databaseId --jq '.[].databaseId')
+            previous=$(printf '%s\n' "${run_ids}" \
+              | grep -vx "${RUN_ID}" | head -n 1 || true)
+            if [ -z "${previous}" ]; then
+              comparison="No previous successful nightly run was found; there is nothing to compare."
+            elif ! gh run download "${previous}" -R "${REPOSITORY}" \
+                -n regtest-merged -D artifacts/baseline 2>/dev/null; then
+              comparison="The merged results of run ${previous} are no longer available; there is nothing to compare."
+            elif [ ! -f artifacts/baseline/junit.xml ]; then
+              comparison="Run ${previous} has no merged JUnit report; there is nothing to compare."
+            else
+              rc=0
+              python3 tools/testing/compare-regtest.py \
+                artifacts/baseline/junit.xml "${current_junit}" \
+                --known-failures tools/testing/known-failures.txt \
+                --profile core --summary issue/comparison.md || rc=$?
+              case "${rc}" in
+                0)
+                  comparison="No listed-test regressions against run ${previous}."
+                  ;;
+                1)
+                  findings=true
+                  comparison=$(cat issue/comparison.md)
+                  ;;
+                *)
+                  comparison="The comparison with run ${previous} could not run (exit ${rc})."
+                  ;;
+              esac
+            fi
+          fi
+
+          if [ "${gate_failed}" = true ] || [ "${findings}" = true ]; then
+            run_url="${SERVER_URL}/${REPOSITORY}/actions/runs/${RUN_ID}"
+            {
+              echo "## Nightly regression run"
+              echo ""
+              echo "- Run: [${RUN_ID}](${run_url})"
+              echo "- Branch: \`main\`"
+              echo "- Commit: \`${RUN_SHA}\`"
+              echo "- Gate: **${GATE_RESULT}**"
+              echo ""
+              echo "### New failures"
+              echo ""
+              printf '%s\n' "${new_failures}"
+              echo ""
+              echo "### Comparison with the previous successful nightly"
+              echo ""
+              printf '%s\n' "${comparison}"
+              echo ""
+              echo "_Filed automatically by the nightly regression workflow._"
+            } > issue/body.md
+
+            issue=$(gh issue list --label regtest-nightly --state open \
+              --limit 1 --json number --jq '.[0].number // ""')
+            if [ -n "${issue}" ]; then
+              gh issue comment "${issue}" --body-file issue/body.md
+            else
+              # The first nightly failure creates its own label.
+              if ! gh api "repos/${REPOSITORY}/labels/regtest-nightly" \
+                  >/dev/null 2>&1; then
+                gh label create regtest-nightly \
+                  --description "Nightly regression test failure" \
+                  --color B60205
+              fi
+              if [ "${gate_failed}" = true ]; then
+                title="Nightly regression failure on main (${RUN_SHA:0:12})"
+              else
+                title="Nightly regression comparison findings on main (${RUN_SHA:0:12})"
+              fi
+              gh issue create --title "${title}" --label regtest-nightly \
+                --body-file issue/body.md
+            fi
+          else
+            echo "Nightly gate result: ${GATE_RESULT}; no issue was filed." \
+              >> "${GITHUB_STEP_SUMMARY}"
+          fi
