@@ -162,6 +162,86 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(report["new_failures"], ["ntdll:crash"])
 
 
+class ExcludeListTest(unittest.TestCase):
+    def test_blank_lines_comments_and_duplicates(self):
+        text = ("# the exclude list\n"
+                "kernel32:JobObject\n"
+                "\n"
+                "  kernel32:JobObject  \n"
+                "ntdll:file\n")
+        self.assertEqual(gate.parse_excluded(text),
+                         ["kernel32:JobObject", "ntdll:file"])
+
+    def test_malformed_entry_is_rejected(self):
+        with self.assertRaises(gate.KnownFailuresError):
+            gate.parse_excluded("# exclude\nkernel32\n")
+
+    def test_load_excluded_reads_a_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "exclude.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("kernel32:JobObject\n")
+            self.assertEqual(gate.load_excluded(path), ["kernel32:JobObject"])
+
+
+class GatingModeTest(unittest.TestCase):
+    """--excluded disables the checks that assume every listed test ran."""
+
+    def setUp(self):
+        self.known = gate.parse_known_failures(KNOWN)
+        self.all_listed = list(self.known)
+
+    def evaluate(self, cases, excluded, passed=True):
+        return gate.evaluate(cases, self.known,
+                             {"pass": passed, "reason": "checkpoint"},
+                             excluded=excluded)
+
+    def test_excluded_entries_are_not_listed_missing(self):
+        report = self.evaluate({"kernel32:actctx": False}, self.all_listed)
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["listed_missing"], [])
+
+    def test_fully_excluded_module_is_not_missing(self):
+        # kernel32 has a result, so only ntdll and user32 rely on the
+        # allowance: every listed case of both was excluded.
+        report = self.evaluate({"kernel32:JobObject": True}, self.all_listed)
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["missing_modules"], [])
+
+    def test_partially_excluded_module_is_still_missing(self):
+        # ntdll:file was not excluded, so ntdll must still produce results.
+        excluded = [key for key in self.all_listed if key != "ntdll:file"]
+        report = self.evaluate({"kernel32:JobObject": True}, excluded)
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["missing_modules"], ["ntdll"])
+
+    def test_excluded_listed_test_that_did_not_run_is_not_reported(self):
+        # The run left ntdll:file out (as rosautotest will), so it has no
+        # result; the gate must not call that a listed test with no results.
+        report = self.evaluate({
+            "kernel32:actctx": False,
+            "user32:other": False,
+        }, self.all_listed)
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["listed_missing"], [])
+
+    def test_newly_passing_is_left_out(self):
+        report = self.evaluate({"kernel32:JobObject": False},
+                               self.all_listed)
+        self.assertEqual(report["newly_passing"], [])
+        self.assertTrue(report["gating"])
+        summary = gate.render_summary(report)
+        self.assertNotIn("Newly passing", summary)
+
+    def test_normal_mode_keeps_the_newly_passing_list(self):
+        report = gate.evaluate(
+            {"kernel32:JobObject": False}, self.known,
+            {"pass": True, "reason": "checkpoint"})
+        self.assertEqual(report["newly_passing"], ["kernel32:JobObject"])
+        self.assertFalse(report["gating"])
+        self.assertIn("Newly passing", gate.render_summary(report))
+
+
 class ParseJunitTest(unittest.TestCase):
     def test_failure_and_error_children_are_failures(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -297,6 +377,28 @@ class SummaryAndMainTest(unittest.TestCase):
                 "--result", paths[1], "--summary", paths[3])
         self.assertEqual(code, 2)
         self.assertIn("cannot read JUnit XML", stderr)
+
+    def test_gating_mode_with_excluded_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.make_files(tmp, [
+                ("kernel32", "actctx", "passed"),
+                ("ntdll", "file", "failed"),
+                ("user32", "other", "passed"),
+            ])
+            excluded_path = os.path.join(tmp, "exclude.txt")
+            with open(excluded_path, "w", encoding="utf-8") as f:
+                f.write("kernel32:JobObject\nntdll:file\nuser32:dialog\n")
+            code, _, stderr = self.run_gate(
+                paths[0], "--known-failures", paths[2],
+                "--result", paths[1], "--summary", paths[3],
+                "--excluded", excluded_path)
+            with open(paths[3], encoding="utf-8") as f:
+                summary = f.read()
+        self.assertEqual(code, 0)
+        self.assertNotIn("now passes", stderr)
+        self.assertNotIn("Newly passing", summary)
+        self.assertIn("Excluded test cases: 3", summary)
+        self.assertIn("**pass**", summary)
 
     def test_missing_module_exits_one(self):
         with tempfile.TemporaryDirectory() as tmp:

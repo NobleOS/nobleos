@@ -156,6 +156,41 @@ class MergeTest(unittest.TestCase):
             merge_tool.merge([os.path.join(self.tmp.name, "nope")])
 
 
+class ExcludedModulesTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def make_input(self, name, modules):
+        directory = os.path.join(self.tmp.name, name)
+        os.makedirs(directory)
+        for module, cases in modules.items():
+            write_junit(os.path.join(directory, "junit.xml"), module, cases)
+        with open(os.path.join(directory, "result.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump({"pass": True, "reason": "checkpoint"}, f)
+        return directory
+
+    def test_module_with_excluded_cases_is_not_required(self):
+        first = self.make_input("a", {"kernel32": ["a"]})
+        result, _ = merge_tool.merge(
+            [first], ["kernel32", "ntdll"], None, ["ntdll:file"])
+        self.assertTrue(result["pass"])
+        self.assertEqual(result["missing_modules"], [])
+
+    def test_module_without_excluded_cases_is_still_required(self):
+        first = self.make_input("a", {"kernel32": ["a"]})
+        result, _ = merge_tool.merge(
+            [first], ["kernel32", "ntdll", "user32"], None, ["ntdll:file"])
+        self.assertFalse(result["pass"])
+        self.assertEqual(result["missing_modules"], ["user32"])
+
+    def test_normal_mode_still_requires_every_expected_module(self):
+        first = self.make_input("a", {"kernel32": ["a"]})
+        result, _ = merge_tool.merge([first], ["kernel32", "ntdll"])
+        self.assertEqual(result["missing_modules"], ["ntdll"])
+
+
 class ExpectedModulesTest(unittest.TestCase):
     def test_reads_module_mapping(self):
         with tempfile.TemporaryDirectory() as tmp:

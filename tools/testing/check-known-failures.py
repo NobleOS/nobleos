@@ -22,9 +22,16 @@ needs a component that only the desktop profile ships; a desktop run treats
 them as unlisted.  An entry before any reason, a duplicate entry or a
 malformed line is rejected (exit 2).
 
+With ``--excluded FILE`` the gate runs in gating mode: the run was given the
+same ``module:test`` lines as its exclude list, so those cases have no
+results.  Excluded entries are not reported as listed tests with no results,
+and a module whose every listed case was excluded is not reported missing.
+The ``newly passing`` list is left out, since the excluded tests never ran.
+
 Usage:
     check-known-failures.py junit.xml --result result.json \
-        --known-failures known-failures.txt [--summary summary.md]
+        --known-failures known-failures.txt [--excluded exclude.txt] \
+        [--summary summary.md]
 """
 
 import argparse
@@ -83,6 +90,33 @@ def parse_known_failures(text, profile=None):
     return entries
 
 
+def parse_excluded(text):
+    """Return the ``module:test`` keys of an exclude list, in file order.
+
+    Blank lines and comments are ignored; a malformed entry is rejected.
+    Duplicates are kept once, at their first position.
+    """
+    entries = []
+    seen = set()
+    for lineno, raw_line in enumerate(text.splitlines(), 1):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if not ENTRY_RE.match(line):
+            raise KnownFailuresError(
+                "line %d: %r is not module:test" % (lineno, line))
+        if line not in seen:
+            entries.append(line)
+            seen.add(line)
+    return entries
+
+
+def load_excluded(path):
+    """Read an exclude list from `path`; see `parse_excluded`."""
+    with open(path, "r", encoding="utf-8") as f:
+        return parse_excluded(f.read())
+
+
 def parse_absent_modules(text):
     """Return the modules marked ``# absent-on-core: <module>``.
 
@@ -133,20 +167,27 @@ def module_of(key):
     return key.split(":", 1)[0]
 
 
-def evaluate(cases, known, result, absent_modules=()):
+def evaluate(cases, known, result, absent_modules=(), excluded=None):
     """Compare a run with the known-failures entries.
 
     `cases` maps module:test to a passed/failed boolean, `known` maps
     module:test to a reason, `result` is the parsed result.json and
-    `absent_modules` names suites that the profile does not ship. Returns
-    a dict with the derived lists and whether the gate passes.
+    `absent_modules` names suites that the profile does not ship. When
+    `excluded` is given (gating mode), it holds the module:test keys the run
+    was told to skip; those cases have no results and a module whose every
+    listed case was excluded may have none either. Returns a dict with the
+    derived lists and whether the gate passes.
     """
+    gating = excluded is not None
+    excluded = set(excluded or ())
     absent = set(absent_modules or ())
     effective_known = {key: reason for key, reason in known.items()
                        if module_of(key) not in absent}
     failing = sorted(key for key, failed in cases.items() if failed)
     new_failures = [key for key in failing if key not in effective_known]
-    newly_passing = sorted(
+    # Excluded tests never run in gating mode, so nothing can be said about
+    # whether they now pass.
+    newly_passing = [] if gating else sorted(
         key for key in effective_known if key in cases and not cases[key])
 
     reached_checkpoint = result.get("pass") is True
@@ -157,16 +198,24 @@ def evaluate(cases, known, result, absent_modules=()):
     missing_modules = []
     if reached_checkpoint:
         listed_missing = sorted(
-            key for key in effective_known if key not in cases)
-        known_modules = {module_of(key) for key in effective_known}
+            key for key in effective_known
+            if key not in cases and key not in excluded)
+        known_by_module = {}
+        for key in effective_known:
+            known_by_module.setdefault(module_of(key), []).append(key)
         result_modules = {module_of(key) for key in cases}
-        missing_modules = sorted(known_modules - result_modules)
+        missing_modules = sorted(
+            module for module, keys in known_by_module.items()
+            if module not in result_modules
+            and not all(key in excluded for key in keys))
 
     passed = (reached_checkpoint and not new_failures and not missing_modules)
     return {
         "passed": passed,
         "reached_checkpoint": reached_checkpoint,
         "run_reason": result.get("reason"),
+        "gating": gating,
+        "excluded_tests": len(excluded) if gating else 0,
         "tests": len(cases),
         "failing": failing,
         "new_failures": new_failures,
@@ -184,6 +233,8 @@ def render_summary(report):
             "- The run did not reach its checkpoint (reason: `%s`)"
             % (report["run_reason"] or "unknown"))
     lines.append("- Test cases: %d" % report["tests"])
+    if report.get("gating"):
+        lines.append("- Excluded test cases: %d" % report["excluded_tests"])
     lines.append(
         "- Failing test cases: %d (listed %d, new %d)"
         % (len(report["failing"]),
@@ -201,16 +252,17 @@ def render_summary(report):
         lines.extend("- `%s`" % key for key in report["new_failures"])
     else:
         lines.append("None.")
-    lines.append("")
-    lines.append("### Newly passing tests")
-    lines.append("")
-    if report["newly_passing"]:
-        lines.append(
-            "Remove these from the known-failures list:")
+    if not report.get("gating"):
         lines.append("")
-        lines.extend("- `%s`" % key for key in report["newly_passing"])
-    else:
-        lines.append("None.")
+        lines.append("### Newly passing tests")
+        lines.append("")
+        if report["newly_passing"]:
+            lines.append(
+                "Remove these from the known-failures list:")
+            lines.append("")
+            lines.extend("- `%s`" % key for key in report["newly_passing"])
+        else:
+            lines.append("None.")
     if report["listed_missing"]:
         lines.append("")
         lines.append("### Listed tests with no results")
@@ -239,6 +291,10 @@ def parse_args(argv=None):
         help="Build profile of the run; core ignores suites marked "
              "'# absent-on-core', desktop ignores entries under "
              "'# reason (core):' (default: core)")
+    parser.add_argument(
+        "--excluded", default=None, metavar="FILE",
+        help="Exclude list the run was given, one module:test per line; "
+             "turns on gating mode")
     return parser.parse_args(argv)
 
 
@@ -257,6 +313,18 @@ def main(argv=None):
     except KnownFailuresError as e:
         print("error: %s: %s" % (args.known_failures, e), file=sys.stderr)
         return 2
+
+    excluded = None
+    if args.excluded:
+        try:
+            excluded = load_excluded(args.excluded)
+        except (OSError, UnicodeError) as e:
+            print("error: cannot read %s: %s" % (args.excluded, e),
+                  file=sys.stderr)
+            return 2
+        except KnownFailuresError as e:
+            print("error: %s: %s" % (args.excluded, e), file=sys.stderr)
+            return 2
 
     try:
         result = load_result(args.result)
@@ -278,7 +346,7 @@ def main(argv=None):
             return 2
 
     report = evaluate(cases, known, result,
-                      absent if args.profile == "core" else ())
+                      absent if args.profile == "core" else (), excluded)
     summary = render_summary(report)
 
     if args.summary:
