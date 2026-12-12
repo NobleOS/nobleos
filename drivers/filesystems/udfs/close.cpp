@@ -927,8 +927,8 @@ UDFCloseAllXXXDelayedInDir(
     ULONG                   FoundListSize = 0;
     NTSTATUS                RC;
     ULONG                   i;
-    _SEH2_VOLATILE BOOLEAN  ResAcq = FALSE;
-    _SEH2_VOLATILE BOOLEAN  AcquiredVcb = FALSE;
+     BOOLEAN  ResAcq = FALSE;
+     BOOLEAN  AcquiredVcb = FALSE;
     UDFNTRequiredFCB*       NtReqFcb;
     PUDF_FILE_INFO          CurFileInfo;
     PFE_LIST_ENTRY          CurListPtr;
@@ -1110,8 +1110,8 @@ UDFQueueDelayedClose(
 {
     PtrUDFIrpContextLite    IrpContextLite;
     BOOLEAN                 StartWorker = FALSE;
-    _SEH2_VOLATILE BOOLEAN  AcquiredVcb = FALSE;
-    _SEH2_VOLATILE NTSTATUS RC = STATUS_UNSUCCESSFUL;
+     BOOLEAN  AcquiredVcb = FALSE;
+     NTSTATUS RC = STATUS_UNSUCCESSFUL;
 
     AdPrint(("  UDFQueueDelayedClose\n"));
 

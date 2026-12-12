@@ -204,8 +204,8 @@ UDFCommonCreate(
     ACCESS_MASK                 DesiredAccess;
     PACCESS_STATE               AccessState;
 
-    _SEH2_VOLATILE PVCB         Vcb = NULL;
-    _SEH2_VOLATILE BOOLEAN      AcquiredVcb = FALSE;
+     PVCB         Vcb = NULL;
+     BOOLEAN      AcquiredVcb = FALSE;
     BOOLEAN                     OpenExisting = FALSE;
     PERESOURCE                  Res1 = NULL;
     PERESOURCE                  Res2 = NULL;

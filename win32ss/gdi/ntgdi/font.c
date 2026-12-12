@@ -588,7 +588,7 @@ NtGdiAddFontMemResourceEx(
     _In_ ULONG cjDV,
     _Out_ PDWORD pNumFonts)
 {
-    _SEH2_VOLATILE PVOID Buffer = NULL;
+     PVOID Buffer = NULL;
     HANDLE Ret;
     DWORD NumFonts = 0;
 

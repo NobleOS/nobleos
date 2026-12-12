@@ -704,7 +704,7 @@ SeCaptureSidAndAttributesArray(
     ULONG ArraySize, RequiredLength, SidLength, i;
     ULONG TempArrayValidate, TempLengthValidate;
     PSID_AND_ATTRIBUTES SidAndAttributes;
-    _SEH2_VOLATILE PSID_VALIDATE ValidateArray;
+     PSID_VALIDATE ValidateArray;
     PUCHAR CurrentDest;
     PISID Sid;
     NTSTATUS Status;

@@ -25,8 +25,8 @@ InnerFunction(
     _Inout_ PULONG State,
     _In_ BOOLEAN Raise)
 {
-    _SEH2_VOLATILE INT Var = 123;
-    static _SEH2_VOLATILE INT *AddressOfVar;
+     INT Var = 123;
+    static  INT *AddressOfVar;
 
     AddressOfVar = &Var;
     ok_eq_ulong(*State, 1);
@@ -61,8 +61,8 @@ OuterFunction(
     _Inout_ PULONG State,
     _In_ BOOLEAN Raise)
 {
-    _SEH2_VOLATILE INT Var = 456;
-    static _SEH2_VOLATILE INT *AddressOfVar;
+     INT Var = 456;
+    static  INT *AddressOfVar;
 
     AddressOfVar = &Var;
     ok_eq_ulong(*State, 0);

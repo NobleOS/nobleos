@@ -4287,7 +4287,7 @@ NtQueryVolumeInformationFile(IN HANDLE FileHandle,
     /* This is to be handled by the kernel, not by FSD */
     else if (FsInformationClass == FileFsDriverPathInformation)
     {
-        _SEH2_VOLATILE PFILE_FS_DRIVER_PATH_INFORMATION DriverPathInfo = NULL;
+         PFILE_FS_DRIVER_PATH_INFORMATION DriverPathInfo = NULL;
 
         /* Enter SEH (ExAllocatePoolWithQuotaTag raises on failure!) */
         __try

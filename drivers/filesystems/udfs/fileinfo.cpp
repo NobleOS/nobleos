@@ -1973,7 +1973,7 @@ UDFRename(
     // Overwite Flag
     BOOLEAN Replace = PtrSp->Parameters.SetFile.ReplaceIfExists &&
                       PtrBuffer->ReplaceIfExists;
-    _SEH2_VOLATILE NTSTATUS RC = STATUS_UNSUCCESSFUL;
+     NTSTATUS RC = STATUS_UNSUCCESSFUL;
     PVCB Vcb = Fcb1->Vcb;
     PtrUDFFCB Fcb2 = NULL;
     BOOLEAN ic;
@@ -1985,7 +1985,7 @@ UDFRename(
     BOOLEAN UseClose;
 
     PUDF_FILE_INFO File1;
-    _SEH2_VOLATILE PUDF_FILE_INFO Dir1 = NULL;
+     PUDF_FILE_INFO Dir1 = NULL;
     PUDF_FILE_INFO Dir2;
     PUDF_FILE_INFO NextFileInfo, fi;
 

@@ -181,7 +181,7 @@ KbdBuildImage(
     PIMAGE_NT_HEADERS pNt;
     PIMAGE_SECTION_HEADER pSec, pData = NULL;
     PBYTE pbRaw = pvRaw;
-    _SEH2_VOLATILE PBYTE pbImage = NULL;
+     PBYTE pbImage = NULL;
     ULONG cbImage, cbVirt, cbCopy, i;
     SIZE_T offSec;
     ULONG_PTR imageBase;
