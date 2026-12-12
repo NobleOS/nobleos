@@ -452,7 +452,7 @@ struct dentry *Ext2BuildEntry(PEXT2_VCB Vcb, PEXT2_MCB Dcb, PUNICODE_STRING File
         de = Ext2AllocateEntry();
         if (!de) {
             DEBUG(DL_ERR, ("Ext2BuildEntry: failed to allocate dentry.\n"));
-            _SEH2_LEAVE;
+            __leave;
         }
         de->d_sb = &Vcb->sb;
         if (Dcb)
@@ -462,14 +462,14 @@ struct dentry *Ext2BuildEntry(PEXT2_VCB Vcb, PEXT2_MCB Dcb, PUNICODE_STRING File
         Oem.Buffer = ExAllocatePool(PagedPool, Oem.MaximumLength);
         if (!Oem.Buffer) {
             DEBUG(DL_ERR, ( "Ex2BuildEntry: failed to allocate OEM name.\n"));
-            _SEH2_LEAVE;
+            __leave;
         }
         de->d_name.name = Oem.Buffer;
         RtlZeroMemory(Oem.Buffer, Oem.MaximumLength);
         Status = Ext2UnicodeToOEM(Vcb, &Oem, FileName);
         if (!NT_SUCCESS(Status)) {
             DEBUG(DL_CP, ("Ext2BuildEntry: failed to convert %S to OEM.\n", FileName->Buffer));
-            _SEH2_LEAVE;
+            __leave;
         }
         de->d_name.len  = Oem.Length;
 
@@ -1635,7 +1635,7 @@ Ext2SearchMcbWithoutLock(
         if (Ext2IsDot(FileName)) {
             TmpMcb = Parent;
             Ext2ReferMcb(Parent);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Ext2IsDotDot(FileName)) {
@@ -1647,7 +1647,7 @@ Ext2SearchMcbWithoutLock(
             if (TmpMcb) {
                 Ext2ReferMcb(TmpMcb);
             }
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (IsMcbSymLink(Parent)) {
@@ -1656,7 +1656,7 @@ Ext2SearchMcbWithoutLock(
                 ASSERT(!IsMcbSymLink(Parent->Target));
             } else {
                 TmpMcb = NULL;
-                _SEH2_LEAVE;
+                __leave;
             }
         } else {
             TmpMcb = Parent->Child;
@@ -2333,13 +2333,13 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
 
         if (Vpb == NULL) {
             Status = STATUS_DEVICE_NOT_READY;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Reject mounting volume if we encounter unsupported incompat features */
         if (FlagOn(sb->s_feature_incompat, ~EXT4_FEATURE_INCOMPAT_SUPP)) {
             Status = STATUS_UNRECOGNIZED_VOLUME;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Mount the volume RO if we encounter unsupported ro_compat features */
@@ -2357,7 +2357,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
         /* we cannot handle volume with block size bigger than 64k */
         if (Vcb->BlockSize > EXT2_MAX_USER_BLKSIZE) {
             Status = STATUS_UNRECOGNIZED_VOLUME;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Vcb->BlockSize >= PAGE_SIZE) {
@@ -2500,7 +2500,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
                      &IoctlSize );
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
         Vcb->ChangeCount = ChangeCount;
 
@@ -2508,7 +2508,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
         Vcb->Volume = IoCreateStreamFileObject(NULL, Vcb->Vpb->RealDevice);
         if (!Vcb->Volume) {
             Status = STATUS_UNRECOGNIZED_VOLUME;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* initialize streaming object file */
@@ -2540,7 +2540,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
             DbgBreak();
         } 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
         ExtentsInitialized = TRUE;
 
@@ -2559,7 +2559,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
                                                 Vcb->BlockSize, 0, 0, NULL);
         if (!Vcb->bd.bd_bh_cache) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb->SectorBits = Ext2Log2(SECTOR_SIZE);
@@ -2581,7 +2581,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
                     !is_power_of_2(Vcb->sbi.s_desc_size)) {
                 DEBUG(DL_ERR, ("EXT4-fs: unsupported descriptor size %lu\n", Vcb->sbi.s_desc_size));
                 Status = STATUS_DISK_CORRUPT_ERROR;
-                _SEH2_LEAVE;
+                __leave;
             }
         } else {
             Vcb->sbi.s_desc_size = EXT4_MIN_DESC_SIZE;
@@ -2591,12 +2591,12 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
         Vcb->sbi.s_inodes_per_group = sb->s_inodes_per_group;
         if (EXT3_INODES_PER_GROUP(&Vcb->sb) == 0) {
             Status = STATUS_DISK_CORRUPT_ERROR;
-            _SEH2_LEAVE;
+            __leave;
         }
         Vcb->sbi.s_inodes_per_block = BLOCK_SIZE / Vcb->InodeSize;
         if (Vcb->sbi.s_inodes_per_block == 0) {
             Status = STATUS_DISK_CORRUPT_ERROR;
-            _SEH2_LEAVE;
+            __leave;
         }
         Vcb->sbi.s_itb_per_group = Vcb->sbi.s_inodes_per_group /
                                    Vcb->sbi.s_inodes_per_block;
@@ -2634,7 +2634,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
                    "unsupported optional features (%x).\n",
                    Vcb->sb.s_id, le32_to_cpu(features));
             Status = STATUS_UNRECOGNIZED_VOLUME;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         features = EXT3_HAS_RO_COMPAT_FEATURE(&Vcb->sb, ~EXT4_FEATURE_RO_COMPAT_SUPP);
@@ -2681,7 +2681,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
         /* load all gorup desc */
         if (!Ext2LoadGroup(Vcb)) {
             Status = STATUS_UNSUCCESSFUL;
-            _SEH2_LEAVE;
+            __leave;
         }
         GroupLoaded = TRUE;
 
@@ -2705,14 +2705,14 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
         if (!Vcb->McbTree) {
             DbgBreak();
             Status = STATUS_UNSUCCESSFUL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb->sb.s_root = Ext2BuildEntry(Vcb, NULL, &RootNode);
         if (!Vcb->sb.s_root) {
             DbgBreak();
             Status = STATUS_UNSUCCESSFUL;
-            _SEH2_LEAVE;
+            __leave;
         }
         Vcb->sb.s_root->d_sb = &Vcb->sb;
         Vcb->sb.s_root->d_inode = &Vcb->McbTree->Inode;
@@ -2724,7 +2724,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
         if (!Ext2LoadInode(Vcb, &Vcb->McbTree->Inode)) {
             DbgBreak();
             Status = STATUS_CANT_WAIT;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* initializeroot node */

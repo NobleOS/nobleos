@@ -3175,14 +3175,14 @@ NtUserFindWindowEx(HWND hwndParent,
                else if (!IS_ATOM(ClassName.Buffer))
                {
                    EngSetLastError(ERROR_INVALID_PARAMETER);
-                   _SEH2_LEAVE;
+                   __leave;
                }
 
                if (!IntGetAtomFromStringOrAtom(&ClassName,
                                                &ClassAtom))
                {
                    EngSetLastError(ERROR_CANNOT_FIND_WND_CLASS);
-                   _SEH2_LEAVE;
+                   __leave;
                }
            }
 

@@ -53,7 +53,7 @@ CreateHardLinkW(IN LPCWSTR lpFileName,
         {
             /* Set the error and fail */
             SetLastError(ERROR_PATH_NOT_FOUND);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Open target */
@@ -74,7 +74,7 @@ CreateHardLinkW(IN LPCWSTR lpFileName,
         {
             /* Convert the error and fail */
             BaseSetLastNTError(Status);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Get UNC path name for link */
@@ -82,7 +82,7 @@ CreateHardLinkW(IN LPCWSTR lpFileName,
         {
             /* Set the error and fail */
             SetLastError(ERROR_PATH_NOT_FOUND);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Allocate data for link */
@@ -92,7 +92,7 @@ CreateHardLinkW(IN LPCWSTR lpFileName,
         {
             /* We're out of memory */
             SetLastError(ERROR_NOT_ENOUGH_MEMORY);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Setup data for link and create it */

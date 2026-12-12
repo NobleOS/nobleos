@@ -187,7 +187,7 @@ Ext2LoadGroupBH(IN PEXT2_VCB Vcb)
             if (!sbi->s_gd[i].bh) {
                 DEBUG(DL_ERR, ("Ext2LoadGroupBH: can't read group descriptor %d\n", i));
                 DbgBreak();
-                _SEH2_LEAVE;
+                __leave;
             }
             sbi->s_gd[i].gd = (struct ext4_group_desc *)sbi->s_gd[i].bh->b_data;
         }
@@ -222,7 +222,7 @@ Ext2LoadGroup(IN PEXT2_VCB Vcb)
         }
         if (sbi->s_gd == NULL) {
             DEBUG(DL_ERR, ("Ext2LoadGroup: not enough memory.\n"));
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (BLOCK_SIZE != EXT3_MIN_BLOCK_SIZE) {
@@ -233,19 +233,19 @@ Ext2LoadGroup(IN PEXT2_VCB Vcb)
             sbi->s_gd[i].block =  descriptor_loc(sb, sb_block, i);
             if (!sbi->s_gd[i].block) {
                 DEBUG(DL_ERR, ("Ext2LoadGroup: can't locate group descriptor %d\n", i));
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
         if (!Ext2LoadGroupBH(Vcb)) {
             DEBUG(DL_ERR, ("Ext2LoadGroup: Failed to load group descriptions !\n"));
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ext4_check_descriptors(sb)) {
             DbgBreak();
             DEBUG(DL_ERR, ("Ext2LoadGroup: group descriptors corrupted !\n"));
-            _SEH2_LEAVE;
+            __leave;
         }
 
         SetFlag(Vcb->Flags, VCB_GD_LOADED);
@@ -670,14 +670,14 @@ Ext2LoadBlock (IN PEXT2_VCB Vcb,
         if (!bh) {
             DEBUG(DL_ERR, ("Ext2Loadblock: can't load block %u\n", Index));
             DbgBreak();
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!buffer_uptodate(bh)) {
             int err = bh_submit_read(bh);
 	        if (err < 0) {
 	            DEBUG(DL_ERR, ("Ext2LoadBlock: reading failed %d\n", err));
-		        _SEH2_LEAVE;
+		        __leave;
 	        }
         }
 
@@ -710,7 +710,7 @@ Ext2SaveBlock ( IN PEXT2_IRP_CONTEXT    IrpContext,
         if (!bh) {
             DEBUG(DL_ERR, ("Ext2Saveblock: can't load block %u\n", Index));
             DbgBreak();
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!buffer_uptodate(bh)) {
@@ -756,14 +756,14 @@ Ext2LoadBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
             if (!bh) {
                 DEBUG(DL_ERR, ("Ext2SaveBuffer: can't load block %I64u\n", block));
                 DbgBreak();
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (!buffer_uptodate(bh)) {
 	            int err = bh_submit_read(bh);
 	            if (err < 0) {
 		            DEBUG(DL_ERR, ("Ext2SaveBuffer: bh_submit_read failed: %d\n", err));
-		            _SEH2_LEAVE;
+		            __leave;
 	            }
             }
 
@@ -823,14 +823,14 @@ Ext2ZeroBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
             if (!bh) {
                 DEBUG(DL_ERR, ("Ext2SaveBuffer: can't load block %I64u\n", block));
                 DbgBreak();
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (!buffer_uptodate(bh)) {
 	            int err = bh_submit_read(bh);
 	            if (err < 0) {
 		            DEBUG(DL_ERR, ("Ext2SaveBuffer: bh_submit_read failed: %d\n", err));
-		            _SEH2_LEAVE;
+		            __leave;
 	            }
             }
 
@@ -1907,7 +1907,7 @@ Ext2AddEntry (
         de = Ext2BuildEntry(Vcb, Dcb->Mcb, FileName);
         if (!de) {
             status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
         de->d_inode = Inode;
 
@@ -1980,11 +1980,11 @@ Ext2SetFileType (
 
         bh = ext3_find_entry(IrpContext, Mcb->de, &de);
         if (!bh)
-            _SEH2_LEAVE;
+            __leave;
 
         inode = &Mcb->Inode;
         if (le32_to_cpu(de->inode) != inode->i_ino)
-            _SEH2_LEAVE;
+            __leave;
 
         ext3_set_de_type(inode->i_sb, de, mode);
         mark_buffer_dirty(bh);
@@ -2046,11 +2046,11 @@ Ext2RemoveEntry (
 
         bh = ext3_find_entry(IrpContext, Mcb->de, &de);
         if (!bh)
-            _SEH2_LEAVE;
+            __leave;
 
         inode = &Mcb->Inode;
         if (le32_to_cpu(de->inode) != inode->i_ino)
-            _SEH2_LEAVE;
+            __leave;
 
         if (!inode->i_nlink) {
             ext3_warning (inode->i_sb, "ext3_unlink",
@@ -2061,7 +2061,7 @@ Ext2RemoveEntry (
         rc = ext3_delete_entry(IrpContext, dir, de, bh);
         if (rc) {
             Status = Ext2WinntError(rc);
-            _SEH2_LEAVE;
+            __leave;
         }
         /*
         	    if (!inode->i_nlink)
@@ -2137,7 +2137,7 @@ Ext2SetParentEntry (
         if (!pSelf) {
             DEBUG(DL_ERR, ( "Ex2SetParentEntry: failed to allocate pSelf.\n"));
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         dwBytes = 0;
@@ -2158,7 +2158,7 @@ Ext2SetParentEntry (
 
         if (!NT_SUCCESS(Status)) {
             DEBUG(DL_ERR, ( "Ext2SetParentEntry: failed to read directory.\n"));
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT(dwBytes == EXT2_DIR_REC_LEN(1) + EXT2_DIR_REC_LEN(2));
@@ -3001,12 +3001,12 @@ struct ext4_group_desc * ext4_get_group_desc(struct super_block *sb,
 
         if (!sbi->s_gd) {
             if (!Ext2LoadGroup(vcb)) {
-                _SEH2_LEAVE;
+                __leave;
             }
         } else if ( !sbi->s_gd[group].block ||
                     !sbi->s_gd[group].bh) {
             if (!Ext2LoadGroupBH(vcb)) {
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 

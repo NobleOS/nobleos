@@ -410,7 +410,7 @@ NtQueryInformationAtom(RTL_ATOM Atom,
                     /* Fail */
                     DPRINT1("Buffer too small\n");
                     Status = STATUS_INFO_LENGTH_MISMATCH;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* Prepare query */
@@ -445,7 +445,7 @@ NtQueryInformationAtom(RTL_ATOM Atom,
                     /* Fail */
                     DPRINT1("Buffer too small\n");
                     Status = STATUS_INFO_LENGTH_MISMATCH;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* Query the data */

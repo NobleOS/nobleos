@@ -3870,7 +3870,7 @@ NtGdiExtCreateRegion(
                    REGION_UnlockRgn(Region);
                    GreDeleteObject(hRgn);
                    hRgn = NULL;
-                   _SEH2_LEAVE;
+                   __leave;
                 }
             }
         }

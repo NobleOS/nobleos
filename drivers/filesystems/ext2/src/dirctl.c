@@ -571,7 +571,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -581,24 +581,24 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (!IsMounted(Vcb)) {
             Status = STATUS_VOLUME_DISMOUNTED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (FlagOn(Vcb->Flags, VCB_VOLUME_LOCKED)) {
             Status = STATUS_ACCESS_DENIED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         FileObject = IrpContext->FileObject;
         Fcb = (PEXT2_FCB) FileObject->FsContext;
         if (Fcb == NULL) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
         Mcb = Fcb->Mcb;
         if (NULL == Mcb) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
         ASSERT (!IsMcbSymLink(Mcb));
 
@@ -607,7 +607,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (Fcb->Identifier.Type == EXT2VCB) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -615,12 +615,12 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (!IsMcbDirectory(Mcb)) {
             Status = STATUS_NOT_A_DIRECTORY;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (IsFileDeleted(Mcb)) {
             Status = STATUS_NOT_A_DIRECTORY;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
@@ -669,19 +669,19 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
         if (Buffer == NULL) {
             DbgBreak();
             Status = STATUS_INVALID_USER_BUFFER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT)) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ExAcquireResourceSharedLite(
                     &Fcb->MainResource,
                     IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         FcbResourceAcquired = TRUE;
 
@@ -706,7 +706,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
                 if (Ccb->DirectorySearchPattern.Buffer == NULL) {
                     DEBUG(DL_ERR, ( "Ex2QueryDirectory: failed to allocate SerarchPattern.\n"));
                     Status = STATUS_INSUFFICIENT_RESOURCES;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 INC_MEM_COUNT( PS_DIR_PATTERN,
@@ -719,7 +719,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
                              FALSE);
 
                 if (!NT_SUCCESS(Status)) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
 
@@ -741,7 +741,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
             if (Ccb->DirectorySearchPattern.Buffer == NULL) {
                 DEBUG(DL_ERR, ( "Ex2QueryDirectory: failed to allocate SerarchPattern (1st).\n"));
                 Status = STATUS_INSUFFICIENT_RESOURCES;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             INC_MEM_COUNT( PS_DIR_PATTERN,
@@ -795,7 +795,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (Mcb->Inode.i_size <= Ccb->filp.f_pos) {
             Status = STATUS_NO_MORE_FILES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         pDir = Ext2AllocatePool(
@@ -807,7 +807,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!pDir) {
             DEBUG(DL_ERR, ( "Ex2QueryDirectory: failed to allocate pDir.\n"));
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         INC_MEM_COUNT(PS_DIR_ENTRY, pDir, sizeof(EXT2_DIR_ENTRY2));
@@ -833,7 +833,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (!NT_SUCCESS(Status)) {
                 DbgBreak();
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (pDir->rec_len == 0) {
@@ -888,7 +888,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
                     DEBUG(DL_ERR, ( "Ex2QueryDirectory: failed to "
                                     "allocate InodeFileName.\n"));
                     Status = STATUS_INSUFFICIENT_RESOURCES;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 INC_MEM_COUNT(PS_INODE_NAME, Unicode.Buffer, Unicode.MaximumLength);
             }
@@ -900,7 +900,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
             if (!NT_SUCCESS(Status)) {
                 DEBUG(DL_ERR, ( "Ex2QueryDirectory: Ext2OEMtoUnicode failed with %xh.\n", Status));
                 Status = STATUS_INSUFFICIENT_RESOURCES;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             DEBUG(DL_CP, ( "Ex2QueryDirectory: process inode: %xh / %wZ (%d).\n",
@@ -948,7 +948,7 @@ Ext2QueryDirectory (IN PEXT2_IRP_CONTEXT IrpContext)
                             Status = STATUS_SUCCESS;
                         }
                     } else {
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                     break;
                 }
@@ -1059,7 +1059,7 @@ Ext2NotifyChangeDirectory (
 
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -1074,7 +1074,7 @@ Ext2NotifyChangeDirectory (
         if (Fcb->Identifier.Type == EXT2VCB) {
             DbgBreak();
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
                (Fcb->Identifier.Size == sizeof(EXT2_FCB)));
@@ -1087,13 +1087,13 @@ Ext2NotifyChangeDirectory (
         /* do nothing if target fie was deleted */
         if (FlagOn(Fcb->Flags, FCB_DELETE_PENDING)) {
             Status = STATUS_FILE_DELETED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!IsDirectory(Fcb)) {
             DbgBreak();
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (ExAcquireResourceExclusiveLite(
@@ -1102,7 +1102,7 @@ Ext2NotifyChangeDirectory (
             bFcbAcquired = TRUE;
         } else {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Irp = IrpContext->Irp;
@@ -1125,7 +1125,7 @@ Ext2NotifyChangeDirectory (
 
         if (FlagOn(Fcb->Flags, FCB_DELETE_PENDING)) {
             Status = STATUS_DELETE_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         FsRtlNotifyFullChangeDirectory( Vcb->NotifySync,

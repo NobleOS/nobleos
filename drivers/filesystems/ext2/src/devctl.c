@@ -89,7 +89,7 @@ Ext2DeviceControlNormal (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (IsExt2FsDevice(DeviceObject))  {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Irp = IrpContext->Irp;
@@ -100,7 +100,7 @@ Ext2DeviceControlNormal (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!((Vcb) && (Vcb->Identifier.Type == EXT2VCB) &&
                 (Vcb->Identifier.Size == sizeof(EXT2_VCB)))) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         TargetDeviceObject = Vcb->TargetDeviceObject;
@@ -161,7 +161,7 @@ Ext2PrepareToUnload (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ExAcquireResourceExclusiveLite(
@@ -175,7 +175,7 @@ Ext2PrepareToUnload (IN PEXT2_IRP_CONTEXT IrpContext)
 
             Status = STATUS_ACCESS_DENIED;
 
-            _SEH2_LEAVE;
+            __leave;
         }
 
         {
@@ -205,7 +205,7 @@ Ext2PrepareToUnload (IN PEXT2_IRP_CONTEXT IrpContext)
 
             Status = STATUS_ACCESS_DENIED;
 
-            _SEH2_LEAVE;
+            __leave;
         }
 
         IoUnregisterFileSystem(Ext2Global->DiskdevObject);
@@ -254,7 +254,7 @@ Ext2ProcessGlobalProperty(
 
         if (Length < 8 || !IsFlagOn(Property->Flags, EXT2_FLAG_VP_SET_GLOBAL)) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* query Ext2Fsd's version and built date/time*/
@@ -264,7 +264,7 @@ Ext2ProcessGlobalProperty(
 
             if (Length < sizeof(EXT2_VOLUME_PROPERTY_VERSION)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             RtlZeroMemory(&PVPV->Date[0],   0x20);
@@ -273,28 +273,28 @@ Ext2ProcessGlobalProperty(
             strncpy(&PVPV->Version[0], gVersion, 0x1B);
             strncpy(&PVPV->Date[0], gDate, 0x1F);
             strncpy(&PVPV->Time[0], gTime, 0x1F);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* must be property query/set commands */
         if (Property->Command == APP_CMD_SET_PROPERTY) {
             if (Length < sizeof(EXT2_VOLUME_PROPERTY)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
         } else if (Property->Command == APP_CMD_SET_PROPERTY2) {
             if (Length < sizeof(EXT2_VOLUME_PROPERTY2)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
         } else if (Property->Command == APP_CMD_SET_PROPERTY3) {
             if (Length < sizeof(EXT2_VOLUME_PROPERTY3)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
         } else {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ExAcquireResourceExclusiveLite(&Ext2Global->Resource, TRUE);
@@ -386,19 +386,19 @@ Ext2ProcessVolumeProperty(
             Property->Command == APP_CMD_QUERY_PROPERTY) {
             if (Length < sizeof(EXT2_VOLUME_PROPERTY)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
         } else if (Property->Command == APP_CMD_SET_PROPERTY2 ||
                    Property->Command == APP_CMD_QUERY_PROPERTY2) {
             if (Length < sizeof(EXT2_VOLUME_PROPERTY2)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
         } else if (Property->Command == APP_CMD_SET_PROPERTY3 ||
                    Property->Command == APP_CMD_QUERY_PROPERTY3) {
             if (Length < sizeof(EXT2_VOLUME_PROPERTY3)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -606,7 +606,7 @@ Ext2ProcessUserProperty(
 
         if (Property->Magic != EXT2_VOLUME_PROPERTY_MAGIC) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         DeviceObject = IrpContext->DeviceObject;
@@ -617,7 +617,7 @@ Ext2ProcessUserProperty(
             if (!((Vcb) && (Vcb->Identifier.Type == EXT2VCB) &&
                     (Vcb->Identifier.Size == sizeof(EXT2_VCB)))) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
             Status = Ext2ProcessVolumeProperty(Vcb, Property, Length);
         }
@@ -663,18 +663,18 @@ Ex2ProcessUserPerfStat(
 
             if (QueryPerf->Magic != EXT2_QUERY_PERFSTAT_MAGIC) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (QueryPerf->Command != IOCTL_APP_QUERY_PERFSTAT) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (Length != EXT2_QUERY_PERFSTAT_SZV1 &&
                 Length != EXT2_QUERY_PERFSTAT_SZV2) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ExAcquireResourceSharedLite(&Ext2Global->Resource, TRUE);
@@ -698,7 +698,7 @@ Ex2ProcessUserPerfStat(
 
         } else {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (NT_SUCCESS(Status)) {
@@ -742,13 +742,13 @@ Ex2ProcessMountPoint(
         DeviceObject = IrpContext->DeviceObject;
         if (!IsExt2FsDevice(DeviceObject)) {
             status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Length != sizeof(EXT2_MOUNT_POINT) ||
             MountPoint->Magic != EXT2_APP_MOUNTPOINT_MAGIC) {
             status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         RtlInitUnicodeString(&Link, Buffer);

@@ -1170,7 +1170,7 @@ IntCreateClass(IN CONST WNDCLASSEXW* lpwcx,
                     ERR("Failed to convert unicode menu name to ansi!\n");
 
                     /* Life would've been much prettier if ntoskrnl exported RtlRaiseStatus()... */
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
             else
@@ -1695,7 +1695,7 @@ UserGetClassName(IN PCLS Class,
                 if (szTemp == NULL)
                 {
                     EngSetLastError(ERROR_NOT_ENOUGH_MEMORY);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* Query the class name */
@@ -1722,7 +1722,7 @@ UserGetClassName(IN PCLS Class,
                 if (!NT_SUCCESS(Status))
                 {
                     SetLastNtError(Status);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
 
@@ -1743,7 +1743,7 @@ UserGetClassName(IN PCLS Class,
             if (!NT_SUCCESS(Status))
             {
                 SetLastNtError(Status);
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Ret = BufLen / sizeof(WCHAR);
@@ -1801,7 +1801,7 @@ IntSetClassMenuName(IN PCLS Class,
                 if (!NT_SUCCESS(Status))
                 {
                     SetLastNtError(Status);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 Ret = TRUE;
@@ -2562,7 +2562,7 @@ NtUserRegisterClassExWOW(
             ERR("NtUserRegisterClassExWOW MenuName Error!\n");
 InvalidParameter:
             EngSetLastError(ERROR_INVALID_PARAMETER);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (IsCallProcHandle(lpwcx->lpfnWndProc))
@@ -2666,7 +2666,7 @@ IntNtUserSetClassLongPtr(HWND hWnd,
                     {
 InvalidParameter:
                         EngSetLastError(ERROR_INVALID_PARAMETER);
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
 

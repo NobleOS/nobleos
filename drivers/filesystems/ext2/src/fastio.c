@@ -86,12 +86,12 @@ Ext2FastIoCheckIfPossible (
         __try {
 
             if (IsExt2FsDevice(DeviceObject)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Fcb = (PEXT2_FCB) FileObject->FsContext;
             if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -99,16 +99,16 @@ Ext2FastIoCheckIfPossible (
 
             /* do nothing if target fie was deleted */
             if (FlagOn(Fcb->Flags, FCB_DELETE_PENDING)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (IsDirectory(Fcb)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Ccb = (PEXT2_CCB) FileObject->FsContext2;
             if (Ccb == NULL) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (CheckForReadOperation) {
@@ -230,11 +230,11 @@ Ext2FastIoWrite (
                (Fcb->Identifier.Size == sizeof(EXT2_FCB)));
 
         if (IsVcbReadOnly(Fcb->Vcb)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ExAcquireResourceSharedLite(Fcb->Header.Resource, Wait)) {
-            _SEH2_LEAVE;
+            __leave;
         }
         Locked = TRUE;
 
@@ -242,7 +242,7 @@ Ext2FastIoWrite (
             Fcb->Header.ValidDataLength.QuadPart < FileOffset->QuadPart + Length ||
             Fcb->Header.FileSize.QuadPart < FileOffset->QuadPart + Length ) {
             Status = FALSE;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Locked) {
@@ -298,13 +298,13 @@ Ext2FastIoQueryBasicInfo (
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Fcb = (PEXT2_FCB) FileObject->FsContext;
             if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
             Ccb = (PEXT2_CCB) FileObject->FsContext2;
             Mcb = Fcb->Mcb;
@@ -322,7 +322,7 @@ Ext2FastIoQueryBasicInfo (
                 if (!ExAcquireResourceSharedLite(
                             &Fcb->MainResource,
                             Wait)) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 FcbMainResourceAcquired = TRUE;
             }
@@ -415,13 +415,13 @@ Ext2FastIoQueryStandardInfo (
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Fcb = (PEXT2_FCB) FileObject->FsContext;
             if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB)  {
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -440,7 +440,7 @@ Ext2FastIoQueryStandardInfo (
                 if (!ExAcquireResourceSharedLite(
                             &Fcb->MainResource,
                             Wait        )) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 FcbMainResourceAcquired = TRUE;
             }
@@ -537,13 +537,13 @@ Ext2FastIoLock (
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Fcb = (PEXT2_FCB) FileObject->FsContext;
             if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -552,7 +552,7 @@ Ext2FastIoLock (
             if (IsDirectory(Fcb)) {
                 DbgBreak();
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 #if EXT2_DEBUG
             DEBUG(DL_INF, (
@@ -571,7 +571,7 @@ Ext2FastIoLock (
 #endif
 
             if (!FsRtlOplockIsFastIoPossible(&Fcb->Oplock)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Status = FsRtlFastLock(
@@ -647,14 +647,14 @@ Ext2FastIoUnlockSingle (
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Fcb = (PEXT2_FCB) FileObject->FsContext;
             if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
                 DbgBreak();
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -663,7 +663,7 @@ Ext2FastIoUnlockSingle (
             if (IsDirectory(Fcb)) {
                 DbgBreak();
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
 #if EXT2_DEBUG
@@ -681,7 +681,7 @@ Ext2FastIoUnlockSingle (
 #endif
 
             if (!FsRtlOplockIsFastIoPossible(&Fcb->Oplock)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             IoStatus->Status = FsRtlFastUnlockSingle(
@@ -750,14 +750,14 @@ Ext2FastIoUnlockAll (
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Fcb = (PEXT2_FCB) FileObject->FsContext;
             if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
                 DbgBreak();
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -766,7 +766,7 @@ Ext2FastIoUnlockAll (
             if (IsDirectory(Fcb)) {
                 DbgBreak();
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 #if EXT2_DEBUG
             DEBUG(DL_INF, (
@@ -778,7 +778,7 @@ Ext2FastIoUnlockAll (
 #endif
 
             if (!FsRtlOplockIsFastIoPossible(&Fcb->Oplock)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             IoStatus->Status = FsRtlFastUnlockAll(
@@ -851,14 +851,14 @@ Ext2FastIoUnlockAllByKey (
 
             if (IsExt2FsDevice(DeviceObject)) {
                 IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Fcb = (PEXT2_FCB) FileObject->FsContext;
             if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
                 DbgBreak();
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -867,7 +867,7 @@ Ext2FastIoUnlockAllByKey (
             if (IsDirectory(Fcb)) {
                 DbgBreak();
                 IoStatus->Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
 #if EXT2_DEBUG
@@ -885,7 +885,7 @@ Ext2FastIoUnlockAllByKey (
 #endif
 
             if (!FsRtlOplockIsFastIoPossible(&Fcb->Oplock)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             IoStatus->Status = FsRtlFastUnlockAllByKey(
@@ -960,14 +960,14 @@ Ext2FastIoQueryNetworkOpenInfo (
 
         if (IsExt2FsDevice(DeviceObject)) {
             IoStatus->Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Fcb = (PEXT2_FCB) FileObject->FsContext;
         if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
             DbgBreak();
             IoStatus->Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -984,7 +984,7 @@ Ext2FastIoQueryNetworkOpenInfo (
 #endif
 
         if (!Ccb) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!IsFlagOn(Fcb->Flags, FCB_PAGE_FILE)) {
@@ -993,7 +993,7 @@ Ext2FastIoQueryNetworkOpenInfo (
                         &Fcb->MainResource,
                         Wait
                     )) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FcbResourceAcquired = TRUE;

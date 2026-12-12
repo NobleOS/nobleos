@@ -806,7 +806,7 @@ FsRtlNotifyFilterChangeDirectory(IN PNOTIFY_SYNC NotifySync,
         {
             /* So, we delete */
             FsRtlCheckNotifyForDelete(NotifyList, FsContext);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         NotifyIrp->IoStatus.Status = STATUS_SUCCESS;
@@ -819,7 +819,7 @@ FsRtlNotifyFilterChangeDirectory(IN PNOTIFY_SYNC NotifySync,
             IoMarkIrpPending(NotifyIrp);
             NotifyIrp->IoStatus.Status = STATUS_NOTIFY_CLEANUP;
             IoCompleteRequest(NotifyIrp, IO_DISK_INCREMENT);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Try to find a matching notification has been already registered */
@@ -861,7 +861,7 @@ FsRtlNotifyFilterChangeDirectory(IN PNOTIFY_SYNC NotifySync,
                 FsRtlNotifyCompleteIrp(NotifyIrp, NotifyChange, SavedLength, STATUS_SUCCESS, FALSE);
             }
 
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Allocate new notification */

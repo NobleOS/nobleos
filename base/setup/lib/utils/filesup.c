@@ -498,7 +498,7 @@ SetupMoveFile(
         {
             if (Status != STATUS_INVALID_PARAMETER)
             {
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -510,7 +510,7 @@ SetupMoveFile(
         if (RenameInfo == NULL)
         {
             Status = STATUS_NO_MEMORY;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         RtlCopyMemory(&RenameInfo->FileName, NewPathU.Buffer, NewPathU.Length);
@@ -528,7 +528,7 @@ SetupMoveFile(
         if (NT_SUCCESS(Status))
         {
             /* If it succeeded, all fine, quit */
-            _SEH2_LEAVE;
+            __leave;
         }
         /*
          * If we failed for any other reason than not the same device, fail.
@@ -546,7 +546,7 @@ SetupMoveFile(
             }
             else
             {
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 

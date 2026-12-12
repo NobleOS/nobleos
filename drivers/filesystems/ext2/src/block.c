@@ -284,7 +284,7 @@ Ext2ReadWriteBlocks(
         if (!pContext) {
             DEBUG(DL_ERR, ( "Ex2ReadWriteBlocks: failed to allocate pContext.\n"));
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         INC_MEM_COUNT(PS_RW_CONTEXT, pContext, sizeof(EXT2_RW_CONTEXT));
@@ -354,7 +354,7 @@ Ext2ReadWriteBlocks(
 
                 if (!Irp) {
                     Status = STATUS_INSUFFICIENT_RESOURCES;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 Mdl = IoAllocateMdl( (PCHAR)MasterIrp->UserBuffer +
@@ -366,7 +366,7 @@ Ext2ReadWriteBlocks(
 
                 if (!Mdl)  {
                     Status = STATUS_INSUFFICIENT_RESOURCES;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 IoBuildPartialMdl( MasterIrp->MdlAddress,
@@ -502,7 +502,7 @@ Ext2ReadSync(
 
         if (NULL == Event) {
             DEBUG(DL_ERR, ( "Ex2ReadSync: failed to allocate Event.\n"));
-            _SEH2_LEAVE;
+            __leave;
         }
 
         INC_MEM_COUNT(PS_DISK_EVENT, Event, sizeof(KEVENT));
@@ -521,7 +521,7 @@ Ext2ReadSync(
 
         if (!Irp) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (bVerify) {

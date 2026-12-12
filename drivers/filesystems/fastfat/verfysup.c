@@ -921,7 +921,7 @@ Return Value:
 
                 if (!FatIsBootSectorFat( (PPACKED_BOOT_SECTOR) Sector )) {
                     abort = TRUE;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (FatIsFat32( Vcb )) {

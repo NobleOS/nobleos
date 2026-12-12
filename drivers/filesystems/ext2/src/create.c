@@ -90,7 +90,7 @@ Ext2FollowLink (
         /* exit if we jump into a possible symlink forever loop */
         if ((Linkdep + 1) > EXT2_MAX_NESTED_LINKS ||
             IoGetRemainingStackSize() < 1024) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* read the symlink target path */
@@ -109,7 +109,7 @@ Ext2FollowLink (
                                               'NL2E');
             if (OemName.Buffer == NULL) {
                 Status = STATUS_INSUFFICIENT_RESOURCES;
-                _SEH2_LEAVE;
+                __leave;
             }
             bOemBuffer = TRUE;
             RtlZeroMemory(OemName.Buffer, OemName.MaximumLength);
@@ -122,7 +122,7 @@ Ext2FollowLink (
                          (ULONG)(Mcb->Inode.i_size),
                          NULL);
             if (!NT_SUCCESS(Status)) {
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -137,7 +137,7 @@ Ext2FollowLink (
         UniName.MaximumLength = (USHORT)Ext2OEMToUnicodeSize(Vcb, &OemName);
         if (UniName.MaximumLength <= 0) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         UniName.MaximumLength += 2;
@@ -146,13 +146,13 @@ Ext2FollowLink (
                                           'NL2E');
         if (UniName.Buffer == NULL) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
         RtlZeroMemory(UniName.Buffer, UniName.MaximumLength);
         Status = Ext2OEMToUnicode(Vcb, &UniName, &OemName);
         if (!NT_SUCCESS(Status)) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* search the real target */
@@ -320,7 +320,7 @@ Ext2LookupFile (
         /* make sure the parent is NULL */
         if (!IsMcbDirectory(Parent)) {
             Status =  STATUS_NOT_A_DIRECTORY;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* use symlink's target as parent directory */
@@ -329,13 +329,13 @@ Ext2LookupFile (
             ASSERT(!IsMcbSymLink(Parent));
             if (IsFileDeleted(Parent)) {
                 Status =  STATUS_NOT_A_DIRECTORY;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
         if (NULL == Parent) {
             Status =  STATUS_NOT_A_DIRECTORY;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* default is the parent Mcb*/
@@ -347,7 +347,7 @@ Ext2LookupFile (
         if ( (End == 0) || (End == 1 &&
                             FullName->Buffer[0] == L'\\')) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* is a directory expected ? */
@@ -592,7 +592,7 @@ Ext2ScanDir (
         /* bad request ! Can a man be pregnant ? Maybe:) */
         if (!IsMcbDirectory(Parent)) {
             Status = STATUS_NOT_A_DIRECTORY;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* parent is a symlink ? */
@@ -605,7 +605,7 @@ Ext2ScanDir (
             } else {
                 DbgBreak();
                 Status = STATUS_NOT_A_DIRECTORY;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -613,7 +613,7 @@ Ext2ScanDir (
         if (!de) {
             DEBUG(DL_ERR, ( "Ex2ScanDir: failed to allocate dentry.\n"));
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         bh = ext3_find_entry(IrpContext, de, &dir_entry);
@@ -710,14 +710,14 @@ Ext2OverwriteEa(
         EaBufferLength = IrpSp->Parameters.Create.EaLength;
 
         if (!Mcb)
-            _SEH2_LEAVE;
+            __leave;
 
         //
         // Return peacefully if there is no EaBuffer provided.
         //
         if (!EaBuffer) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
 		//
@@ -727,7 +727,7 @@ Ext2OverwriteEa(
 		if (EaBuffer != NULL &&
 			FlagOn(IrpSp->Parameters.Create.Options, FILE_NO_EA_KNOWLEDGE)) {
 			Status = STATUS_ACCESS_DENIED;
-			_SEH2_LEAVE;
+			__leave;
 		}
 
         //
@@ -736,12 +736,12 @@ Ext2OverwriteEa(
         Status = IoCheckEaBufferValidity((PFILE_FULL_EA_INFORMATION)EaBuffer,
                                           EaBufferLength, (PULONG)&Iosb->Information);
         if (!NT_SUCCESS(Status))
-            _SEH2_LEAVE;
+            __leave;
 
         Status = Ext2WinntError(ext4_fs_get_xattr_ref(IrpContext, Vcb, Fcb->Mcb, &xattr_ref));
         if (!NT_SUCCESS(Status)) {
             DbgPrint("ext4_fs_get_xattr_ref() failed!\n");
-            _SEH2_LEAVE;
+            __leave;
         }
 
         XattrRefAcquired = TRUE;
@@ -768,7 +768,7 @@ Ext2OverwriteEa(
             // Check if EA's name is valid
             if (!Ext2IsEaNameValid(EaName)) {
                 Status = STATUS_INVALID_EA_NAME;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -794,7 +794,7 @@ Ext2OverwriteEa(
                     FullEa->EaValueLength,
                     TRUE));
             if (!NT_SUCCESS(Status) && ret != -ENODATA)
-                _SEH2_LEAVE;
+                __leave;
 
             if (ret == -ENODATA) {
                 Status = Ext2WinntError(
@@ -806,7 +806,7 @@ Ext2OverwriteEa(
                         FullEa->EaValueLength,
                         FALSE));
                 if (!NT_SUCCESS(Status))
-                    _SEH2_LEAVE;
+                    __leave;
 
             }
         }
@@ -942,7 +942,7 @@ Ext2CreateFile(
             } else {
                 DbgBreak();
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -955,7 +955,7 @@ Ext2CreateFile(
         if (!FileName.Buffer) {
             DEBUG(DL_ERR, ( "Ex2CreateFile: failed to allocate FileName.\n"));
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         INC_MEM_COUNT(PS_FILE_NAME, FileName.Buffer, FileName.MaximumLength);
@@ -965,7 +965,7 @@ Ext2CreateFile(
 
         if (IrpSp->FileObject->RelatedFileObject && FileName.Buffer[0] == L'\\') {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if ((FileName.Length > sizeof(WCHAR)) &&
@@ -987,13 +987,13 @@ Ext2CreateFile(
                     (FileName.Buffer[0] == L'\\')) {
 
                 Status = STATUS_OBJECT_NAME_INVALID;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
         if (IsFlagOn(Options, FILE_OPEN_BY_FILE_ID)) {
             Status = STATUS_NOT_IMPLEMENTED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         DEBUG(DL_INF, ( "Ext2CreateFile: %wZ Paging=%d Option: %xh:"
@@ -1030,7 +1030,7 @@ McbExisting:
             /* here we've found the target file, but it's not matched. */
             if (STATUS_OBJECT_NAME_NOT_FOUND != Status &&
                 STATUS_NO_SUCH_FILE != Status) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             while (PathName.Length > 0 &&
@@ -1043,7 +1043,7 @@ McbExisting:
             if (!ParentMcb) {
                 if (PathName.Buffer[0] != L'\\') {
                     Status = STATUS_OBJECT_PATH_NOT_FOUND;
-                    _SEH2_LEAVE;
+                    __leave;
                 } else {
                     ParentMcb = Vcb->McbTree;
                     Ext2ReferMcb(ParentMcb);
@@ -1057,7 +1057,7 @@ Dissecting:
             if (((RemainName.Length != 0) && (RemainName.Buffer[0] == L'\\')) ||
                     (RealName.Length >= 256 * sizeof(WCHAR))) {
                 Status = STATUS_OBJECT_NAME_INVALID;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (RemainName.Length != 0) {
@@ -1081,7 +1081,7 @@ Dissecting:
                         Status == STATUS_OBJECT_NAME_NOT_FOUND) {
                         Status = STATUS_OBJECT_PATH_NOT_FOUND;
                     }
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* deref ParentMcb */
@@ -1106,7 +1106,7 @@ Dissecting:
             if ( FsRtlDoesNameContainWildCards(&RealName) ||
                     !Ext2IsNameValid(&RealName)) {
                 Status = STATUS_OBJECT_NAME_INVALID;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (!bFcbLockAcquired) {
@@ -1120,7 +1120,7 @@ Dissecting:
                 ParentFcb = Ext2AllocateFcb(Vcb, ParentMcb);
                 if (!ParentFcb) {
                     Status = STATUS_INSUFFICIENT_RESOURCES;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 bParentFcbCreated = TRUE;
             }
@@ -1139,12 +1139,12 @@ Dissecting:
 
                 if (IsVcbReadOnly(Vcb)) {
                     Status = STATUS_MEDIA_WRITE_PROTECTED;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (!Ext2CheckFileAccess(Vcb, ParentMcb, Ext2FileCanWrite)) {
                     Status = STATUS_ACCESS_DENIED;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (IsFlagOn(Vcb->Flags, VCB_WRITE_PROTECTED)) {
@@ -1158,13 +1158,13 @@ Dissecting:
                     if (TemporaryFile) {
                         DbgBreak();
                         Status = STATUS_INVALID_PARAMETER;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
 
                 if (!ParentFcb) {
                     Status = STATUS_OBJECT_PATH_NOT_FOUND;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* allocate inode and construct entry for this file */
@@ -1179,7 +1179,7 @@ Dissecting:
 
                 if (!NT_SUCCESS(Status)) {
                     DbgBreak();
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 bCreated = TRUE;
@@ -1202,12 +1202,12 @@ Dissecting:
 
                 if (IsVcbReadOnly(Vcb)) {
                     Status = STATUS_MEDIA_WRITE_PROTECTED;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (!ParentFcb) {
                     Status = STATUS_OBJECT_PATH_NOT_FOUND;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 RtlZeroMemory( IrpSp->FileObject->FileName.Buffer,
@@ -1228,7 +1228,7 @@ Dissecting:
             } else {
 
                 Status = STATUS_OBJECT_NAME_NOT_FOUND;
-                _SEH2_LEAVE;
+                __leave;
             }
 
         } else { // File / Dir already exists.
@@ -1250,7 +1250,7 @@ Dissecting:
                 if (IsVcbReadOnly(Vcb)) {
                     Status = STATUS_MEDIA_WRITE_PROTECTED;
                     Ext2DerefMcb(Mcb);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 Irp->IoStatus.Information = FILE_EXISTS;
@@ -1275,7 +1275,7 @@ Dissecting:
                 Irp->IoStatus.Information = FILE_EXISTS;
                 Status = STATUS_OBJECT_NAME_COLLISION;
                 Ext2DerefMcb(Mcb);
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* directory forbits us to do the followings ... */
@@ -1286,13 +1286,13 @@ Dissecting:
 
                     Status = STATUS_OBJECT_NAME_COLLISION;
                     Ext2DerefMcb(Mcb);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (NonDirectoryFile) {
                     Status = STATUS_FILE_IS_A_DIRECTORY;
                     Ext2DerefMcb(Mcb);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (Mcb->Inode.i_ino == EXT2_ROOT_INO) {
@@ -1301,7 +1301,7 @@ Dissecting:
                         DbgBreak();
                         Status = STATUS_INVALID_PARAMETER;
                         Ext2DerefMcb(Mcb);
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
 
@@ -1310,7 +1310,7 @@ Dissecting:
                 if (DirectoryFile) {
                     Status = STATUS_NOT_A_DIRECTORY;;
                     Ext2DerefMcb(Mcb);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
 
@@ -1353,16 +1353,16 @@ Openit:
             if (BooleanFlagOn(DesiredAccess,  FILE_GENERIC_READ) &&
                 !Ext2CheckFileAccess(Vcb, Mcb, Ext2FileCanRead)) {
                 Status = STATUS_ACCESS_DENIED;
-                _SEH2_LEAVE;
+                __leave;
             }
             if (!Ext2CheckFileAccess(Vcb, Mcb, Ext2FileCanWrite)) {
                 if (BooleanFlagOn(DesiredAccess,  FILE_WRITE_DATA | FILE_APPEND_DATA |
                                   FILE_ADD_SUBDIRECTORY | FILE_DELETE_CHILD)) {
                     Status = STATUS_ACCESS_DENIED;
-                    _SEH2_LEAVE;
+                    __leave;
                 } else if (IsFlagOn(Options, FILE_DELETE_ON_CLOSE )) {
                     Status = STATUS_CANNOT_DELETE;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
 
@@ -1413,13 +1413,13 @@ Openit:
             /* file delted ? */
             if (IsFlagOn(Fcb->Mcb->Flags, MCB_FILE_DELETED)) {
                 Status = STATUS_FILE_DELETED;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (DeleteOnClose && NULL == SymLink) {
                 Status = Ext2IsFileRemovable(IrpContext, Vcb, Fcb, Ccb);
                 if (!NT_SUCCESS(Status)) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
 
@@ -1441,7 +1441,7 @@ Openit:
                     if ( Status != STATUS_SUCCESS &&
                             Status != STATUS_OPLOCK_BREAK_IN_PROGRESS) {
                         *OpPostIrp = TRUE;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
             }
@@ -1455,7 +1455,7 @@ Openit:
 				Status = Ext2OverwriteEa(IrpContext, Vcb, Fcb, &Irp->IoStatus);
 				if (!NT_SUCCESS(Status)) {
 					Ext2DeleteFile(IrpContext, Vcb, Fcb, Mcb);
-					_SEH2_LEAVE;
+					__leave;
 				}
 
                 if (DirectoryFile) {
@@ -1463,7 +1463,7 @@ Openit:
                     Status = Ext2AddDotEntries(IrpContext, &ParentMcb->Inode, &Mcb->Inode);
                     if (!NT_SUCCESS(Status)) {
                         Ext2DeleteFile(IrpContext, Vcb, Fcb, Mcb);
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                 } else {
@@ -1472,7 +1472,7 @@ Openit:
                             Ext2TotalBlocks(Vcb, &Irp->Overlay.AllocationSize, NULL)) {
                         DbgBreak();
                         Status = STATUS_DISK_FULL;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     /* disable data blocks allocation */
@@ -1491,7 +1491,7 @@ Openit:
                             Fcb->Header.AllocationSize.QuadPart = 0;
                             Ext2TruncateFile(IrpContext, Vcb, Fcb->Mcb,
                                              &Fcb->Header.AllocationSize);
-                            _SEH2_LEAVE;
+                            __leave;
                         }
                     }
 #endif
@@ -1507,7 +1507,7 @@ Openit:
 
                     if (IsVcbReadOnly(Vcb)) {
                         Status = STATUS_MEDIA_WRITE_PROTECTED;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     if (IsFlagOn(Vcb->Flags, VCB_WRITE_PROTECTED)) {
@@ -1577,7 +1577,7 @@ Openit:
                     if ( Status != STATUS_SUCCESS &&
                             Status != STATUS_OPLOCK_BREAK_IN_PROGRESS) {
                         *OpPostIrp = TRUE;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
             }
@@ -1591,7 +1591,7 @@ Openit:
                                              &(Fcb->ShareAccess),
                                              TRUE );
                 if (!NT_SUCCESS(Status)) {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
             } else {
@@ -1607,7 +1607,7 @@ Openit:
             if (!Ccb) {
                 Status = STATUS_INSUFFICIENT_RESOURCES;
                 DbgBreak();
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (DeleteOnClose)
@@ -1673,7 +1673,7 @@ Openit:
 
                         Status = DeleteOnClose ? STATUS_CANNOT_DELETE :
                                  STATUS_SHARING_VIOLATION;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
 
@@ -1683,18 +1683,18 @@ Openit:
 
                     if (IsDirectory(Fcb)) {
                         Status = STATUS_FILE_IS_A_DIRECTORY;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     if (SymLink != NULL) {
                         DbgBreak();
                         Status = STATUS_INVALID_PARAMETER;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     if (IsVcbReadOnly(Vcb)) {
                         Status = STATUS_MEDIA_WRITE_PROTECTED;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     if (IsFlagOn(Vcb->Flags, VCB_WRITE_PROTECTED)) {
@@ -1715,7 +1715,7 @@ Openit:
 
                     if (!NT_SUCCESS(Status)) {
                         DbgBreak();
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     Ext2NotifyReportChange(
@@ -1738,7 +1738,7 @@ Openit:
 
         } else {
             DbgBreak();
-            _SEH2_LEAVE;
+            __leave;
         }
 
     } __finally {
@@ -1990,13 +1990,13 @@ Ext2Create (IN PEXT2_IRP_CONTEXT IrpContext)
             } else {
                 Status = STATUS_VOLUME_DISMOUNTED;
             }
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ExAcquireResourceExclusiveLite(
                     &Vcb->MainResource, TRUE)) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         VcbResourceAcquired = TRUE;
 
@@ -2007,7 +2007,7 @@ Ext2Create (IN PEXT2_IRP_CONTEXT IrpContext)
             if (IsFlagOn(Vcb->Flags, VCB_DISMOUNT_PENDING)) {
                 Status = STATUS_VOLUME_DISMOUNTED;
             }
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if ( ((IrpSp->FileObject->FileName.Length == 0) &&

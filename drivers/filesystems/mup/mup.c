@@ -1141,7 +1141,7 @@ RegisterUncProvider(PDEVICE_OBJECT DeviceObject,
             if (UncProvider == NULL)
             {
                 Status = STATUS_INVALID_USER_BUFFER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Set it up */
@@ -1260,7 +1260,7 @@ MupFsControl(PDEVICE_OBJECT DeviceObject,
                 Irp->IoStatus.Status = Status;
                 IoCompleteRequest(Irp, IO_DISK_INCREMENT);
 
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Status = RegisterUncProvider(DeviceObject, Irp);
@@ -1275,7 +1275,7 @@ MupFsControl(PDEVICE_OBJECT DeviceObject,
                 Irp->IoStatus.Status = Status;
                 IoCompleteRequest(Irp, IO_DISK_INCREMENT);
 
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Status = DfsFsdFileSystemControl(DeviceObject, Irp);
@@ -2425,7 +2425,7 @@ MupClose(PDEVICE_OBJECT DeviceObject,
             Irp->IoStatus.Status = Status;
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
 
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* If we got the VCB, that's a volume close */
@@ -2446,7 +2446,7 @@ MupClose(PDEVICE_OBJECT DeviceObject,
             Irp->IoStatus.Status = Status;
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
 
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Irp->IoStatus.Status = STATUS_SUCCESS;

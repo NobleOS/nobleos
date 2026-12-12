@@ -2103,7 +2103,7 @@ IopQueryNameInternal(IN PVOID ObjectBody,
             if (Status != STATUS_INVALID_PARAMETER && Status != STATUS_INVALID_DEVICE_REQUEST &&
                 Status != STATUS_NOT_IMPLEMENTED && Status != STATUS_INVALID_INFO_CLASS)
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* In such case, zero the output and reset the status */
@@ -2129,7 +2129,7 @@ IopQueryNameInternal(IN PVOID ObjectBody,
 
             /* Free the allocated buffer and return failure */
             Status = STATUS_BUFFER_OVERFLOW;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Now calculate the new lengths left */
@@ -2144,7 +2144,7 @@ IopQueryNameInternal(IN PVOID ObjectBody,
         {
             /* Free the allocated buffer and return failure */
             Status = STATUS_OBJECT_PATH_INVALID;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Write the Name and null-terminate it */

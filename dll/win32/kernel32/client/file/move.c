@@ -570,7 +570,7 @@ BasepOpenFileForMove(IN LPCWSTR File,
         if (!RtlDosPathNameToRelativeNtPathName_U(File, RelativeNtName, NULL, &RelativeName))
         {
             Status = STATUS_OBJECT_PATH_NOT_FOUND;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         HasRelative = TRUE;
@@ -616,7 +616,7 @@ BasepOpenFileForMove(IN LPCWSTR File,
             if (!NT_SUCCESS(Status) &&
                 (Status != STATUS_NOT_IMPLEMENTED && Status != STATUS_INVALID_PARAMETER))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (NT_SUCCESS(Status))
@@ -625,7 +625,7 @@ BasepOpenFileForMove(IN LPCWSTR File,
                 if (TagInfo.FileAttributes & FILE_ATTRIBUTE_DEVICE ||
                     TagInfo.ReparseTag == IO_REPARSE_TAG_MOUNT_POINT)
                 {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
 
@@ -640,7 +640,7 @@ BasepOpenFileForMove(IN LPCWSTR File,
         }
         else
         {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Reattempt to open normally, following reparse point if needed */
@@ -744,7 +744,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
         if (lpNewFileName && RtlIsDosDeviceName_U(lpNewFileName))
         {
             BaseSetLastNTError(STATUS_OBJECT_NAME_COLLISION);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ReplaceIfExists = !!(dwFlags & MOVEFILE_REPLACE_EXISTING);
@@ -753,7 +753,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
         if (!RtlDosPathNameToNtPathName_U(lpExistingFileName, &ExistingPathU, NULL, NULL))
         {
             BaseSetLastNTError(STATUS_OBJECT_PATH_NOT_FOUND);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Sanitize input */
@@ -761,7 +761,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
         if (DelayUntilReboot && (dwFlags & MOVEFILE_CREATE_HARDLINK))
         {
             BaseSetLastNTError(STATUS_INVALID_PARAMETER);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Unless we manage a proper opening, we'll attempt to reopen without reparse support */
@@ -793,7 +793,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
             else if (Status != STATUS_INVALID_PARAMETER)
             {
                 BaseSetLastNTError(Status);
-                _SEH2_LEAVE;
+                __leave;
             }
         }
         else
@@ -810,7 +810,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
                 if (Status != STATUS_NOT_IMPLEMENTED && Status != STATUS_INVALID_PARAMETER)
                 {
                     BaseSetLastNTError(Status);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* Not a reparse point, no need to reopen, it's fine */
@@ -842,7 +842,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
             if (!NT_SUCCESS(Status))
             {
                 BaseSetLastNTError(Status);
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -855,7 +855,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
         else if (!RtlDosPathNameToNtPathName_U(lpNewFileName, &NewPathU, NULL, NULL))
         {
             BaseSetLastNTError(STATUS_OBJECT_PATH_NOT_FOUND);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Handle postponed renaming */
@@ -868,7 +868,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
                 if (NewBuffer == NULL)
                 {
                     BaseSetLastNTError(STATUS_NO_MEMORY);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 NewBuffer[0] = L'!';
@@ -905,11 +905,11 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
             if (!NT_SUCCESS(Status))
             {
                 BaseSetLastNTError(Status);
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Ret = TRUE;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* At that point, we MUST have a source handle */
@@ -921,7 +921,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
         if (RenameInfo == NULL)
         {
             BaseSetLastNTError(STATUS_NO_MEMORY);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         RtlCopyMemory(&RenameInfo->FileName, NewPathU.Buffer, NewPathU.Length);
@@ -941,7 +941,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
         {
             /* If it succeed, all fine, quit */
             Ret = TRUE;
-            _SEH2_LEAVE;
+            __leave;
         }
         /* If we failed for any other reason than not the same device, fail.
          * If we failed because of different devices, only allow renaming if user allowed copy.
@@ -957,7 +957,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
             else
             {
                 BaseSetLastNTError(Status);
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -1298,7 +1298,7 @@ PrivMoveFileIdentityW(IN LPCWSTR lpSource, IN LPCWSTR lpDestination, IN DWORD dw
              */
             if (!(SourceAccess & FILE_WRITE_DATA) || !(dwFlags & PRIV_ALLOW_NON_TRACKABLE))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (RelativeSource)
@@ -1351,7 +1351,7 @@ PrivMoveFileIdentityW(IN LPCWSTR lpSource, IN LPCWSTR lpDestination, IN DWORD dw
              */
             if (!(DestAccess & FILE_WRITE_DATA) || !(dwFlags & PRIV_ALLOW_NON_TRACKABLE))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (RelativeDestination)
@@ -1399,7 +1399,7 @@ PrivMoveFileIdentityW(IN LPCWSTR lpSource, IN LPCWSTR lpDestination, IN DWORD dw
         {
             if (!(dwFlags & PRIV_ALLOW_NON_TRACKABLE))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Remember the failure for later notification */

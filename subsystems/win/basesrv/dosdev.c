@@ -124,7 +124,7 @@ IsGlobalSymbolicLink(HANDLE LinkHandle,
             if (PNameInfo == NULL)
             {
                 Status = STATUS_NO_MEMORY;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Query again handle information */
@@ -595,7 +595,7 @@ CSR_API(BaseSrvDefineDosDevice)
             !DriveLetter)
         {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* First usage of our buffer: create device name */
@@ -618,7 +618,7 @@ CSR_API(BaseSrvDefineDosDevice)
         if (!CsrImpersonateClient(NULL))
         {
             Status = STATUS_BAD_IMPERSONATION_LEVEL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /*
@@ -661,7 +661,7 @@ CSR_API(BaseSrvDefineDosDevice)
             }
 
             /* We're done here, nothing more to do */
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* If device was not found */
@@ -683,7 +683,7 @@ CSR_API(BaseSrvDefineDosDevice)
                 }
 
                 /* We're done, nothing to change */
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* There's no target to handle */
@@ -702,7 +702,7 @@ CSR_API(BaseSrvDefineDosDevice)
             /* Unexpected failure, forward to caller */
             if (!NT_SUCCESS(Status))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* If LUID mapping enabled */
@@ -712,7 +712,7 @@ CSR_API(BaseSrvDefineDosDevice)
                 Status = IsGlobalSymbolicLink(LinkHandle, &IsGlobal);
                 if (!NT_SUCCESS(Status))
                 {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* If so, change our device name namespace to GLOBAL?? for link creation */
@@ -741,7 +741,7 @@ CSR_API(BaseSrvDefineDosDevice)
             if (TargetLength + 1 >= CchLengthLeft)
             {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Copy it to our internal buffer */
@@ -778,7 +778,7 @@ CSR_API(BaseSrvDefineDosDevice)
             /* In case of a failure, bye bye */
             if (!NT_SUCCESS(Status))
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /*
@@ -829,7 +829,7 @@ CSR_API(BaseSrvDefineDosDevice)
         /* At this point, we must have no failure */
         if (!NT_SUCCESS(Status))
         {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /*
@@ -907,7 +907,7 @@ CSR_API(BaseSrvDefineDosDevice)
              */
             if (TargetLength == 0)
             {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Update our target string */
@@ -931,7 +931,7 @@ CSR_API(BaseSrvDefineDosDevice)
         /* Make sure we don't create empty symlink */
         if (TargetLength == 0)
         {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Initialize our SIDs for symlink ACLs */
@@ -948,7 +948,7 @@ CSR_API(BaseSrvDefineDosDevice)
                                              &WorldSid);
         if (!NT_SUCCESS(Status))
         {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Status = RtlAllocateAndInitializeSid(&SystemAuthority,
@@ -965,7 +965,7 @@ CSR_API(BaseSrvDefineDosDevice)
         if (!NT_SUCCESS(Status))
         {
             RtlFreeSid(WorldSid);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Initialize our SD (on stack) */
@@ -1014,7 +1014,7 @@ CSR_API(BaseSrvDefineDosDevice)
                 if (!CsrImpersonateClient(NULL))
                 {
                     Status = STATUS_BAD_IMPERSONATION_LEVEL;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
             }
         }

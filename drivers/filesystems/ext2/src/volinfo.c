@@ -49,7 +49,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -59,7 +59,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (!IsMounted(Vcb)) {
             Status = STATUS_VOLUME_DISMOUNTED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ExAcquireResourceSharedLite(
@@ -68,7 +68,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                 )) {
 
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         VcbResourceAcquired = TRUE;
 
@@ -92,7 +92,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_FS_VOLUME_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FsVolInfo = (PFILE_FS_VOLUME_INFORMATION) Buffer;
@@ -110,7 +110,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                 Irp->IoStatus.Information =
                     sizeof(FILE_FS_VOLUME_INFORMATION);
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             RtlCopyMemory(FsVolInfo->VolumeLabel, Vcb->Vpb->VolumeLabel, Vcb->Vpb->VolumeLabelLength);
@@ -126,7 +126,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_FS_SIZE_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FsSizeInfo = (PFILE_FS_SIZE_INFORMATION) Buffer;
@@ -150,7 +150,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_FS_DEVICE_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FsDevInfo = (PFILE_FS_DEVICE_INFORMATION) Buffer;
@@ -181,7 +181,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_FS_ATTRIBUTE_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FsAttrInfo =
@@ -202,7 +202,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                 Irp->IoStatus.Information =
                     sizeof(FILE_FS_ATTRIBUTE_INFORMATION);
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (IsFlagOn(SUPER_BLOCK->s_feature_incompat, EXT4_FEATURE_INCOMPAT_EXTENTS)) {
@@ -226,7 +226,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Length < sizeof(FILE_FS_FULL_SIZE_INFORMATION)) {
                 Status = STATUS_BUFFER_OVERFLOW;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             PFFFSI = (PFILE_FS_FULL_SIZE_INFORMATION) Buffer;
@@ -313,7 +313,7 @@ Ext2SetVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -324,13 +324,13 @@ Ext2SetVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (IsVcbReadOnly(Vcb)) {
             Status = STATUS_MEDIA_WRITE_PROTECTED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ExAcquireResourceExclusiveLite(
                     &Vcb->MainResource, TRUE)) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         VcbResourceAcquired = TRUE;
 
@@ -359,7 +359,7 @@ Ext2SetVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (VolLabelLen > (16 * sizeof(WCHAR))) {
                 Status = STATUS_INVALID_VOLUME_LABEL;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             RtlCopyMemory( Vcb->Vpb->VolumeLabel,

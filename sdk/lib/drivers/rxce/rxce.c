@@ -3822,7 +3822,7 @@ RetryLookup:
                             RxContext->Create.pSrvCall = (PMRX_SRV_CALL)SrvCall;
 
                             Status = STATUS_CONNECTION_ACTIVE;
-                            _SEH2_LEAVE;
+                            __leave;
                         }
                     }
 
@@ -3837,7 +3837,7 @@ RetryLookup:
                     }
 
                     RxDereferenceVNetRoot(VNetRoot, *LockState);
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 /* Can only be a SrvCall */
                 else
@@ -3875,7 +3875,7 @@ RetryLookup:
                         }
 
                         RxDereferenceSrvCall(SrvCall, *LockState);
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
             }
@@ -3886,7 +3886,7 @@ RetryLookup:
             {
                 RxDereferenceSrvCall(SrvCall, *LockState);
                 Status = STATUS_BAD_NETWORK_NAME;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Now, we want exclusive lock */
@@ -3920,7 +3920,7 @@ RetryLookup:
             if (SrvCall == NULL)
             {
                 Status = STATUS_INSUFFICIENT_RESOURCES;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Reset RX_CONTEXT, so far, connection creation isn't a success */
@@ -3940,7 +3940,7 @@ RetryLookup:
                 RxAcquirePrefixTableLockExclusive(PrefixTable, TRUE);
                 RxDereferenceSrvCall(SrvCall, *LockState);
                 RxReleasePrefixTableLock(PrefixTable);
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Loop again to make use of SRV_CALL stable condition wait */
@@ -3958,7 +3958,7 @@ RetryLookup:
         if (NetRoot == NULL)
         {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
         NetRoot->Type = NetRootType;
 
@@ -3970,7 +3970,7 @@ RetryLookup:
         {
             RxFinalizeNetRoot(NetRoot, TRUE, TRUE);
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
         RxReferenceVNetRoot(VNetRoot);
 

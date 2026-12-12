@@ -101,21 +101,21 @@ Ext2LockVcb (IN PEXT2_VCB    Vcb,
         if (FlagOn(Vcb->Flags, VCB_VOLUME_LOCKED)) {
             DEBUG(DL_INF, ( "Ext2LockVolume: Volume is already locked.\n"));
             Status = STATUS_ACCESS_DENIED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Vcb->OpenHandleCount > (ULONG)(FileObject ? 1 : 0)) {
             DEBUG(DL_INF, ( "Ext2LockVcb: There are still opened files.\n"));
 
             Status = STATUS_ACCESS_DENIED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!Ext2IsHandleCountZero(Vcb)) {
             DEBUG(DL_INF, ( "Ext2LockVcb: Thare are still opened files.\n"));
 
             Status = STATUS_ACCESS_DENIED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         SetLongFlag(Vcb->Flags, VCB_VOLUME_LOCKED);
@@ -157,7 +157,7 @@ Ext2LockVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -212,13 +212,13 @@ Ext2UnlockVcb ( IN PEXT2_VCB    Vcb,
 
         if (FileObject && FileObject->FsContext != Vcb) {
             Status = STATUS_NOT_LOCKED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!FlagOn(Vcb->Flags, VCB_VOLUME_LOCKED)) {
             DEBUG(DL_ERR, ( ": Ext2UnlockVcb: Volume is not locked.\n"));
             Status = STATUS_NOT_LOCKED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Vcb->LockFile == FileObject) {
@@ -262,7 +262,7 @@ Ext2UnlockVolume (
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -319,12 +319,12 @@ Ext2InvalidateVolumes ( IN PEXT2_IRP_CONTEXT IrpContext )
 
         if (!IsExt2FsDevice(IrpSp->DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!SeSinglePrivilegeCheck(Privilege, Irp->RequestorMode)) {
             Status = STATUS_PRIVILEGE_NOT_HELD;
-            _SEH2_LEAVE;
+            __leave;
         }
 
 
@@ -339,7 +339,7 @@ Ext2InvalidateVolumes ( IN PEXT2_IRP_CONTEXT IrpContext )
         if (IoIs32bitProcess(Irp)) {
             if (InputLength != sizeof(UINT32)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
             Handle = (HANDLE) LongToHandle( (*(PUINT32)Irp->AssociatedIrp.SystemBuffer) );
         } else
@@ -347,7 +347,7 @@ Ext2InvalidateVolumes ( IN PEXT2_IRP_CONTEXT IrpContext )
         {
             if (InputLength != sizeof(HANDLE)) {
                 Status = STATUS_INVALID_PARAMETER;
-                _SEH2_LEAVE;
+                __leave;
             }
             Handle = *(PHANDLE)Irp->AssociatedIrp.SystemBuffer;
         }
@@ -360,7 +360,7 @@ Ext2InvalidateVolumes ( IN PEXT2_IRP_CONTEXT IrpContext )
                                             NULL );
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         } else {
             DeviceObject = FileObject->DeviceObject;
             ObDereferenceObject(FileObject);
@@ -492,7 +492,7 @@ Ext2OplockRequest (
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -514,7 +514,7 @@ Ext2OplockRequest (
 
         if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -522,13 +522,13 @@ Ext2OplockRequest (
 
         if (IsFlagOn(Fcb->Mcb->Flags, MCB_FILE_DELETED)) {
             Status = STATUS_FILE_DELETED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
         if (Ccb == NULL) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
 
@@ -645,12 +645,12 @@ Ext2IsVolumeDirty (
         } else {
 
             status = STATUS_INVALID_USER_BUFFER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (IrpSp->Parameters.FileSystemControl.OutputBufferLength < sizeof(ULONG)) {
             status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         *VolumeState = 0;
@@ -709,7 +709,7 @@ Ext2QueryExtentMappings(
                          &Extent);
 
             if (!NT_SUCCESS(Status)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (Chain) {
@@ -727,7 +727,7 @@ Ext2QueryExtentMappings(
 
             if (PartialRuns == NULL) {
                 Status = STATUS_INSUFFICIENT_RESOURCES;
-                _SEH2_LEAVE;
+                __leave;
             }
             RtlZeroMemory(  PartialRuns,
                             (Ext2CountExtents(Chain) + 2) *
@@ -819,7 +819,7 @@ Ext2QueryRetrievalPointers (
         /* This request is not allowed on the main device object */
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -834,20 +834,20 @@ Ext2QueryRetrievalPointers (
         /* check Fcb is valid or not */
         if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
                (Fcb->Identifier.Size == sizeof(EXT2_FCB)));
         if (IsFlagOn(Fcb->Mcb->Flags, MCB_FILE_DELETED)) {
             Status = STATUS_FILE_DELETED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
         if (Ccb == NULL) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Ccb->Identifier.Type == EXT2CCB) &&
@@ -859,13 +859,13 @@ Ext2QueryRetrievalPointers (
                 InputSize != sizeof(LARGE_INTEGER) ||
                 OutputSize != sizeof(PVOID)) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ExAcquireResourceExclusiveLite (
                     &Fcb->MainResource, Ext2CanIWait())) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         FcbResourceAcquired = TRUE;
 
@@ -877,7 +877,7 @@ Ext2QueryRetrievalPointers (
         /* request size beyonds whole file size */
         if (RequestVbn->QuadPart >= Fcb->Header.AllocationSize.QuadPart) {
             Status = STATUS_END_OF_FILE;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Status = Ext2QueryExtentMappings(
@@ -962,7 +962,7 @@ Ext2GetRetrievalPointers (
         /* This request is not allowed on the main device object */
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -977,7 +977,7 @@ Ext2GetRetrievalPointers (
         /* check Fcb is valid or not */
         if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -985,13 +985,13 @@ Ext2GetRetrievalPointers (
 
         if (IsFlagOn(Fcb->Mcb->Flags, MCB_FILE_DELETED)) {
             Status = STATUS_FILE_DELETED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
         if (Ccb == NULL) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Ccb->Identifier.Type == EXT2CCB) &&
@@ -1000,13 +1000,13 @@ Ext2GetRetrievalPointers (
         if (InputSize  < sizeof(STARTING_VCN_INPUT_BUFFER) ||
                 OutputSize < sizeof(RETRIEVAL_POINTERS_BUFFER) ) {
             Status = STATUS_BUFFER_TOO_SMALL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ExAcquireResourceExclusiveLite (
                     &Fcb->MainResource, Ext2CanIWait())) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         FcbResourceAcquired = TRUE;
 
@@ -1026,7 +1026,7 @@ Ext2GetRetrievalPointers (
         } 
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         UsedSize = FIELD_OFFSET(RETRIEVAL_POINTERS_BUFFER, Extents[0]);
@@ -1037,7 +1037,7 @@ Ext2GetRetrievalPointers (
         Vbn = (SVIB->StartingVcn.QuadPart << BLOCK_BITS);
         if (Vbn >= Fcb->Header.AllocationSize.QuadPart ) {
             Status = STATUS_END_OF_FILE;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* now building all the request extents */
@@ -1061,7 +1061,7 @@ Ext2GetRetrievalPointers (
 
             if (!NT_SUCCESS(Status)) {
                 DbgBreak();
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* fill user buffer of RETRIEVAL_POINTERS_BUFFER */
@@ -1082,7 +1082,7 @@ Ext2GetRetrievalPointers (
                 }
                 if (UsedSize + sizeof(RETRIEVAL_POINTERS_BUFFER) > OutputSize) {
                     Status = STATUS_BUFFER_OVERFLOW;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 UsedSize += sizeof(LARGE_INTEGER) * 2;
                 Irp->IoStatus.Information = (ULONG_PTR)UsedSize;
@@ -1200,7 +1200,7 @@ Ext2GetRetrievalPointerBase (
         /* This request is not allowed on the main device object */
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -1215,7 +1215,7 @@ Ext2GetRetrievalPointerBase (
         /* check Fcb is valid or not */
         if (Fcb == NULL || Fcb->Identifier.Type == EXT2VCB) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Fcb->Identifier.Type == EXT2FCB) &&
@@ -1223,13 +1223,13 @@ Ext2GetRetrievalPointerBase (
 
         if (IsFlagOn(Fcb->Mcb->Flags, MCB_FILE_DELETED)) {
             Status = STATUS_FILE_DELETED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
         if (Ccb == NULL) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT((Ccb->Identifier.Type == EXT2CCB) &&
@@ -1237,13 +1237,13 @@ Ext2GetRetrievalPointerBase (
 
         if (OutputSize < sizeof(LARGE_INTEGER)) {
             Status = STATUS_BUFFER_TOO_SMALL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ExAcquireResourceExclusiveLite (
                     &Fcb->MainResource, Ext2CanIWait())) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         FcbResourceAcquired = TRUE;
 
@@ -1262,7 +1262,7 @@ Ext2GetRetrievalPointerBase (
         } 
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         DEBUG(DL_DBG, ("Ext2GetRetrievalPointerBase: FileAreaOffset is 0.\n"));
@@ -1425,7 +1425,7 @@ Ext2GetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!Mcb || !IsInodeSymLink(&Mcb->Inode) ||
             !IsFlagOn(Ccb->Flags, CCB_OPEN_REPARSE_POINT)) {
             Status = STATUS_NOT_A_REPARSE_POINT;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         OutputBuffer  = (PVOID)Irp->AssociatedIrp.SystemBuffer;
@@ -1434,17 +1434,17 @@ Ext2GetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         RDB = (PREPARSE_DATA_BUFFER)OutputBuffer;
         if (!RDB) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
         if (OutputBufferLength < sizeof(REPARSE_DATA_BUFFER)) {
             Status = STATUS_BUFFER_OVERFLOW;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         OemNameLength = (ULONG)Mcb->Inode.i_size;
         if (OemNameLength > USHRT_MAX) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
         OemName.Length = (USHORT)OemNameLength;
         OemName.MaximumLength = OemNameLength + 1;
@@ -1453,7 +1453,7 @@ Ext2GetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
                                           'NL2E');
         if (!OemNameBuffer) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Status = Ext2ReadSymlink(IrpContext,
@@ -1480,7 +1480,7 @@ Ext2GetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         Irp->IoStatus.Information = FIELD_OFFSET(REPARSE_DATA_BUFFER, SymbolicLinkReparseBuffer.PathBuffer) + 2 * UniName.Length;
         if (UniName.MaximumLength < 2*UniName.Length) {
             Status = STATUS_BUFFER_TOO_SMALL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ext2InitializeReparseData(RDB, UniName.Length);
@@ -1627,7 +1627,7 @@ Ext2SetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         }
 
         if (!Mcb)
-            _SEH2_LEAVE;
+            __leave;
 
         if (FcbLockAcquired) {
             ExReleaseResourceLite(&Vcb->FcbLock);
@@ -1638,7 +1638,7 @@ Ext2SetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
                     &Fcb->MainResource,
                     IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         MainResourceAcquired = TRUE;
 
@@ -1648,7 +1648,7 @@ Ext2SetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         RDB = (PREPARSE_DATA_BUFFER)InputBuffer;
         Status = Ext2InspectReparseData(RDB, InputBufferLength);
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         UniName.Length = RDB->SymbolicLinkReparseBuffer.SubstituteNameLength;
@@ -1660,7 +1660,7 @@ Ext2SetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         OemNameLength = Ext2UnicodeToOEMSize(Vcb, &UniName);
         if (OemNameLength > USHRT_MAX) {
             Status = STATUS_INVALID_PARAMETER;
-            _SEH2_LEAVE;
+            __leave;
         }
         OemName.Length = (USHORT)OemNameLength;
         OemName.MaximumLength = OemNameLength + 1;
@@ -1669,7 +1669,7 @@ Ext2SetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
                                           'NL2E');
         if (!OemNameBuffer) {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ext2UnicodeToOEM(Vcb, &OemName, &UniName);
@@ -1827,7 +1827,7 @@ Ext2DeleteReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!Mcb || !IsInodeSymLink(&Mcb->Inode) ||
             !IsFlagOn(Ccb->Flags, CCB_OPEN_REPARSE_POINT)) {
             Status = STATUS_NOT_A_REPARSE_POINT;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Fcb = Ext2AllocateFcb (Vcb, Mcb);
@@ -1835,7 +1835,7 @@ Ext2DeleteReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
             Ext2ReferXcb(&Fcb->ReferenceCount);
         } else {
             Status = STATUS_INSUFFICIENT_RESOURCES;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (FcbLockAcquired) {
@@ -1847,13 +1847,13 @@ Ext2DeleteReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
                     &Fcb->MainResource,
                     IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         MainResourceAcquired = TRUE;
 
         Status = Ext2TruncateSymlink(IrpContext, Vcb, Mcb, 0);
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* inode is to be removed */
@@ -2081,12 +2081,12 @@ Ext2MountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (!IsExt2FsDevice(MainDeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (IsFlagOn(Ext2Global->Flags, EXT2_UNLOAD_PENDING)) {
             Status = STATUS_UNRECOGNIZED_VOLUME;
-            _SEH2_LEAVE;
+            __leave;
         }
 
 #if 0
@@ -2094,7 +2094,7 @@ Ext2MountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                 *((PULONG)IrpContext->RealDevice->DeviceExtension) == 'DSSA') {
         } else {
             Status = STATUS_UNRECOGNIZED_VOLUME;
-            _SEH2_LEAVE;
+            __leave;
         }
 #endif
 
@@ -2113,7 +2113,7 @@ Ext2MountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                      &dwBytes );
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Status = IoCreateDevice(
@@ -2126,7 +2126,7 @@ Ext2MountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                      &VolumeDeviceObject );
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
         INC_MEM_COUNT(PS_VCB, VolumeDeviceObject, sizeof(EXT2_VCB));
 
@@ -2174,7 +2174,7 @@ Ext2MountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!NT_SUCCESS(Status)) {
             Vcb = NULL;
             Status = STATUS_UNRECOGNIZED_VOLUME;
-            _SEH2_LEAVE;
+            __leave;
         }
         ASSERT (NULL != Ext2Sb);
 
@@ -2184,7 +2184,7 @@ Ext2MountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         } else  {
             Status = STATUS_UNRECOGNIZED_VOLUME;
             Vcb = NULL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         DEBUG(DL_DBG, ("Ext2MountVolume: DevObject=%p Vcb=%p\n", VolumeDeviceObject, Vcb));
@@ -2398,7 +2398,7 @@ Ext2VerifyVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -2413,12 +2413,12 @@ Ext2VerifyVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (!FlagOn(Vcb->TargetDeviceObject->Flags, DO_VERIFY_VOLUME)) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!IsMounted(Vcb)) {
             Status = STATUS_WRONG_VOLUME;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         dwBytes = sizeof(ULONG);
@@ -2433,7 +2433,7 @@ Ext2VerifyVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (!NT_SUCCESS(Status)) {
             Status = STATUS_WRONG_VOLUME;
-            _SEH2_LEAVE;
+            __leave;
         } else {
             Vcb->ChangeCount = ChangeCount;
         }
@@ -2443,7 +2443,7 @@ Ext2VerifyVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         Status = Ext2LoadSuper(Vcb, TRUE, &ext2_sb);
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ASSERT(NULL != ext2_sb);
@@ -2539,7 +2539,7 @@ Ext2DismountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -2559,7 +2559,7 @@ Ext2DismountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if ( IsFlagOn(Vcb->Flags, VCB_DISMOUNT_PENDING)) {
             Status = STATUS_VOLUME_DISMOUNTED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ext2FlushFiles(IrpContext, Vcb, FALSE);

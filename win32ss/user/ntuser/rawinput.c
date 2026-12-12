@@ -99,7 +99,7 @@ NtUserGetRawInputDeviceInfo(
             ProbeForWrite(pcbSize, sizeof(*pcbSize), sizeof(DWORD));
             *pcbSize = cbRequiredSize;
             Ret = 0;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (cbSize < cbRequiredSize)
@@ -107,7 +107,7 @@ NtUserGetRawInputDeviceInfo(
             ProbeForWrite(pcbSize, sizeof(*pcbSize), sizeof(DWORD));
             *pcbSize = cbRequiredSize;
             EngSetLastError(ERROR_INSUFFICIENT_BUFFER);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ProbeForWrite(pData, cbRequiredSize, sizeof(DWORD));
@@ -651,7 +651,7 @@ NtUserGetRawInputDeviceList(
             ProbeForWrite(puiNumDevices, sizeof(*puiNumDevices), sizeof(DWORD));
             *puiNumDevices = cDevices;
             Ret = 0;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ProbeForRead(puiNumDevices, sizeof(*puiNumDevices), sizeof(DWORD));
@@ -660,7 +660,7 @@ NtUserGetRawInputDeviceList(
             ProbeForWrite(puiNumDevices, sizeof(*puiNumDevices), sizeof(DWORD));
             *puiNumDevices = cDevices;
             EngSetLastError(ERROR_INSUFFICIENT_BUFFER);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ProbeForWrite(pRawInputDeviceList, cDevices * sizeof(*pRawInputDeviceList), sizeof(PVOID));
@@ -755,7 +755,7 @@ NtUserGetRegisteredRawInputDevices(
             ProbeForWrite(puiNumDevices, sizeof(*puiNumDevices), sizeof(DWORD));
             *puiNumDevices = cDevices;
             Ret = 0;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ProbeForRead(puiNumDevices, sizeof(*puiNumDevices), sizeof(DWORD));
@@ -763,14 +763,14 @@ NtUserGetRegisteredRawInputDevices(
         if (uiNumDevices == 0)
         {
             EngSetLastError(ERROR_INVALID_PARAMETER);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Windows raises an access violation for counts it cannot probe */
         if (uiNumDevices > MAXULONG / sizeof(*pRawInputDevices))
         {
             EngSetLastError(ERROR_NOACCESS);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ProbeForWrite(pRawInputDevices, uiNumDevices * sizeof(*pRawInputDevices), sizeof(PVOID));
@@ -779,7 +779,7 @@ NtUserGetRegisteredRawInputDevices(
             ProbeForWrite(puiNumDevices, sizeof(*puiNumDevices), sizeof(DWORD));
             *puiNumDevices = cDevices;
             EngSetLastError(ERROR_INSUFFICIENT_BUFFER);
-            _SEH2_LEAVE;
+            __leave;
         }
 
         RtlCopyMemory(pRawInputDevices, Registrations, cDevices * sizeof(*pRawInputDevices));

@@ -105,7 +105,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!(FcbOrVcb->Identifier.Type == EXT2VCB && (PVOID)FcbOrVcb == (PVOID)Vcb)) {
 
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
@@ -127,20 +127,20 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         if (Length == 0) {
             Irp->IoStatus.Information = 0;
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (FlagOn(IrpContext->MinorFunction, IRP_MN_DPC)) {
             ClearFlag(IrpContext->MinorFunction, IRP_MN_DPC);
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (ByteOffset.QuadPart >=
                 Vcb->PartitionInformation.PartitionLength.QuadPart  ) {
             Irp->IoStatus.Information = 0;
             Status = STATUS_END_OF_FILE;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (ByteOffset.QuadPart + Length > Vcb->Header.FileSize.QuadPart) {
@@ -157,7 +157,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                         &Vcb->MainResource,
                         IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
                 Status = STATUS_PENDING;
-                _SEH2_LEAVE;
+                __leave;
             }
             MainResourceAcquired = TRUE;
 
@@ -199,7 +199,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                 if (Buffer == NULL) {
                     DbgBreak();
                     Status = STATUS_INVALID_USER_BUFFER;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (!CcCopyRead(
@@ -210,7 +210,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                             Buffer,
                             &Irp->IoStatus )) {
                     Status = STATUS_PENDING;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 Status = Irp->IoStatus.Status;
@@ -225,7 +225,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
                          IoWriteAccess );
 
             if (!NT_SUCCESS(Status)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             BlockArray.Irp = NULL;
@@ -241,7 +241,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
             Irp = IrpContext->Irp;
             if (!Irp) {
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -339,7 +339,7 @@ Ext2ReadInode (
 
         if ((Mcb->Identifier.Type != EXT2MCB) ||
                 (Mcb->Identifier.Size != sizeof(EXT2_MCB))) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Buffer == NULL && IrpContext != NULL)
@@ -352,7 +352,7 @@ Ext2ReadInode (
             PUCHAR Data = (PUCHAR) (&Mcb->Inode.i_block[0]);
             if (!Buffer) {
                 Status = STATUS_INSUFFICIENT_RESOURCES;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (Offset < EXT2_LINKLEN_IN_INODE) {
@@ -363,7 +363,7 @@ Ext2ReadInode (
             } else {
                 Status = STATUS_END_OF_FILE;
             }
-            _SEH2_LEAVE;
+            __leave;
         }
 
         //
@@ -387,13 +387,13 @@ Ext2ReadInode (
                  );
 
         if (!NT_SUCCESS(Status)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Chain == NULL) {
             SafeZeroMemory((PCHAR)Buffer, Size);
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* for sparse file, we need zero the gaps */
@@ -534,19 +534,19 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (IsSpecialFile(Fcb) || IsInodeSymLink(Fcb->Inode) ) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if ((IsSymLink(Fcb) && IsFileDeleted(Fcb->Mcb->Target)) ||
             IsFileDeleted(Fcb->Mcb)) {
             Status = STATUS_FILE_DELETED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (Length == 0) {
             Irp->IoStatus.Information = 0;
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (ByteOffset.LowPart == FILE_USE_FILE_POINTER_POSITION &&
@@ -558,14 +558,14 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                         Length & (SECTOR_SIZE - 1))) {
             Status = STATUS_INVALID_PARAMETER;
             DbgBreak();
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (FlagOn(IrpContext->MinorFunction, IRP_MN_DPC)) {
             ClearFlag(IrpContext->MinorFunction, IRP_MN_DPC);
             Status = STATUS_PENDING;
             DbgBreak();
-            _SEH2_LEAVE;
+            __leave;
         }
 
         ReturnedLength = Length;
@@ -576,7 +576,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                         &Fcb->PagingIoResource,
                         IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
                 Status = STATUS_PENDING;
-                _SEH2_LEAVE;
+                __leave;
             }
             PagingIoResourceAcquired = TRUE;
 
@@ -588,7 +588,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                             &Fcb->MainResource,
                             IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
                     Status = STATUS_PENDING;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 MainResourceAcquired = TRUE;
 
@@ -597,7 +597,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                               Length,
                              &Irp->IoStatus );
                 if (!NT_SUCCESS(Irp->IoStatus.Status))
-                    _SEH2_LEAVE;
+                    __leave;
                 ClearLongFlag(Fcb->Flags, FCB_FILE_MODIFIED);
 
                 if (ExAcquireResourceExclusiveLite(&(Fcb->PagingIoResource), TRUE)) {
@@ -616,7 +616,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                             &Fcb->MainResource,
                             IsFlagOn(IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT) )) {
                     Status = STATUS_PENDING;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
                 MainResourceAcquired = TRUE;
             }
@@ -625,7 +625,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                         &Fcb->FileLockAnchor,
                         Irp         )) {
                 Status = STATUS_FILE_LOCK_CONFLICT;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
@@ -633,7 +633,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
             if (ByteOffset.QuadPart >= Fcb->Header.FileSize.QuadPart) {
                 Irp->IoStatus.Information = 0;
                 Status = STATUS_END_OF_FILE;
-                _SEH2_LEAVE;
+                __leave;
             }
             ReturnedLength = (ULONG)(Fcb->Header.FileSize.QuadPart - ByteOffset.QuadPart);
         }
@@ -648,7 +648,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
             if (Status != STATUS_SUCCESS) {
                 OpPostIrp = TRUE;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             //
@@ -661,7 +661,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
         if (!Nocache) {
 
             if (IsDirectory(Fcb)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             if (FileObject->PrivateCacheMap == NULL) {
@@ -692,7 +692,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                 if (Buffer == NULL) {
                     Status = STATUS_INVALID_USER_BUFFER;
                     DbgBreak();
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 if (!CcCopyRead(FileObject, &ByteOffset, ReturnedLength,
@@ -703,7 +703,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                                                       Buffer, &Irp->IoStatus)) {
                         Status = STATUS_PENDING;
                         DbgBreak();
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
                 Status = Irp->IoStatus.Status;
@@ -722,7 +722,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                     }
                     Irp->IoStatus.Information = ReturnedLength;
                     Status = STATUS_SUCCESS;
-                    _SEH2_LEAVE;
+                    __leave;
                 } else {
                     BytesRead = (ULONG)(Fcb->Header.ValidDataLength.QuadPart - ByteOffset.QuadPart);
                     if (SystemVA) {
@@ -737,7 +737,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
                          IoReadAccess );
 
             if (!NT_SUCCESS(Status)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Status = Ext2ReadInode(
@@ -753,13 +753,13 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
             /* we need re-queue this request in case STATUS_CANT_WAIT
                and fail it in other failure cases  */
             if (!NT_SUCCESS(Status)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* pended by low level device */
             if (Status == STATUS_PENDING) {
                 IrpContext->Irp = Irp = NULL;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Irp = IrpContext->Irp;
@@ -888,7 +888,7 @@ Ext2Read (IN PEXT2_IRP_CONTEXT IrpContext)
             if (IsExt2FsDevice(DeviceObject)) {
                 Status = STATUS_INVALID_DEVICE_REQUEST;
                 bCompleteRequest = TRUE;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -897,7 +897,7 @@ Ext2Read (IN PEXT2_IRP_CONTEXT IrpContext)
                 Status = STATUS_INVALID_DEVICE_REQUEST;
                 bCompleteRequest = TRUE;
 
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FileObject = IrpContext->FileObject;
@@ -908,7 +908,7 @@ Ext2Read (IN PEXT2_IRP_CONTEXT IrpContext)
 #ifdef __REACTOS__
                 bCompleteRequest = TRUE;
 #endif
-                _SEH2_LEAVE;
+                __leave;
             }
 
             FcbOrVcb = (PEXT2_FCBVCB) FileObject->FsContext;
@@ -923,7 +923,7 @@ Ext2Read (IN PEXT2_IRP_CONTEXT IrpContext)
                 if (IsFlagOn(Vcb->Flags, VCB_DISMOUNT_PENDING)) {
                     Status = STATUS_TOO_LATE;
                     bCompleteRequest = TRUE;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 Status = Ext2ReadFile(IrpContext);

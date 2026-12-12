@@ -72,7 +72,7 @@ Ext2FlushFile (
         /* do nothing if target fie was deleted */
         if (FlagOn(Fcb->Flags, FCB_DELETE_PENDING)) {
             IoStatus.Status = STATUS_FILE_DELETED;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* update timestamp and achieve attribute */
@@ -91,7 +91,7 @@ Ext2FlushFile (
 
         if (IsDirectory(Fcb)) {
             IoStatus.Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         DEBUG(DL_INF, ( "Ext2FlushFile: Flushing File Inode=%xh %S ...\n",
@@ -176,7 +176,7 @@ Ext2Flush (IN PEXT2_IRP_CONTEXT IrpContext)
         //
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_INVALID_DEVICE_REQUEST;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -187,7 +187,7 @@ Ext2Flush (IN PEXT2_IRP_CONTEXT IrpContext)
         ASSERT(IsMounted(Vcb));
         if (IsVcbReadOnly(Vcb)) {
             Status =  STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Irp = IrpContext->Irp;
@@ -200,7 +200,7 @@ Ext2Flush (IN PEXT2_IRP_CONTEXT IrpContext)
         Ccb = (PEXT2_CCB) FileObject->FsContext2;
         if (Ccb == NULL) {
             Status =  STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         MainResourceAcquired =
@@ -214,7 +214,7 @@ Ext2Flush (IN PEXT2_IRP_CONTEXT IrpContext)
             Ext2VerifyVcb(IrpContext, Vcb);
             Status = Ext2FlushFiles(IrpContext, (PEXT2_VCB)(FcbOrVcb), FALSE);
             if (NT_SUCCESS(Status)) {
-                _SEH2_LEAVE;
+                __leave;
             }
 
             Status = Ext2FlushVolume(IrpContext, (PEXT2_VCB)(FcbOrVcb), FALSE);

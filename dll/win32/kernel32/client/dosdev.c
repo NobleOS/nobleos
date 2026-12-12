@@ -56,7 +56,7 @@ IsGlobalDeviceMap(
             if (PNameInfo == NULL)
             {
                 Status = STATUS_NO_MEMORY;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Query again handle information */
@@ -592,7 +592,7 @@ QueryDosDeviceW(
             if (!NT_SUCCESS(Status))
             {
                 WARN("NtOpenSymbolicLinkObject() failed (Status %lx)\n", Status);
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /*
@@ -614,7 +614,7 @@ QueryDosDeviceW(
             if (!NT_SUCCESS(Status))
             {
                 WARN("NtQuerySymbolicLinkObject() failed (Status %lx)\n", Status);
-                _SEH2_LEAVE;
+                __leave;
             }
 
             TRACE("ReturnLength: %lu\n", ReturnLength);
@@ -629,7 +629,7 @@ QueryDosDeviceW(
                 {
                     TRACE("Buffer is too small\n");
                     Status = STATUS_BUFFER_TOO_SMALL;
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /* Append null-character */
@@ -644,7 +644,7 @@ QueryDosDeviceW(
                 Length++;
             }
 
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /*
@@ -691,7 +691,7 @@ QueryDosDeviceW(
             if (Buffer == NULL)
             {
                 Status = STATUS_INSUFFICIENT_RESOURCES;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Perform the query */
@@ -707,7 +707,7 @@ QueryDosDeviceW(
             {
                 if (Status != STATUS_NO_MORE_ENTRIES)
                 {
-                    _SEH2_LEAVE;
+                    __leave;
                 }
 
                 /*
@@ -747,7 +747,7 @@ QueryDosDeviceW(
                             ucchMax - NameLength - Length < sizeof(WCHAR))
                         {
                             Status = STATUS_BUFFER_TOO_SMALL;
-                            _SEH2_LEAVE;
+                            __leave;
                         }
 
                         /* Copy and NULL terminate string */
@@ -804,7 +804,7 @@ QueryDosDeviceW(
         if (Status == STATUS_MORE_ENTRIES)
         {
             Status = STATUS_BUFFER_TOO_SMALL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* Now, if we had to handle GLOBAL??, go for it! */
@@ -825,7 +825,7 @@ QueryDosDeviceW(
             if (!NT_SUCCESS(Status))
             {
                 WARN("NtOpenDirectoryObject() failed (Status %lx)\n", Status);
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /*
@@ -842,7 +842,7 @@ QueryDosDeviceW(
                     if (Buffer == NULL)
                     {
                         Status = STATUS_INSUFFICIENT_RESOURCES;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
                 }
 
@@ -859,7 +859,7 @@ QueryDosDeviceW(
                 {
                     if (Status != STATUS_NO_MORE_ENTRIES)
                     {
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     /*
@@ -962,14 +962,14 @@ QueryDosDeviceW(
             if (Status == STATUS_MORE_ENTRIES)
             {
                 Status = STATUS_BUFFER_TOO_SMALL;
-                _SEH2_LEAVE;
+                __leave;
             }
         }
 
         /* If we failed somewhere, just leave */
         if (!NT_SUCCESS(Status))
         {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         /* If we returned no entries, time to write the empty string */
@@ -979,7 +979,7 @@ QueryDosDeviceW(
             if (ucchMax <= 0)
             {
                 Status = STATUS_BUFFER_TOO_SMALL;
-                _SEH2_LEAVE;
+                __leave;
             }
 
             /* Emptry string is one char (terminator!) */

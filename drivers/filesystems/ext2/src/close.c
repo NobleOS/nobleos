@@ -46,7 +46,7 @@ Ext2Close (IN PEXT2_IRP_CONTEXT IrpContext)
         if (IsExt2FsDevice(DeviceObject)) {
             Status = STATUS_SUCCESS;
             Vcb = NULL;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         Vcb = (PEXT2_VCB) DeviceObject->DeviceExtension;
@@ -66,7 +66,7 @@ Ext2Close (IN PEXT2_IRP_CONTEXT IrpContext)
             Fcb = (PEXT2_FCB) FileObject->FsContext;
             if (!Fcb) {
                 Status = STATUS_SUCCESS;
-                _SEH2_LEAVE;
+                __leave;
             }
             ASSERT(Fcb != NULL);
             Ccb = (PEXT2_CCB) FileObject->FsContext2;
@@ -92,7 +92,7 @@ Ext2Close (IN PEXT2_IRP_CONTEXT IrpContext)
                 DEBUG(DL_INF, ("Ext2Close: PENDING ... Vcb: %xh/%xh\n",
                                    Vcb->OpenHandleCount, Vcb->ReferenceCount));
                 Status = STATUS_PENDING;
-                _SEH2_LEAVE;
+                __leave;
             }
             VcbResourceAcquired = TRUE;
 
@@ -107,19 +107,19 @@ Ext2Close (IN PEXT2_IRP_CONTEXT IrpContext)
             }
 
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if ( Fcb->Identifier.Type != EXT2FCB ||
              Fcb->Identifier.Size != sizeof(EXT2_FCB)) {
-            _SEH2_LEAVE;
+            __leave;
         }
 
         if (!ExAcquireResourceExclusiveLite(
                     &Fcb->MainResource,
                     TRUE )) {
             Status = STATUS_PENDING;
-            _SEH2_LEAVE;
+            __leave;
         }
         FcbResourceAcquired = TRUE;
 
@@ -129,7 +129,7 @@ Ext2Close (IN PEXT2_IRP_CONTEXT IrpContext)
             Ccb->Identifier.Type != EXT2CCB ||
             Ccb->Identifier.Size != sizeof(EXT2_CCB)) {
             Status = STATUS_SUCCESS;
-            _SEH2_LEAVE;
+            __leave;
         }
 
         DEBUG(DL_INF, ( "Ext2Close: Fcb = %p OpenHandleCount= %u ReferenceCount=%u NonCachedCount=%u %wZ\n",

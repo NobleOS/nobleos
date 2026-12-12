@@ -171,7 +171,7 @@ ProbeAndCaptureUnicodeString(OUT PUNICODE_STRING Dest,
                     if (Buffer == NULL)
                     {
                         Status = STATUS_INSUFFICIENT_RESOURCES;
-                        _SEH2_LEAVE;
+                        __leave;
                     }
 
                     /* Copy it */

@@ -783,7 +783,7 @@ DEFINE_TEST(test_continue_execution_12)
 }
 //}}}
 
-/* _SEH2_LEAVE *///{{{
+/* __leave *///{{{
 DEFINE_TEST(test_leave_1)
 {
 	static int ret;
@@ -793,7 +793,7 @@ DEFINE_TEST(test_leave_1)
 	__try
 	{
 		ret = return_positive();
-		_SEH2_LEAVE;
+		__leave;
 		ret = return_zero();
 	}
 	_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
@@ -814,7 +814,7 @@ DEFINE_TEST(test_leave_2)
 	__try
 	{
 		ret = return_positive();
-		_SEH2_LEAVE;
+		__leave;
 
 		RaiseException(0xE00DEAD0, 0, 0, NULL);
 		ret = return_zero();
@@ -839,7 +839,7 @@ DEFINE_TEST(test_leave_3)
 		ret = return_positive();
 
 		if(return_one())
-			_SEH2_LEAVE;
+			__leave;
 
 		ret = return_zero();
 	}
@@ -868,7 +868,7 @@ DEFINE_TEST(test_leave_4)
 			if(i == return_one())
 			{
 				ret = return_positive();
-				_SEH2_LEAVE;
+				__leave;
 			}
 		}
 
@@ -894,7 +894,7 @@ DEFINE_TEST(test_leave_5)
 		switch(return_one())
 		{
 		case 0: ret = return_zero();
-		case 1: ret = return_positive(); _SEH2_LEAVE;
+		case 1: ret = return_positive(); __leave;
 		case 2: ret = return_zero();
 		}
 
@@ -919,7 +919,7 @@ DEFINE_TEST(test_leave_6)
 	{
 		__try
 		{
-			_SEH2_LEAVE;
+			__leave;
 		}
 		_SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
 		{
@@ -1134,7 +1134,7 @@ DEFINE_TEST(test_finally_2)
 	__try
 	{
 		ret = return_arg(ret);
-		_SEH2_LEAVE;
+		__leave;
 	}
 	__finally
 	{
@@ -1259,7 +1259,7 @@ DEFINE_TEST(test_finally_7)
 		__try
 		{
 			ret = return_arg(ret);
-			_SEH2_LEAVE;
+			__leave;
 		}
 		__finally
 		{
@@ -2072,7 +2072,7 @@ DEFINE_TEST(test_abnorm_2)
 
 	__try
 	{
-		_SEH2_LEAVE;
+		__leave;
 	}
 	__finally
 	{
@@ -2168,7 +2168,7 @@ DEFINE_TEST(test_abnorm_6)
 	{
 		__try
 		{
-			_SEH2_LEAVE;
+			__leave;
 		}
 		__finally
 		{
