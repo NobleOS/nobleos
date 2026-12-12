@@ -345,6 +345,11 @@ BOOLEAN MmInitializeMemoryManager(VOID)
     MmCheckFreeldrImageFile();
 
     BiosMemoryMap = MachVtbl.GetMemoryMap(&BiosMemoryMapEntryCount);
+    if (BiosMemoryMap == NULL)
+    {
+        /* No usable map: the physical page limits below would underflow. */
+        return FALSE;
+    }
 
 #if DBG
     // Dump the system memory map
