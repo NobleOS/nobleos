@@ -194,27 +194,6 @@ GetDefaultClusterSize(LPWSTR szFs, PDWORD pClusterSize, PULARGE_INTEGER TotalNum
         else
             return FALSE;
     }
-    else if (!_wcsicmp(szFs, L"FATX"))
-    {
-        if (TotalNumberOfBytes->QuadPart <= (16 * 1024 * 1024))
-            ClusterSize = 2048;
-        else if (TotalNumberOfBytes->QuadPart <= (32 * 1024 * 1024))
-            ClusterSize = 512;
-        else if (TotalNumberOfBytes->QuadPart <= (64 * 1024 * 1024))
-            ClusterSize = 1024;
-        else if (TotalNumberOfBytes->QuadPart <= (128 * 1024 * 1024))
-            ClusterSize = 2048;
-        else if (TotalNumberOfBytes->QuadPart <= (256 * 1024 * 1024))
-            ClusterSize = 4096;
-        else if (TotalNumberOfBytes->QuadPart <= (8192LL * 1024LL * 1024LL))
-            ClusterSize = 2048;
-        else if (TotalNumberOfBytes->QuadPart <= (16384LL * 1024LL * 1024LL))
-            ClusterSize = 8192;
-        else if (TotalNumberOfBytes->QuadPart <= (32768LL * 1024LL * 1024LL))
-            ClusterSize = 16384;
-        else
-            return FALSE;
-    }
     else if (!_wcsicmp(szFs, L"NTFS"))
     {
         if (TotalNumberOfBytes->QuadPart <= (512 * 1024 * 1024))
@@ -225,16 +204,6 @@ GetDefaultClusterSize(LPWSTR szFs, PDWORD pClusterSize, PULARGE_INTEGER TotalNum
             ClusterSize = 2048;
         else
             ClusterSize = 2048;
-    }
-    else if (!_wcsicmp(szFs, L"EXT2"))
-    {
-        // auto block size calculation
-        ClusterSize = 0;
-    }
-    else if (!_wcsicmp(szFs, L"BtrFS"))
-    {
-        // auto block size calculation
-        ClusterSize = 0;
     }
     else
         return FALSE;
@@ -275,17 +244,9 @@ InsertDefaultClusterSizeForFs(HWND hwndDlg, PFORMAT_DRIVE_CONTEXT pContext)
     {
         pwszFsSizeLimit = L"32GB";
     }
-    else if (!_wcsicmp(wszBuf, L"FATX"))
-    {
-        pwszFsSizeLimit = L"1GB/32GB";
-    }
     else if (!_wcsicmp(wszBuf, L"NTFS"))
     {
         pwszFsSizeLimit = L"256TB";
-    }
-    else if (!_wcsicmp(wszBuf, L"EXT2"))
-    {
-        pwszFsSizeLimit = L"32TB";
     }
     else
     {
@@ -295,10 +256,7 @@ InsertDefaultClusterSizeForFs(HWND hwndDlg, PFORMAT_DRIVE_CONTEXT pContext)
     if (!_wcsicmp(wszBuf, L"FAT16") ||
         !_wcsicmp(wszBuf, L"FAT") || // REACTOS HACK
         !_wcsicmp(wszBuf, L"FAT32") ||
-        !_wcsicmp(wszBuf, L"FATX") ||
-        !_wcsicmp(wszBuf, L"NTFS") ||
-        !_wcsicmp(wszBuf, L"EXT2") ||
-        !_wcsicmp(wszBuf, L"BtrFS"))
+        !_wcsicmp(wszBuf, L"NTFS"))
     {
         if (!GetDefaultClusterSize(wszBuf, &ClusterSize, &TotalNumberOfBytes))
         {
@@ -335,9 +293,7 @@ InsertDefaultClusterSizeForFs(HWND hwndDlg, PFORMAT_DRIVE_CONTEXT pContext)
 
         SendMessageW(GetDlgItem(hwndDlg, 28675), BM_SETCHECK, BST_UNCHECKED, 0);
 #if 0 // TODO: Call EnableVolumeCompression if checked
-        if (!_wcsicmp(wszBuf, L"EXT2") ||
-            !_wcsicmp(wszBuf, L"BtrFS") ||
-            !_wcsicmp(wszBuf, L"NTFS"))
+        if (!_wcsicmp(wszBuf, L"NTFS"))
         {
             /* Enable the "Enable Compression" button */
             EnableWindow(GetDlgItem(hwndDlg, 28675), TRUE);
