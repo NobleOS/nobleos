@@ -27,7 +27,6 @@ int WINAPI RegisterServicesProcess(DWORD ServicesProcessId);
 
 BOOL ScmInitialize = FALSE;
 BOOL ScmShutdown = FALSE;
-BOOL ScmLiveSetup = FALSE;
 BOOL ScmSetupInProgress = FALSE;
 static HANDLE hScmShutdownEvent = NULL;
 static HANDLE hScmSecurityServicesEvent = NULL;
@@ -53,7 +52,6 @@ PrintString(LPCSTR fmt, ...)
 DWORD
 CheckForLiveCD(VOID)
 {
-    WCHAR CommandLine[MAX_PATH];
     HKEY hSetupKey;
     DWORD dwSetupType;
     DWORD dwSetupInProgress;
@@ -86,28 +84,6 @@ CheckForLiveCD(VOID)
         dwSize != sizeof(DWORD) ||
         dwSetupType == 0)
         goto done;
-
-    /* Read the CmdLine value */
-    dwSize = sizeof(CommandLine);
-    dwError = RegQueryValueExW(hSetupKey,
-                               L"CmdLine",
-                               NULL,
-                               &dwType,
-                               (LPBYTE)CommandLine,
-                               &dwSize);
-
-    if (dwError != ERROR_SUCCESS ||
-        (dwType != REG_SZ &&
-         dwType != REG_EXPAND_SZ &&
-         dwType != REG_MULTI_SZ))
-        goto done;
-
-    /* Check for the '-mini' option */
-    if (wcsstr(CommandLine, L" -mini") != NULL)
-    {
-        DPRINT1("Running on LiveCD\n");
-        ScmLiveSetup = TRUE;
-    }
 
     /* Read the SystemSetupInProgress value */
     dwSize = sizeof(DWORD);
