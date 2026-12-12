@@ -19,8 +19,11 @@ The known-failures file holds one ``module:test`` per line.  A line
 blank lines and other comments are ignored.  A line ``# reason (core): ...``
 starts entries that are known failures only in core runs, because the test
 needs a component that only the desktop profile ships; a desktop run treats
-them as unlisted.  An entry before any reason, a duplicate entry or a
-malformed line is rejected (exit 2).
+them as unlisted.  The same form scopes entries to one firmware:
+``# reason (uefi): ...`` lists failures that only a UEFI run has, and
+``# reason (bios): ...`` the opposite.  Scopes may be combined, for example
+``# reason (core, uefi): ...``.  An entry before any reason, a duplicate
+entry, an unknown scope or a malformed line is rejected (exit 2).
 
 With ``--excluded FILE`` the gate runs in gating mode: the run was given the
 same ``module:test`` lines as its exclude list, so those cases have no
@@ -30,8 +33,8 @@ The ``newly passing`` list is left out, since the excluded tests never ran.
 
 Usage:
     check-known-failures.py junit.xml --result result.json \
-        --known-failures known-failures.txt [--excluded exclude.txt] \
-        [--summary summary.md]
+        --known-failures known-failures.txt [--firmware bios] \
+        [--excluded exclude.txt] [--summary summary.md]
 """
 
 import argparse
@@ -42,25 +45,65 @@ import sys
 import xml.etree.ElementTree as ET
 
 REASON_RE = re.compile(
-    r"^#\s*reason(?:\s*\((?P<profile>core)\))?:\s*(?P<reason>.*)$")
+    r"^#\s*reason(?:\s*\((?P<scopes>[^)]*)\))?:\s*(?P<reason>.*)$")
 ABSENT_RE = re.compile(r"^#\s*absent-on-core:\s*(?P<module>[^\s:]+)$")
 ENTRY_RE = re.compile(r"^[^\s:]+:[^\s:]+$")
+
+# A scope names the profile or the firmware an entry applies to.  An entry
+# without one applies everywhere.
+PROFILE_SCOPES = ("core", "desktop")
+FIRMWARE_SCOPES = ("bios", "uefi")
+SCOPES = PROFILE_SCOPES + FIRMWARE_SCOPES
 
 
 class KnownFailuresError(Exception):
     """The known-failures file is malformed."""
 
 
-def parse_known_failures(text, profile=None):
+def _parse_scopes(text, lineno):
+    """Split a ``# reason (...)`` scope list and reject unknown names."""
+    scopes = [scope.strip() for scope in text.split(",")]
+    if not any(scopes):
+        raise KnownFailuresError("line %d: empty scope" % lineno)
+    for scope in scopes:
+        if not scope:
+            raise KnownFailuresError(
+                "line %d: empty scope name" % lineno)
+        if scope not in SCOPES:
+            raise KnownFailuresError(
+                "line %d: unknown scope %r" % (lineno, scope))
+    return scopes
+
+
+def _scope_matches(scopes, profile, firmware):
+    """Return True when an entry with `scopes` applies to this run.
+
+    Only the dimensions the scope names are checked, so ``(core, uefi)``
+    needs both to match while ``(uefi)`` matches any profile.  `profile` or
+    `firmware` may be None, which means the caller accepts every value of
+    that dimension.
+    """
+    profiles = [scope for scope in scopes if scope in PROFILE_SCOPES]
+    firmwares = [scope for scope in scopes if scope in FIRMWARE_SCOPES]
+    if profiles and profile is not None and profile not in profiles:
+        return False
+    if firmwares and firmware is not None and firmware not in firmwares:
+        return False
+    return True
+
+
+def parse_known_failures(text, profile=None, firmware=None):
     """Return an ordered dict mapping ``module:test`` to its reason.
 
     Entries under a ``# reason (core):`` line are left out when `profile`
-    is given and is not ``core``.
+    is given and is not ``core``.  Entries under a ``# reason (uefi):`` or
+    ``# reason (bios):`` line are left out when `firmware` is given and does
+    not match.
     """
     entries = {}
     skipped = set()
     reason = None
-    scope = None
+    scopes = []
     for lineno, raw_line in enumerate(text.splitlines(), 1):
         line = raw_line.strip()
         if not line:
@@ -69,7 +112,9 @@ def parse_known_failures(text, profile=None):
             match = REASON_RE.match(line)
             if match:
                 reason = match.group("reason").strip()
-                scope = match.group("profile")
+                raw_scopes = match.group("scopes")
+                scopes = (_parse_scopes(raw_scopes, lineno)
+                          if raw_scopes is not None else [])
                 if not reason:
                     raise KnownFailuresError(
                         "line %d: empty reason" % lineno)
@@ -83,7 +128,7 @@ def parse_known_failures(text, profile=None):
         if line in entries or line in skipped:
             raise KnownFailuresError(
                 "line %d: duplicate entry %r" % (lineno, line))
-        if scope is not None and profile is not None and scope != profile:
+        if not _scope_matches(scopes, profile, firmware):
             skipped.add(line)
             continue
         entries[line] = reason
@@ -292,6 +337,11 @@ def parse_args(argv=None):
              "'# absent-on-core', desktop ignores entries under "
              "'# reason (core):' (default: core)")
     parser.add_argument(
+        "--firmware", choices=("bios", "uefi"), default="bios",
+        help="Firmware of the run; entries under '# reason (uefi):' or "
+             "'# reason (bios):' that name the other firmware are ignored "
+             "(default: bios)")
+    parser.add_argument(
         "--excluded", default=None, metavar="FILE",
         help="Exclude list the run was given, one module:test per line; "
              "turns on gating mode")
@@ -304,7 +354,7 @@ def main(argv=None):
     try:
         with open(args.known_failures, "r", encoding="utf-8") as f:
             known_text = f.read()
-        known = parse_known_failures(known_text, args.profile)
+        known = parse_known_failures(known_text, args.profile, args.firmware)
         absent = parse_absent_modules(known_text)
     except (OSError, UnicodeError) as e:
         print("error: cannot read %s: %s" % (args.known_failures, e),

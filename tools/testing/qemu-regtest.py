@@ -186,29 +186,32 @@ def load_exclude_file(path):
     return gate.load_excluded(path)
 
 
-def load_known_failures_exclusions(path):
+def load_known_failures_exclusions(path, firmware=None):
     """Return every entry of a known-failures file as an exclude list.
 
     All entries are taken, whatever their reason and profile, because an
-    excluded test cannot fail the gate in any profile.
+    excluded test cannot fail the gate in any profile.  With `firmware`
+    given, entries that are known failures only on the other firmware are
+    left out: they still have to run here, so a failure of theirs is caught.
     """
     with open(path, "r", encoding="utf-8") as f:
-        known = gate.parse_known_failures(f.read())
+        known = gate.parse_known_failures(f.read(), firmware=firmware)
     return list(known)
 
 
-def resolve_exclusions(exclude_path, exclude_known):
+def resolve_exclusions(exclude_path, exclude_known, firmware=None):
     """Return (entries, source) for --exclude/--exclude-known.
 
     `source` is None when neither option was given.  `--exclude-known` reads
-    the checked-in known-failures file.
+    the checked-in known-failures file, scoped to `firmware` when given.
     """
     if exclude_path and exclude_known:
         raise ValueError("--exclude and --exclude-known cannot be combined")
     if exclude_path:
         return load_exclude_file(exclude_path), os.path.abspath(exclude_path)
     if exclude_known:
-        return (load_known_failures_exclusions(DEFAULT_KNOWN_FAILURES),
+        return (load_known_failures_exclusions(DEFAULT_KNOWN_FAILURES,
+                                               firmware),
                 DEFAULT_KNOWN_FAILURES)
     return [], None
 
@@ -737,7 +740,7 @@ def run_regtest(args):
 
     try:
         exclusions, exclusion_source = resolve_exclusions(
-            args.exclude, args.exclude_known)
+            args.exclude, args.exclude_known, args.firmware)
     except ValueError as e:
         print(str(e), file=sys.stderr)
         return 2
