@@ -102,6 +102,7 @@ class PullRequestPlanTest(unittest.TestCase):
         self.assertEqual(plan["shard_count"], 2)
         self.assertEqual(plan["shards"], [0, 1])
         self.assertEqual(plan["only"], [])
+        self.assertEqual(plan["firmware"], ["bios"])
 
     def test_one_code_file_prevents_the_skip(self):
         plan = plan_tool.build_plan(
@@ -153,29 +154,47 @@ class PullRequestPlanTest(unittest.TestCase):
     def test_dispatch_inputs_are_ignored_on_a_pull_request(self):
         plan = plan_tool.build_plan(
             "pull_request", changed_files=["kernel32/file.c"],
-            mode="full", only="kernel32:Version")
+            mode="full", only="kernel32:Version", firmware="uefi")
         self.assertEqual(plan["mode"], "gating")
         self.assertEqual(plan["only"], [])
+        self.assertEqual(plan["firmware"], ["bios"])
 
 
 class OtherEventPlanTest(unittest.TestCase):
-    def test_schedule_is_full_and_four_shards(self):
+    def test_schedule_is_full_and_four_shards_on_both_firmwares(self):
         plan = plan_tool.build_plan("schedule", changed_files=["README.md"])
         self.assertFalse(plan["skip"])
         self.assertEqual(plan["mode"], "full")
         self.assertEqual(plan["shard_count"], 4)
         self.assertEqual(plan["shards"], [0, 1, 2, 3])
+        self.assertEqual(plan["firmware"], ["bios", "uefi"])
 
-    def test_dispatch_defaults_to_gating(self):
+    def test_dispatch_defaults_to_gating_on_bios(self):
         plan = plan_tool.build_plan("workflow_dispatch")
         self.assertFalse(plan["skip"])
         self.assertEqual(plan["mode"], "gating")
         self.assertEqual(plan["shard_count"], 2)
+        self.assertEqual(plan["firmware"], ["bios"])
 
     def test_dispatch_full(self):
         plan = plan_tool.build_plan("workflow_dispatch", mode="full")
         self.assertEqual(plan["mode"], "full")
         self.assertEqual(plan["shard_count"], 4)
+
+    def test_dispatch_uefi_runs_only_uefi(self):
+        plan = plan_tool.build_plan(
+            "workflow_dispatch", mode="full", firmware="uefi")
+        self.assertEqual(plan["firmware"], ["uefi"])
+        self.assertIn("UEFI", plan["reason"])
+
+    def test_invalid_dispatch_firmware_is_rejected(self):
+        with self.assertRaises(plan_tool.PlanError):
+            plan_tool.build_plan("workflow_dispatch", firmware="coreboot")
+
+    def test_invalid_firmware_is_rejected_for_every_event(self):
+        for event in ("pull_request", "schedule"):
+            with self.assertRaises(plan_tool.PlanError):
+                plan_tool.build_plan(event, firmware="coreboot")
 
     def test_dispatch_only_runs_one_shard(self):
         plan = plan_tool.build_plan(
@@ -218,6 +237,7 @@ class CliTest(unittest.TestCase):
         self.assertEqual(values["skip"], "true")
         self.assertEqual(values["shard_count"], "2")
         self.assertEqual(json.loads(values["shards"]), [0, 1])
+        self.assertEqual(json.loads(values["firmware"]), ["bios"])
         self.assertEqual(json.loads(values["only"]), [])
         self.assertTrue(values["reason"])
 
@@ -231,8 +251,17 @@ class CliTest(unittest.TestCase):
         self.assertEqual(values["skip"], "false")
         self.assertEqual(values["shard_count"], "1")
         self.assertEqual(json.loads(values["shards"]), [0])
+        self.assertEqual(json.loads(values["firmware"]), ["bios"])
         self.assertEqual(json.loads(values["only"]),
                          ["kernel32:Version", "ntdll:NtOpenKey"])
+
+    def test_dispatch_firmware_reaches_the_outputs(self):
+        rc, values = self._run([
+            "--event", "workflow_dispatch", "--mode", "full",
+            "--firmware", "uefi",
+        ])
+        self.assertEqual(rc, 0)
+        self.assertEqual(json.loads(values["firmware"]), ["uefi"])
 
     def test_pull_request_without_a_diff_source_fails(self):
         with tempfile.TemporaryDirectory() as tmp:

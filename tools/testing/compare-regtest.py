@@ -289,6 +289,10 @@ def parse_args(argv=None):
         help="Build profile of the runs; scopes '# reason (core):' entries "
              "(default: core)")
     parser.add_argument(
+        "--firmware", choices=("bios", "uefi"), default="bios",
+        help="Firmware of the runs; scopes '# reason (uefi):' and "
+             "'# reason (bios):' entries (default: bios)")
+    parser.add_argument(
         "--failure-percent", type=float, default=10.0,
         help="A failure rise is reported when it is more than this percentage "
              "of the baseline failures (default: 10)")
@@ -321,7 +325,7 @@ def main(argv=None):
         with open(args.known_failures, "r", encoding="utf-8") as f:
             known_text = f.read()
         known = check_known_failures.parse_known_failures(
-            known_text, args.profile)
+            known_text, args.profile, args.firmware)
     except (OSError, UnicodeError) as e:
         print("error: cannot read %s: %s" % (args.known_failures, e),
               file=sys.stderr)

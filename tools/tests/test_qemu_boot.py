@@ -103,6 +103,7 @@ class QemuBootClassifierTest(unittest.TestCase):
             self.assertIn("-enable-kvm", bios_cmd)
             self.assertIn("-cdrom", bios_cmd)
             self.assertNotIn("q35", bios_cmd)
+            self.assertIn("user,model=e1000", bios_cmd)
 
             uefi_cmd = qemu_boot.build_qemu_command(
                 iso_path="/tmp/bootcd.iso",
@@ -116,6 +117,7 @@ class QemuBootClassifierTest(unittest.TestCase):
             )
             self.assertNotIn("-enable-kvm", uefi_cmd)
             self.assertIn("q35", uefi_cmd)
+            self.assertIn("user,model=e1000", uefi_cmd)
             vars_copy = os.path.join(tmp, "OVMF_VARS_4M.fd")
             self.assertTrue(os.path.isfile(vars_copy))
             self.assertIn(f"if=pflash,format=raw,file={vars_copy}", uefi_cmd)

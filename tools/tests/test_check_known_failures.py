@@ -488,3 +488,91 @@ class CoreOnlyReasonTest(unittest.TestCase):
         for profile in (None, "core", "desktop"):
             with self.assertRaises(gate.KnownFailuresError):
                 gate.parse_known_failures(text, profile)
+
+
+class FirmwareOnlyReasonTest(unittest.TestCase):
+    TEXT = ("# reason: fails on both firmwares\nkernel32:file\n"
+            "# reason (uefi): UEFI-only failure\nntdll:uefi_only\n"
+            "# reason (bios): BIOS-only failure\nntdll:bios_only\n"
+            "# reason (core, uefi): core and UEFI\nuser32:both\n"
+            "# reason (desktop, bios): desktop and BIOS\nuser32:other\n")
+
+    def test_uefi_entries_are_known_in_uefi_runs(self):
+        known = gate.parse_known_failures(self.TEXT, "core", "uefi")
+        self.assertEqual(known["ntdll:uefi_only"], "UEFI-only failure")
+        self.assertNotIn("ntdll:bios_only", known)
+
+    def test_bios_entries_are_known_in_bios_runs(self):
+        known = gate.parse_known_failures(self.TEXT, "core", "bios")
+        self.assertEqual(known["ntdll:bios_only"], "BIOS-only failure")
+        self.assertNotIn("ntdll:uefi_only", known)
+
+    def test_the_default_firmware_is_bios(self):
+        args = gate.parse_args(
+            ["junit.xml", "--known-failures", "k.txt", "--result", "r.json"])
+        self.assertEqual(args.firmware, "bios")
+
+    def test_scopes_combine(self):
+        known = gate.parse_known_failures(self.TEXT, "core", "uefi")
+        self.assertIn("user32:both", known)
+        self.assertNotIn("user32:other", known)
+        known = gate.parse_known_failures(self.TEXT, "desktop", "bios")
+        self.assertIn("user32:other", known)
+        self.assertNotIn("user32:both", known)
+
+    def test_a_firmware_scope_alone_matches_any_profile(self):
+        known = gate.parse_known_failures(self.TEXT, "desktop", "uefi")
+        self.assertIn("ntdll:uefi_only", known)
+        # A combined scope needs both dimensions to match.
+        self.assertNotIn("user32:both", known)
+
+    def test_without_a_firmware_every_entry_is_kept(self):
+        known = gate.parse_known_failures(self.TEXT)
+        self.assertEqual(len(known), 5)
+
+    def test_unknown_scope_is_rejected(self):
+        with self.assertRaises(gate.KnownFailuresError):
+            gate.parse_known_failures(
+                "# reason (gpu): typo\nkernel32:file\n")
+
+    def test_empty_scope_is_rejected(self):
+        for text in ("# reason (): none\nkernel32:file\n",
+                     "# reason (core,): trailing\nkernel32:file\n"):
+            with self.assertRaises(gate.KnownFailuresError):
+                gate.parse_known_failures(text)
+
+    def _run(self, cases, firmware):
+        with tempfile.TemporaryDirectory() as tmp:
+            junit_path = os.path.join(tmp, "junit.xml")
+            result_path = os.path.join(tmp, "result.json")
+            known_path = os.path.join(tmp, "known-failures.txt")
+            write_junit(junit_path, cases)
+            write_result(result_path)
+            with open(known_path, "w", encoding="utf-8") as f:
+                f.write(self.TEXT)
+            stderr = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(stderr):
+                code = gate.main([
+                    junit_path, "--known-failures", known_path,
+                    "--result", result_path, "--firmware", firmware])
+        return code, stderr.getvalue()
+
+    def test_main_accepts_the_firmware_option(self):
+        # kernel32:file and user32:both are this firmware's other listed
+        # entries, so their modules must produce results.
+        code, stderr = self._run([
+            ("kernel32", "file", "failed"),
+            ("ntdll", "uefi_only", "failed"),
+            ("user32", "both", "failed"),
+        ], "uefi")
+        self.assertEqual(code, 0, stderr)
+
+        # The same UEFI-only failure is unlisted on BIOS.
+        code, stderr = self._run([
+            ("kernel32", "file", "failed"),
+            ("ntdll", "uefi_only", "failed"),
+            ("user32", "other", "failed"),
+        ], "bios")
+        self.assertEqual(code, 1)
+        self.assertIn("unlisted failing test: ntdll:uefi_only", stderr)

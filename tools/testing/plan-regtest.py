@@ -14,8 +14,13 @@ The workflow calls this from its ``plan`` job for every event:
   runs the full suite on four shards;
 * a pull request whose changed files are all documentation is skipped (the
   gate job still reports success, so the required check is not blocked);
-* the nightly schedule runs the full suite on four shards;
-* a manual dispatch runs the requested mode.
+* the nightly schedule runs the full suite on four shards on both BIOS and
+  UEFI;
+* a manual dispatch runs the requested mode on the requested firmware.
+
+The firmware list is part of the plan, so the shard and gate jobs take their
+firmware from a matrix: pull requests always run BIOS, the nightly runs BIOS
+and UEFI, and a dispatch runs the one firmware it was given.
 
 A manual dispatch may pass ``--only`` selectors for a bisect.  Those selectors
 run as one subset on one shard, because qemu-regtest.py does not accept
@@ -31,8 +36,8 @@ Usage:
         --labels regtest-full --github-output "${GITHUB_OUTPUT}"
 
 Outputs (written to ``--github-output`` when given, otherwise printed as
-JSON): ``mode``, ``skip``, ``shard_count``, ``shards`` (a JSON list) and
-``only`` (a JSON list).
+JSON): ``mode``, ``skip``, ``firmware`` (a JSON list), ``shard_count``,
+``shards`` (a JSON list) and ``only`` (a JSON list).
 """
 
 import argparse
@@ -45,6 +50,8 @@ import sys
 # Keep this in step with qemu-regtest.py's SELECTOR_RE, so a bad selector is
 # rejected before a build starts instead of inside a shard job.
 SELECTOR_RE = re.compile(r"^[A-Za-z0-9_.:-]+$")
+
+FIRMWARES = ("bios", "uefi")
 
 # A change here needs the whole suite to prove it: the harness, the test
 # runner or the workflow itself.
@@ -138,17 +145,23 @@ def parse_selectors(text):
     return selectors
 
 
-def build_plan(event, changed_files=(), labels=(), mode=None, only=""):
+def build_plan(event, changed_files=(), labels=(), mode=None, only="",
+               firmware=None):
     """Return the plan for one workflow event.
 
-    ``changed_files`` only matters for a pull request; ``mode`` and ``only``
-    only matter for a manual dispatch.
+    ``changed_files`` only matters for a pull request; ``mode``, ``only``
+    and ``firmware`` only matter for a manual dispatch.  A pull request
+    always runs BIOS; the nightly runs BIOS and UEFI.
     """
     changed = [path for path in changed_files if path]
     label_set = set(labels)
     selectors = parse_selectors(only) if event == "workflow_dispatch" else []
+    firmware = (firmware or "bios").strip()
+    if firmware not in FIRMWARES:
+        raise PlanError("invalid firmware: %r" % firmware)
 
     if event == "pull_request":
+        firmwares = ["bios"]
         harness = [path for path in changed if touches_harness(path)]
         full_label = "regtest-full" in label_set
         if harness:
@@ -170,15 +183,17 @@ def build_plan(event, changed_files=(), labels=(), mode=None, only=""):
         elif not changed and not full_label:
             reason = "no changed files were listed; running the regression"
     elif event == "schedule":
+        firmwares = ["bios", "uefi"]
         mode = "full"
         skip = False
-        reason = "nightly full run"
+        reason = "nightly full run on BIOS and UEFI"
     elif event == "workflow_dispatch":
+        firmwares = [firmware]
         mode = (mode or "gating").strip()
         if mode not in ("gating", "full"):
             raise PlanError("invalid dispatch mode: %r" % mode)
         skip = False
-        reason = "manual %s run" % mode
+        reason = "manual %s run on %s" % (mode, firmware.upper())
     else:
         raise PlanError("unsupported event: %r" % event)
 
@@ -194,6 +209,7 @@ def build_plan(event, changed_files=(), labels=(), mode=None, only=""):
     return {
         "mode": mode,
         "skip": skip,
+        "firmware": firmwares,
         "shard_count": shard_count,
         "shards": shards,
         "only": selectors,
@@ -228,6 +244,7 @@ def write_outputs(path, plan):
     values = {
         "mode": plan["mode"],
         "skip": "true" if plan["skip"] else "false",
+        "firmware": json.dumps(plan["firmware"], separators=(",", ":")),
         "shard_count": str(plan["shard_count"]),
         "shards": json.dumps(plan["shards"], separators=(",", ":")),
         "only": json.dumps(plan["only"]),
@@ -254,6 +271,8 @@ def parse_args(argv=None):
                         help="comma-separated pull request labels")
     parser.add_argument("--mode", default=None,
                         help="dispatch mode: gating or full")
+    parser.add_argument("--firmware", default=None,
+                        help="dispatch firmware: bios or uefi (default: bios)")
     parser.add_argument("--only", default="",
                         help="dispatch --only selectors")
     parser.add_argument("--github-output", default=None, metavar="FILE",
@@ -280,6 +299,7 @@ def main(argv=None):
             labels=parse_labels(args.labels),
             mode=args.mode,
             only=args.only,
+            firmware=args.firmware,
         )
     except PlanError as e:
         print("error: %s" % e, file=sys.stderr)

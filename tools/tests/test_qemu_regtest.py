@@ -440,6 +440,35 @@ class ExcludeListTest(unittest.TestCase):
                 regtest.load_known_failures_exclusions(path),
                 ["kernel32:Version", "winspool:OpenPrinter"])
 
+    def test_firmware_scoped_entries_are_excluded_only_on_that_firmware(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(
+                tmp,
+                "# reason: both firmwares\nkernel32:Version\n"
+                "# reason (uefi): UEFI only\nntdll:NtOpenKey\n")
+            self.assertEqual(
+                regtest.load_known_failures_exclusions(path, "uefi"),
+                ["kernel32:Version", "ntdll:NtOpenKey"])
+            self.assertEqual(
+                regtest.load_known_failures_exclusions(path, "bios"),
+                ["kernel32:Version"])
+
+    def test_resolve_exclusions_passes_the_firmware(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(
+                tmp,
+                "# reason (bios): BIOS only\nkernel32:Version\n"
+                "# reason (uefi): UEFI only\nntdll:NtOpenKey\n")
+            with mock.patch.object(regtest, "DEFAULT_KNOWN_FAILURES", path):
+                entries, source = regtest.resolve_exclusions(
+                    None, True, "uefi")
+        self.assertEqual(entries, ["ntdll:NtOpenKey"])
+        self.assertEqual(source, path)
+
+    def test_the_default_firmware_is_bios(self):
+        args = regtest.parse_args(["testcd.iso", "--out", "o"])
+        self.assertEqual(args.firmware, "bios")
+
     def test_no_options_means_no_exclusions(self):
         self.assertEqual(regtest.resolve_exclusions(None, False), ([], None))
 

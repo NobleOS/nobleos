@@ -637,3 +637,17 @@ shlwapi:PathIsUNC
 shlwapi:PathIsUNCServer
 # reason: started failing with NT 10.0 with no version check in its path: SetWindowPlacement returns TRUE but leaves ERROR_INVALID_WINDOW_HANDLE from an internal SetWindowPos; under investigation
 user32:SetWindowPlacement
+
+# Known failures on one firmware only. A UEFI run treats '# reason (bios):'
+# entries as unlisted and a BIOS run treats '# reason (uefi):' entries the
+# same way; entries without a firmware scope apply to both.
+# reason (uefi): GetFirmwareEnvironmentVariable needs the firmware runtime
+# services, which are unimplemented (NtQuerySystemEnvironmentValueEx,
+# ntoskrnl/ex/sysinfo.c:567), so the test's own UEFI probe reports BIOS and
+# then GetFirmwareType correctly returns FirmwareTypeUefi
+# (modules/rostests/apitests/kernel32/UEFIFirmware.c:94-96, 72)
+kernel32:UEFIFirmware
+# reason (uefi): the UEFI boot exposes no legacy SMBIOS entry point in the
+# 0xF0000-0xFFFFF range, so NtQuerySystemInformation(SystemFirmwareTableInformation)
+# returns STATUS_NOT_FOUND (ntoskrnl/wmi/smbios.c:139-177)
+kernel32:version
