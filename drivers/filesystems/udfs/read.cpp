@@ -142,7 +142,7 @@ UDFPostStackOverflowRead(
         //  And wait for the worker thread to complete the item
         DbgWaitForSingleObject(Event, NULL);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         UDFReleaseResource( Resource );
         MyFreePool__( Event );
@@ -766,7 +766,7 @@ UDFCommonRead(
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(CacheLocked) {
             WCacheEODirect__(&(Vcb->FastCache), Vcb);
@@ -998,7 +998,7 @@ UDFLockCallersBuffer(
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if (!NT_SUCCESS(RC) && PtrMdl) {
             MmPrint(("    Free MDL=%x\n", PtrMdl));
             IoFreeMdl(PtrMdl);
@@ -1085,7 +1085,7 @@ UDFUnlockCallersBuffer(
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         NOTHING;
     } _SEH2_END;
 

@@ -301,7 +301,7 @@ WCacheInit__(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(!OS_SUCCESS(RC)) {
             if(res_init_flags & WCLOCK_RES)

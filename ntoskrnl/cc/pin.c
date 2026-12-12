@@ -295,7 +295,7 @@ CcpPinData(
                 BooleanFlagOn(Flags, PIN_NO_READ),
                 VacbOffset, Length);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (!Result)
         {
@@ -405,7 +405,7 @@ CcMapData (
         Result = CcRosEnsureVacbResident(iBcb->Vacb, BooleanFlagOn(Flags, MAP_WAIT),
                 BooleanFlagOn(Flags, MAP_NO_READ), VacbOffset, Length);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (!Result)
         {

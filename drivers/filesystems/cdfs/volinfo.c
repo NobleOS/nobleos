@@ -203,7 +203,7 @@ Return Value:
 
         Irp->IoStatus.Information = IrpSp->Parameters.QueryVolume.Length - Length;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Release the Vcb.

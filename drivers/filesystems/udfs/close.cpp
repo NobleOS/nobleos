@@ -341,7 +341,7 @@ UDFCommonClose(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(AcquiredVcb) {
             UDFReleaseResource(&(Vcb->VCBResource));
@@ -1077,7 +1077,7 @@ UDFCloseAllXXXDelayedInDir(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         // release Vcb
         if(AcquiredVcb)
             UDFReleaseResource(&(Vcb->VCBResource));
@@ -1179,7 +1179,7 @@ UDFQueueDelayedClose(
 
 try_exit:    NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(!NT_SUCCESS(RC)) {
             Fcb->FCBFlags &= ~UDF_FCB_DELAY_CLOSE;

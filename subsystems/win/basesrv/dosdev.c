@@ -146,7 +146,7 @@ IsGlobalSymbolicLink(HANDLE LinkHandle,
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (PNameInfo != NULL)
         {
@@ -1063,7 +1063,7 @@ CSR_API(BaseSrvDefineDosDevice)
         /* We closed link, don't double close */
         LinkHandle = 0;
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* If we need to close the link, do it now */
         if (LinkHandle != 0)

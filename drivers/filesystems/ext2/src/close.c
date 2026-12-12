@@ -157,7 +157,7 @@ Ext2Close (IN PEXT2_IRP_CONTEXT IrpContext)
 
         Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);
@@ -240,7 +240,7 @@ Ext2DeQueueCloseRequest (IN PVOID Context)
             Ext2ExceptionHandler(IrpContext);
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;

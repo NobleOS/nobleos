@@ -338,7 +338,7 @@ RtlCreateUserProcess(IN PUNICODE_STRING ImageFileName,
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (!NT_SUCCESS(Status))
         {

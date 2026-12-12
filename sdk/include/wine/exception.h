@@ -64,8 +64,8 @@ typedef struct _WINE_EXCEPTION_REGISTRATION_RECORD
 #define __EXCEPT_PAGE_FAULT } _SEH2_EXCEPT(_SEH2_GetExceptionCode() == STATUS_ACCESS_VIOLATION) {
 #define __EXCEPT_ALL } _SEH2_EXCEPT(1) {
 #define __ENDTRY } _SEH2_END
-#define __FINALLY(func) } _SEH2_FINALLY { func(!_SEH2_AbnormalTermination()); } {
-#define __FINALLY_CTX(func, ctx) } _SEH2_FINALLY { func(!_SEH2_AbnormalTermination(), ctx); }; _SEH2_END
+#define __FINALLY(func) } __finally { func(!_SEH2_AbnormalTermination()); } {
+#define __FINALLY_CTX(func, ctx) } __finally { func(!_SEH2_AbnormalTermination(), ctx); }; _SEH2_END
 
 #ifndef GetExceptionCode
 #define GetExceptionCode() _SEH2_GetExceptionCode()

@@ -733,7 +733,7 @@ Return Value:
 
         DoCcbUpdate = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Cleanup our search context - *before* aquiring the FCB mutex exclusive,
@@ -866,7 +866,7 @@ Return Value:
                                         NULL,
                                         NULL );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Release the Vcb.

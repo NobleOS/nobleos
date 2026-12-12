@@ -570,7 +570,7 @@ retry_2:
         }
 #endif //_BROWSE_UDF_
 try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         if(res_acq) {
             UDFReleaseResource(&(Vcb->IoResource));
         }
@@ -709,7 +709,7 @@ TR_continue:
             *((uint32*)&Buffer) += RelocExtent->extLength;
         }
 try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         if(res_acq) {
             UDFReleaseResource(&(Vcb->IoResource));
         }
@@ -1587,7 +1587,7 @@ bad_rw_seek_recovery:
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 #ifdef UDF_DBG
         if(OS_SUCCESS(status)) {
             UDFPrint(("Retry\n"));
@@ -2228,7 +2228,7 @@ valid_track_length:
 
 try_exit:    NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(DiscInfo) MyFreePool__(DiscInfo);
         if(TrackInfoOut) MyFreePool__(TrackInfoOut);
     } _SEH2_END;
@@ -2672,7 +2672,7 @@ UDFUseStandard(
         Vcb->LastPossibleLBA = DEFAULT_LAST_LBA_FP_CD;
 #endif //_BROWSE_UDF_
 try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         if(toc) MyFreePool__(toc);
         if(LastSes) MyFreePool__(LastSes);
     } _SEH2_END;
@@ -3554,7 +3554,7 @@ GetSignatureFailed:
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(ioBuf) MyFreePool__(ioBuf);
 

@@ -1210,7 +1210,7 @@ Return Value:
 
         Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Free the TOC buffer if not in the Vcb.
@@ -1728,7 +1728,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Free the TOC buffer if allocated.
@@ -1913,7 +1913,7 @@ Return Value:
 
         Irp = NULL;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Release all of our resources
@@ -2006,7 +2006,7 @@ Return Value:
 
         Status = CdLockVolumeInternal( IrpContext, Vcb, IrpSp->FileObject );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Release the Vcb.
@@ -3005,7 +3005,7 @@ Return Value:
                     ThisPass += 1;
                 }
 
-            } _SEH2_FINALLY {
+            } __finally {
 
                 if (CdromToc != NULL) { CdFreePool( &CdromToc ); }
             } _SEH2_END;

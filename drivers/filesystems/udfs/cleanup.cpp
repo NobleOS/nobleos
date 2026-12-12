@@ -653,7 +653,7 @@ DiscardDelete:
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(AcquiredFCB) {
             UDF_CHECK_PAGING_IO_RESOURCE(NtReqFcb);

@@ -207,7 +207,7 @@ UDFCommonPnp (
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         UDFReleaseIrpContext(PtrIrpContext);
     } _SEH2_END;
 
@@ -338,7 +338,7 @@ UDFPnpQueryRemove(
         //  driver thinks that it is OK.
         ASSERT( !(NT_SUCCESS( RC ) && !VcbDeleted ));
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!VcbDeleted && VcbAcquired) {
             UDFReleaseResource( &(Vcb->VCBResource) );
@@ -477,7 +477,7 @@ UDFPnpRemove (
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         //  Release the Vcb if it could still remain.
         if (!VcbDeleted && VcbAcquired) {
             UDFReleaseResource(&(Vcb->VCBResource));
@@ -610,7 +610,7 @@ Return Value:
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //  Release the Vcb if it could still remain.
         if (!VcbDeleted && VcbAcquired) {

@@ -561,7 +561,7 @@ FsRtlAllocateOplock(VOID)
         InitializeListHead(&Oplock->WaitListHead);
         Oplock->Flags = NO_OPLOCK;
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* In case of abnormal termination, it means either OPLOCK or FAST_MUTEX allocation failed */
         if (_SEH2_AbnormalTermination())
@@ -718,7 +718,7 @@ FsRtlRequestExclusiveOplock(IN POPLOCK Oplock,
         }
     }
     /* If locked, release */
-    _SEH2_FINALLY
+    __finally
     {
         if (Locked)
         {
@@ -800,7 +800,7 @@ FsRtlRequestOplockII(IN POPLOCK Oplock,
             Status = STATUS_OPLOCK_NOT_GRANTED;
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (Locked)
         {
@@ -1689,7 +1689,7 @@ FsRtlUninitializeOplock(IN POPLOCK Oplock)
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         ExReleaseFastMutexUnsafe(IntOplock->IntLock);
     }

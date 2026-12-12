@@ -1404,7 +1404,7 @@ ExitProcess(IN UINT uExitCode)
         /* Now do it again */
         NtTerminateProcess(NtCurrentProcess(), uExitCode);
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Release the PEB lock */
         RtlReleasePebLock();
@@ -1740,7 +1740,7 @@ Error:
             if (!NT_SUCCESS(Status)) BaseSetLastNTError(Status);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Close the process handle */
         if (ProcessHandle) CloseHandle(ProcessHandle);

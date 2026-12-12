@@ -1180,7 +1180,7 @@ Return Value:
         Status = STATUS_SUCCESS;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonClose );
 

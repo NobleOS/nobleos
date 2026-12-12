@@ -2163,7 +2163,7 @@ IopQueryNameInternal(IN PVOID ObjectBody,
         ObjectNameInfo->Name.MaximumLength = (USHORT)ObjectNameInfo->Name.Length +
                                                      sizeof(UNICODE_NULL);
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Free buffer and return */
         ExFreePoolWithTag(LocalInfo, TAG_IO);

@@ -548,7 +548,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  If we purging a directory file object, release all the Fcb

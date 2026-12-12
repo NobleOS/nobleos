@@ -459,7 +459,7 @@ UDFCommonFileInfo(
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(PagingIoResourceAcquired) {
             UDFReleaseResource(&(NtReqFcb->PagingIoResource));
@@ -596,7 +596,7 @@ UDFGetBasicInformation(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(NT_SUCCESS(RC)) {
             // Return the amount of information filled in.
@@ -660,7 +660,7 @@ UDFGetStandardInformation(
         }
 
         try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         if(NT_SUCCESS(RC)) {
             // Return the amount of information filled in.
             *PtrReturnedLength -= sizeof(FILE_STANDARD_INFORMATION);
@@ -730,7 +730,7 @@ UDFGetNetworkInformation(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(NT_SUCCESS(RC)) {
             // Return the amount of information filled in.
             (*PtrReturnedLength) -= sizeof(FILE_NETWORK_OPEN_INFORMATION);
@@ -785,7 +785,7 @@ UDFGetInternalInformation(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(NT_SUCCESS(RC)) {
             // Return the amount of information filled in.
             *PtrReturnedLength -= sizeof(FILE_INTERNAL_INFORMATION);
@@ -820,7 +820,7 @@ UDFGetEaInformation(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(NT_SUCCESS(RC)) {
             // Return the amount of information filled in.
             *PtrReturnedLength -= sizeof(FILE_EA_INFORMATION);
@@ -993,7 +993,7 @@ UDFGetFileStreamInformation(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(FcbAcquired)
             UDFReleaseResource(&(Fcb->Vcb->FileIdResource));
         if(NTFileInfo)
@@ -1127,7 +1127,7 @@ UDFSetBasicInformation(
         }
 
 try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         ;
     } _SEH2_END;
     return(RC);
@@ -1305,7 +1305,7 @@ UDFMarkStreamsForDeletion(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(FileInfo) {
             UDFCloseFile__(Vcb, FileInfo);
             if(UDFCleanUpFile__(Vcb, FileInfo)) {
@@ -1440,7 +1440,7 @@ UDFSetDispositionInformation(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         ;
     } _SEH2_END;
     return(RC);
@@ -1606,7 +1606,7 @@ UDFSetAllocationInformation(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(AcquiredPagingIo) {
             UDFReleaseResource(&(Fcb->NTRequiredFCB->PagingIoResource));
             AcquiredPagingIo = FALSE;
@@ -1864,7 +1864,7 @@ notify_size_changes:
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(AcquiredPagingIo) {
             UDFReleaseResource(&(Fcb->NTRequiredFCB->PagingIoResource));
             AcquiredPagingIo = FALSE;
@@ -2338,7 +2338,7 @@ insuf_res:
 
 try_exit:    NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(AcquiredFcb1) {
             UDF_CHECK_PAGING_IO_RESOURCE(Fcb1->NTRequiredFCB);
@@ -2672,7 +2672,7 @@ UDFHardLink(
 
 try_exit:    NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(AcquiredFcb1) {
             UDF_CHECK_PAGING_IO_RESOURCE(Fcb1->NTRequiredFCB);

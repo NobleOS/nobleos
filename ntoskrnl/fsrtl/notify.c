@@ -238,7 +238,7 @@ FsRtlCancelNotify(IN PDEVICE_OBJECT DeviceObject,
            ExFreePoolWithTag(NotifyChange, 0);
        }
     }
-    _SEH2_FINALLY
+    __finally
     {
         FsRtlNotifyReleaseFastMutex(RealNotifySync);
 
@@ -709,7 +709,7 @@ FsRtlNotifyCleanup(IN PNOTIFY_SYNC NotifySync,
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Release fast mutex */
         FsRtlNotifyReleaseFastMutex(RealNotifySync);
@@ -936,7 +936,7 @@ HandleIRP:
         /* Set cancel routine to FsRtl one */
         FsRtlNotifySetCancelRoutine(NotifyIrp, NULL);
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Release fast mutex */
         FsRtlNotifyReleaseFastMutex(RealNotifySync);
@@ -1431,7 +1431,7 @@ FsRtlNotifyFilterReportChange(IN PNOTIFY_SYNC NotifySync,
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         FsRtlNotifyReleaseFastMutex(RealNotifySync);
     }

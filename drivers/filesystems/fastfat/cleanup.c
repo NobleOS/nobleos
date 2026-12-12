@@ -387,7 +387,7 @@ Return Value:
                   FatResetExceptionState( IrpContext );
             } _SEH2_END;
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             if ( _SEH2_AbnormalTermination() ) {
 
@@ -1134,7 +1134,7 @@ Return Value:
 
 #endif
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonCleanup );
 

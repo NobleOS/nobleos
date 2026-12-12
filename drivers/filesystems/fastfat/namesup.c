@@ -495,7 +495,7 @@ Return Value:
             NT_ASSERT( Status == STATUS_SUCCESS );
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatUnpinBcb( IrpContext, DirentBcb );
     } _SEH2_END;
@@ -612,7 +612,7 @@ Return Value:
                 TmpFcb = TmpFcb->ParentDcb;
             }
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             if (_SEH2_AbnormalTermination()) {
 
@@ -835,7 +835,7 @@ Return Value:
                 }
             }
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             FatUnpinBcb( IrpContext, Bcb );
         } _SEH2_END;

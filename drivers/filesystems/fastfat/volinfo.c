@@ -414,7 +414,7 @@ Return Value:
             Irp->IoStatus.Information = IrpSp->Parameters.QueryVolume.Length - Length;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonQueryVolumeInfo );
 
@@ -555,7 +555,7 @@ Return Value:
 
         FatUnpinRepinnedBcbs( IrpContext );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonSetVolumeInfo );
 
@@ -1299,7 +1299,7 @@ Return Value:
         Status = STATUS_SUCCESS;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatSetFsALabelInfo );
 

@@ -250,7 +250,7 @@ UDFCommonQueryVolInfo(
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (AcquiredVCB) {
             UDFReleaseResource(&(Vcb->VCBResource));
@@ -750,7 +750,7 @@ UDFCommonSetVolInfo(
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (AcquiredVCB) {
             UDFReleaseResource(&(Vcb->VCBResource));

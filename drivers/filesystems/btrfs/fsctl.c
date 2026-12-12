@@ -5138,7 +5138,7 @@ static NTSTATUS get_retrieval_pointers(device_extension* Vcb, PFILE_OBJECT FileO
         }
 
         Status = STATUS_SUCCESS;
-    } _SEH2_FINALLY {
+    } __finally {
         ExReleaseResourceLite(fcb->Header.Resource);
     } _SEH2_END;
 
@@ -5335,7 +5335,7 @@ static NTSTATUS get_csum_info(device_extension* Vcb, PFILE_OBJECT FileObject, bt
 
         *retlen = offsetof(btrfs_csum_info, data[0]) + (buf->csum_length * buf->num_sectors);
         Status = STATUS_SUCCESS;
-    } _SEH2_FINALLY {
+    } __finally {
         ExReleaseResourceLite(fcb->Header.Resource);
     } _SEH2_END;
 

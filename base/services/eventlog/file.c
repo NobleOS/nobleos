@@ -495,7 +495,7 @@ LogfClearFile(PLOGFILE LogFile,
 Quit:
     ;
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Always drop the lock, even when an exception leaves the call */
         RtlReleaseResource(&LogFile->Lock);
@@ -555,7 +555,7 @@ Quit:
     if (BackupLogFile.FileHandle != NULL)
         NtClose(BackupLogFile.FileHandle);
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Always drop the lock, even when an exception leaves the call */
         RtlReleaseResource(&LogFile->Lock);
@@ -879,7 +879,7 @@ Quit:
     if (!NT_SUCCESS(Status) && (Status != STATUS_BUFFER_TOO_SMALL))
         DPRINT1("LogfReadEvents failed (Status 0x%08lx)\n", Status);
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Always drop the lock, even when an exception leaves the call */
         RtlReleaseResource(&LogFile->Lock);
@@ -922,7 +922,7 @@ LogfWriteRecord(PLOGFILE LogFile,
         DPRINT1("Log file `%S' is full!\n", LogFile->LogName);
     }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Always drop the lock, even when an exception leaves the call */
         RtlReleaseResource(&LogFile->Lock);

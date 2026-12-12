@@ -313,7 +313,7 @@ Return Value:
 
         IoRemoveShareAccess( FileObject, &Fcb->ShareAccess );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         CdReleaseFcb( IrpContext, Fcb );
 
@@ -346,7 +346,7 @@ Return Value:
 
             CdPurgeVolume( IrpContext, Vcb, FALSE );
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             if (VcbAcquired) { CdReleaseVcb( IrpContext, Vcb ); }
 

@@ -175,7 +175,7 @@ Return Value:
         DebugTrace(0, Dbg, "FatGetEaLength:  Length of Ea is -> %08lx\n",
                    *EaLength);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatGetEaLength );
 
@@ -322,7 +322,7 @@ Return Value:
 
         *NeedEaCount = EaSetHeader->NeedEaCount;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatGetNeedEaCount );
 
@@ -618,7 +618,7 @@ Return Value:
             *EaHandle = 0;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCreateEa );
 
@@ -754,7 +754,7 @@ Return Value:
 
         CcFlushCache( Vcb->VirtualEaFile->SectionObjectPointer, NULL, 0, NULL );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatDeleteEa );
 
@@ -1221,7 +1221,7 @@ Return Value:
             }
         }
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatGetEaFile );
 
@@ -1514,7 +1514,7 @@ Return Value:
                            STATUS_DATA_ERROR );
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatReadEaSet );
 
@@ -1983,7 +1983,7 @@ Return Value:
                                 &DataMcb,
                                 FALSE );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatDeleteEaSet );
 
@@ -2790,7 +2790,7 @@ Return Value:
         DebugTrace(0, Dbg, "FatAddEaSet: New Handle -> %x\n",
                    *EaHandle);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatAddEaSet );
 

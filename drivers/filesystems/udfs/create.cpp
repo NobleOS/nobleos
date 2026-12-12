@@ -2081,7 +2081,7 @@ AlreadyOpened:
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         // Complete the request unless we are here as part of unwinding
         //  when an exception condition was encountered, OR
         //  if the request has been deferred (i.e. posted for later handling)
@@ -2490,7 +2490,7 @@ UDFOpenFile(
         UDFReleaseResource(&(PtrNewFcb->CcbListResource));
 
 try_exit:   NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         NOTHING;
     } _SEH2_END;
 

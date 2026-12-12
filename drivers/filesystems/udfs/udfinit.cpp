@@ -365,7 +365,7 @@ DriverEntry(
         InternalMMInitialized = FALSE;
 
         try_exit:   NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         // start unwinding if we were unsuccessful
         if (!NT_SUCCESS(RC)) {
             UDFPrint(("UDF: failed with status %x\n", RC));
@@ -764,7 +764,7 @@ UDFDismountDevice(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if (Buffer) MyFreePool__(Buffer);
         if (NtFileHandle != (HANDLE)-1) ZwClose( NtFileHandle );
     } _SEH2_END;

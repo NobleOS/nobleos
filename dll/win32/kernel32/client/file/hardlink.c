@@ -116,7 +116,7 @@ CreateHardLinkW(IN LPCWSTR lpFileName,
             BaseSetLastNTError(Status);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Cleanup all allocations */
         if (LinkTarget.Buffer) RtlFreeHeap(RtlGetProcessHeap(), 0, LinkTarget.Buffer);

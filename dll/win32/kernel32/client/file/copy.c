@@ -342,7 +342,7 @@ CopyFileExW(IN LPCWSTR lpExistingFileName,
                                &ExistingHandle,
                                &NewHandle);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (ExistingHandle != INVALID_HANDLE_VALUE)
         {
@@ -414,7 +414,7 @@ PrivCopyFileExW(IN LPCWSTR lpExistingFileName,
                                &ExistingHandle,
                                &NewHandle);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (ExistingHandle != INVALID_HANDLE_VALUE)
         {

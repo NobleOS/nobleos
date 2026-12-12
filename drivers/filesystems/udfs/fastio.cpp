@@ -210,7 +210,7 @@ UDFFastIoQueryBasicInfo(
 
         } _SEH2_END;
 try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         if (MainResourceAcquired) {
             UDF_CHECK_PAGING_IO_RESOURCE(NtReqFcb);
             UDFReleaseResource(&(NtReqFcb->MainResource));
@@ -301,7 +301,7 @@ UDFFastIoQueryStdInfo(
 
         } _SEH2_END;
 //try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 /*
         if (MainResourceAcquired) {
             UDFReleaseResource(&(NtReqFcb->MainResource));
@@ -651,7 +651,7 @@ UDFFastIoQueryNetInfo(
 
         } _SEH2_END;
 try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         if (MainResourceAcquired) {
             UDF_CHECK_PAGING_IO_RESOURCE(NtReqFcb);
             UDFReleaseResource(&(NtReqFcb->MainResource));
@@ -720,7 +720,7 @@ IN PDEVICE_OBJECT           DeviceObject)
 
         //try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
     }
 
@@ -775,7 +775,7 @@ IN PDEVICE_OBJECT               DeviceObject)
 
         //try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
     }
 
@@ -834,7 +834,7 @@ UDFFastIoPrepareMdlWrite(
 
         //try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
     }
 
@@ -890,7 +890,7 @@ IN PDEVICE_OBJECT               DeviceObject)
 
         //try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
     }
 

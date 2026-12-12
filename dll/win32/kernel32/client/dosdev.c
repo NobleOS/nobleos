@@ -78,7 +78,7 @@ IsGlobalDeviceMap(
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (PNameInfo != NULL)
         {
@@ -1004,7 +1004,7 @@ QueryDosDeviceW(
             Status = STATUS_BUFFER_TOO_SMALL;
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (DirectoryHandle != 0)
         {

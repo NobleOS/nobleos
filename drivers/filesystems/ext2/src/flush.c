@@ -100,7 +100,7 @@ Ext2FlushFile (
         CcFlushCache(&(Fcb->SectionObject), NULL, 0, &IoStatus);
         ClearFlag(Fcb->Flags, FCB_FILE_MODIFIED);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         /* do cleanup here */
     } _SEH2_END;
@@ -240,7 +240,7 @@ Ext2Flush (IN PEXT2_IRP_CONTEXT IrpContext)
                        FsRtlNumberOfRunsInLargeMcb(&Vcb->Extents)));
 
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (MainResourceAcquired) {
             ExReleaseResourceLite(&FcbOrVcb->MainResource);

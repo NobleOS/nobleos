@@ -42,7 +42,7 @@ RtlpAddHeapToProcessList(PHEAP Heap)
     Peb->ProcessHeaps[Peb->NumberOfHeaps] = Heap;
     Peb->NumberOfHeaps++;
     Heap->ProcessHeapsListIndex = (USHORT)Peb->NumberOfHeaps;
-    // } _SEH2_FINALLY {
+    // } __finally {
 
     /* Release the lock */
     RtlLeaveCriticalSection(&RtlpProcessHeapsListLock);
@@ -145,7 +145,7 @@ RtlGetProcessHeaps(_In_ ULONG HeapCount, _Out_cap_(HeapCount) HANDLE *HeapArray)
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         RtlLeaveCriticalSection(&RtlpProcessHeapsListLock);
     }

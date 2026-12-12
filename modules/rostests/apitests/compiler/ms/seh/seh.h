@@ -19,7 +19,7 @@
 
 #define try     __try
 #define except  _SEH2_EXCEPT
-#define finally _SEH2_FINALLY
+#define finally __finally
 #define leave   _SEH2_LEAVE
 #define endtry  _SEH2_END
 #define abnormal_termination _abnormal_termination

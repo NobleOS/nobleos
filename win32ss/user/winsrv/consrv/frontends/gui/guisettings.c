@@ -226,7 +226,7 @@ GuiConsoleShowConsoleProperties(PGUI_CONSOLE_DATA GuiData,
                        ProcessData->Process->ClientId.UniqueProcess, ProcessData->Process);
             }
         }
-        _SEH2_FINALLY
+        __finally
         {
             CloseHandle(Thread);
         }

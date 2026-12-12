@@ -124,7 +124,7 @@ Ext2DeviceControlNormal (IN PEXT2_IRP_CONTEXT IrpContext)
 
         Status = IoCallDriver(TargetDeviceObject, Irp);
 
-    } _SEH2_FINALLY  {
+    } __finally  {
 
         if (!IrpContext->ExceptionInProgress) {
             if (IrpContext) {
@@ -216,7 +216,7 @@ Ext2PrepareToUnload (IN PEXT2_IRP_CONTEXT IrpContext)
 
         DEBUG(DL_INF, ( "Ext2PrepareToUnload: Driver is ready to unload.\n"));
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (GlobalDataResourceAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);
@@ -353,7 +353,7 @@ Ext2ProcessGlobalProperty(
             break;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (GlobalDataResourceAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);
@@ -577,7 +577,7 @@ Ext2ProcessVolumeProperty(
             break;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (VcbResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
@@ -626,7 +626,7 @@ Ext2ProcessUserProperty(
             IrpContext->Irp->IoStatus.Information = Length;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, Status);
@@ -705,7 +705,7 @@ Ex2ProcessUserPerfStat(
             IrpContext->Irp->IoStatus.Information = Length;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (GlobalDataResourceAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);
@@ -769,7 +769,7 @@ Ex2ProcessMountPoint(
             status = STATUS_INVALID_PARAMETER;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, status);

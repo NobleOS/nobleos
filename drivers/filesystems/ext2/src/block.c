@@ -437,7 +437,7 @@ Ext2ReadWriteBlocks(
             bMasterCompleted = TRUE;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         for (Extent = Chain; Extent != NULL; Extent = Extent->Next)  {
             if (Extent->Irp != NULL ) {
@@ -543,7 +543,7 @@ Ext2ReadSync(
             Status = IoStatus.Status;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (Event) {
             Ext2FreePool(Event, 'EK2E');

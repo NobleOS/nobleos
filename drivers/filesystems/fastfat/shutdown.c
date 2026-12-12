@@ -290,7 +290,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
 
         FatReleaseGlobal( IrpContext );

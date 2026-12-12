@@ -155,7 +155,7 @@ Ext2FastIoCheckIfPossible (
             bPossible = FastIoIsNotPossible;
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;
@@ -257,7 +257,7 @@ Ext2FastIoWrite (
                 Length = (ULONG)IoStatus->Information;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (Locked) {
             ExReleaseResourceLite(Fcb->Header.Resource);
@@ -357,7 +357,7 @@ Ext2FastIoQueryBasicInfo (
             IoStatus->Status = _SEH2_GetExceptionCode();
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbMainResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);
@@ -482,7 +482,7 @@ Ext2FastIoQueryStandardInfo (
             IoStatus->Status = _SEH2_GetExceptionCode();
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbMainResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);
@@ -595,7 +595,7 @@ Ext2FastIoLock (
             IoStatus->Status = _SEH2_GetExceptionCode();
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;
@@ -703,7 +703,7 @@ Ext2FastIoUnlockSingle (
             IoStatus->Status = _SEH2_GetExceptionCode();
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;
@@ -796,7 +796,7 @@ Ext2FastIoUnlockAll (
             IoStatus->Status = _SEH2_GetExceptionCode();
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;
@@ -905,7 +905,7 @@ Ext2FastIoUnlockAllByKey (
             IoStatus->Status = _SEH2_GetExceptionCode();
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;
@@ -1022,7 +1022,7 @@ Ext2FastIoQueryNetworkOpenInfo (
         IoStatus->Status = STATUS_SUCCESS;
         IoStatus->Information = sizeof(FILE_NETWORK_OPEN_INFORMATION);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);

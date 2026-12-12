@@ -281,7 +281,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Cleanup any dirent structures we may have used.

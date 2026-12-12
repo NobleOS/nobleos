@@ -903,7 +903,7 @@ RxChangeBufferingState(
         /* Set the new state */
         Fcb->FcbState ^= (NewBufferingState ^ Fcb->FcbState) & FCB_STATE_BUFFERING_STATE_MASK;
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Job done, clear the flag */
         ClearFlag(Fcb->FcbState, FCB_STATE_BUFFERSTATE_CHANGING);
@@ -2025,7 +2025,7 @@ RxCreateSrvOpen(
             InitializeListHead(&SrvOpen->SrvOpenKeyList);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (_SEH2_AbnormalTermination())
         {
@@ -2757,7 +2757,7 @@ RxFinalizeConnection(
             RxFinalizeVNetRoot(VNetRoot, FALSE, TRUE);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Release what was acquired */
         if (FcbTableLocked)
@@ -4005,7 +4005,7 @@ RetryLookup:
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (Status != STATUS_SUCCESS && Status != STATUS_CONNECTION_ACTIVE)
         {
@@ -5865,7 +5865,7 @@ RxOrphanSrvOpens(
             RxOrphanSrvOpensForThisFcb(Fcb, ThisVNetRoot, FALSE);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         RxReleaseFcbTableLock(FcbTable);
     }
@@ -9099,7 +9099,7 @@ __RxAcquireFcb(
     {
         RxVerifyOperationIsLegal(RxContext);
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* If it failed, release lock and fail */
         if (_SEH2_AbnormalTermination())

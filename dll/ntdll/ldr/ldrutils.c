@@ -2630,7 +2630,7 @@ LdrpLoadDll(IN BOOLEAN Redirected,
         }
 
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Release the lock */
         if (!InInit) RtlLeaveCriticalSection(&LdrpLoaderLock);

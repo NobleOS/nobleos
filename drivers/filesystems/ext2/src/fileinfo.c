@@ -490,7 +490,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
             break;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);
@@ -1039,7 +1039,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
             Status = STATUS_INVALID_PARAMETER;/* STATUS_INVALID_INFO_CLASS; */
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbPagingIoResourceAcquired) {
             ExReleaseResourceLite(&Fcb->PagingIoResource);
@@ -2063,7 +2063,7 @@ Ext2DeleteFile(
             Ext2FreeInode(IrpContext, Vcb, Mcb->Inode.i_ino, Ext2InodeType(Mcb));
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbPagingIoAcquired) {
             ExReleaseResourceLite(&Fcb->PagingIoResource);

@@ -94,7 +94,7 @@ UDFVInit(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(!OS_SUCCESS(status)) {
             if(res_inited) {

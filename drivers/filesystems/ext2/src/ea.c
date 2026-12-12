@@ -347,7 +347,7 @@ Ext2QueryEa (
 
 		}
 	}
-	_SEH2_FINALLY {
+	__finally {
 
 		if (XattrRefAcquired) {
 			if (!NT_SUCCESS(Status)) {
@@ -563,7 +563,7 @@ Ext2SetEa (
 					_SEH2_LEAVE;
 
 		}
-	} _SEH2_FINALLY {
+	} __finally {
 
 		if (XattrRefAcquired) {
 			if (!NT_SUCCESS(Status)) {

@@ -206,7 +206,7 @@ Ext2FollowLink (
             Mcb->FileAttr |= FILE_ATTRIBUTE_DIRECTORY;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (bOemBuffer) {
             Ext2FreePool(OemName.Buffer, 'NL2E');
@@ -538,7 +538,7 @@ Ext2LookupFile (
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (de) {
             Ext2FreeEntry(de);
@@ -623,7 +623,7 @@ Ext2ScanDir (
             *dentry = de;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         Ext2DerefMcb(Parent);
 
@@ -811,7 +811,7 @@ Ext2OverwriteEa(
             }
         }
     }
-    _SEH2_FINALLY {
+    __finally {
 
         if (XattrRefAcquired) {
             if (!NT_SUCCESS(Status)) {
@@ -1741,7 +1741,7 @@ Openit:
             _SEH2_LEAVE;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (bFcbLockAcquired) {
             ExReleaseResourceLite(&Vcb->FcbLock);
@@ -1796,7 +1796,7 @@ Openit:
                     __try {
                         Size.QuadPart = 0;
                         Ext2TruncateFile(IrpContext, Vcb, Fcb->Mcb, &Size);
-                    } _SEH2_FINALLY {
+                    } __finally {
                         ExReleaseResourceLite(&Fcb->PagingIoResource);
                     } _SEH2_END;
                 }
@@ -2019,7 +2019,7 @@ Ext2Create (IN PEXT2_IRP_CONTEXT IrpContext)
             Status = Ext2CreateFile(IrpContext, Vcb, &PostIrp);
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (VcbResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);

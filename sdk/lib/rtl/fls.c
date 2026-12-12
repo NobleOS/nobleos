@@ -238,7 +238,7 @@ RtlFlsFree(
         /* Clear the callback */
         callbackArray[FlsIndex].Callback = NULL;
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* If a callback raised, Windows 10 stops clearing and only releases
          * the lock: the remaining values and the callback stay registered.

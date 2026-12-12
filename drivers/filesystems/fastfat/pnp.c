@@ -492,7 +492,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Release the Vcb if it could still remain.
@@ -640,7 +640,7 @@ Return Value:
 
         VcbDeleted = FatCheckForDismount( IrpContext, Vcb, TRUE );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Release the Vcb if it could still remain.
@@ -769,7 +769,7 @@ Return Value:
 
         VcbDeleted = FatCheckForDismount( IrpContext, Vcb, TRUE );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Release the Vcb if it could still remain.
@@ -865,7 +865,7 @@ Return Value:
 
         Status = IoCallDriver(Vcb->TargetDeviceObject, Irp);
     }
-    _SEH2_FINALLY {
+    __finally {
 
         FatReleaseVcb( IrpContext, Vcb );
     } _SEH2_END;

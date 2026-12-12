@@ -211,7 +211,7 @@ UDFCommonFlush(
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (AcquiredFCB) {
             UDF_CHECK_PAGING_IO_RESOURCE(NtReqFcb);
@@ -550,7 +550,7 @@ UDFFlushLogicalVolume(
             UDFClrModified(Vcb);
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
         ;
     } _SEH2_END;
 #endif //UDF_READ_ONLY_BUILD

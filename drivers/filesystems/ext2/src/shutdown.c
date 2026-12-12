@@ -99,7 +99,7 @@ Ext2ShutDown (IN PEXT2_IRP_CONTEXT IrpContext)
                 IoUnregisterFileSystem(Ext2Global->CdromdevObject);
         */
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (GlobalResourceAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);

@@ -124,7 +124,7 @@ Ext2LockVcb (IN PEXT2_VCB    Vcb,
 
         DEBUG(DL_INF, ( "Ext2LockVcb: Volume locked.\n"));
 
-    } _SEH2_FINALLY {
+    } __finally {
         // Nothing
     } _SEH2_END;
 
@@ -188,7 +188,7 @@ Ext2LockVolume (IN PEXT2_IRP_CONTEXT IrpContext)
 
         Status = Ext2LockVcb(Vcb, IrpSp->FileObject);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (VcbResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
@@ -230,7 +230,7 @@ Ext2UnlockVcb ( IN PEXT2_VCB    Vcb,
             Status = STATUS_NOT_LOCKED;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
         // Nothing
     } _SEH2_END;
 
@@ -277,7 +277,7 @@ Ext2UnlockVolume (
 
         Status = Ext2UnlockVcb(Vcb, IrpSp->FileObject);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (VcbResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
@@ -389,7 +389,7 @@ Ext2InvalidateVolumes ( IN PEXT2_IRP_CONTEXT IrpContext )
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (GlobalResourceAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);
@@ -596,7 +596,7 @@ Ext2OplockRequest (
         Fcb->Header.IsFastIoPossible = Ext2IsFastIoPossible(Fcb);
         IrpContext->Irp = NULL;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);
@@ -655,7 +655,7 @@ Ext2IsVolumeDirty (
 
         *VolumeState = 0;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext,  status);
@@ -753,7 +753,7 @@ Ext2QueryExtentMappings(
 
         *pMappedRuns = MappedRuns;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!NT_SUCCESS(Status) || Status == STATUS_PENDING) {
             if (MappedRuns) {
@@ -888,7 +888,7 @@ Ext2QueryRetrievalPointers (
                      pMappedRuns
                  );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);
@@ -1134,7 +1134,7 @@ exit_to_get_rps:
         }
 #endif
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);
@@ -1271,7 +1271,7 @@ Ext2GetRetrievalPointerBase (
 
         Irp->IoStatus.Information = sizeof(LARGE_INTEGER);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);
@@ -1496,7 +1496,7 @@ Ext2GetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
 
         Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (OemNameBuffer) {
             Ext2FreePool(OemNameBuffer, 'NL2E');
@@ -1707,7 +1707,7 @@ Ext2SetReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
                             S_IFLNK | S_IRWXUGO);
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbLockAcquired) {
             ExReleaseResourceLite(&Vcb->FcbLock);
@@ -1859,7 +1859,7 @@ Ext2DeleteReparsePoint (IN PEXT2_IRP_CONTEXT IrpContext)
         /* inode is to be removed */
         SetFlag(Ccb->Flags, CCB_DELETE_ON_CLOSE);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbLockAcquired) {
             ExReleaseResourceLite(&Vcb->FcbLock);
@@ -2238,7 +2238,7 @@ Ext2MountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
             Vcb = NULL;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (GlobalDataResourceAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);
@@ -2367,7 +2367,7 @@ Ext2VerifyVcb (IN PEXT2_IRP_CONTEXT IrpContext,
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
     } _SEH2_END;
 
@@ -2472,7 +2472,7 @@ Ext2VerifyVolume (IN PEXT2_IRP_CONTEXT IrpContext)
             DEBUG(DL_INF, ( "Ext2VerifyVolume: Volume verify failed.\n"));
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (ext2_sb)
             Ext2FreePool(ext2_sb, EXT2_SB_MAGIC);
@@ -2574,7 +2574,7 @@ Ext2DismountVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         DEBUG(DL_INF, ( "Ext2Dismount: Volume dismount pending.\n"));
         Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (VcbResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
@@ -2789,7 +2789,7 @@ Ext2PurgeVolume (IN PEXT2_VCB Vcb,
 
         DEBUG(DL_INF, ( "Ext2PurgeVolume: Volume flushed and purged.\n"));
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (gdResourceAcquired) {
             ExReleaseResourceLite(&Vcb->sbi.s_gd_lock);

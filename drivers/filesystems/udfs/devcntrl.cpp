@@ -1013,7 +1013,7 @@ ioctl_do_default:
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(AcquiredVcb) {
             UDFReleaseResource(&(Vcb->VCBResource));

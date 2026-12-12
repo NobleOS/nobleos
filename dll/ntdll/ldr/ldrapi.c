@@ -399,7 +399,7 @@ LdrLoadDll(
                        Status);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* Restore the old TLD DLL */
         LdrpTopLevelDllBeingLoaded = OldTldDll;

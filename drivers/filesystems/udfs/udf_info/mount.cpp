@@ -2446,7 +2446,7 @@ UDFProcessSequence(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(Buf) MyFreePool__(Buf);
         if(Buf2) MyFreePool__(Buf2);
     } _SEH2_END;
@@ -2524,7 +2524,7 @@ UDFVerifySequence(
         }
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(Buf) MyFreePool__(Buf);
         if(Buf2) MyFreePool__(Buf2);
     } _SEH2_END;
@@ -3027,7 +3027,7 @@ check_NSR:
         RtlCopyMemory(Vcb->FSBM_OldBitmap, Vcb->FSBM_Bitmap, Vcb->FSBM_ByteCount);
 
 try_exit:   NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         if(FileSetDesc)   MyFreePool__(FileSetDesc);
         if(Buf)           MyFreePool__(Buf);
     } _SEH2_END;

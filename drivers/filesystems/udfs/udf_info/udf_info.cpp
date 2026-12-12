@@ -2834,7 +2834,7 @@ CrF__2:
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(!OS_SUCCESS(status)) {
             if(FEAllocated)
                 UDFFreeFESpace(Vcb, DirInfo, &(FileInfo->Dloc->FELoc));
@@ -4397,7 +4397,7 @@ UDFReadTagged(
 
 try_exit:    NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         ;
     } _SEH2_END
 

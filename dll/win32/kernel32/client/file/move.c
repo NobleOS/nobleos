@@ -651,7 +651,7 @@ BasepOpenFileForMove(IN LPCWSTR File,
                             IntShareAccess,
                             OpenOptions);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (HasRelative)
         {
@@ -1037,7 +1037,7 @@ MoveFileWithProgressW(IN LPCWSTR lpExistingFileName,
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (SourceHandle != INVALID_HANDLE_VALUE)
             NtClose(SourceHandle);
@@ -1431,7 +1431,7 @@ PrivMoveFileIdentityW(IN LPCWSTR lpSource, IN LPCWSTR lpDestination, IN DWORD dw
             }
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (RelativeSource)
             RtlFreeHeap(RtlGetProcessHeap(), 0, RelativeSource);

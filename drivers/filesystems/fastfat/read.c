@@ -389,7 +389,7 @@ Return Value:
 
         KeWaitForSingleObject( &Event, Executive, KernelMode, FALSE, NULL );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (Resource) {
 
@@ -786,7 +786,7 @@ Return Value:
                         FatFlushVolume( IrpContext, Vcb, Flush );
                     }
 
-                } _SEH2_FINALLY {
+                } __finally {
 
                     ExReleaseResourceLite( &Vcb->Resource );
                 } _SEH2_END;
@@ -1634,7 +1634,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonRead );
 

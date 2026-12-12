@@ -810,7 +810,7 @@ public:
                     }
                 }
             }
-            _SEH2_FINALLY
+            __finally
             {
                 Unlock();
             }

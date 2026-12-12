@@ -639,7 +639,7 @@ Return Value:
         Irp->IoStatus.Information = IrpSp->Parameters.QueryFile.Length - Length;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonQueryInformation );
 
@@ -1016,7 +1016,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonSetInformation );
 
@@ -1285,7 +1285,7 @@ Return Value:
 
         *Length -= sizeof( FILE_INTERNAL_INFORMATION );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatQueryInternalInfo );
 
@@ -1392,7 +1392,7 @@ Return Value:
 
         *Length -= sizeof( FILE_EA_INFORMATION );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatQueryEaInfo );
 
@@ -2412,7 +2412,7 @@ Return Value:
 #endif
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatSetBasicInfo );
 
@@ -2587,7 +2587,7 @@ Return Value:
                                 FatReservedBytes( &Vcb->Bpb ),
                                 Vcb->Bpb.BytesPerSector );
 
-            } _SEH2_FINALLY {
+            } __finally {
 
                 if (_SEH2_AbnormalTermination() && (LocalBcb != NULL)) {
 
@@ -2635,7 +2635,7 @@ Return Value:
 
                 FatSetDirtyBcb( IrpContext, Bcb, Fcb->Vcb, TRUE );
 
-            } _SEH2_FINALLY {
+            } __finally {
 
                 FatUnpinBcb( IrpContext, Bcb );
             } _SEH2_END;
@@ -3441,7 +3441,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!ContinueWithRename) {
 
@@ -3690,7 +3690,7 @@ Return Value:
 
             Dirent = *ShortDirent;
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             //
             //  Remove the entry from the splay table, and then remove the
@@ -3948,7 +3948,7 @@ Return Value:
 
         Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatSetRenameInfo );
 
@@ -4339,7 +4339,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if ( _SEH2_AbnormalTermination() && FileSizeTruncated ) {
 
@@ -4580,7 +4580,7 @@ Return Value:
 
                     }
 
-                } _SEH2_FINALLY {
+                } __finally {
 
                     FatUnpinBcb( IrpContext, DirentBcb );
                 } _SEH2_END;
@@ -4725,7 +4725,7 @@ Return Value:
 
         FatUnpinRepinnedBcbs( IrpContext );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatSetEndOfFileInfo );
 
@@ -4947,7 +4947,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatSetValidDataLengthInfo );
 
@@ -5061,7 +5061,7 @@ FatRenameEAs (
             //
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Unpin the EaDirent and the EaSetHeader if pinned.
@@ -5177,7 +5177,7 @@ FatDeleteFile (
 
         FatDeleteDirent( IrpContext, Fcb, NULL, TRUE );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatDeleteFcb( IrpContext, &Fcb );
     } _SEH2_END;

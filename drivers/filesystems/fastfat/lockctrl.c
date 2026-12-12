@@ -235,7 +235,7 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatFastLock );
 
@@ -358,7 +358,7 @@ Return Value:
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatFastUnlockSingle );
 
@@ -469,7 +469,7 @@ Return Value:
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatFastUnlockAll );
 
@@ -586,7 +586,7 @@ Return Value:
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatFastUnlockAllByKey );
 
@@ -742,7 +742,7 @@ Return Value:
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonLockControl );
 
