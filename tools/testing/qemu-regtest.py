@@ -18,6 +18,10 @@ restarts the VM from the same ISO and test disk. The live registry starts
 fresh on every boot, so rosautotest resumes from the journal on the disk and
 skips the test that was cut off.
 
+An exclude list (--exclude, or --exclude-known for the checked-in
+known-failures file) is written to ``\\nobleos-shard\\exclude.txt``; the
+launcher passes it to every rosautotest invocation as ``/x``.
+
 The serial output is parsed by rosautotest-junit.py into junit.xml.
 """
 
@@ -69,6 +73,17 @@ def _load_junit_module():
 
 junit = _load_junit_module()
 
+
+def _load_gate_module():
+    path = os.path.join(_HERE, "check-known-failures.py")
+    spec = importlib.util.spec_from_file_location("check_known_failures", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+gate = _load_gate_module()
+
 DEFAULT_TIMEOUT = 6 * 60 * 60
 DEFAULT_MAX_RESTARTS = 50
 DEFAULT_BOOT_TIMEOUT = 20 * 60
@@ -102,6 +117,7 @@ CRASH_MARKERS = ("*** Fatal System Error",)
 SHARD_DIR = "nobleos-shard"
 SHARD_SCRIPT = os.path.join(_HERE, "guest", "nobleos-shard.cmd")
 DEFAULT_MODULE_DURATIONS = os.path.join(_HERE, "module-durations.json")
+DEFAULT_KNOWN_FAILURES = os.path.join(_HERE, "known-failures.txt")
 
 SELECTOR_RE = re.compile(r"^[A-Za-z0-9_.:-]+$")
 # rosautotest prints this when it starts a test; the module and test name are
@@ -139,6 +155,62 @@ def load_module_files(path):
         if isinstance(value, dict):
             files.extend(str(name) for name in value.get("files", []))
     return sorted(set(files))
+
+
+def load_gating_durations(path):
+    """Read the gating-set seconds from a module-durations.json-like file.
+
+    A module entry may carry ``gating_seconds`` (the time of its test cases
+    that are not listed as known failures); without it the full ``seconds``
+    is used, so an older file keeps balancing unchanged.
+    """
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    modules = data.get("modules", data) if isinstance(data, dict) else {}
+    durations = {}
+    for module, value in modules.items():
+        if isinstance(value, dict):
+            seconds = value.get("gating_seconds", value.get("seconds", 0.0))
+        else:
+            seconds = value
+        durations[str(module)] = max(float(seconds or 0.0), 0.0)
+    return durations
+
+
+def load_exclude_file(path):
+    """Read a ``module:test`` exclude list, one entry per line.
+
+    The format is the one check-known-failures.py parses, so the gate and the
+    launcher agree on what a valid entry is.
+    """
+    return gate.load_excluded(path)
+
+
+def load_known_failures_exclusions(path):
+    """Return every entry of a known-failures file as an exclude list.
+
+    All entries are taken, whatever their reason and profile, because an
+    excluded test cannot fail the gate in any profile.
+    """
+    with open(path, "r", encoding="utf-8") as f:
+        known = gate.parse_known_failures(f.read())
+    return list(known)
+
+
+def resolve_exclusions(exclude_path, exclude_known):
+    """Return (entries, source) for --exclude/--exclude-known.
+
+    `source` is None when neither option was given.  `--exclude-known` reads
+    the checked-in known-failures file.
+    """
+    if exclude_path and exclude_known:
+        raise ValueError("--exclude and --exclude-known cannot be combined")
+    if exclude_path:
+        return load_exclude_file(exclude_path), os.path.abspath(exclude_path)
+    if exclude_known:
+        return (load_known_failures_exclusions(DEFAULT_KNOWN_FAILURES),
+                DEFAULT_KNOWN_FAILURES)
+    return [], None
 
 
 def parse_shard(value):
@@ -252,15 +324,17 @@ def _copy_data_extents(src, dst, offset, size):
         pos = hole
 
 
-def make_test_disk(path, skip_list=None, selectors=None,
+def make_test_disk(path, skip_list=None, selectors=None, exclude_list=None,
                    size=DEFAULT_TEST_DISK_SIZE):
     """Create the writable FAT test disk attached to the guest.
 
     It always carries the launcher in ``\\nobleos-shard``.  A shard run adds
     ``skip.txt`` with the test binaries that belong to the other shards; a
-    subset run adds ``subset.txt`` with the selectors the launcher reads.
-    The ``\\work`` and ``\\rosautotest`` folders are created here so the
-    launcher can use them without needing write access elsewhere.
+    subset run adds ``subset.txt`` with the selectors the launcher reads; an
+    excluding run adds ``exclude.txt`` with the ``module:test`` lines that
+    rosautotest must not run.  The ``\\work`` and ``\\rosautotest`` folders
+    are created here so the launcher can use them without needing write
+    access elsewhere.
     """
     for tool in ("mkfs.vfat", "mmd", "mcopy"):
         if shutil.which(tool) is None:
@@ -293,6 +367,9 @@ def make_test_disk(path, skip_list=None, selectors=None,
             copy_text("skip.txt", "".join(name + "\n" for name in skip_list))
         if selectors is not None:
             copy_text("subset.txt", "".join(s + "\n" for s in selectors))
+        if exclude_list is not None:
+            copy_text("exclude.txt",
+                      "".join(entry + "\n" for entry in exclude_list))
 
         with open(path, "wb") as f:
             f.truncate(size)
@@ -657,6 +734,21 @@ def run_regtest(args):
         print("cannot read %s: %s" % (args.module_durations, e),
               file=sys.stderr)
         return 2
+
+    try:
+        exclusions, exclusion_source = resolve_exclusions(
+            args.exclude, args.exclude_known)
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return 2
+    except (OSError, gate.KnownFailuresError) as e:
+        print("cannot read the exclude list: %s" % e, file=sys.stderr)
+        return 2
+    excluding = exclusion_source is not None
+    if excluding:
+        print("excluding %d test case(s) from %s"
+              % (len(exclusions), exclusion_source),
+              file=sys.stderr, flush=True)
     try:
         if args.test_files:
             test_files = load_test_files(args.test_files)
@@ -681,13 +773,26 @@ def run_regtest(args):
     skip_list = []
     selectors = None
     checkpoint = CHECKPOINT
+    shard_weights = durations
+    weights_source = "full"
+    if args.shard and excluding:
+        # Balance by the time the gating set spends in each module, since the
+        # excluded cases never run.
+        try:
+            shard_weights = load_gating_durations(args.module_durations)
+        except (OSError, ValueError, TypeError) as e:
+            print("cannot read %s: %s" % (args.module_durations, e),
+                  file=sys.stderr)
+            return 2
+        weights_source = "gating"
+
     if args.shard:
         try:
             index, count = parse_shard(args.shard)
         except ValueError as e:
             print(str(e), file=sys.stderr)
             return 2
-        shard_modules = split_shards(modules, durations, count)[index]
+        shard_modules = split_shards(modules, shard_weights, count)[index]
         skip_list = build_skip_list(test_files, shard_modules)
         shard_info = {
             "index": index,
@@ -695,9 +800,11 @@ def run_regtest(args):
             "modules": shard_modules,
             "test_files": len(test_files),
             "skipped_files": len(skip_list),
+            "weights": weights_source,
         }
-        print("shard %d/%d: %d modules, hiding %d test binaries"
-              % (index, count, len(shard_modules), len(skip_list)),
+        print("shard %d/%d: %d modules, hiding %d test binaries (%s weights)"
+              % (index, count, len(shard_modules), len(skip_list),
+                 weights_source),
               file=sys.stderr, flush=True)
     elif args.only:
         selectors = list(args.only)
@@ -711,8 +818,11 @@ def run_regtest(args):
     if os.path.exists(test_disk):
         os.unlink(test_disk)
     try:
-        make_test_disk(test_disk, skip_list=skip_list if (args.shard or args.only)
-                       else None, selectors=selectors)
+        make_test_disk(
+            test_disk,
+            skip_list=skip_list if (args.shard or args.only) else None,
+            selectors=selectors,
+            exclude_list=exclusions if excluding else None)
     except RuntimeError as e:
         print("cannot create the test disk: %s" % e, file=sys.stderr)
         return 2
@@ -902,6 +1012,12 @@ def run_regtest(args):
         result["shard"] = shard_info
     if selectors is not None:
         result["only"] = selectors
+    if excluding:
+        result["excluded"] = {
+            "count": len(exclusions),
+            "source": exclusion_source,
+            "entries": exclusions,
+        }
     if timed_out_test is not None:
         result["test"] = timed_out_test
     if not passed:
@@ -960,6 +1076,16 @@ def parse_args(argv=None):
     parser.add_argument(
         "--only", action="append", default=[], metavar="MODULE[:TEST]",
         help="Run only this module (all its tests) or one test; repeatable",
+    )
+    parser.add_argument(
+        "--exclude", default=None, metavar="FILE",
+        help="module:test lines that rosautotest must not run; the launcher "
+             "passes the list to every rosautotest invocation",
+    )
+    parser.add_argument(
+        "--exclude-known", action="store_true",
+        help="exclude every entry of tools/testing/known-failures.txt "
+             "(implies --exclude with that file)",
     )
     parser.add_argument(
         "--test-files", default=None,
