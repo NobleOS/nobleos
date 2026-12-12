@@ -27,6 +27,19 @@ HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager","BootExecute",0x00010000
 ; Shell
 HKLM,"SYSTEM\Setup","CmdLine",0x00020000,"setup -mini"
 
+; Computer name. On an installed system the second stage (syssetup) calls
+; SetComputerName() and writes the Tcpip values; the live image never runs it.
+HKLM,"SYSTEM\CurrentControlSet\Control\ComputerName\ComputerName","ComputerName",0x00000000,"NOBLEOS"
+HKLM,"SYSTEM\CurrentControlSet\Control\ComputerName\ActiveComputerName","ComputerName",0x00000000,"NOBLEOS"
+HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","Hostname",0x00000000,"NOBLEOS"
+HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","NV Hostname",0x00000000,"NOBLEOS"
+HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","Domain",0x00000000,""
+HKLM,"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters","NV Domain",0x00000000,""
+; setup -mini installs the TCP/IP component, whose INF writes
+; Hostname="ROSHost" after the hives are loaded. Put the name back after that
+; install, before the shell processes the Run values (RunOnce is synchronous).
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce","nobleos-hostname",0x00000000,"X:\reactos\system32\reg.exe add ""HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters"" /v Hostname /t REG_SZ /d NOBLEOS /f"
+
 ; User Profile List
 HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList",,0x00000012
 HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList","Default",0x00000000,"%SystemDrive%\Users\Default"
@@ -38,11 +51,95 @@ HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList","Public",0x00020
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu","{871C5380-42A0-1069-A2EA-08002B30309D}",0x00010001,1
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel","{871C5380-42A0-1069-A2EA-08002B30309D}",0x00010001,1
 
-; Shell Folders
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Documents",0x00020000,"%SystemDrive%\Users\Public\Documents"
-HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Desktop",0x00020000,"%SystemDrive%\Users\Public\Desktop"
-HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Desktop",0x00020000,"%SystemDrive%\Users\Default\Desktop"
-HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Personal",0x00020000,"%SystemDrive%\Users\Default\Documents"
+; Program locations. syssetup writes these from the language strings and
+; creates the directories; the live image never runs that code. The values
+; are absolute because the readers (msi, userenv) do not expand them.
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion","ProgramFilesDir",0x00000000,"X:\Program Files"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion","CommonFilesDir",0x00000000,"X:\Program Files\Common Files"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion","PathName",0x00000000,"X:\reactos"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion","SystemRoot",0x00000000,"X:\reactos"
+
+; Shell Folders -- machine. syssetup's userenv stage writes these on install;
+; shell32 only creates them when its registration runs. The live tree puts
+; the public profile on the CD under X:\Users\Public and the shared data
+; under X:\ProgramData.
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common AppData",0x00000000,"X:\ProgramData"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Desktop",0x00000000,"X:\Users\Public\Desktop"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Documents",0x00000000,"X:\Users\Public\Documents"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Favorites",0x00000000,"X:\Users\Public\Favorites"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Start Menu",0x00000000,"X:\ProgramData\Microsoft\Windows\Start Menu"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Programs",0x00000000,"X:\ProgramData\Microsoft\Windows\Start Menu\Programs"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Startup",0x00000000,"X:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Administrative Tools",0x00000000,"X:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Templates",0x00000000,"X:\ProgramData\Microsoft\Windows\Templates"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","CommonMusic",0x00000000,"X:\Users\Public\Music"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","CommonPictures",0x00000000,"X:\Users\Public\Pictures"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","CommonVideo",0x00000000,"X:\Users\Public\Videos"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","{3D644C9B-1FB8-4f30-9B45-F670235F79C0}",0x00000000,"X:\Users\Public\Downloads"
+
+; Shell Folders -- machine, expandable form (as setup writes User Shell Folders)
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Common AppData",0x00020000,"%ProgramData%"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Common Desktop",0x00020000,"%PUBLIC%\Desktop"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Common Documents",0x00020000,"%PUBLIC%\Documents"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Common Favorites",0x00020000,"%PUBLIC%\Favorites"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Common Start Menu",0x00020000,"%ProgramData%\Microsoft\Windows\Start Menu"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Common Programs",0x00020000,"%ProgramData%\Microsoft\Windows\Start Menu\Programs"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Common Startup",0x00020000,"%ProgramData%\Microsoft\Windows\Start Menu\Programs\Startup"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Common Administrative Tools",0x00020000,"%ProgramData%\Microsoft\Windows\Start Menu\Programs\Administrative Tools"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Common Templates",0x00020000,"%ProgramData%\Microsoft\Windows\Templates"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","CommonMusic",0x00020000,"%PUBLIC%\Music"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","CommonPictures",0x00020000,"%PUBLIC%\Pictures"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","CommonVideo",0x00020000,"%PUBLIC%\Videos"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","{3D644C9B-1FB8-4f30-9B45-F670235F79C0}",0x00020000,"%PUBLIC%\Downloads"
+
+; Shell Folders -- default user. HKCU in a hive INF is the .DEFAULT hive,
+; which is where the SYSTEM shell's HKCU points at run time.
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","AppData",0x00000000,"X:\Users\Default\AppData\Roaming"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Desktop",0x00000000,"X:\Users\Default\Desktop"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Favorites",0x00000000,"X:\Users\Default\Favorites"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Personal",0x00000000,"X:\Users\Default\Documents"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","My Music",0x00000000,"X:\Users\Default\Music"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","My Pictures",0x00000000,"X:\Users\Default\Music"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","My Video",0x00000000,"X:\Users\Default\Videos"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","NetHood",0x00000000,"X:\Users\Default\AppData\Roaming\Microsoft\Windows\Network Shortcuts"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","PrintHood",0x00000000,"X:\Users\Default\AppData\Roaming\Microsoft\Windows\Printer Shortcuts"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Recent",0x00000000,"X:\Users\Default\AppData\Roaming\Microsoft\Windows\Recent"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","SendTo",0x00000000,"X:\Users\Default\AppData\Roaming\Microsoft\Windows\SendTo"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","CD Burning",0x00000000,"X:\Users\Default\AppData\Roaming\Microsoft\Windows\Burn\Burn"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Templates",0x00000000,"X:\Users\Default\Templates"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Start Menu",0x00000000,"X:\Users\Default\AppData\Roaming\Microsoft\Windows\Start Menu"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Programs",0x00000000,"X:\Users\Default\AppData\Roaming\Microsoft\Windows\Start Menu\Programs"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Administrative Tools",0x00000000,"X:\Users\Default\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Administrative Tools"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Startup",0x00000000,"X:\Users\Default\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Local AppData",0x00000000,"X:\Users\Default\AppData\Local"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Cache",0x00000000,"X:\Users\Default\AppData\Local\Microsoft\Windows\INetCache"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","History",0x00000000,"X:\Users\Default\AppData\Local\Microsoft\Windows\History"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Cookies",0x00000000,"X:\Users\Default\AppData\Local\Microsoft\Windows\INetCookies"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","{374DE290-123F-4565-9164-39C4925E467B}",0x00000000,"X:\Users\Default\Downloads"
+
+; Shell Folders -- default user, expandable form (as setup writes it)
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","AppData",0x00020000,"%USERPROFILE%\AppData\Roaming"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Desktop",0x00020000,"%USERPROFILE%\Desktop"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Favorites",0x00020000,"%USERPROFILE%\Favorites"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Personal",0x00020000,"%USERPROFILE%\Documents"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","My Music",0x00020000,"%USERPROFILE%\Music"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","My Pictures",0x00020000,"%USERPROFILE%\Music"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","My Video",0x00020000,"%USERPROFILE%\Videos"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","NetHood",0x00020000,"%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Network Shortcuts"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","PrintHood",0x00020000,"%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Printer Shortcuts"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Recent",0x00020000,"%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Recent"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","SendTo",0x00020000,"%USERPROFILE%\AppData\Roaming\Microsoft\Windows\SendTo"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","CD Burning",0x00020000,"%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Burn\Burn"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Templates",0x00020000,"%USERPROFILE%\Templates"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Start Menu",0x00020000,"%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Programs",0x00020000,"%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Administrative Tools",0x00020000,"%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Administrative Tools"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Startup",0x00020000,"%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Local AppData",0x00020000,"%USERPROFILE%\AppData\Local"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Cache",0x00020000,"%USERPROFILE%\AppData\Local\Microsoft\Windows\INetCache"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","History",0x00020000,"%USERPROFILE%\AppData\Local\Microsoft\Windows\History"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","Cookies",0x00020000,"%USERPROFILE%\AppData\Local\Microsoft\Windows\INetCookies"
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders","{374DE290-123F-4565-9164-39C4925E467B}",0x00020000,"%USERPROFILE%\Downloads"
 
 ; ComDlg32
 HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32",,0x00000012
@@ -57,9 +154,23 @@ HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer","NoDisconnect
 HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer","NoLogoff",0x00010001,1
 HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer","StartMenuLogoff",0x00010001,1
 
-; User Profile environment variables
-;HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","USERPROFILE",0x00020000,"%SystemDrive%\Users\Default"
+; System environment. On an installed system setup creates the profile and
+; userenv builds these when a user logs on; the live shell gets its own
+; environment block from userenv with no user token, so the machine hive
+; has to supply them. Percent variables are expanded when the block is
+; built (userenv expands REG_EXPAND_SZ system values).
+HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","ProgramFiles",0x00020000,"%SystemDrive%\Program Files"
+HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","CommonProgramFiles",0x00020000,"%SystemDrive%\Program Files\Common Files"
+HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","ProgramData",0x00020000,"%SystemDrive%\ProgramData"
 HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","ALLUSERSPROFILE",0x00020000,"%SystemDrive%\ProgramData"
+HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","PUBLIC",0x00020000,"%SystemDrive%\Users\Public"
+HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","USERPROFILE",0x00020000,"%SystemDrive%\Users\Default"
+HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","HOMEDRIVE",0x00020000,"%SystemDrive%"
+HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","HOMEPATH",0x00020000,"\Users\Default"
+; APPDATA and LOCALAPPDATA are per-user values that winlogon normally puts in
+; HKCU\Volatile Environment; the live shell's block is built without a token.
+HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","APPDATA",0x00020000,"%SystemDrive%\Users\Default\AppData\Roaming"
+HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Environment","LOCALAPPDATA",0x00020000,"%SystemDrive%\Users\Default\AppData\Local"
 HKLM,"SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management","PagingFiles",0x00000000,""
 
 ; Font Substitution
