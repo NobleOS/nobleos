@@ -1,6 +1,5 @@
 
 list(APPEND SOURCE
-    livecd.c
     userinit.c
     userinit.h)
 

@@ -492,114 +492,33 @@ NotifyLogon(VOID)
     FreeLibrary(hModule);
 }
 
-/* Used to get the shutdown privilege */
-static BOOL
-EnablePrivilege(LPCWSTR lpszPrivilegeName, BOOL bEnablePrivilege)
-{
-    BOOL   Success;
-    HANDLE hToken;
-    TOKEN_PRIVILEGES tp;
-
-    Success = OpenProcessToken(GetCurrentProcess(),
-                               TOKEN_ADJUST_PRIVILEGES,
-                               &hToken);
-    if (!Success) return Success;
-
-    Success = LookupPrivilegeValueW(NULL,
-                                    lpszPrivilegeName,
-                                    &tp.Privileges[0].Luid);
-    if (!Success) goto Quit;
-
-    tp.PrivilegeCount = 1;
-    tp.Privileges[0].Attributes = (bEnablePrivilege ? SE_PRIVILEGE_ENABLED : 0);
-
-    Success = AdjustTokenPrivileges(hToken, FALSE, &tp, 0, NULL, NULL);
-
-Quit:
-    CloseHandle(hToken);
-    return Success;
-}
-
-
 int WINAPI
 wWinMain(IN HINSTANCE hInst,
          IN HINSTANCE hPrevInstance,
          IN LPWSTR lpszCmdLine,
          IN int nCmdShow)
 {
-    BOOL bIsLiveCD, Success = TRUE;
-    STATE State;
+    BOOL Success;
+    PVOID pEnvironment = NULL;
 
     hInstance = hInst;
 
-    bIsLiveCD = IsMiniNT();
-
-Restart:
     SetUserSettings();
 
-    if (bIsLiveCD)
+    /* The shell runs in the LocalSystem session, so build its environment
+     * block instead of inheriting the one WinLogon was started with. */
+    if (!CreateEnvironmentBlock(&pEnvironment, NULL, TRUE))
     {
-        /* The live image has no setup pages: start the shell directly. */
-        State.NextPage = DONE;
-        State.Run = SHELL;
-    }
-    else
-    {
-        State.NextPage = DONE;
-        State.Run = SHELL;
+        WARN("CreateEnvironmentBlock() failed, fall back to default (error %lu)\n",
+             GetLastError());
     }
 
-    if (State.NextPage != DONE) // && bIsLiveCD
-    {
-        RunLiveCD(&State);
-    }
+    Success = StartShell(pEnvironment);
+    if (pEnvironment)
+        DestroyEnvironmentBlock(pEnvironment);
 
-    switch (State.Run)
-    {
-        case SHELL:
-        {
-            /* In LiveCD mode, create a suitable environment block for the
-             * shell; otherwise, use the current one (built by WinLogon) */
-            PVOID pEnvironment = NULL;
-            if (bIsLiveCD && /* In LiveCD mode we run under the LocalSystem account */
-                !CreateEnvironmentBlock(&pEnvironment, NULL, TRUE))
-            {
-                WARN("CreateEnvironmentBlock() failed, fall back to default (error %lu)\n",
-                     GetLastError());
-            }
-            Success = StartShell(pEnvironment);
-            if (pEnvironment)
-                DestroyEnvironmentBlock(pEnvironment);
-            if (Success)
-                NotifyLogon();
-            break;
-        }
-
-        case INSTALLER:
-            /* There is no installer to start. */
-            Success = FALSE;
-            break;
-
-        case REBOOT:
-        {
-            EnablePrivilege(SE_SHUTDOWN_NAME, TRUE);
-            ExitWindowsEx(EWX_REBOOT, 0);
-            EnablePrivilege(SE_SHUTDOWN_NAME, FALSE);
-            Success = TRUE;
-            break;
-        }
-
-        default:
-            Success = FALSE;
-            break;
-    }
-
-    /*
-     * In LiveCD mode, go back to the main menu if we failed
-     * to either start the shell or the installer.
-     */
-    if (bIsLiveCD && !Success)
-        goto Restart;
+    if (Success)
+        NotifyLogon();
 
     return 0;
 }
