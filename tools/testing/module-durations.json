@@ -542,12 +542,6 @@
         "setupapi_winetest.exe"
       ]
     },
-    "setuplib": {
-      "seconds": 0.05,
-      "files": [
-        "setuplib_unittest.exe"
-      ]
-    },
     "sfc": {
       "seconds": 0.12,
       "files": [

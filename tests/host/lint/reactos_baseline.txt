@@ -8,15 +8,6 @@
 3 base/applications/network/telnet/src/tnerror.cpp
 2 base/services/dhcpcsvc/dhcp/dhclient.c
 1 base/services/dhcpcsvc/include/dhcpd.h
-4 base/setup/lib/install.c
-1 base/setup/lib/mui.c
-1 base/setup/lib/precomp.h
-1 base/setup/lib/registry.c
-1 base/setup/lib/setuplib.c
-1 base/setup/lib/spapisup/spapisup.h
-2 base/setup/reactos/spapisup/infsupp.c
-2 base/setup/usetup/spapisup/inffile.h
-2 base/setup/usetup/usetup.c
 1 base/shell/cmd/wcwidth.c
 1 base/system/smss/sminit.c
 2 dll/cpl/sysdm/hardware.c
