@@ -492,23 +492,6 @@ NotifyLogon(VOID)
     FreeLibrary(hModule);
 }
 
-static BOOL
-StartInstaller(VOID)
-{
-    extern WCHAR Installer[MAX_PATH]; // In livecd.c
-    WCHAR szMsg[RC_STRING_MAX_SIZE];
-
-    /* If we have found the ReactOS Installer, start it */
-    if (*Installer && StartProcess(Installer, NULL))
-        return TRUE;
-
-    /* We failed, display an error message and quit */
-    ERR("Failed to start the installer '%s'\n", debugstr_w(Installer));
-    LoadStringW(GetModuleHandle(NULL), IDS_INSTALLER_FAIL, szMsg, ARRAYSIZE(szMsg));
-    MessageBoxW(NULL, szMsg, NULL, MB_OK);
-    return FALSE;
-}
-
 /* Used to get the shutdown privilege */
 static BOOL
 EnablePrivilege(LPCWSTR lpszPrivilegeName, BOOL bEnablePrivilege)
@@ -593,7 +576,8 @@ Restart:
         }
 
         case INSTALLER:
-            Success = StartInstaller();
+            /* There is no installer to start. */
+            Success = FALSE;
             break;
 
         case REBOOT:
