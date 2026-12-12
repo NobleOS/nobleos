@@ -3111,9 +3111,6 @@ isis                2042/tcp  #isis
 isis                2042/udp  #isis
 isis-bcast          2043/tcp  #isis-bcast
 isis-bcast          2043/udp  #isis-bcast
-nfs                 2049/tcp  #Network File System - Sun Microsystems
-nfs                 2049/udp  #Network File System - Sun Microsystems
-nfsd                2049/udp  nfs #Network File System - Sun Microsystems
 av-emb-config       2050/tcp  #Avaya EMB Config Port
 av-emb-config       2050/udp  #Avaya EMB Config Port
 epnsdp              2051/tcp  #EPNSDP

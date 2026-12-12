@@ -130,7 +130,6 @@ set(NOBLEOS_DESKTOP_DIRS
     dll/win32/xinput1_2
     dll/win32/xinput1_3
     dll/win32/xinput9_1_0
-    drivers/filesystems/nfs
     drivers/multimedia
     win32ss/printing/base/ntprint
     win32ss/printing/base/printui
@@ -201,7 +200,7 @@ endif()
 
 # Bare names that appear in hive values without a file extension. They are
 # dropped from core hives as whole lines.
-set(NOBLEOS_DESKTOP_EXTRA_NAMES nfs41_driver)
+set(NOBLEOS_DESKTOP_EXTRA_NAMES "")
 # INF files that install a desktop driver (the file name does not match the
 # driver target name).
 set(NOBLEOS_DESKTOP_INFS bda.inf)
