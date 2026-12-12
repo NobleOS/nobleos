@@ -79,10 +79,18 @@ set "SUBSET_SELECTORS="
 for /f "usebackq delims=" %%s in ("%SHARDDIR%subset.txt") do call :check_selector "%%s"
 if not defined SUBSET_SELECTORS goto run_journaled
 
+rem ReactOS cmd rejects skip=0, so the first boot uses a loop without it
+rem and only a resumed boot skips the selectors that already ran.
 set "DONE=0"
 if exist "%SHARDDIR%subset.done" set /p DONE=<"%SHARDDIR%subset.done"
-for /f "usebackq skip=%DONE% delims=" %%s in ("%SHARDDIR%subset.txt") do (
-    call :run_selector "%%s"
+if "%DONE%"=="0" (
+    for /f "usebackq delims=" %%s in ("%SHARDDIR%subset.txt") do (
+        call :run_selector "%%s"
+    )
+) else (
+    for /f "usebackq skip=%DONE% delims=" %%s in ("%SHARDDIR%subset.txt") do (
+        call :run_selector "%%s"
+    )
 )
 "%SystemRoot%\system32\dbgprint.exe" SYSREG_CHECKPOINT:SUBSET_COMPLETE
 exit /b 0
