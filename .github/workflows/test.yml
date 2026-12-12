@@ -4,18 +4,22 @@
 # COPYRIGHT:   Copyright 2026 IASoft (PVT) LTD
 #
 # A pull request runs the gating set: every test case that is not in
-# tools/testing/known-failures.txt, on two shards.  It runs the full suite on
-# four shards when it changes the regression harness (tools/testing/**,
-# modules/rostests/rosautotest/** or this file) or carries the `regtest-full`
-# label.  A pull request whose changed files are all documentation skips the
-# build and the shards; the gate still runs and passes, so the required check
-# always reports.  The nightly schedule runs the full suite on four shards and
-# files an issue when the gate fails or when the comparison with the previous
-# nightly finds a listed test that got worse.  A manual dispatch chooses the
-# mode and may select modules or single tests for a bisect.
+# tools/testing/known-failures.txt, on two shards and BIOS only.  It runs the
+# full suite on four shards when it changes the regression harness
+# (tools/testing/**, modules/rostests/rosautotest/** or this file) or carries
+# the `regtest-full` label.  A pull request whose changed files are all
+# documentation skips the build and the shards; the gate still runs and
+# passes, so the required check always reports.  The nightly schedule runs
+# the full suite on four shards on both BIOS and UEFI, and files one issue per
+# firmware when that firmware's gate fails or when the comparison with the
+# previous nightly for the firmware finds a listed test that got worse.  A
+# manual dispatch chooses the mode and the firmware, and may select modules
+# or single tests for a bisect.
 #
-# The plan job decides the mode, whether to skip and the shard matrix
-# (tools/testing/plan-regtest.py, unit-tested in tools/tests).
+# The plan job decides the mode, whether to skip, the firmware list and the
+# shard matrix (tools/testing/plan-regtest.py, unit-tested in tools/tests).
+# The firmware list is a job matrix, so every shard and every gate job handles
+# exactly one firmware.
 #
 # The build job builds the Debug testcd ISO in the pinned toolchain container.
 # The shard jobs boot the read-only live CD in parallel with the distribution's
@@ -25,12 +29,16 @@
 # rosautotest journal.  A guest bugcheck, a silent hang or a test that runs
 # past its 1200 s limit restarts the VM with the same ISO and test disk, and
 # rosautotest resumes from the journal.  Nothing installs.
-# The gate job merges the shard reports and compares the result with
-# tools/testing/known-failures.txt, failing on any unlisted test that did not
-# pass.  In gating mode it excludes the listed cases and tolerates the modules
-# that have no gating cases left.  Keeping the merge and the gate in the job
-# named "Regression tests (Debug, bios)" keeps the required check name
-# unchanged.
+# The gate job merges the shard reports of its firmware and compares the
+# result with tools/testing/known-failures.txt, failing on any unlisted test
+# that did not pass; firmware-scoped entries are applied with --firmware.  In
+# gating mode it excludes the listed cases and tolerates the modules that have
+# no gating cases left.  The BIOS gate job keeps the name
+# "Regression tests (Debug, bios)", so the required check is unchanged; the
+# UEFI gate is named after its firmware too.
+#
+# Artifacts carry the firmware in their names, so the two runs of a nightly
+# never mix.
 #
 # A shard retries once when its tests never started; the failed attempt's
 # result and serial log are kept with the artifacts.
@@ -59,6 +67,13 @@ on:
           - gating
           - full
         default: gating
+      firmware:
+        description: Firmware to boot the test image on
+        type: choice
+        options:
+          - bios
+          - uefi
+        default: bios
       only:
         description: >-
           Optional module or module:test selectors for a bisect, separated by
@@ -87,6 +102,7 @@ jobs:
     outputs:
       mode: ${{ steps.plan.outputs.mode }}
       skip: ${{ steps.plan.outputs.skip }}
+      firmware: ${{ steps.plan.outputs.firmware }}
       shard_count: ${{ steps.plan.outputs.shard_count }}
       shards: ${{ steps.plan.outputs.shards }}
       only: ${{ steps.plan.outputs.only }}
@@ -106,6 +122,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
           INPUT_MODE: ${{ inputs.mode }}
+          INPUT_FIRMWARE: ${{ inputs.firmware }}
           INPUT_ONLY: ${{ inputs.only }}
         run: |
           set -euo pipefail
@@ -117,6 +134,7 @@ jobs:
               ;;
             workflow_dispatch)
               args+=(--mode "${INPUT_MODE:-gating}")
+              args+=(--firmware "${INPUT_FIRMWARE:-bios}")
               if [ -n "${INPUT_ONLY:-}" ]; then
                 args+=(--only "${INPUT_ONLY}")
               fi
@@ -232,7 +250,7 @@ jobs:
           if-no-files-found: error
 
   shards:
-    name: Shard ${{ matrix.shard }} of ${{ needs.plan.outputs.shard_count }}
+    name: Shard ${{ matrix.shard }} of ${{ needs.plan.outputs.shard_count }} (${{ matrix.firmware }})
     needs: [plan, build]
     if: needs.plan.outputs.skip != 'true'
     runs-on: ubuntu-latest
@@ -240,6 +258,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        firmware: ${{ fromJSON(needs.plan.outputs.firmware || '["bios"]') }}
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - name: Check out the tree
@@ -269,6 +288,7 @@ jobs:
         id: shard
         env:
           MODE: ${{ needs.plan.outputs.mode }}
+          FIRMWARE: ${{ matrix.firmware }}
           SHARD: ${{ matrix.shard }}
           SHARD_COUNT: ${{ needs.plan.outputs.shard_count }}
           ONLY: ${{ needs.plan.outputs.only }}
@@ -319,7 +339,7 @@ jobs:
               "${exclude_args[@]}" \
               "${only_args[@]}" \
               --out "${out}" \
-              --firmware bios --accel tcg --timeout 7200 || rc=$?
+              --firmware "${FIRMWARE}" --accel tcg --timeout 7200 || rc=$?
             if [ "${rc}" -eq 0 ] || tests_started; then
               break
             fi
@@ -350,7 +370,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: regtest-shard-${{ matrix.shard }}
+          name: regtest-shard-${{ matrix.firmware }}-${{ matrix.shard }}
           path: |
             shard/result.json
             shard/junit.xml
@@ -361,12 +381,17 @@ jobs:
           if-no-files-found: warn
 
   gate:
-    # Keep the required-check name of the old single-run job.
-    name: Regression tests (Debug, bios)
+    # The BIOS expansion keeps the required-check name of the old
+    # single-run job; the UEFI run gets its own name.
+    name: Regression tests (Debug, ${{ matrix.firmware }})
     needs: [plan, build, shards]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        firmware: ${{ fromJSON(needs.plan.outputs.firmware || '["bios"]') }}
     steps:
       - name: Check out the tree
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -409,7 +434,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: regtest-shard-*
+          pattern: regtest-shard-${{ matrix.firmware }}-*
           path: artifacts/shards
 
       - name: Merge the results
@@ -469,16 +494,20 @@ jobs:
         if: always() && steps.check.outputs.run == 'true'
         env:
           MODE: ${{ needs.plan.outputs.mode }}
+          FIRMWARE: ${{ matrix.firmware }}
         run: |
           set -euo pipefail
+          mkdir -p merged
           summary="merged/gate-summary.md"
           if [ ! -f merged/result.json ]; then
             echo "::error::the gate has no result.json to check"
+            echo 1 > merged/gate-rc.txt
             exit 1
           fi
           rc=0
           gate=(--known-failures tools/testing/known-failures.txt
                 --profile core
+                --firmware "${FIRMWARE}"
                 --summary "${summary}")
           if [ "${MODE}" = "gating" ]; then
             gate+=(--excluded tools/testing/known-failures.txt)
@@ -488,6 +517,9 @@ jobs:
           if [ -f "${summary}" ]; then
             cat "${summary}" >> "${GITHUB_STEP_SUMMARY}"
           fi
+          # The nightly issue job reads the per-firmware result from the
+          # artifact, because a matrix job has no per-entry needs output.
+          echo "${rc}" > merged/gate-rc.txt
           exit "${rc}"
 
       - name: Report the skipped or failed run
@@ -509,19 +541,20 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: regtest-merged
+          name: regtest-merged-${{ matrix.firmware }}
           path: |
             merged/result.json
             merged/junit.xml
             merged/gate-summary.md
+            merged/gate-rc.txt
           retention-days: 7
           if-no-files-found: warn
 
   # The nightly is allowed to file issues.  It runs after the gate and only on
-  # the schedule event; the nightly and a manual run may open or comment on an
-  # issue, and the run needs to read old artifacts for the comparison.
+  # the schedule event; each firmware files its own issue under its own label,
+  # and the run needs to read old artifacts for the comparison.
   nightly-issue:
-    name: File the nightly regression issue
+    name: File the nightly regression issue (${{ matrix.firmware }})
     needs: [plan, gate]
     if: always() && github.event_name == 'schedule'
     runs-on: ubuntu-latest
@@ -530,6 +563,11 @@ jobs:
       actions: read
       contents: read
       issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        # The schedule always runs both, whether or not the plan succeeded.
+        firmware: [bios, uefi]
     steps:
       - name: Check out the tree
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -538,13 +576,14 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: regtest-merged
+          name: regtest-merged-${{ matrix.firmware }}
           path: artifacts/current
 
       - name: Check the result and compare with the previous nightly
         env:
           GH_TOKEN: ${{ github.token }}
-          GATE_RESULT: ${{ needs.gate.result }}
+          FIRMWARE: ${{ matrix.firmware }}
+          LABEL: ${{ matrix.firmware == 'bios' && 'regtest-nightly' || 'regtest-nightly-uefi' }}
           RUN_ID: ${{ github.run_id }}
           RUN_SHA: ${{ github.sha }}
           SERVER_URL: ${{ github.server_url }}
@@ -553,10 +592,16 @@ jobs:
           set -euo pipefail
           mkdir -p issue
 
-          # A cancelled nightly is not a regression; a timed-out job is a
-          # failure, so only "failure" files an issue on its own.
+          # A matrix job has no per-entry needs output, so read this
+          # firmware's gate conclusion from the run's jobs.  A cancelled
+          # nightly is not a regression, but a missing gate job or a failed
+          # one is: the nightly was supposed to run it.
+          gate_conclusion=$(gh run view "${RUN_ID}" --json jobs \
+            --jq '.jobs[] | select(.name == "Regression tests (Debug, '"${FIRMWARE}"')") | .conclusion' \
+            | head -n 1)
           gate_failed=false
-          if [ "${GATE_RESULT}" = "failure" ]; then
+          if [ -z "${gate_conclusion}" ] \
+              || [ "${gate_conclusion}" = "failure" ]; then
             gate_failed=true
           fi
 
@@ -575,30 +620,43 @@ jobs:
           PY
           )
           else
-            new_failures="This run produced no gate summary (gate result: ${GATE_RESULT})."
+            new_failures="This run produced no gate summary (gate result: ${gate_conclusion:-missing})."
           fi
           if [ -z "${new_failures}" ]; then
             new_failures="None."
           fi
 
           # compare-regtest.py reports listed tests that got worse than the
-          # previous successful nightly.  Same branch (main) and same mode
-          # (the schedule is always the full suite).
+          # previous successful nightly of this firmware.  Same branch (main)
+          # and same mode (the schedule is always the full suite).  A run
+          # counts when its gate job for this firmware succeeded, even if the
+          # other firmware's gate failed in the same run.
           findings=false
-          comparison="No previous successful nightly run was found; there is nothing to compare."
+          comparison="No previous successful nightly run for ${FIRMWARE} was found; there is nothing to compare."
           current_junit=artifacts/current/junit.xml
           if [ ! -f "${current_junit}" ]; then
-            comparison="This run produced no merged JUnit report; there is nothing to compare."
+            comparison="This run produced no merged JUnit report for ${FIRMWARE}; there is nothing to compare."
           else
             run_ids=$(gh run list --workflow test.yml --branch main \
-              --event schedule --status success --limit 50 \
+              --event schedule --status completed --limit 50 \
               --json databaseId --jq '.[].databaseId')
-            previous=$(printf '%s\n' "${run_ids}" \
-              | grep -vx "${RUN_ID}" | head -n 1 || true)
+            previous=""
+            for id in ${run_ids}; do
+              if [ "${id}" = "${RUN_ID}" ]; then
+                continue
+              fi
+              conclusion=$(gh run view "${id}" --json jobs \
+                --jq '.jobs[] | select(.name == "Regression tests (Debug, '"${FIRMWARE}"')") | .conclusion' \
+                | head -n 1)
+              if [ "${conclusion}" = "success" ]; then
+                previous="${id}"
+                break
+              fi
+            done
             if [ -z "${previous}" ]; then
-              comparison="No previous successful nightly run was found; there is nothing to compare."
+              comparison="No previous successful nightly run for ${FIRMWARE} was found; there is nothing to compare."
             elif ! gh run download "${previous}" -R "${REPOSITORY}" \
-                -n regtest-merged -D artifacts/baseline 2>/dev/null; then
+                -n "regtest-merged-${FIRMWARE}" -D artifacts/baseline 2>/dev/null; then
               comparison="The merged results of run ${previous} are no longer available; there is nothing to compare."
             elif [ ! -f artifacts/baseline/junit.xml ]; then
               comparison="Run ${previous} has no merged JUnit report; there is nothing to compare."
@@ -607,7 +665,8 @@ jobs:
               python3 tools/testing/compare-regtest.py \
                 artifacts/baseline/junit.xml "${current_junit}" \
                 --known-failures tools/testing/known-failures.txt \
-                --profile core --summary issue/comparison.md || rc=$?
+                --profile core --firmware "${FIRMWARE}" \
+                --summary issue/comparison.md || rc=$?
               case "${rc}" in
                 0)
                   comparison="No listed-test regressions against run ${previous}."
@@ -631,7 +690,8 @@ jobs:
               echo "- Run: [${RUN_ID}](${run_url})"
               echo "- Branch: \`main\`"
               echo "- Commit: \`${RUN_SHA}\`"
-              echo "- Gate: **${GATE_RESULT}**"
+              echo "- Firmware: \`${FIRMWARE}\`"
+              echo "- Gate: **${gate_conclusion:-missing}**"
               echo ""
               echo "### New failures"
               echo ""
@@ -644,27 +704,27 @@ jobs:
               echo "_Filed automatically by the nightly regression workflow._"
             } > issue/body.md
 
-            issue=$(gh issue list --label regtest-nightly --state open \
+            issue=$(gh issue list --label "${LABEL}" --state open \
               --limit 1 --json number --jq '.[0].number // ""')
             if [ -n "${issue}" ]; then
               gh issue comment "${issue}" --body-file issue/body.md
             else
-              # The first nightly failure creates its own label.
-              if ! gh api "repos/${REPOSITORY}/labels/regtest-nightly" \
+              # The first nightly failure of a firmware creates its label.
+              if ! gh api "repos/${REPOSITORY}/labels/${LABEL}" \
                   >/dev/null 2>&1; then
-                gh label create regtest-nightly \
-                  --description "Nightly regression test failure" \
+                gh label create "${LABEL}" \
+                  --description "Nightly ${FIRMWARE} regression test failure" \
                   --color B60205
               fi
               if [ "${gate_failed}" = true ]; then
-                title="Nightly regression failure on main (${RUN_SHA:0:12})"
+                title="Nightly ${FIRMWARE} regression failure on main (${RUN_SHA:0:12})"
               else
-                title="Nightly regression comparison findings on main (${RUN_SHA:0:12})"
+                title="Nightly ${FIRMWARE} regression comparison findings on main (${RUN_SHA:0:12})"
               fi
-              gh issue create --title "${title}" --label regtest-nightly \
+              gh issue create --title "${title}" --label "${LABEL}" \
                 --body-file issue/body.md
             fi
           else
-            echo "Nightly gate result: ${GATE_RESULT}; no issue was filed." \
+            echo "Nightly ${FIRMWARE} gate result: ${gate_conclusion:-missing}; no issue was filed." \
               >> "${GITHUB_STEP_SUMMARY}"
           fi
