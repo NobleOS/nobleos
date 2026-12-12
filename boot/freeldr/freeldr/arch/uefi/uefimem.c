@@ -36,6 +36,8 @@ extern EFI_SYSTEM_TABLE* GlobalSystemTable;
 extern EFI_HANDLE GlobalImageHandle;
 
 EFI_MEMORY_DESCRIPTOR* EfiMemoryMap = NULL;
+/* Size in bytes of the EfiMemoryMap buffer. */
+static UINTN EfiMemoryMapCapacity = 0;
 UINT32 FreeldrDescCount;
 PVOID OsLoaderBase;
 SIZE_T OsLoaderSize;
@@ -107,12 +109,13 @@ PUEFI_LoadMemoryMap(
         }
 
         /* MapSize now holds the size that is required. Free the old buffer
-         * and allocate a new one with one extra descriptor of headroom,
-         * because the allocation itself adds a pool descriptor to the map. */
+         * and allocate a new one with headroom: the allocation itself adds
+         * a pool descriptor to the map, and a retried ExitBootServices must
+         * be able to fetch a grown map into this same buffer. */
         if (DescriptorSize == 0)
             DescriptorSize = sizeof(EFI_MEMORY_DESCRIPTOR);
 
-        Capacity = MapSize + DescriptorSize;
+        Capacity = MapSize + (DescriptorSize * 8);
         BootServices->FreePool(EfiMemoryMap);
         EfiMemoryMap = NULL;
     }
@@ -128,6 +131,7 @@ PUEFI_LoadMemoryMap(
         return EFI_BUFFER_TOO_SMALL;
     }
 
+    EfiMemoryMapCapacity = Capacity;
     *LocMapSize = MapSize;
     *LocMapKey = MapKey;
     *LocDescriptorSize = DescriptorSize;
@@ -313,31 +317,46 @@ UefiExitBootServices(VOID)
 
     TRACE("Attempting to exit bootservices\n");
 
-    for (Attempt = 0; Attempt < MAX_EXIT_BOOT_SERVICES_ATTEMPTS; Attempt++)
+    /* Allocating is still allowed here, before the first ExitBootServices
+     * call. */
+    Status = PUEFI_LoadMemoryMap(&MapSize,
+                                 &MapKey,
+                                 &DescriptorSize,
+                                 &DescriptorVersion);
+    if (EFI_ERROR(Status))
     {
-        /* Get a fresh memory map and, with it, the current map key. */
-        Status = PUEFI_LoadMemoryMap(&MapSize,
-                                     &MapKey,
-                                     &DescriptorSize,
-                                     &DescriptorVersion);
-        if (EFI_ERROR(Status))
+        TRACE("Failed to get the memory map with status: 0x%lx\n", (ULONG)Status);
+    }
+    else
+    {
+        for (Attempt = 0; Attempt < MAX_EXIT_BOOT_SERVICES_ATTEMPTS; Attempt++)
         {
-            TRACE("Failed to get the memory map with status: 0x%lx\n", (ULONG)Status);
-            break;
+            Status = BootServices->ExitBootServices(GlobalImageHandle, MapKey);
+            if (Status == EFI_SUCCESS)
+            {
+                TRACE("Exited bootservices\n");
+                return;
+            }
+
+            TRACE("ExitBootServices attempt %lu failed with status: 0x%lx\n",
+                  Attempt + 1, (ULONG)Status);
+
+            /* After a failed ExitBootServices the firmware may have shut
+             * down part of the boot services: only GetMemoryMap may be
+             * called, so fetch the new map key into the existing buffer
+             * without freeing or allocating. */
+            MapSize = EfiMemoryMapCapacity;
+            Status = BootServices->GetMemoryMap(&MapSize,
+                                                EfiMemoryMap,
+                                                &MapKey,
+                                                &DescriptorSize,
+                                                &DescriptorVersion);
+            if (EFI_ERROR(Status))
+            {
+                TRACE("Failed to get the memory map with status: 0x%lx\n", (ULONG)Status);
+                break;
+            }
         }
-
-        Status = BootServices->ExitBootServices(GlobalImageHandle, MapKey);
-        if (Status == EFI_SUCCESS)
-        {
-            TRACE("Exited bootservices\n");
-            return;
-        }
-
-        TRACE("ExitBootServices attempt %lu failed with status: 0x%lx\n",
-              Attempt + 1, (ULONG)Status);
-
-        /* The UEFI specification requires a new GetMemoryMap call and the
-         * map key it returns before ExitBootServices may be tried again. */
     }
 
     FrLdrBugCheckWithMessage(EXIT_BOOTSERVICES_FAILURE,
