@@ -275,7 +275,7 @@ NtCreateIoCompletion(OUT PHANDLE IoCompletionHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Create the Object */
@@ -313,7 +313,7 @@ NtCreateIoCompletion(OUT PHANDLE IoCompletionHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
    }
 
@@ -346,7 +346,7 @@ NtOpenIoCompletion(OUT PHANDLE IoCompletionHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -370,7 +370,7 @@ NtOpenIoCompletion(OUT PHANDLE IoCompletionHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return Status */
@@ -430,7 +430,7 @@ NtQueryIoCompletion(IN  HANDLE IoCompletionHandle,
             /* Get exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Dereference the queue */
         ObDereferenceObject(Queue);
@@ -485,7 +485,7 @@ NtRemoveIoCompletion(IN HANDLE IoCompletionHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -555,7 +555,7 @@ NtRemoveIoCompletion(IN HANDLE IoCompletionHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
 
         /* Dereference the Object */

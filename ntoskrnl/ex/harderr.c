@@ -202,7 +202,7 @@ ExpRaiseHardError(IN NTSTATUS ErrorStatus,
             {
                 NOTHING;
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -481,7 +481,7 @@ ExRaiseHardError(IN NTSTATUS ErrorStatus,
                 Status = _SEH2_GetExceptionCode();
                 DPRINT1("ExRaiseHardError - Exception when writing data to user-mode, Status 0x%08lx\n", Status);
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -667,7 +667,7 @@ NtRaiseHardError(IN NTSTATUS ErrorStatus,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         /* Call the system function directly, because we probed */
         Status = ExpRaiseHardError(ErrorStatus,
@@ -691,7 +691,7 @@ NtRaiseHardError(IN NTSTATUS ErrorStatus,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
     else
     {

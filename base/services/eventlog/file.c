@@ -500,7 +500,7 @@ Quit:
         /* Always drop the lock, even when an exception leaves the call */
         RtlReleaseResource(&LogFile->Lock);
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -560,7 +560,7 @@ Quit:
         /* Always drop the lock, even when an exception leaves the call */
         RtlReleaseResource(&LogFile->Lock);
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -884,7 +884,7 @@ Quit:
         /* Always drop the lock, even when an exception leaves the call */
         RtlReleaseResource(&LogFile->Lock);
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -927,7 +927,7 @@ LogfWriteRecord(PLOGFILE LogFile,
         /* Always drop the lock, even when an exception leaves the call */
         RtlReleaseResource(&LogFile->Lock);
     }
-    _SEH2_END;
+    
 
     return Status;
 }

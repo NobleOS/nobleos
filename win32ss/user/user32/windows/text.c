@@ -43,7 +43,7 @@ CharLowerA(LPSTR str)
         SetLastError( ERROR_INVALID_PARAMETER );
         _SEH2_YIELD(return NULL);
     }
-    _SEH2_END;
+    
 
     return str;
 }
@@ -270,7 +270,7 @@ LPSTR WINAPI CharUpperA(LPSTR str)
         SetLastError( ERROR_INVALID_PARAMETER );
         _SEH2_YIELD(return NULL);
     }
-    _SEH2_END;
+    
 
     return str;
 }

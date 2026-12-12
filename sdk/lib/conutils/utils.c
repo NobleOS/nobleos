@@ -320,12 +320,12 @@ FormatMessageSafeW(
                                           NULL /* Arguments */);
             }
         }
-        _SEH2_END;
+        
     }
     __finally
     {
     }
-    _SEH2_END;
+    
 
     return dwLength;
 }

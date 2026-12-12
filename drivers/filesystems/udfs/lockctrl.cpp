@@ -73,7 +73,7 @@ UDFLockControl(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -174,7 +174,7 @@ try_exit: NOTHING;
             // Completed by FsRtlProcessFileLock
             UDFReleaseIrpContext(PtrIrpContext);
         }
-    } _SEH2_END; // end of "__finally" processing
+    }  // end of "__finally" processing
 
     return(RC);
 } // end UDFCommonLockControl()
@@ -279,7 +279,7 @@ UDFFastLock (
 
         FsRtlExitFileSystem();
 
-    } _SEH2_END;
+    } 
 
     return Results;
 } // end UDFFastLock()
@@ -378,7 +378,7 @@ UDFFastUnlockSingle(
 
         FsRtlExitFileSystem();
 
-    } _SEH2_END;
+    } 
 
     return Results;
 } // end UDFFastUnlockSingle()
@@ -467,7 +467,7 @@ UDFFastUnlockAll(
         UDFReleaseResource(&(Fcb->NTRequiredFCB->MainResource));
         FsRtlExitFileSystem();
 
-    } _SEH2_END;
+    } 
 
     return Results;
 } // end UDFFastUnlockAll()
@@ -559,7 +559,7 @@ UDFFastUnlockAllByKey(
         UDFReleaseResource(&(Fcb->NTRequiredFCB->MainResource));
         FsRtlExitFileSystem();
 
-    } _SEH2_END;
+    } 
 
     return Results;
 } // end UDFFastUnlockAllByKey()

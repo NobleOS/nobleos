@@ -32,7 +32,7 @@ static void TEST_GUIDFromStringA(void)
     {
         ret = 0xDEADBEEF;
     }
-    _SEH2_END;
+    
 
     ok(ret == FALSE ||             // Win8+
        ret == (int)(0xDEADBEEF),   // Win2k3-Win7
@@ -78,7 +78,7 @@ static void TEST_GUIDFromStringW(void)
     {
         ret = 0xDEADBEEF;
     }
-    _SEH2_END;
+    
 
     ok(ret == (int)(0xDEADBEEF) || // Win8+
        ret == FALSE,               // Win2k3-Win7

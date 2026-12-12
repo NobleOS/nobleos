@@ -305,7 +305,7 @@ SepCreateToken(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -1668,7 +1668,7 @@ NtCreateToken(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1811,7 +1811,7 @@ NtCreateToken(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
 Cleanup:
@@ -1906,7 +1906,7 @@ NtDuplicateToken(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     Status = SepCaptureSecurityQualityOfService(ObjectAttributes,
@@ -1997,7 +1997,7 @@ NtDuplicateToken(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -2146,7 +2146,7 @@ NtFilterToken(
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Reference the token */
     Status = ObReferenceObjectByHandle(ExistingTokenHandle,
@@ -2259,7 +2259,7 @@ NtFilterToken(
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
 Quit:
     /* Dereference the token */

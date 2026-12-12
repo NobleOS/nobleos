@@ -1369,7 +1369,7 @@ NtGdiExtGetObjectW(
              * Do *NOT* set last error here! */
             iResult = 0;
         }
-        _SEH2_END;
+        
     }
 
     /* Return the count */

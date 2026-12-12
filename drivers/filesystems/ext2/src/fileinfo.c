@@ -504,7 +504,7 @@ Ext2QueryFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2CompleteIrpContext(IrpContext,  Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1068,7 +1068,7 @@ Ext2SetFileInformation (IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2CompleteIrpContext(IrpContext,  Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2090,7 +2090,7 @@ Ext2DeleteFile(
         }
 
         Ext2DerefMcb(Mcb);
-    } _SEH2_END;
+    } 
 
     DEBUG(DL_INF, ( "Ext2DeleteFile: %wZ Succeed... EXT2SB->S_FREE_BLOCKS = %I64xh .\n",
                     &Mcb->FullName, ext3_free_blocks_count(SUPER_BLOCK)));

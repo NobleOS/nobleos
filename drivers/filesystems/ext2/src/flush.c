@@ -103,7 +103,7 @@ Ext2FlushFile (
     } __finally {
 
         /* do cleanup here */
-    } _SEH2_END;
+    } 
 
     return IoStatus.Status;
 }
@@ -275,7 +275,7 @@ Ext2Flush (IN PEXT2_IRP_CONTEXT IrpContext)
 
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

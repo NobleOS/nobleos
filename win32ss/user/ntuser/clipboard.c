@@ -765,7 +765,7 @@ NtUserGetClipboardFormatName(UINT fmt, LPWSTR lpszFormatName, INT cchMaxCount)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
 cleanup:
     UserLeave();
@@ -856,7 +856,7 @@ NtUserGetPriorityClipboardFormat(UINT *paFormatPriorityList, INT cFormats)
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     ObDereferenceObject(pWinStaObj);
@@ -1006,7 +1006,7 @@ NtUserGetClipboardData(UINT fmt, PGETCLIPBDATA pgcd)
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
 cleanup:
     if (pWinStaObj)
@@ -1098,7 +1098,7 @@ NtUserSetClipboardData(UINT fmt, HANDLE hData, PSETCLIPBDATA pUnsafeScd)
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return NULL;)
     }
-    _SEH2_END
+    
 
     UserEnterExclusive();
 
@@ -1211,7 +1211,7 @@ NtUserConvertMemHandle(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Release the extra reference (UserCreateObject added 2 references) */
     UserDereferenceObject(pMemObj);
@@ -1269,7 +1269,7 @@ NtUserCreateLocalMemHandle(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
 cleanup:
     UserLeave();

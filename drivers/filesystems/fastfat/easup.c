@@ -197,7 +197,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatGetEaLength:  Ea length -> %08lx\n", *EaLength);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -344,7 +344,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatGetNeedEaCount:  NeedEaCount -> %08lx\n", *NeedEaCount);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -648,7 +648,7 @@ Return Value:
         FatUnpinEaRange( IrpContext, &EaSetRange );
 
         DebugTrace(-1, Dbg, "FatCreateEa -> Exit\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -774,7 +774,7 @@ Return Value:
         FatUnpinBcb( IrpContext, EaBcb );
 
         DebugTrace(-1, Dbg, "FatDeleteEa -> Exit\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -1296,7 +1296,7 @@ Return Value:
         FatUnpinEaRange( IrpContext, &EaFileRange );
 
         DebugTrace(-1, Dbg, "FatGetEaFile:  Exit\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -1526,7 +1526,7 @@ Return Value:
         FatUnpinEaRange( IrpContext, &EaOffsetRange );
 
         DebugTrace(-1, Dbg, "FatReadEaSet:  Exit\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -2081,7 +2081,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatDeleteEaSet -> Exit\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -2957,7 +2957,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatAddEaSet ->  Exit\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }

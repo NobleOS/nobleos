@@ -123,7 +123,7 @@ IntProtectHandle( HANDLE hSpooler, BOOL Close )
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     Ret = Bad; // Set return Level to 1 if we are BAD.
 

@@ -148,7 +148,7 @@ Ext2Pnp (IN PEXT2_IRP_CONTEXT IrpContext)
 
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -233,7 +233,7 @@ Ext2PnpQueryRemove (
                                             IO_DISK_INCREMENT : IO_NO_INCREMENT) );
 
         IrpContext->Irp = NULL;
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -300,7 +300,7 @@ Ext2PnpRemove (
                                             IO_DISK_INCREMENT : IO_NO_INCREMENT) );
 
         IrpContext->Irp = NULL;
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -370,7 +370,7 @@ Ext2PnpSurpriseRemove (
                                             IO_DISK_INCREMENT : IO_NO_INCREMENT) );
 
         IrpContext->Irp = NULL;
-    } _SEH2_END;
+    } 
 
     return Status;
 }

@@ -161,7 +161,7 @@ GetSystemMetrics(int nIndex)
    {
        ERR("Got exception in hooked GetSystemMetrics!\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 
@@ -390,7 +390,7 @@ SystemParametersInfoA(UINT uiAction,
    {
        ERR("Got exception in hooked SystemParametersInfoA!\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 
@@ -423,7 +423,7 @@ SystemParametersInfoW(UINT uiAction,
    {
        ERR("Got exception in hooked SystemParametersInfoW!\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 

@@ -201,7 +201,7 @@ CmpSetValueKeyNew(IN PHHIVE Hive,
         HvFreeCell(Hive, ValueCell);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Check for compressed name */
     if (CellData->u.KeyValue.NameLength < ValueName->Length)
@@ -816,7 +816,7 @@ DoAgain:
             Status = _SEH2_GetExceptionCode();
             _SEH2_YIELD(goto Quickie);
         }
-        _SEH2_END;
+        
     }
 
     /* Check if we didn't find a matching key */
@@ -1169,7 +1169,7 @@ DoAgain:
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1339,7 +1339,7 @@ DoAgain:
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
 Quickie:
     /* If we have a cell to release, do so */
@@ -1555,7 +1555,7 @@ CmpQueryNameInformation(
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Do the real copy */
     KeyNameInfo->NameLength = 0;
@@ -1598,7 +1598,7 @@ CmpQueryNameInformation(
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Make sure we copied everything */
     ASSERT(NeededLength == 0);
@@ -1717,7 +1717,7 @@ CmQueryKey(_In_ PCM_KEY_CONTROL_BLOCK Kcb,
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Quickie);
     }
-    _SEH2_END;
+    
 
 Quickie:
     /* Release references */
@@ -1806,7 +1806,7 @@ CmEnumerateKey(IN PCM_KEY_CONTROL_BLOCK Kcb,
         Status = _SEH2_GetExceptionCode();
         _SEH2_YIELD(goto Quickie);
     }
-    _SEH2_END;
+    
 
 Quickie:
     /* Release references */

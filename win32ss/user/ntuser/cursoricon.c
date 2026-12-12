@@ -482,7 +482,7 @@ NtUserGetIconInfo(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -521,7 +521,7 @@ NtUserGetIconInfo(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -561,7 +561,7 @@ NtUserGetIconInfo(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
     }
 
     if (!NT_SUCCESS(Status))
@@ -625,7 +625,7 @@ NtUserGetIconSize(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END
+    
 
     if (NT_SUCCESS(Status))
         bRet = TRUE;
@@ -685,7 +685,7 @@ NtUserGetCursorInfo(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     if (!NT_SUCCESS(Status))
     {
         SetLastNtError(Status);
@@ -771,7 +771,7 @@ NtUserClipCursor(
             EngSetLastError(ERROR_INVALID_PARAMETER);
             _SEH2_YIELD(return FALSE;)
         }
-        _SEH2_END
+        
 
         prcl = &rclLocal;
     }
@@ -884,7 +884,7 @@ NtUserFindExistingCursorIcon(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END
+    
 
     /* Capture resource name (it can be an INTRESOURCE == ATOM) */
     Status = ProbeAndCaptureUnicodeStringOrAtom(&ustrRsrcSafe, pustrRsrc);
@@ -1606,7 +1606,7 @@ NtUserSetCursorIconData(
         SetLastNtError(_SEH2_GetExceptionCode());
         goto Exit;
     }
-    _SEH2_END
+    
 
     /* Check if we got a module name */
     if (pustrModule != NULL)
@@ -2178,7 +2178,7 @@ NtUserGetCursorFrameInfo(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END
+    
 
     if (!NT_SUCCESS(Status))
     {

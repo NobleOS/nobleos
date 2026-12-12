@@ -237,7 +237,7 @@ FsRtlCopyRead(IN PFILE_OBJECT FileObject,
     {
         Result = FALSE;
     }
-    _SEH2_END;
+    
 
     PsGetCurrentThread()->TopLevelIrp = 0;
 
@@ -479,7 +479,7 @@ FsRtlCopyWrite(IN PFILE_OBJECT FileObject,
         {
             Result = FALSE;
         }
-        _SEH2_END;
+        
 
         /* Remove ourselves at the top level component after the IO is done */
         PsGetCurrentThread()->TopLevelIrp = 0;
@@ -719,7 +719,7 @@ FsRtlCopyWrite(IN PFILE_OBJECT FileObject,
             {
                 Result = FALSE;
             }
-            _SEH2_END;
+            
 
             /* Reset the top component */
             PsGetCurrentThread()->TopLevelIrp = FSRTL_FAST_IO_TOP_LEVEL_IRP;
@@ -1130,7 +1130,7 @@ FsRtlMdlReadDev(IN PFILE_OBJECT FileObject,
     {
         Result = FALSE;
     }
-    _SEH2_END;
+    
 
 
     /* Remove the top-level IRP flag */
@@ -1474,7 +1474,7 @@ FsRtlPrepareMdlWriteDev(IN PFILE_OBJECT FileObject,
         {
             Result = FALSE;
         }
-        _SEH2_END;
+        
 
         /* Reset the top component */
         PsGetCurrentThread()->TopLevelIrp = 0;

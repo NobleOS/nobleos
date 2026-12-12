@@ -60,7 +60,7 @@ START_TEST(RtlIsValidOemCharacter)
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     ok(!NT_SUCCESS(Status), "Exception is expected but it did not occur\n");
 }

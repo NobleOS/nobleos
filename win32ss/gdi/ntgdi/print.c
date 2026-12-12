@@ -185,7 +185,7 @@ NtGdiExtEscape(
          SetLastNtError(Status);
          _SEH2_YIELD(goto Exit);
       }
-      _SEH2_END;
+      
    }
 
    if (OutSize)
@@ -202,7 +202,7 @@ NtGdiExtEscape(
             SetLastNtError(Status);
             _SEH2_YIELD(goto Exit);
          }
-         _SEH2_END;
+         
       }
 
       SafeOutData = ExAllocatePoolZero(PagedPool, OutSize, GDITAG_TEMP);
@@ -234,7 +234,7 @@ NtGdiExtEscape(
          SetLastNtError(Status);
          Result = -1;
       }
-      _SEH2_END;
+      
    }
 
 Exit:

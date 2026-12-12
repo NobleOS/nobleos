@@ -477,7 +477,7 @@ SpiMemCopy(PVOID pvDst, PVOID pvSrc, ULONG cbSize, BOOL bProtect)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -2137,7 +2137,7 @@ SpiGetSetProbeBuffer(UINT uiAction, UINT uiParam, PVOID pvParam)
         {
             _SEH2_YIELD(return FALSE);
         }
-        _SEH2_END;
+        
     }
 
     return TRUE;

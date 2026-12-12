@@ -245,7 +245,7 @@ RtlFlsFree(
          * Do not finish the cleanup here. */
         RtlpReleaseFlsLock();
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }

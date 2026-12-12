@@ -515,7 +515,7 @@ NtGdiAddFontResourceW(
         ExFreePoolWithTag(SafeFileName.Buffer, TAG_STRING);
         _SEH2_YIELD(return 0);
     }
-    _SEH2_END;
+    
 
     SafeFileName.Buffer[SafeFileName.Length / sizeof(WCHAR)] = UNICODE_NULL;
 
@@ -569,7 +569,7 @@ NtGdiRemoveFontResourceW(
         ExFreePoolWithTag(SafeFileName.Buffer, TAG_STRING);
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     SafeFileName.Buffer[SafeFileName.Length / sizeof(WCHAR)] = UNICODE_NULL;
 
@@ -613,7 +613,7 @@ NtGdiAddFontMemResourceEx(
         }
         _SEH2_YIELD(return NULL);
     }
-    _SEH2_END;
+    
 
     Ret = IntGdiAddFontMemResource(Buffer, cjBuffer, &NumFonts);
     ExFreePoolWithTag(Buffer, TAG_FONT);
@@ -628,7 +628,7 @@ NtGdiAddFontMemResourceEx(
         /* Leak it? */
         _SEH2_YIELD(return NULL);
     }
-    _SEH2_END;
+    
 
 
     return Ret;
@@ -696,7 +696,7 @@ NtGdiGetFontData(
      {
          Status = _SEH2_GetExceptionCode();
      }
-     _SEH2_END
+     
   }
 
   if (!NT_SUCCESS(Status)) return Result;
@@ -788,7 +788,7 @@ NtGdiGetFontUnicodeRanges(
         {
            Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
 
         if (!NT_SUCCESS(Status)) Size = 0;
      }
@@ -855,7 +855,7 @@ NtGdiGetGlyphOutline(
      {
          Status = _SEH2_GetExceptionCode();
      }
-     _SEH2_END
+     
 
      ExFreePoolWithTag(pvBuf, GDITAG_TEXT);
   }
@@ -871,7 +871,7 @@ NtGdiGetGlyphOutline(
      {
          Status = _SEH2_GetExceptionCode();
      }
-     _SEH2_END
+     
   }
 
   if (! NT_SUCCESS(Status))
@@ -945,7 +945,7 @@ NtGdiGetKerningPairs(
      {
         Status = _SEH2_GetExceptionCode();
      }
-     _SEH2_END
+     
      if (!NT_SUCCESS(Status))
      {
         EngSetLastError(ERROR_INVALID_PARAMETER);
@@ -1025,7 +1025,7 @@ NtGdiGetOutlineTextMetricsInternalW(
   {
       Status = _SEH2_GetExceptionCode();
   }
-  _SEH2_END
+  
 
   if (!NT_SUCCESS(Status))
   {
@@ -1103,7 +1103,7 @@ NtGdiGetFontResourceInfoInternalW(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END
+    
 
     if(!NT_SUCCESS(Status))
     {
@@ -1133,7 +1133,7 @@ NtGdiGetFontResourceInfoInternalW(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
 
         if(!NT_SUCCESS(Status))
         {
@@ -1193,7 +1193,7 @@ NtGdiGetRealizationInfo(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
 
         if(!NT_SUCCESS(Status))
         {
@@ -1338,7 +1338,7 @@ NtGdiHfontCreate(
   {
       Status = _SEH2_GetExceptionCode();
   }
-  _SEH2_END
+  
 
   if (!NT_SUCCESS(Status))
   {

@@ -564,7 +564,7 @@ NtUserTrackMouseEvent(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     if (SafeTME.cbSize != sizeof(TRACKMOUSEEVENT))
     {
@@ -593,7 +593,7 @@ NtUserTrackMouseEvent(
             SetLastNtError(_SEH2_GetExceptionCode());
             bRet = FALSE;
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -642,7 +642,7 @@ NtUserGetMouseMovePointsEx(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return (DWORD)-1);
     }
-    _SEH2_END;
+    
 
     UserEnterShared();
 
@@ -692,7 +692,7 @@ NtUserGetMouseMovePointsEx(
                     iRet = -1;
                     _SEH2_YIELD(goto cleanup);
                 }
-                _SEH2_END;
+                
             }
             iRet = nBufPoints;
             break;

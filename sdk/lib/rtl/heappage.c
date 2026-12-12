@@ -1348,7 +1348,7 @@ RtlpDphReportCorruptedBlock(
         DPRINT1("ERROR: Could not read DPH_BLOCK_INFORMATION\n");
         RtlZeroMemory(&SafeInfo, sizeof(SafeInfo));
     }
-    _SEH2_END;
+    
 
     if (ValidationInfo & DPH_VALINFO_CORRUPTED_AFTER_FREE)
     {

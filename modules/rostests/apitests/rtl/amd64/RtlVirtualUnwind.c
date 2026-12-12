@@ -528,7 +528,7 @@ static VOID Test_SpareCode(VOID)
         skip("UWOP_SPARE_CODE triggered exception 0x%08lx (debug build ASSERT)\n",
              _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 }
 
 START_TEST(RtlVirtualUnwind)

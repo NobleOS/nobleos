@@ -115,7 +115,7 @@ CsrCallServerFromServer(IN PCSR_API_MESSAGE ReceiveMsg,
         /* If we got an exception, return access violation */
         ReplyMsg->Status = STATUS_ACCESS_VIOLATION;
     }
-    _SEH2_END;
+    
 
     /* Return success */
     return STATUS_SUCCESS;
@@ -607,7 +607,7 @@ CsrApiRequestThread(
                     ReplyMsg = NULL;
                     ReplyPort = CsrApiPort;
                 }
-                _SEH2_END;
+                
             }
             else
             {
@@ -873,7 +873,7 @@ CsrApiRequestThread(
             ReplyMsg = NULL;
             ReplyPort = CsrApiPort;
         }
-        _SEH2_END;
+        
     }
 
     /* We're out of the loop for some reason, terminate! */
@@ -1061,7 +1061,7 @@ CsrConnectToUser(VOID)
     {
         Connected = FALSE;
     }
-    _SEH2_END;
+    
 
     if (!Connected)
     {
@@ -1205,7 +1205,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
         ApiMessage->Status = STATUS_INVALID_PARAMETER;
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     /* We validated the client buffer, now allocate the server buffer */
     ServerCaptureBuffer = RtlAllocateHeap(CsrHeap, HEAP_ZERO_MEMORY, Length);
@@ -1235,7 +1235,7 @@ CsrCaptureArguments(IN PCSR_THREAD CsrThread,
         ApiMessage->Status = STATUS_INVALID_PARAMETER;
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     ServerCaptureBuffer->Size = Length;
     ServerCaptureBuffer->PointerCount = PointerCount;
@@ -1395,7 +1395,7 @@ CsrReleaseCapturedArguments(IN PCSR_API_MESSAGE ApiMessage)
         /* Return failure */
         ApiMessage->Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Free our allocated buffer */
     RtlFreeHeap(CsrHeap, 0, ServerCaptureBuffer);

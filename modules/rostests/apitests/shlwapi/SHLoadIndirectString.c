@@ -126,7 +126,7 @@ START_TEST(SHLoadIndirectString)
         {
             ok(0, "Ldr didnt handle exception\n");
         }
-        _SEH2_END;
+        
     }
     else
     {

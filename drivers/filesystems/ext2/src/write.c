@@ -218,7 +218,7 @@ Ext2ZeroData (
         rc = CcZeroData(FileObject, Start, End, Ext2CanIWait());
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         DbgBreak();
-    } _SEH2_END;
+    } 
 
     return rc;
 }
@@ -659,7 +659,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
         if (Chain) {
             Ext2DestroyExtentChain(Chain);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -753,7 +753,7 @@ Ext2WriteInode (
         if (NT_SUCCESS(Status) && BytesWritten) {
             *BytesWritten = Size;
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1306,7 +1306,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2FreeIrpContext(IrpContext);
             }
         }
-    } _SEH2_END;
+    } 
 
     DEBUG(DL_IO, ("Ext2WriteFile: %wZ written at Offset=%I64xh Length=%xh PagingIo=%d Nocache=%d "
                   "RetLen=%xh VDL=%I64xh FileSize=%I64xh i_size=%I64xh Status=%xh\n",
@@ -1345,7 +1345,7 @@ Ext2WriteComplete (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1434,7 +1434,7 @@ Ext2Write (IN PEXT2_IRP_CONTEXT IrpContext)
         if (bCompleteRequest) {
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

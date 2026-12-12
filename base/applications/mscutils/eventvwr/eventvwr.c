@@ -805,13 +805,13 @@ GetMessageStringFromDll(
                                           NULL /* Arguments */);
             }
         }
-        _SEH2_END;
+        
     }
     __finally
     {
         FreeLibrary(hLibrary);
     }
-    _SEH2_END;
+    
 
     if (dwLength == 0)
     {

@@ -390,7 +390,7 @@ NtOpenProcessTokenEx(IN HANDLE ProcessHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Validate object attributes */
@@ -424,7 +424,7 @@ NtOpenProcessTokenEx(IN HANDLE ProcessHandle,
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -1067,7 +1067,7 @@ NtImpersonateThread(IN HANDLE ThreadHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Reference the thread */

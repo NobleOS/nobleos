@@ -181,7 +181,7 @@ Ext2Close (IN PEXT2_IRP_CONTEXT IrpContext)
 
         if (FcbDerefDeferred)
             Ext2DerefXcb(&Fcb->ReferenceCount);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -238,10 +238,10 @@ Ext2DeQueueCloseRequest (IN PVOID Context)
         } _SEH2_EXCEPT (Ext2ExceptionFilter(IrpContext, _SEH2_GetExceptionInformation())) {
 
             Ext2ExceptionHandler(IrpContext);
-        } _SEH2_END;
+        } 
 
     } __finally {
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 }

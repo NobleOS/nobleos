@@ -412,7 +412,7 @@ NpAddDataQueueEntry(IN ULONG NamedPipeEnd,
                     NpFreeClientSecurityContext(ClientContext);
                     _SEH2_YIELD(return _SEH2_GetExceptionCode());
                 }
-                _SEH2_END;
+                
 
                 if (HasSpace && Irp)
                 {

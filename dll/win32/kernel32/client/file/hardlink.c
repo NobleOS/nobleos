@@ -124,7 +124,7 @@ CreateHardLinkW(IN LPCWSTR lpFileName,
         if (LinkName.Buffer) RtlFreeHeap(RtlGetProcessHeap(), 0, LinkName.Buffer);
         if (LinkInformation) RtlFreeHeap(RtlGetProcessHeap(), 0, LinkInformation);
     }
-    _SEH2_END;
+    
     return Ret;
 }
 

@@ -215,7 +215,7 @@ Return Value:
         //
 
         Status = CdProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     return Status;
 }

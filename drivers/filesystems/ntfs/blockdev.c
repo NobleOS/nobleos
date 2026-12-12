@@ -347,7 +347,7 @@ NtfsIssueIoRuns(IN PDEVICE_OBJECT DeviceObject,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {

@@ -70,7 +70,7 @@ PsSuspendThread(
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -96,7 +96,7 @@ PsSuspendThread(
                     /* Get the exception code */
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
 
                 /* Check if it was terminated during the suspend */
                 if (Thread->Terminated)
@@ -245,7 +245,7 @@ NtAlertResumeThread(IN HANDLE ThreadHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Reference the Object */
@@ -277,7 +277,7 @@ NtAlertResumeThread(IN HANDLE ThreadHandle,
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -310,7 +310,7 @@ NtResumeThread(IN HANDLE ThreadHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Get the Thread Object */
@@ -339,7 +339,7 @@ NtResumeThread(IN HANDLE ThreadHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Dereference and return */
@@ -372,7 +372,7 @@ NtSuspendThread(IN HANDLE ThreadHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Get the Thread Object */
@@ -400,7 +400,7 @@ NtSuspendThread(IN HANDLE ThreadHandle,
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return */
     return Status;

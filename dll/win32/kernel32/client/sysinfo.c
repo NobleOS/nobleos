@@ -117,7 +117,7 @@ BaseQuerySystemFirmware(
     {
         RtlFreeHeap(RtlGetProcessHeap(), 0, SysFirmwareInfo);
     }
-    _SEH2_END;
+    
 
     BaseSetLastNTError(Status);
     return Result;

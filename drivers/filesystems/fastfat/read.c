@@ -87,7 +87,7 @@ FatOverflowPagingFileRead (
         RtlZeroMemory((AT), (BYTE_COUNT));                         \
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {                    \
          FatRaiseStatus( IrpContext, STATUS_INVALID_USER_BUFFER ); \
-    } _SEH2_END;                                                   \
+    }                                                    \
 }
 
 //
@@ -258,7 +258,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -395,7 +395,7 @@ Return Value:
 
             ExReleaseResourceLite( Resource );
         }
-    } _SEH2_END;
+    } 
 
     return STATUS_PENDING;
 }
@@ -498,7 +498,7 @@ Return Value:
         }
 
         (VOID) FatProcessException( IrpContext, IrpContext->OriginatingIrp, ExceptionCode );
-    } _SEH2_END;
+    } 
 
     //
     //  Restore the original VerifyVolumeThread
@@ -789,7 +789,7 @@ Return Value:
                 } __finally {
 
                     ExReleaseResourceLite( &Vcb->Resource );
-                } _SEH2_END;
+                } 
 
                 SetFlag( Ccb->Flags, CCB_FLAG_DASD_FLUSH_DONE );
             }
@@ -1692,7 +1692,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "CommonRead -> %08lx\n", Status );
-    } _SEH2_END;
+    } 
 
     return Status;
 }

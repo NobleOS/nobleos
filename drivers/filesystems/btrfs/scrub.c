@@ -1530,7 +1530,7 @@ static NTSTATUS scrub_extent(device_extension* Vcb, chunk* c, ULONG type, uint64
                     MmProbeAndLockPages(context.stripes[i].Irp->MdlAddress, KernelMode, IoWriteAccess);
                 } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                     Status = _SEH2_GetExceptionCode();
-                } _SEH2_END;
+                } 
 
                 if (!NT_SUCCESS(Status)) {
                     ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -2710,7 +2710,7 @@ static NTSTATUS scrub_chunk_raid56_stripe_run(device_extension* Vcb, chunk* c, u
                         MmProbeAndLockPages(context.stripes[i].Irp->MdlAddress, KernelMode, IoWriteAccess);
                     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                         Status = _SEH2_GetExceptionCode();
-                    } _SEH2_END;
+                    } 
 
                     if (!NT_SUCCESS(Status)) {
                         ERR("MmProbeAndLockPages threw exception %08lx\n", Status);

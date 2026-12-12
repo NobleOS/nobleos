@@ -498,7 +498,7 @@ Return Value:
     } __finally {
 
         FatUnpinBcb( IrpContext, DirentBcb );
-    } _SEH2_END;
+    } 
 }
 
 _Requires_lock_held_(_Global_critical_region_)
@@ -624,7 +624,7 @@ Return Value:
             }
 
             ExFreePool( Lfn.Buffer );
-        } _SEH2_END;
+        } 
     }
 }
 
@@ -838,7 +838,7 @@ Return Value:
         } __finally {
 
             FatUnpinBcb( IrpContext, Bcb );
-        } _SEH2_END;
+        } 
 
     } else {
 

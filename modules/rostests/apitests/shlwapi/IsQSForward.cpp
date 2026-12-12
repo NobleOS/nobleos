@@ -234,7 +234,7 @@ static VOID TEST_IsQSForward(VOID)
         {
             bExcept1 = TRUE;
         }
-        _SEH2_END;
+        
 
         __try
         {
@@ -244,7 +244,7 @@ static VOID TEST_IsQSForward(VOID)
         {
             bExcept2 = TRUE;
         }
-        _SEH2_END;
+        
 
         ok(ret1 == ret2, "cmdID: %ld (%ld vs %ld)\n", cmdID, ret1, ret2);
         ok((bExcept1 && bExcept2), "cmdID: %ld (%d vs %d)\n", cmdID, bExcept1, bExcept2);

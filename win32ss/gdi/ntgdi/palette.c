@@ -513,7 +513,7 @@ NtGdiCreatePaletteInternal(
         GDIOBJ_vDeleteObject(&ppal->BaseObject);
         _SEH2_YIELD(return NULL);
     }
-    _SEH2_END;
+    
 
     PALETTE_ValidateFlags(ppal->IndexedColors, cEntries);
     hpal = ppal->BaseObject.hHmgr;
@@ -1122,7 +1122,7 @@ NtGdiDoPalette(
 				ExFreePoolWithTag(pEntries, TAG_PALETTE);
 				_SEH2_YIELD(return 0);
 			}
-			_SEH2_END
+			
 		}
 		else
 		{
@@ -1177,7 +1177,7 @@ NtGdiDoPalette(
 			{
 				ret = 0;
 			}
-			_SEH2_END
+			
 		}
 		ExFreePoolWithTag(pEntries, TAG_PALETTE);
 	}
@@ -1315,7 +1315,7 @@ NtGdiEngCreatePalette(
         if ( cColors > WINDDI_MAXSETPALETTECOLORS ) ExFreePoolWithTag( pulcSafe, GDITAG_UMPD );
         _SEH2_YIELD(return hPal);
     }
-    _SEH2_END;
+    
 
     hPal = EngCreatePalette( iMode/*|PAL_SETPOWNER*/, cColors, pulcSafe, flRed, flGreen, flBlue );
 

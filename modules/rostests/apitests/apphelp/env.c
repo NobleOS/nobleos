@@ -1438,7 +1438,7 @@ START_TEST(env)
     {
         ExceptionStatus = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     ok(ExceptionStatus == STATUS_SUCCESS, "Exception 0x%08lx, expected 0x%08lx\n", ExceptionStatus, STATUS_SUCCESS);
     if (ExceptionStatus != STATUS_SUCCESS)

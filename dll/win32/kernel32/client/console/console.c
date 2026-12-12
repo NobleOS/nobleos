@@ -130,7 +130,7 @@ ConsoleControlDispatcher(IN LPVOID lpThreadParameter)
 
                     RtlLeaveCriticalSection(&ConsoleLock);
                 }
-                _SEH2_END;
+                
 
                 ExitThread(0);
             }
@@ -2811,7 +2811,7 @@ SetConsoleInputExeNameW(IN LPCWSTR lpExeName)
     {
         RtlLeaveCriticalSection(&ExeNameLock);
     }
-    _SEH2_END;
+    
 
     return TRUE;
 }
@@ -2925,7 +2925,7 @@ GetConsoleInputExeNameW(IN DWORD nBufferLength,
     {
         RtlLeaveCriticalSection(&ExeNameLock);
     }
-    _SEH2_END;
+    
 
     return TRUE;
 }
@@ -3097,7 +3097,7 @@ IntRegisterConsoleIME(
             BaseSetLastNTError(STATUS_ACCESS_VIOLATION);
             _SEH2_YIELD(return FALSE);
         }
-        _SEH2_END;
+        
     }
 
     return TRUE;
@@ -3250,7 +3250,7 @@ IntGetConsoleKeyboardLayoutName(OUT PVOID pszLayoutName,
         SetLastError(ERROR_INVALID_ACCESS);
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     return TRUE;
 }

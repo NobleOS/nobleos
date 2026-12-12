@@ -626,7 +626,7 @@ FatRemoveMcbEntry (
     } _SEH2_EXCEPT(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
 
           NOTHING;
-    } _SEH2_END;
+    } 
 #endif
 
 }
@@ -730,7 +730,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -1201,7 +1201,7 @@ Return Value:
                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
               NOTHING;
-        } _SEH2_END;
+        } 
 
         //
         //  Call a routine to check the boot sector to see if it is fat
@@ -1412,7 +1412,7 @@ Return Value:
             //
 
             FatRaiseStatus( IrpContext, STATUS_FILE_CORRUPT_ERROR );
-        } _SEH2_END;
+        } 
 
         FatLocateVolumeLabel( IrpContext,
                               Vcb,
@@ -1807,7 +1807,7 @@ Return Value:
         FatReleaseGlobal( IrpContext );
 
         DebugTrace(-1, Dbg, "FatMountVolume -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     //
     //  Now send mount notification. Note that since this is outside of any
@@ -2508,7 +2508,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatVerifyVolume -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -3213,7 +3213,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatOplockRequest -> %08lx\n", Status );
-    } _SEH2_END;
+    } 
 
     FatCompleteRequest( IrpContext, Irp, Status );
 
@@ -3336,7 +3336,7 @@ Return Value:
 
             FsRtlNotifyVolumeEvent( IrpSp->FileObject, FSRTL_VOLUME_LOCK_FAILED );
         }
-    } _SEH2_END;
+    } 
 
     FatCompleteRequest( IrpContext, Irp, Status );
 
@@ -3860,7 +3860,7 @@ Return Value:
 
             FsRtlNotifyVolumeEvent( IrpSp->FileObject, FSRTL_VOLUME_DISMOUNT_FAILED );
         }
-    } _SEH2_END;
+    } 
 
     fn_return:
 
@@ -4878,7 +4878,7 @@ Return Value:
 
             FatCompleteRequest( IrpContext, Irp, Status );
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -5124,7 +5124,7 @@ Return Value:
           FatRaiseStatus( IrpContext,
                           FsRtlIsNtstatusExpected(Status) ?
                           Status : STATUS_INVALID_USER_BUFFER );
-    } _SEH2_END;
+    } 
 
     if (StartingLcn.HighPart || StartingLcn.LowPart >= TotalClusters) {
 
@@ -5229,12 +5229,12 @@ Return Value:
             FatRaiseStatus( IrpContext,
                             FsRtlIsNtstatusExpected(Status) ?
                             Status : STATUS_INVALID_USER_BUFFER );
-        } _SEH2_END;
+        } 
 
     } __finally {
 
         FatReleaseVcb( IrpContext, Vcb );
-    } _SEH2_END;
+    } 
 
     Irp->IoStatus.Information = FIELD_OFFSET(VOLUME_BITMAP_BUFFER, Buffer) +
                                 BytesToCopy;
@@ -5484,7 +5484,7 @@ Return Value:
               FatRaiseStatus( IrpContext,
                               FsRtlIsNtstatusExpected(Status) ?
                               Status : STATUS_INVALID_USER_BUFFER );
-        } _SEH2_END;
+        } 
 
         if (StartingVcn.HighPart ||
             StartingVcn.LowPart >= (AllocationSize >> ClusterShift)) {
@@ -5548,7 +5548,7 @@ Return Value:
                     FatRaiseStatus( IrpContext,
                                     FsRtlIsNtstatusExpected(Status) ?
                                     Status : STATUS_INVALID_USER_BUFFER );
-                } _SEH2_END;
+                } 
 
                 Irp->IoStatus.Information = FIELD_OFFSET(RETRIEVAL_POINTERS_BUFFER, Extents[Index]);
                 try_return( Status = STATUS_BUFFER_OVERFLOW );
@@ -5591,7 +5591,7 @@ Return Value:
                 FatRaiseStatus( IrpContext,
                                 FsRtlIsNtstatusExpected(Status) ?
                                 Status : STATUS_INVALID_USER_BUFFER );
-            } _SEH2_END;
+            } 
         }
 
         //
@@ -5629,7 +5629,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatGetRetrievalPointers -> VOID\n", 0);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -6619,8 +6619,8 @@ Return Value:
 
             ObDereferenceObject( FileObject );
 
-        } _SEH2_END;
-    } _SEH2_END;
+        } 
+    } 
 
     //
     //  Complete the irp if we terminated normally.
@@ -7533,7 +7533,7 @@ Return Value:
             FatReleaseFcb(IrpContext, Fcb);
         }
 
-    } _SEH2_END;
+    } 
 
     FatCompleteRequest( IrpContext, Irp, Status );
     return Status;
@@ -8004,7 +8004,7 @@ FatVerifyLookupFatEntry (
     } __finally {
 
         ExFreePool( Buffer );
-    } _SEH2_END;
+    } 
 }
 
 //
@@ -8181,7 +8181,7 @@ FatSetZeroOnDeallocate (
             FatReleaseFcb(IrpContext, FcbOrDcb);
         }
 
-    } _SEH2_END;
+    } 
 
     FatCompleteRequest( IrpContext, Irp, Status );
     return Status;

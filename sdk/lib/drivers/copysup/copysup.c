@@ -170,7 +170,7 @@ FsRtlCopyRead2(
     {
         Ret = FALSE;
     }
-    _SEH2_END;
+    
 
     /* Reset TLI */
     IoSetTopLevelIrp(NULL);
@@ -414,7 +414,7 @@ FsRtlCopyWrite2(
         {
             Ret = FALSE;
         }
-        _SEH2_END;
+        
 
         /* Restore top level IRP */
         IoSetTopLevelIrp(NULL);
@@ -634,7 +634,7 @@ FsRtlCopyWrite2(
         {
             Ret = FALSE;
         }
-        _SEH2_END;
+        
 
         /* Restore top level IRP */
         IoSetTopLevelIrp(NULL);

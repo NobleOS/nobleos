@@ -380,7 +380,7 @@ Ext2QueryEa (
 				Ext2CompleteIrpContext(IrpContext, Status);
 			}
 		}
-	} _SEH2_END;
+	} 
 
 	return Status;
 }
@@ -599,6 +599,6 @@ Ext2SetEa (
 				Ext2CompleteIrpContext(IrpContext, Status);
 			}
 		}
-	} _SEH2_END;
+	} 
 	return Status;
 }

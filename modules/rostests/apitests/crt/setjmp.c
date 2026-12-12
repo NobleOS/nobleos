@@ -54,7 +54,7 @@ static void TEST_setjmp_normal(void)
                 finally_called = TRUE;
                 abnormal = AbnormalTermination();
             }
-            _SEH2_END;
+            
             assert(FALSE);
             break;
 #endif /* ndef __clang__ */
@@ -79,7 +79,7 @@ static void TEST_setjmp_normal(void)
             {
                 exception = -1;
             }
-            _SEH2_END;
+            
             assert(FALSE);
             break;
 #endif /* ndef __clang__ */

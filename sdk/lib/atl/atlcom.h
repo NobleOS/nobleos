@@ -814,7 +814,7 @@ public:
             {
                 Unlock();
             }
-            _SEH2_END;
+            
         }
         if (m_hrCreate == S_OK)
             hResult = m_spObj->QueryInterface(riid, ppvObj);

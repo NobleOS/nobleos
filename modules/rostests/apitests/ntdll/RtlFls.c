@@ -391,7 +391,7 @@ void Test_RtlFlsAllocFree(void)
     {
         ok(FALSE, "Unexpected call to exception handler\n");
     }
-    _SEH2_END;
+    
     ok_eq_ulong(FlsTestCallbackFilterCallCount, 2);
 #endif
 }

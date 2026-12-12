@@ -419,7 +419,7 @@ KeGetBugMessageText(IN ULONG BugCheckCode,
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     /* Return the result */
     return Result;
@@ -473,7 +473,7 @@ KiDoBugCheckCallbacks(VOID)
             {
                 CurrentRecord->State = BufferIncomplete;
             }
-            _SEH2_END;
+            
         }
 
         /* Go to the next entry */
@@ -501,7 +501,7 @@ DoBreak:
         /* No debugger, halt the CPU */
         HalHaltSystem();
     }
-    _SEH2_END;
+    
 
     /* Break again if this wasn't first try */
     if (StatusCode != DBG_STATUS_BUGCHECK_FIRST) goto DoBreak;

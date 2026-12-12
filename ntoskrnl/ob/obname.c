@@ -1241,7 +1241,7 @@ ObQueryNameString(IN PVOID Object,
             /* Return the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         return Status;
     }
@@ -1272,7 +1272,7 @@ ObQueryNameString(IN PVOID Object,
             /* Return the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         return Status;
     }
@@ -1408,7 +1408,7 @@ ObQueryNameString(IN PVOID Object,
         /* Return the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return success */
     return Status;

@@ -87,7 +87,7 @@ Ext2CreateMdl (
             Mdl = NULL;
             DbgBreak();
             Status = STATUS_INVALID_USER_BUFFER;
-        } _SEH2_END;
+        } 
     }
     return Mdl;
 }
@@ -137,7 +137,7 @@ Ext2LockUserBuffer (IN PIRP     Irp,
         IoFreeMdl(Irp->MdlAddress);
         Irp->MdlAddress = NULL;
         Status = STATUS_INVALID_USER_BUFFER;
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -471,7 +471,7 @@ Ext2ReadWriteBlocks(
                 }
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -549,7 +549,7 @@ Ext2ReadSync(
             Ext2FreePool(Event, 'EK2E');
             DEC_MEM_COUNT(PS_DISK_EVENT, Event, sizeof(KEVENT));
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

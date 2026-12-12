@@ -881,7 +881,7 @@ OutputDebugStringA(IN LPCSTR _OutputString)
                 /* string copied verbatim from Microsoft's kernel32.dll */
                 DbgPrint("\nOutputDebugString faulted during output\n");
             }
-            _SEH2_END;
+            
         }
         __finally
         {
@@ -895,9 +895,9 @@ OutputDebugStringA(IN LPCSTR _OutputString)
             if (hDBMonDataReady != NULL)
                 ReleaseMutex(hDBMonMutex);
         }
-        _SEH2_END;
+        
     }
-    _SEH2_END;
+    
 }
 
 /*

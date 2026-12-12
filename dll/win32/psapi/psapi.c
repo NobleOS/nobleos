@@ -367,7 +367,7 @@ EnumDeviceDrivers(LPVOID *lpImageBase,
         SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     return TRUE;
 }
@@ -450,7 +450,7 @@ EnumProcesses(DWORD *lpidProcess,
         LocalFree(ProcInfoArray);
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     LocalFree(ProcInfoArray);
     return TRUE;
@@ -531,7 +531,7 @@ EnumProcessModules(HANDLE hProcess,
                 SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
                 _SEH2_YIELD(return FALSE);
             }
-            _SEH2_END;
+            
         }
 
         ++Count;
@@ -554,7 +554,7 @@ EnumProcessModules(HANDLE hProcess,
         SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     return TRUE;
 }
@@ -1036,7 +1036,7 @@ GetModuleInformation(HANDLE hProcess,
         SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     return TRUE;
 }
@@ -1538,7 +1538,7 @@ GetProcessMemoryInfo(HANDLE Process,
         SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     return TRUE;
 }

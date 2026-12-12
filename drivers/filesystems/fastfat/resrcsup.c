@@ -83,7 +83,7 @@ Return Value:
 
                     FatReleaseVcb( IrpContext, Vcb );
                 }
-            } _SEH2_END;
+            } 
         }
 
         return TRUE;
@@ -136,7 +136,7 @@ Return Value:
 
                 FatReleaseVcb( IrpContext, Vcb );
             }
-        } _SEH2_END;
+        } 
 
         return TRUE;
     }
@@ -216,7 +216,7 @@ RetryFcbExclusive:
 
                 FatReleaseFcb( IrpContext, Fcb );
             }
-        } _SEH2_END;
+        } 
 
         return TRUE;
     }
@@ -294,7 +294,7 @@ RetryFcbShared:
 
                 FatReleaseFcb( IrpContext, Fcb );
             }
-        } _SEH2_END;
+        } 
 
 
         return TRUE;
@@ -375,7 +375,7 @@ RetryFcbSharedWaitEx:
 
                 FatReleaseFcb( IrpContext, Fcb );
             }
-        } _SEH2_END;
+        } 
 
 
         return TRUE;

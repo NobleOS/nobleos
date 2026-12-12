@@ -70,7 +70,7 @@ IntTID2PTI(HANDLE id)
    {
       pti = NULL;
    }
-   _SEH2_END
+   
    ObDereferenceObject(Thread);
    return pti;
 }

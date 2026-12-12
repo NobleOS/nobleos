@@ -577,7 +577,7 @@ static void DoEntry(const TEST_ENTRY *pEntry)
     {
         hr = 0xBADFACE;
     }
-    _SEH2_END;
+    
 
     if (hr == 0xBADFACE)
         result = hr;

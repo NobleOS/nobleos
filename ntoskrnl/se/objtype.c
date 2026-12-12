@@ -128,7 +128,7 @@ SepValidateObjectTypeList(
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }
@@ -359,7 +359,7 @@ SeCaptureObjectTypeList(
         InternalTypeList = NULL;
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }

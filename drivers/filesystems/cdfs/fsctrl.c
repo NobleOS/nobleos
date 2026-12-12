@@ -1271,7 +1271,7 @@ Return Value:
         //
 
         CdReleaseCdData( IrpContext );
-    } _SEH2_END;
+    } 
 
     //
     //  Now send mount notification.
@@ -1753,7 +1753,7 @@ Return Value:
         }
 
         CdReleaseCdData( IrpContext );
-    } _SEH2_END;
+    } 
 
     //
     //  Now send mount notification.
@@ -1920,7 +1920,7 @@ Return Value:
         //
 
         CdReleaseFcb( IrpContext, Fcb );
-    } _SEH2_END;
+    } 
 
     //
     //  Complete the request if there was no exception.
@@ -2018,7 +2018,7 @@ Return Value:
 
             FsRtlNotifyVolumeEvent( IrpSp->FileObject, FSRTL_VOLUME_LOCK_FAILED );
         }
-    } _SEH2_END;
+    } 
 
     //
     //  Complete the request if there haven't been any exceptions.
@@ -3008,7 +3008,7 @@ Return Value:
             } __finally {
 
                 if (CdromToc != NULL) { CdFreePool( &CdromToc ); }
-            } _SEH2_END;
+            } 
         }
 
         //

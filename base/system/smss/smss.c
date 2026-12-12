@@ -596,7 +596,7 @@ _main(IN INT argc,
         /* The filter should never return here */
         ASSERT(FALSE);
     }
-    _SEH2_END;
+    
 
     /* Something in the init loop failed, terminate SMSS */
     return SmpTerminate(Parameters, 1, RTL_NUMBER_OF(Parameters));

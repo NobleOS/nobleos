@@ -31,7 +31,7 @@ START_TEST(NtUserGetKeyboardLayoutName)
     {
         bHung = TRUE;
     }
-    _SEH2_END;
+    
 
     ok_int(bHung, FALSE);
     //ok_int(ret, FALSE); // XP:TRUE, 2k3:FALSE
@@ -51,7 +51,7 @@ START_TEST(NtUserGetKeyboardLayoutName)
     {
         bHung = TRUE;
     }
-    _SEH2_END;
+    
 
     ok_int(bHung, FALSE);
     ok_int(ret, TRUE);

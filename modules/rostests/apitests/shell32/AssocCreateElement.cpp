@@ -184,7 +184,7 @@ static void Test_QueryBeforeInit(void)
         {
             hr = 0xDEAD;
         }
-        _SEH2_END;
+        
 
         ok(hr == 0xDEAD, "hr was 0x%08lX\n", hr);
 

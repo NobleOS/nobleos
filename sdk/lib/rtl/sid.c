@@ -40,7 +40,7 @@ RtlValidSid(IN PSID Sid_)
         /* Access violation, SID is not valid */
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     /* All good */
     return TRUE;

@@ -295,7 +295,7 @@ KspPropertyHandler(
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         if (Status == STATUS_BUFFER_TOO_SMALL)
         {
@@ -320,7 +320,7 @@ KspPropertyHandler(
                 {
                     Status =  _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
             }
         }
     }
@@ -468,7 +468,7 @@ KsFastPropertyHandler(
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
-        }_SEH2_END;
+        }
 
         if (!NT_SUCCESS(Status))
             return FALSE;

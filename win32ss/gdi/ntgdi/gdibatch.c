@@ -87,7 +87,7 @@ GdiFlushUserBatch(PDC dc, PGDIBATCHHDR pHdr)
      DPRINT1("WARNING! GdiBatch Fault!\n");
      _SEH2_YIELD(return 0;)
   }
-  _SEH2_END;
+  
 
   switch(Cmd)
   {

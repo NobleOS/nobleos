@@ -880,7 +880,7 @@ MiDoMappedCopy(IN PEPROCESS SourceProcess,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END
+        
 
         /* Detach from source process */
         KeUnstackDetachProcess(&ApcState);
@@ -972,7 +972,7 @@ MiDoMappedCopy(IN PEPROCESS SourceProcess,
                 Status = STATUS_PARTIAL_COPY;
             }
         }
-        _SEH2_END;
+        
 
         /* Detach from target process */
         KeUnstackDetachProcess(&ApcState);
@@ -1152,7 +1152,7 @@ MiDoPoolCopy(IN PEPROCESS SourceProcess,
                 Status = STATUS_PARTIAL_COPY;
             }
         }
-        _SEH2_END
+        
 
         /* Let go of the source */
         KeUnstackDetachProcess(&ApcState);
@@ -1227,7 +1227,7 @@ MiDoPoolCopy(IN PEPROCESS SourceProcess,
                 Status = STATUS_PARTIAL_COPY;
             }
         }
-        _SEH2_END;
+        
 
         //
         // Detach from target
@@ -1721,7 +1721,7 @@ MiQueryMemoryBasicInformation(IN HANDLE ProcessHandle,
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -1879,7 +1879,7 @@ MiQueryMemoryBasicInformation(IN HANDLE ProcessHandle,
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -1981,7 +1981,7 @@ MiQueryMemoryBasicInformation(IN HANDLE ProcessHandle,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -2826,7 +2826,7 @@ NtReadVirtualMemory(IN HANDLE ProcessHandle,
             //
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     //
@@ -2881,7 +2881,7 @@ NtReadVirtualMemory(IN HANDLE ProcessHandle,
         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
         {
         }
-        _SEH2_END;
+        
     }
 
     //
@@ -2940,7 +2940,7 @@ NtWriteVirtualMemory(IN HANDLE ProcessHandle,
             //
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     //
@@ -2995,7 +2995,7 @@ NtWriteVirtualMemory(IN HANDLE ProcessHandle,
         _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
         {
         }
-        _SEH2_END;
+        
     }
 
     //
@@ -3140,7 +3140,7 @@ NtProtectVirtualMemory(IN HANDLE ProcessHandle,
             //
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -3229,7 +3229,7 @@ NtProtectVirtualMemory(IN HANDLE ProcessHandle,
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     //
     // Return status
@@ -3397,7 +3397,7 @@ MiLockVirtualMemory(
         Status = _SEH2_GetExceptionCode();
         goto Cleanup;
     }
-    _SEH2_END;
+    
 
     /* All pages were accessible, since we hold the address space lock, nothing
        can be de-committed. Assume success for now. */
@@ -3552,7 +3552,7 @@ NtLockVirtualMemory(IN HANDLE ProcessHandle,
         //
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     //
     // Catch illegal base address
@@ -3651,7 +3651,7 @@ NtLockVirtualMemory(IN HANDLE ProcessHandle,
         //
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     //
     // Return status
@@ -3888,7 +3888,7 @@ NtUnlockVirtualMemory(IN HANDLE ProcessHandle,
         //
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     //
     // Catch illegal base address
@@ -3987,7 +3987,7 @@ NtUnlockVirtualMemory(IN HANDLE ProcessHandle,
         //
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     //
     // Return status
@@ -4040,7 +4040,7 @@ NtFlushVirtualMemory(IN HANDLE ProcessHandle,
             //
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -4106,7 +4106,7 @@ NtFlushVirtualMemory(IN HANDLE ProcessHandle,
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
 
     //
     // Return status
@@ -4201,7 +4201,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
             //
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -4277,7 +4277,7 @@ NtGetWriteWatch(IN HANDLE ProcessHandle,
         //
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     //
     // Return success
@@ -4402,7 +4402,7 @@ NtQueryVirtualMemory(IN HANDLE ProcessHandle,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -4587,7 +4587,7 @@ NtAllocateVirtualMemory(IN HANDLE ProcessHandle,
         /* Return the exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Make sure the allocation isn't past the VAD area */
     if (PBaseAddress > MM_HIGHEST_VAD_ADDRESS)
@@ -4801,7 +4801,7 @@ NtAllocateVirtualMemory(IN HANDLE ProcessHandle,
             // Ignore exception!
             //
         }
-        _SEH2_END;
+        
         DPRINT("Reserved %x bytes at %p.\n", PRegionSize, StartingAddress);
         return STATUS_SUCCESS;
     }
@@ -5174,7 +5174,7 @@ FailPathNoLock:
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
     else if (QuotaCharged)
     {
@@ -5245,7 +5245,7 @@ NtFreeVirtualMemory(IN HANDLE ProcessHandle,
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     //
     // Make sure the allocation isn't past the user area
@@ -5661,7 +5661,7 @@ NtFreeVirtualMemory(IN HANDLE ProcessHandle,
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
     }
-    _SEH2_END;
+    
     return Status;
 
     //

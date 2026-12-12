@@ -208,7 +208,7 @@ Test_PageFileSection(void)
     {
         ok(FALSE, "Got an exception\n");
     }
-    _SEH2_END;
+    
 
     /* Commit a page in the section */
     BaseAddress = (PVOID)0x30000000;
@@ -436,7 +436,7 @@ Test_PageFileSection(void)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_SUCCESS);
 
     /* We must not be able to access the 2nd page */
@@ -449,7 +449,7 @@ Test_PageFileSection(void)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
 
     /* Map the 2 pages again into a different memory location */
@@ -496,7 +496,7 @@ Test_PageFileSection(void)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_SUCCESS);
 
     ok(*(PULONG)BaseAddress2 == 2, "Value in memory was wrong\n");
@@ -654,7 +654,7 @@ Test_PageFileSection(void)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
 
     /* Try to change protection to read/write */
@@ -705,7 +705,7 @@ Test_PageFileSection(void)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_SUCCESS);
 
     /* Test write access */
@@ -718,7 +718,7 @@ Test_PageFileSection(void)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
 
     /* Update protection to PAGE_READWRITE */
@@ -737,7 +737,7 @@ Test_PageFileSection(void)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_SUCCESS);
 
     /* Update protection to PAGE_EXECUTE_READWRITE (1 page) */

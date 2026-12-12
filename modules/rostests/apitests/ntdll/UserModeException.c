@@ -224,7 +224,7 @@ void Test_SingleInstruction(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     Flags = TestEntry->Flags;
     if (((g_CpuVendor == CPU_VENDOR_INTEL) && !(Flags & FL_INTEL)) ||

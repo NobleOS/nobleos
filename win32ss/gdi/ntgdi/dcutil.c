@@ -540,7 +540,7 @@ NtGdiGetDCDword(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -676,7 +676,7 @@ NtGdiGetAndSetDCDword(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -763,7 +763,7 @@ NtGdiGetBoundsRect(
     {
         ret = 0;
     }
-    _SEH2_END;
+    
 
     if (flags & DCB_RESET)
     {
@@ -833,7 +833,7 @@ NtGdiSetBoundsRect(
             DC_UnlockDc(pdc);
             _SEH2_YIELD(return 0;)
         }
-        _SEH2_END;
+        
 
         RECTL_vMakeWellOrdered(&rcl);
 

@@ -67,7 +67,7 @@ MiCacheImageSymbols(IN PVOID BaseAddress)
     {
         /* Nothing */
     }
-    _SEH2_END;
+    
 
     /* Return the directory */
     return DebugDirectory;

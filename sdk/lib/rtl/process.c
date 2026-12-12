@@ -346,7 +346,7 @@ RtlCreateUserProcess(IN PUNICODE_STRING ImageFileName,
             ZwClose(hSection);
         }
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
         return Status;

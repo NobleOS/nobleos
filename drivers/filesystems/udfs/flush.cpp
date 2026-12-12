@@ -76,7 +76,7 @@ UDFFlush(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -264,7 +264,7 @@ try_exit:   NOTHING;
                 }
             }
         }
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end UDFCommonFlush()
@@ -305,14 +305,14 @@ UDFFlushAFile(
             return 0;
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 #ifndef UDF_READ_ONLY_BUILD
     // Flush Security if required
     __try {
         UDFWriteSecurity(Fcb->Vcb, Fcb, &(Fcb->NTRequiredFCB->SecurityDesc));
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 #endif //UDF_READ_ONLY_BUILD
     // Flush SDir if any
     __try {
@@ -324,7 +324,7 @@ UDFFlushAFile(
         }
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
     // Flush File
     __try {
         if((Fcb->CachedOpenHandleCount || !Fcb->OpenHandleCount) &&
@@ -364,7 +364,7 @@ UDFFlushAFile(
         }
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
     __try {
 #ifndef UDF_READ_ONLY_BUILD
@@ -382,7 +382,7 @@ UDFFlushAFile(
         UDFFlushFile__( Fcb->Vcb, Fcb->FileInfo, FlushFlags);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
 /*    if(PurgeCache) {
         __try {
@@ -390,7 +390,7 @@ UDFFlushAFile(
             CcPurgeCacheSection( &(Fcb->NTRequiredFCB->SectionObject), NULL, 0, FALSE );
         } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
             BrutePoint();
-        } _SEH2_END;
+        } 
     }*/
 
     return ret_val;
@@ -436,7 +436,7 @@ UDFFlushADirectory(
         UDFWriteSecurity(Vcb, FI->Fcb, &(FI->Fcb->NTRequiredFCB->SecurityDesc));
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
     // Flush SDir if any
     __try {
         if(UDFHasAStreamDir(FI) &&
@@ -447,7 +447,7 @@ UDFFlushADirectory(
         }
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
     // Flush Dir Tree
     __try {
@@ -466,7 +466,7 @@ UDFFlushADirectory(
                     }
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     BrutePoint();
-                } _SEH2_END;
+                } 
                 if(UDFFlushIsBreaking(Vcb, FlushFlags)) {
                     ret_val |= UDF_FLUSH_FLAGS_INTERRUPTED;
                     break;
@@ -475,14 +475,14 @@ UDFFlushADirectory(
         }
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 SkipFlushDir:
     // Flush Dir
     __try {
         UDFFlushFile__( Vcb, FI, FlushFlags );
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
     return ret_val;
 } // end UDFFlushADirectory()
@@ -552,7 +552,7 @@ UDFFlushLogicalVolume(
 
     } __finally {
         ;
-    } _SEH2_END;
+    } 
 #endif //UDF_READ_ONLY_BUILD
 
     return ret_val;

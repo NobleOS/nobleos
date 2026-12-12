@@ -47,7 +47,7 @@ RtlpAddHeapToProcessList(PHEAP Heap)
     /* Release the lock */
     RtlLeaveCriticalSection(&RtlpProcessHeapsListLock);
 
-    // } _SEH2_END
+    // } 
 }
 
 /* Usermode only! */
@@ -149,7 +149,7 @@ RtlGetProcessHeaps(_In_ ULONG HeapCount, _Out_cap_(HeapCount) HANDLE *HeapArray)
     {
         RtlLeaveCriticalSection(&RtlpProcessHeapsListLock);
     }
-    _SEH2_END;
+    
 
     /* TODO: Add RtlpDphPageHeapList here */
 

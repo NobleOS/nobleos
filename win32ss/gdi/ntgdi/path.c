@@ -2767,7 +2767,7 @@ NtGdiGetMiterLimit(
         SetLastNtError(_SEH2_GetExceptionCode());
         bResult = FALSE;
     }
-    _SEH2_END;
+    
 
     DC_UnlockDc(pDc);
     return bResult;
@@ -2796,7 +2796,7 @@ NtGdiGetPath(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return -1);
     }
-    _SEH2_END
+    
 
     dc = DC_LockDc(hDC);
     TRACE("NtGdiGetPath start\n");
@@ -2849,7 +2849,7 @@ NtGdiGetPath(
         {
             SetLastNtError(_SEH2_GetExceptionCode());
         }
-        _SEH2_END
+        
     }
 
 done:
@@ -2976,7 +2976,7 @@ NtGdiSetMiterLimit(
             SetLastNtError(_SEH2_GetExceptionCode());
             bResult = FALSE;
         }
-        _SEH2_END;
+        
     }
 
     DC_UnlockDc(pDc);

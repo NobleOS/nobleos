@@ -29,7 +29,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         bCrashed = TRUE;
     }
-    _SEH2_END;
+    
 
     ok_long(GetLastError(), 0xdeadbeef);
     ok_bool_false(bCrashed, "bCrashed");
@@ -47,7 +47,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         bCrashed = TRUE;
     }
-    _SEH2_END;
+    
 
     ok_long(GetLastError(), 0xdeadbeef);
     ok_bool_false(bCrashed, "bCrashed");
@@ -65,7 +65,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         bCrashed = TRUE;
     }
-    _SEH2_END;
+    
 
     ok_long(GetLastError(), ERROR_NOACCESS);
     ok_bool_false(bCrashed, "bCrashed");
@@ -83,7 +83,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         bCrashed = TRUE;
     }
-    _SEH2_END;
+    
 
     ok_long(GetLastError(), 0xdeadbeef);
     ok_bool_false(bCrashed, "bCrashed");
@@ -101,7 +101,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         bCrashed = TRUE;
     }
-    _SEH2_END;
+    
 
     ok_long(GetLastError(), 0xdeadbeef);
     ok_bool_false(bCrashed, "bCrashed");
@@ -122,7 +122,7 @@ START_TEST(NtUserCreateAcceleratorTable)
     {
         bCrashed = TRUE;
     }
-    _SEH2_END;
+    
 
     ok_long(GetLastError(), 0xdeadbeef);
     ok_bool_false(bCrashed, "bCrashed");
@@ -150,7 +150,7 @@ START_TEST(NtUserCreateAcceleratorTable)
         {
             bCrashed = TRUE;
         }
-        _SEH2_END;
+        
 
         ok_long(GetLastError(), 0xdeadbeef);
         ok_bool_false(bCrashed, "bCrashed");
@@ -181,7 +181,7 @@ START_TEST(NtUserCreateAcceleratorTable)
         {
             bCrashed = TRUE;
         }
-        _SEH2_END;
+        
 
         ok_long(GetLastError(), 0xdeadbeef);
         ok_bool_false(bCrashed, "bCrashed");

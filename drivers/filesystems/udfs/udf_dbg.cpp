@@ -194,7 +194,7 @@ UDFDebugDeleteResource(
         RtlZeroMemory(Resource, sizeof(ERESOURCE));
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 #ifdef TRACK_RESOURCES
     UDFPrint(("Res:Del:Ok:Resource:%x:BugCheckId:%x:Line:%d:ThId:%x\n",Resource,
         BugCheckId,Line,ResourceThreadId));

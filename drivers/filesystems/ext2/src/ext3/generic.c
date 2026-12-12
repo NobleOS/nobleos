@@ -197,7 +197,7 @@ Ext2LoadGroupBH(IN PEXT2_VCB Vcb)
     } __finally {
 
         ExReleaseResourceLite(&Vcb->sbi.s_gd_lock);
-    } _SEH2_END;
+    } 
 
     return rc;
 }
@@ -257,7 +257,7 @@ Ext2LoadGroup(IN PEXT2_VCB Vcb)
             Ext2PutGroup(Vcb);
 
         ExReleaseResourceLite(&Vcb->sbi.s_gd_lock);
-    } _SEH2_END;
+    } 
 
     return rc;
 }
@@ -293,7 +293,7 @@ Ext2DropBH(IN PEXT2_VCB Vcb)
 
     } __finally {
         ExReleaseResourceLite(&Vcb->bd.bd_bh_lock);
-    } _SEH2_END;
+    } 
 
     ClearFlag(Vcb->Flags, VCB_BEING_DROPPED);
 }
@@ -375,7 +375,7 @@ Ext2FlushVcb(IN PEXT2_VCB Vcb)
 
         ExReleaseResourceLite(&Vcb->bd.bd_bh_lock);
         ExReleaseResourceLite(&Vcb->sbi.s_gd_lock);
-    } _SEH2_END;
+    } 
 
 errorout:
     return STATUS_SUCCESS;
@@ -688,7 +688,7 @@ Ext2LoadBlock (IN PEXT2_VCB Vcb,
 
         if (bh)
             fini_bh(&bh);
-    } _SEH2_END;
+    } 
 
     return rc;
 }
@@ -724,7 +724,7 @@ Ext2SaveBlock ( IN PEXT2_IRP_CONTEXT    IrpContext,
 
         if (bh)
             fini_bh(&bh);
-    } _SEH2_END;
+    } 
 
     return rc;
 }
@@ -771,7 +771,7 @@ Ext2LoadBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
                 RtlCopyMemory(buf, bh->b_data + delta, len);
             } __finally {
                 fini_bh(&bh);
-            } _SEH2_END;
+            } 
 
             buf = (PUCHAR)buf + len;
             offset = offset + len;
@@ -785,7 +785,7 @@ Ext2LoadBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
         if (bh)
             fini_bh(&bh);
 
-    } _SEH2_END;
+    } 
 
     return rc;
 }
@@ -843,7 +843,7 @@ Ext2ZeroBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
                 mark_buffer_dirty(bh);
             } __finally {
                 fini_bh(&bh);
-            } _SEH2_END;
+            } 
 
             offset = offset + len;
             size = size - len;
@@ -856,7 +856,7 @@ Ext2ZeroBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
         if (bh)
             fini_bh(&bh);
 
-    } _SEH2_END;
+    } 
 
     return rc;
 }
@@ -913,7 +913,7 @@ Ext2SaveBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
 
         } __finally {
             CcUnpinData(Bcb);
-        } _SEH2_END;
+        } 
 
         Buf = (PUCHAR)Buf + Length;
         Offset = Offset + Length;
@@ -1941,7 +1941,7 @@ Ext2AddEntry (
 
         if (de)
             Ext2FreeEntry(de);
-    } _SEH2_END;
+    } 
 
     return status;
 }
@@ -2012,7 +2012,7 @@ Ext2SetFileType (
 
         if (bh)
             brelse(bh);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2089,7 +2089,7 @@ Ext2RemoveEntry (
 
         if (bh)
             brelse(bh);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2201,7 +2201,7 @@ Ext2SetParentEntry (
         if (pSelf) {
             Ext2FreePool(pSelf, EXT2_DENTRY_MAGIC);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -3018,7 +3018,7 @@ struct ext4_group_desc * ext4_get_group_desc(struct super_block *sb,
         }
     } __finally {
         /* do cleanup */
-    } _SEH2_END;
+    } 
 
     return desc;
 }

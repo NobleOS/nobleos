@@ -294,7 +294,7 @@ NtUserGetLayeredWindowAttributes(
       SetLastNtError(_SEH2_GetExceptionCode());
       _SEH2_YIELD(goto Exit);
    }
-   _SEH2_END;
+   
 
    Ret = TRUE;
 
@@ -396,7 +396,7 @@ NtUserUpdateLayeredWindow(
       EngSetLastError( ERROR_INVALID_PARAMETER );
       _SEH2_YIELD(goto Exit);
    }
-   _SEH2_END;
+   
 
    if ( GetLayeredStatus(pWnd) ||
         dwFlags & ~(ULW_COLORKEY | ULW_ALPHA | ULW_OPAQUE | ULW_EX_NORESIZE) ||

@@ -333,7 +333,7 @@ Return Value:
 
             FsRtlNotifyUninitializeSync( &Vcb->NotifySync );
         }
-    } _SEH2_END;
+    } 
 
     //
     //  Nothing beyond this point should raise.
@@ -868,7 +868,7 @@ Return Value:
     } __finally {
 
         if (UnlockVcb) { CdUnlockVcb( IrpContext, Vcb ); }
-    } _SEH2_END;
+    } 
 }
 
 
@@ -1395,7 +1395,7 @@ Return Value:
     } __finally {
 
         CdUnlockFcb( IrpContext, Fcb );
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -2096,7 +2096,7 @@ Return Value:
         //
 
         ClearFlag( IrpContext->TopLevel->Flags, IRP_CONTEXT_FLAG_IN_TEARDOWN );
-    } _SEH2_END;
+    } 
 
     *RemovedStartingFcb = (CurrentFcb != StartingFcb);
     return;

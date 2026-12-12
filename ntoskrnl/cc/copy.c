@@ -216,7 +216,7 @@ CcPerformReadAhead(
         {
             Success = FALSE;
         }
-        _SEH2_END
+        
 
         if (!Success)
         {
@@ -252,7 +252,7 @@ CcPerformReadAhead(
         {
             Success = FALSE;
         }
-        _SEH2_END
+        
 
         if (!Success)
         {
@@ -541,7 +541,7 @@ CcCopyRead (
             {
                 ExRaiseStatus(STATUS_INVALID_USER_BUFFER);
             }
-            _SEH2_END;
+            
 
             ReadLength += VacbLength;
 
@@ -553,7 +553,7 @@ CcCopyRead (
         {
             CcRosReleaseVacb(SharedCacheMap, Vacb, FALSE, FALSE);
         }
-        _SEH2_END;
+        
     }
 
     IoStatus->Status = STATUS_SUCCESS;
@@ -647,7 +647,7 @@ CcCopyWrite (
             {
                 ExRaiseStatus(STATUS_INVALID_USER_BUFFER);
             }
-            _SEH2_END;
+            
 
             Buffer = (PVOID)((ULONG_PTR)Buffer + VacbLength);
             CurrentOffset += VacbLength;
@@ -664,7 +664,7 @@ CcCopyWrite (
             /* Do not mark the VACB as dirty if an exception was raised */
             CcRosReleaseVacb(SharedCacheMap, Vacb, !_SEH2_AbnormalTermination(), FALSE);
         }
-        _SEH2_END;
+        
     }
 
     /* Flush if needed */
@@ -926,7 +926,7 @@ CcZeroData (
             /* Do not mark the VACB as dirty if an exception was raised */
             CcRosReleaseVacb(SharedCacheMap, Vacb, !_SEH2_AbnormalTermination(), FALSE);
         }
-        _SEH2_END;
+        
     }
 
     /* Flush if needed */

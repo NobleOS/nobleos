@@ -336,7 +336,7 @@ SepCaptureSid(
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         /* Allocate a SID and copy it */
         NewSid = ExAllocatePoolWithTag(PoolType, SidSize, TAG_SID);
@@ -355,7 +355,7 @@ SepCaptureSid(
             ExFreePoolWithTag(NewSid, TAG_SID);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else if (!CaptureIfKernel)
     {
@@ -788,7 +788,7 @@ SeCaptureSidAndAttributesArray(
             Status = _SEH2_GetExceptionCode();
             _SEH2_YIELD(goto Cleanup);
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -903,7 +903,7 @@ SeCaptureSidAndAttributesArray(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
     else
     {

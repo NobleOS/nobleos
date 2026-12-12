@@ -325,7 +325,7 @@ try_exit: NOTHING;
             Cache->Tag = 0xCAC11E00;
         }
 
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end WCacheInit__()

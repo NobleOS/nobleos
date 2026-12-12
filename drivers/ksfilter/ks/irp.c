@@ -175,7 +175,7 @@ KsReadFile(
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
          if (!NT_SUCCESS(Status))
          {
@@ -286,7 +286,7 @@ KsWriteFile(
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
          if (!NT_SUCCESS(Status))
          {
@@ -500,7 +500,7 @@ KsSetInformationFile(
         /* Exception, get the error code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {
@@ -755,7 +755,7 @@ ProbeMdl:
                         {
                             /* Exception, get the error code */
                             Status = _SEH2_GetExceptionCode();
-                        } _SEH2_END;
+                        } 
                     }
                 }
                 else
@@ -815,7 +815,7 @@ ProbeMdl:
                     {
                         /* Exception, get the error code */
                         Status = _SEH2_GetExceptionCode();
-                    } _SEH2_END;
+                    } 
                 }
             }
             return Status;
@@ -928,7 +928,7 @@ ProbeMdl:
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
-        }_SEH2_END;
+        }
 
         /* now probe the allocated mdl's */
         if (!NT_SUCCESS(Status))
@@ -980,7 +980,7 @@ ProbeMdl:
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
-        }_SEH2_END;
+        }
 
         if (!NT_SUCCESS(Status))
         {
@@ -1090,7 +1090,7 @@ ProbeMdl:
         {
             /* Exception, get the error code */
             Status = _SEH2_GetExceptionCode();
-        }_SEH2_END;
+        }
 
         /* now probe the allocated mdl's */
         if (NT_SUCCESS(Status))
@@ -1153,7 +1153,7 @@ KsAllocateExtraData(
         /* Exception, get the error code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if (!NT_SUCCESS(Status))
     {

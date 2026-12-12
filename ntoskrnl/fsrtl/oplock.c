@@ -574,7 +574,7 @@ FsRtlAllocateOplock(VOID)
             }
         }
     }
-    _SEH2_END;
+    
 
     return Oplock;
 }
@@ -725,7 +725,7 @@ FsRtlRequestExclusiveOplock(IN POPLOCK Oplock,
             ExReleaseFastMutexUnsafe(IntOplock->IntLock);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -807,7 +807,7 @@ FsRtlRequestOplockII(IN POPLOCK Oplock,
             ExReleaseFastMutexUnsafe(IntOplock->IntLock);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -1693,7 +1693,7 @@ FsRtlUninitializeOplock(IN POPLOCK Oplock)
     {
         ExReleaseFastMutexUnsafe(IntOplock->IntLock);
     }
-    _SEH2_END;
+    
 
     ExFreePoolWithTag(IntOplock->IntLock, TAG_OPLOCK);
     ExFreePoolWithTag(IntOplock, TAG_OPLOCK);

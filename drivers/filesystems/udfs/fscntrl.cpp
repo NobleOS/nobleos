@@ -74,7 +74,7 @@ UDFFSControl(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if(AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -156,7 +156,7 @@ UDFCommonFSControl(
         } else {
             UDFPrint(("  UDFCommonFSControl: finally after exception ***\n"));
         }
-    } _SEH2_END;
+    } 
 
     return(RC);
 } // end UDFCommonFSControl()
@@ -839,7 +839,7 @@ try_exit: NOTHING;
 
         }
 
-    } _SEH2_END;
+    } 
 
     UDFPrint(("UDFMountVolume: final RC = %x\n", RC));
     return RC;
@@ -1434,7 +1434,7 @@ UDFCleanupVCB(
         UDFReleaseDlocList(Vcb);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 
     if(Vcb->ShutdownRegistered && Vcb->VCBDeviceObject) {
         IoUnregisterShutdownNotification(Vcb->VCBDeviceObject);
@@ -1707,7 +1707,7 @@ try_exit:   NOTHING;
     } __finally {
         Irp->IoStatus.Information = 0;
         Irp->IoStatus.Status = RC;
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFIsPathnameValid()
@@ -1803,7 +1803,7 @@ UDFLockVolume(
             UDFReleaseResource( &(Vcb->VCBResource) );
             VcbAcquired = FALSE;
         }
-    } _SEH2_END;
+    } 
 
     UDFAcquireResourceExclusive(&(Vcb->VCBResource), TRUE );
     VcbAcquired = TRUE;
@@ -1915,7 +1915,7 @@ UDFUnlockVolume(
 
     } __finally {
         ;
-    } _SEH2_END;
+    } 
 
     //  Release all of our resources
     IoReleaseVpbSpinLock( SavedIrql );
@@ -2032,7 +2032,7 @@ try_exit: NOTHING;
         //  Release all of our resources
         if(VcbAcquired)
             UDFReleaseResource( &(Vcb->VCBResource) );
-    } _SEH2_END;
+    } 
 
     if(!NT_SUCCESS(RC)) {
         UDFNotifyVolumeEvent(IrpSp->FileObject, FSRTL_VOLUME_DISMOUNT_FAILED);
@@ -2186,7 +2186,7 @@ UDFGetVolumeBitmap(
         Irp->IoStatus.Information = 0;
         Irp->IoStatus.Status = STATUS_INVALID_USER_BUFFER;
         return STATUS_INVALID_USER_BUFFER;
-    } _SEH2_END;
+    } 
 
     UDFReleaseResource(&(Vcb->VCBResource));
 
@@ -2290,7 +2290,7 @@ UDFGetRetrievalPointers(
             RC = FsRtlIsNtstatusExpected(RC) ?
                               RC : STATUS_INVALID_USER_BUFFER;
             try_return(RC);
-        } _SEH2_END;
+        } 
 
         switch(Special) {
         case 0:
@@ -2357,7 +2357,7 @@ try_exit:   NOTHING;
         if(SubMapping)
             MyFreePool__(SubMapping);
         Irp->IoStatus.Status = RC;
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFGetRetrievalPointers()

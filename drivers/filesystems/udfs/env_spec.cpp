@@ -490,7 +490,7 @@ UDFTSendIOCTL(
     } __finally {
         if(Acquired)
             UDFReleaseResource(&(Vcb->IoResource));
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFTSendIOCTL()

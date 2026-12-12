@@ -902,7 +902,7 @@ IntPrepareLayoutModule(
     {
         ERR("Exception caught! Status: 0x%lx\n", _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     return pfnMain;
 }
@@ -950,7 +950,7 @@ IntGetTableOffsets(
     {
         ERR("Exception caught! Status: 0x%x\n", _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     return FALSE;
 }

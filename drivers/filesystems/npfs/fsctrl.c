@@ -498,7 +498,7 @@ NpTransceive(IN PDEVICE_OBJECT DeviceObject,
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     NodeTypeCode = NpDecodeFileObject(IoStack->FileObject, NULL, &Ccb, &NamedPipeEnd);
@@ -591,7 +591,7 @@ NpTransceive(IN PDEVICE_OBJECT DeviceObject,
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(goto Quickie);
             }
-            _SEH2_END;
+            
         }
         else
         {

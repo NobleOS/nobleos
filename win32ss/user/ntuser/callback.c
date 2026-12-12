@@ -229,7 +229,7 @@ co_IntClientLoadLibrary(PUNICODE_STRING pstrLibName,
    {
        bResult = FALSE;
    }
-   _SEH2_END;
+   
 
    return bResult;
 }
@@ -355,7 +355,7 @@ co_IntCallWindowProc(WNDPROC Proc,
       ERR("Failed to copy result from user mode, Message %u lParam size %d!\n", Message, lParamBufferSize);
       Status = _SEH2_GetExceptionCode();
    }
-   _SEH2_END;
+   
 
    UserEnterCo();
 
@@ -414,7 +414,7 @@ co_IntCallWindowProc(WNDPROC Proc,
              {
                 ERR("Failed to copy lParam to user space, Message %u!\n", Message);
              }
-             _SEH2_END;
+             
             }
             break;
       }
@@ -457,7 +457,7 @@ co_IntLoadSysMenuTemplate(VOID)
       {
         Result = 0;
       }
-      _SEH2_END;
+      
    }
 
    UserEnterCo();
@@ -776,7 +776,7 @@ co_IntCallHookProc(INT HookId,
          Result = 0;
          Hit = TRUE;
       }
-      _SEH2_END;
+      
    }
    else
    {
@@ -1079,7 +1079,7 @@ co_IntGetCharsetInfo(LCID Locale, PCHARSETINFO pCs)
          ERR("Failed to copy result from user mode!\n");
          Status = _SEH2_GetExceptionCode();
       }
-      _SEH2_END;
+      
    }
 
    UserEnterCo();
@@ -1311,7 +1311,7 @@ co_ClientImmLoadLayout(
     {
         ret = FALSE;
     }
-    _SEH2_END;
+    
 
     return ret;
 }

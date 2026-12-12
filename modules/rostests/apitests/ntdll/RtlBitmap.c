@@ -49,7 +49,7 @@ Test_RtlInitializeBitMap(void)
     {
         Exception = TRUE;
     }
-    _SEH2_END;
+    
     ok_int(Exception, 1);
 
     RtlInitializeBitMap(&BitMapHeader, NULL, -1);

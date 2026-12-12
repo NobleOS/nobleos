@@ -2615,7 +2615,7 @@ NtUserGetKeyboardState(LPBYTE lpKeyState)
        SetLastNtError(_SEH2_GetExceptionCode());
        ret = FALSE;
    }
-   _SEH2_END;
+   
 
    UserLeave();
 
@@ -2650,7 +2650,7 @@ NtUserSetKeyboardState(LPBYTE pKeyState)
        SetLastNtError(_SEH2_GetExceptionCode());
        bRet = FALSE;
    }
-   _SEH2_END;
+   
 
    UserLeave();
 

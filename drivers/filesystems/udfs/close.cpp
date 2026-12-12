@@ -102,7 +102,7 @@ UDFClose(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -386,7 +386,7 @@ try_exit: NOTHING;
                 UDFReleaseIrpContext(PtrIrpContext);
         }
 
-    } _SEH2_END; // end of "__finally" processing
+    }  // end of "__finally" processing
 
     return STATUS_SUCCESS ;
 } // end UDFCommonClose()
@@ -462,7 +462,7 @@ UDFCleanUpFcbChain(
                     UDFReleaseResource(&(Vcb->VCBResource));
             }
             break;
-        } _SEH2_END;
+        } 
 #endif // UDF_DBG
         ASSERT_REF((Fcb->ReferenceCount > fi->RefCount) || !TreeLength);
         // If we haven't pass through all files opened
@@ -983,7 +983,7 @@ UDFCloseAllXXXDelayedInDir(
 
             } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                 BrutePoint();
-            } _SEH2_END;
+            } 
         }
 
         UDFReleaseResource(&(Vcb->VCBResource));
@@ -1033,7 +1033,7 @@ UDFCloseAllXXXDelayedInDir(
                     }
                 } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
                     BrutePoint();
-                } _SEH2_END;
+                } 
                 UDFReleaseResource(&(Vcb->VCBResource));
                 AcquiredVcb = FALSE;
             }
@@ -1091,7 +1091,7 @@ try_exit: NOTHING;
             MyFreePool__(PassedList);
         if(FoundList)
             MyFreePool__(FoundList);
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFCloseAllXXXDelayedInDir(
@@ -1189,7 +1189,7 @@ try_exit:    NOTHING;
         }
         // Release DelayedCloseResource
         UDFReleaseResource(&(UDFGlobalData.DelayedCloseResource));
-    } _SEH2_END;
+    } 
     return RC;
 } // end UDFQueueDelayedClose()
 

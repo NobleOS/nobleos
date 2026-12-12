@@ -376,7 +376,7 @@ Return Value:
 
             (VOID) FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
             ExceptionCompletedIrp = TRUE;
-        } _SEH2_END;
+        } 
 
         IoSetTopLevelIrp( NULL );
 

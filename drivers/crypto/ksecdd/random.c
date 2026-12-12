@@ -136,7 +136,7 @@ KsecGatherEntropyData(
         {
             /* Simply ignore the exception */
         }
-        _SEH2_END;
+        
 
         /* Finalize and copy the MD4 hash */
         MD4Final(&Md4Context);

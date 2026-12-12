@@ -440,7 +440,7 @@ Return Value:
         IrpContext->ExceptionStatus = 0;
 
         IrpContext->Flags = SavedFlags;
-    } _SEH2_END;
+    } 
 
     //
     //  If we posted the request, just return here.
@@ -717,7 +717,7 @@ Return Value:
             _SEH2_EXCEPT( FatExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() ) ) {
 
                 NOTHING;
-            } _SEH2_END;
+            } 
 
             FatReleaseVcb( IrpContext, Vcb);
         }
@@ -1133,7 +1133,7 @@ Return Value:
         if (FcbAcquired) { ExReleaseResourceLite( Fcb->Header.Resource ); }
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     //
     //  And return to our caller
@@ -1294,7 +1294,7 @@ Return Value:
         if (FcbAcquired) { ExReleaseResourceLite( Fcb->Header.Resource ); }
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     //
     //  And return to our caller
@@ -1494,7 +1494,7 @@ Return Value:
         if (FcbAcquired) { ExReleaseResourceLite( Fcb->Header.Resource ); }
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     //
     //  And return to our caller

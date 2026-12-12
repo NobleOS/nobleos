@@ -833,7 +833,7 @@ NtQuerySecurityObject(IN HANDLE Handle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Get the required access rights for the operation */
@@ -877,7 +877,7 @@ NtQuerySecurityObject(IN HANDLE Handle,
         /* Get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return status */
     return Status;

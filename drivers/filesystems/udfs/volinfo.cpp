@@ -121,7 +121,7 @@ UDFQueryVolInfo(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -277,7 +277,7 @@ try_exit:   NOTHING;
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         } // can we complete the IRP ?
 
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFCommonQueryVolInfo()
@@ -646,7 +646,7 @@ UDFSetVolInfo(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -780,7 +780,7 @@ try_exit:   NOTHING;
             }
         } // can we complete the IRP ?
 
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFCommonSetVolInfo()

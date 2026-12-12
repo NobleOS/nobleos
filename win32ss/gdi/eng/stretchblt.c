@@ -899,7 +899,7 @@ NtGdiEngStretchBlt(
     {
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     return EngStretchBlt(psoDest, psoSource, Mask, ClipRegion, ColorTranslation, pca, &lBrushOrigin, &rclDest, &rclSrc, &lMaskOrigin, Mode);
 }

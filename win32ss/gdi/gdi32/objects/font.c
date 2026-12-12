@@ -2188,7 +2188,7 @@ AddFontResourceExA(
     {
         _SEH2_YIELD(return 0);
     }
-    _SEH2_END;
+    
 
     if (!FilenameW)
     {
@@ -2261,7 +2261,7 @@ RemoveFontResourceExA(
     {
         FilenameW = NULL;
     }
-    _SEH2_END;
+    
 
     if (!FilenameW)
     {

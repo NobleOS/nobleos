@@ -1202,7 +1202,7 @@ static void test_SdbGetAppPatchDir(void)
         /* Some versions accept it, some don't */
         trace("SdbGetAppPatchDir did not handle a NULL pointer very gracefully.\n");
     }
-    _SEH2_END;
+    
 
 
 

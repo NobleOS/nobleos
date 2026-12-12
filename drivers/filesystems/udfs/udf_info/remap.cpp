@@ -101,7 +101,7 @@ try_exit: NOTHING;
                 ExDeleteResourceLite(&(VerifyCtx->VerifyLock));
             }
         }
-    } _SEH2_END;
+    } 
     return status;
 } // end UDFVInit()
 

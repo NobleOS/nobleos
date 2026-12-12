@@ -65,7 +65,7 @@ RegisterInfSection(
     {
         DPRINT1("liveinit: exception while running section %S\n", Section);
     }
-    _SEH2_END;
+    
 }
 
 /*
@@ -191,7 +191,7 @@ RegisterTypeLibraries(
         {
             DPRINT1("liveinit: exception while registering %S\n", szPath);
         }
-        _SEH2_END;
+        
 
         FreeLibrary(hModule);
     }

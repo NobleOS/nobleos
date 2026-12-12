@@ -704,7 +704,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -772,7 +772,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
             ObDereferenceObject(SymbolicLink);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
 
         /* Initialize the remaining name, dos drive index and target object */
         SymbolicLink->LinkTargetObject = NULL;
@@ -798,7 +798,7 @@ NtCreateSymbolicLinkObject(OUT PHANDLE LinkHandle,
                 /* Get exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -850,7 +850,7 @@ NtOpenSymbolicLinkObject(OUT PHANDLE LinkHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the object */
@@ -872,7 +872,7 @@ NtOpenSymbolicLinkObject(OUT PHANDLE LinkHandle,
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return status to caller */
     return Status;
@@ -934,7 +934,7 @@ NtQuerySymbolicLinkObject(IN HANDLE LinkHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -997,7 +997,7 @@ NtQuerySymbolicLinkObject(IN HANDLE LinkHandle,
             /* Get the error code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Unlock and dereference the object */
         ObpReleaseObjectLock(ObjectHeader);

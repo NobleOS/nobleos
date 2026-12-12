@@ -319,7 +319,7 @@ SampValidateDbObject(SAMPR_HANDLE Handle,
     {
         bValid = FALSE;
     }
-    _SEH2_END;
+    
 
     if (bValid == FALSE)
         return STATUS_INVALID_HANDLE;

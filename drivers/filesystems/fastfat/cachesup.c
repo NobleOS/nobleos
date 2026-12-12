@@ -296,7 +296,7 @@ Arguments:
 
             FatUnpinBcb(IrpContext, *Bcb);
         }
-    } _SEH2_END;
+    } 
 
     DebugTrace(-1, Dbg, "FatPrepareWriteVolumeFile -> VOID, *Bcb = %p\n", *Bcb);
 
@@ -709,7 +709,7 @@ Arguments:
         }
 
         DebugTrace(-1, Dbg, "FatPrepareWriteDirectoryFile -> (VOID), *Bcb = %p\n", *Bcb);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -945,7 +945,7 @@ Return Value:
 
                 ObDereferenceObject( DirectoryFileObject );
             }
-        } _SEH2_END;
+        } 
     }
 
     //
@@ -1065,7 +1065,7 @@ Return Value:
 
             ObDereferenceObject( EaFileObject );
         }
-    } _SEH2_END;
+    } 
 
     DebugTrace(-1, Dbg, "FatOpenEaFile -> %p\n", EaFileObject);
 

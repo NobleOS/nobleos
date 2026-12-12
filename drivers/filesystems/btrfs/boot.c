@@ -308,7 +308,7 @@ static void check_boot_options() {
         }
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         return;
-    } _SEH2_END;
+    } 
 
     if (boot_subvol != 0) {
         TRACE("passed subvol %I64x in boot options\n", boot_subvol);

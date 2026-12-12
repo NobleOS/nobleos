@@ -70,7 +70,7 @@ TestCleanEverything(VOID)
         {
             SehStatus = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok_eq_hex(SehStatus, STATUS_SUCCESS);
         CurrentUser = NULL;
     }
@@ -84,7 +84,7 @@ TestCleanEverything(VOID)
     {
         SehStatus = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_eq_hex(SehStatus, STATUS_SUCCESS);
     IoFreeMdl(CurrentMdl);
     if (NonCachedLength)
@@ -169,7 +169,7 @@ TestMessageHandler(
                             {
                                 SehStatus = _SEH2_GetExceptionCode();
                             }
-                            _SEH2_END;
+                            
                             ok_eq_hex(SehStatus, STATUS_SUCCESS);
 
                             Irql = KeGetCurrentIrql();
@@ -184,7 +184,7 @@ TestMessageHandler(
                             {
                                 SehStatus = _SEH2_GetExceptionCode();
                             }
-                            _SEH2_END;
+                            
                             if (QueryBuffer->Status != -1)
                             {
                                 ok_eq_hex(SehStatus, QueryBuffer->Status);

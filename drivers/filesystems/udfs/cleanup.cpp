@@ -94,7 +94,7 @@ UDFCleanup(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -683,7 +683,7 @@ try_exit: NOTHING;
             UDFReleaseIrpContext(PtrIrpContext);
         }
 
-    } _SEH2_END; // end of "__finally" processing
+    }  // end of "__finally" processing
     return(RC);
 } // end UDFCommonCleanup()
 

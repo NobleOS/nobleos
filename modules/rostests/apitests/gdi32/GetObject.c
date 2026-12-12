@@ -169,7 +169,7 @@ Test_General(void)
     {
         ret = -1;
     }
-    _SEH2_END
+    
     ok(ret == -1, "should have got an exception\n");
 
     ok(GetObjectW(GetStockObject(SYSTEM_FONT), 0x50000000, &TestStruct) == 356, "\n");

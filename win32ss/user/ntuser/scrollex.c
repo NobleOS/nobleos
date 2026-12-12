@@ -510,7 +510,7 @@ NtUserScrollDC(
    {
       Status = _SEH2_GetExceptionCode();
    }
-   _SEH2_END;
+   
 
    if (!NT_SUCCESS(Status))
    {
@@ -542,7 +542,7 @@ NtUserScrollDC(
       {
          Status = _SEH2_GetExceptionCode();
       }
-      _SEH2_END;
+      
 
       if (!NT_SUCCESS(Status))
       {
@@ -613,7 +613,7 @@ NtUserScrollWindowEx(
    {
       Status = _SEH2_GetExceptionCode();
    }
-   _SEH2_END;
+   
 
    if (!NT_SUCCESS(Status))
    {
@@ -641,7 +641,7 @@ NtUserScrollWindowEx(
       {
          Status = _SEH2_GetExceptionCode();
       }
-      _SEH2_END;
+      
 
       if (!NT_SUCCESS(Status))
       {

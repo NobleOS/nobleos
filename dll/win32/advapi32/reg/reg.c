@@ -4922,7 +4922,7 @@ RegSetValueExW(
         {
             /* Do not fail if we fault where we were told not to go */
         }
-        _SEH2_END;
+        
     }
 
     RtlInitUnicodeString(&ValueName, lpValueName);

@@ -337,7 +337,7 @@ Return Value:
 
             CdReleaseFile( IrpContext, Fcb );
         }
-    } _SEH2_END;
+    } 
 
     //
     //  Complete the request if we didn't raise.
@@ -451,7 +451,7 @@ Return Value:
     } __finally {
 
         CdReleaseFile( IrpContext, Fcb );
-    } _SEH2_END;
+    } 
 
     //
     //  Complete the request if there was no raise.
@@ -579,7 +579,7 @@ Return Value:
         ExReleaseResourceLite( Fcb->Resource );
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     return Result;
 }
@@ -712,7 +712,7 @@ Return Value:
         ExReleaseResourceLite( Fcb->Resource );
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     return Result;
 }
@@ -850,7 +850,7 @@ Return Value:
         ExReleaseResourceLite( Fcb->Resource );
 
         FsRtlExitFileSystem();
-    } _SEH2_END;
+    } 
 
     return Result;
 }
@@ -1440,7 +1440,7 @@ Return Value:
 
             CdReleaseFile( IrpContext, ParentFcb );
         }
-    } _SEH2_END;
+    } 
 
     //
     //  Reduce the available bytes by the amount stored into this buffer.

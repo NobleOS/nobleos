@@ -871,7 +871,7 @@ KeInitThread(IN OUT PKTHREAD Thread,
             Thread->InitialStack = NULL;
         }
     }
-    _SEH2_END;
+    
 
     /* Set the Thread to initialized */
     Thread->State = Initialized;

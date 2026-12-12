@@ -662,7 +662,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
          {
             Hit = TRUE;
          }
-         _SEH2_END;
+         
       }
       else
       {
@@ -704,7 +704,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
       {
          Hit = TRUE;
       }
-      _SEH2_END;
+      
       break;
     case WH_CALLWNDPROC:
     {
@@ -757,7 +757,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
       {
          Hit = TRUE;
       }
-      _SEH2_END;
+      
       if (!Hit && Common->HookId == WH_GETMESSAGE)
          RtlCopyMemory(pMsg, pcMsg, sizeof(MSG));
       HeapFree( GetProcessHeap(), 0, pcMsg );
@@ -775,7 +775,7 @@ User32CallHookProcFromKernel(PVOID Arguments, ULONG ArgumentLength)
       {
          Hit = TRUE;
       }
-      _SEH2_END;
+      
       break;
     default:
       if (Loaded) FreeLibrary(mod);

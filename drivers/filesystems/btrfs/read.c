@@ -1649,7 +1649,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -1785,7 +1785,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -1979,7 +1979,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
                 MmProbeAndLockPages(context.stripes[i].mdl, KernelMode, IoWriteAccess);
             } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                 Status = _SEH2_GetExceptionCode();
-            } _SEH2_END;
+            } 
 
             if (!NT_SUCCESS(Status)) {
                 ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -2021,7 +2021,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -2280,7 +2280,7 @@ NTSTATUS read_data(_In_ device_extension* Vcb, _In_ uint64_t addr, _In_ uint32_t
             MmProbeAndLockPages(master_mdl, KernelMode, IoWriteAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -3379,7 +3379,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
             CcMdlRead(FileObject, &IrpSp->Parameters.Read.ByteOffset, length, &Irp->MdlAddress, &Irp->IoStatus);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
 
         if (NT_SUCCESS(Status)) {
             Status = Irp->IoStatus.Status;
@@ -3449,7 +3449,7 @@ NTSTATUS do_read(PIRP Irp, bool wait, ULONG* bytes_read) {
             }
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (NT_SUCCESS(Status)) {
             Status = Irp->IoStatus.Status;

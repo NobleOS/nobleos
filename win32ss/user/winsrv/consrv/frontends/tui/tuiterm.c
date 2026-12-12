@@ -583,7 +583,7 @@ TuiSetConsoleOutputCP(
         Status = _SEH2_GetExceptionCode();
         DPRINT1("TuiSetConsoleOutputCP - Caught an exception, Status = 0x%08lx\n", Status);
     }
-    _SEH2_END;
+    
 
     /*
      * Load the font.

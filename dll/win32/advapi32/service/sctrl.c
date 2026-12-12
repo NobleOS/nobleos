@@ -582,7 +582,7 @@ ScControlService(PACTIVE_SERVICE lpService,
             {
                 dwError = ERROR_EXCEPTION_IN_SERVICE;
             }
-            _SEH2_END;
+            
         }
         else
         {
@@ -608,7 +608,7 @@ ScControlService(PACTIVE_SERVICE lpService,
         {
             dwError = ERROR_EXCEPTION_IN_SERVICE;
         }
-        _SEH2_END;
+        
     }
     else
     {

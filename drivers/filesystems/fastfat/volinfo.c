@@ -159,7 +159,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -240,7 +240,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -429,7 +429,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonQueryVolumeInfo -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -567,7 +567,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonSetVolumeInfo -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1306,7 +1306,7 @@ Return Value:
         FatUnpinBcb( IrpContext, DirentBcb );
 
         DebugTrace(-1, Dbg, "FatSetFsALabelInfo -> STATUS_SUCCESS\n", 0);
-    } _SEH2_END;
+    } 
 
     return Status;
 }

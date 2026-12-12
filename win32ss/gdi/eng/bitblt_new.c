@@ -607,7 +607,7 @@ NtGdiEngBitBlt(
     {
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     // FIXME: these need to be converted/locked!
     psoTrg = NULL;

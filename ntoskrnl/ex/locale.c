@@ -422,7 +422,7 @@ NtQueryDefaultLocale(IN BOOLEAN UserProfile,
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return status */
     return Status;
@@ -627,7 +627,7 @@ NtQueryInstallUILanguage(OUT LANGID* LanguageId)
         /* Get exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return status */
     return Status;
@@ -674,7 +674,7 @@ NtQueryDefaultUILanguage(OUT LANGID* LanguageId)
         /* Return exception code */
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Return success */
     return STATUS_SUCCESS;

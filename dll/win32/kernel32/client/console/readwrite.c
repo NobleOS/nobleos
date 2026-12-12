@@ -161,7 +161,7 @@ IntReadConsole(IN HANDLE hConsoleInput,
         SetLastError(ERROR_INVALID_ACCESS);
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     /* FIXME: Check for sanity */
 /*
@@ -201,7 +201,7 @@ IntReadConsole(IN HANDLE hConsoleInput,
             SetLastError(ERROR_INVALID_ACCESS);
             Success = FALSE;
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -251,7 +251,7 @@ IntGetConsoleInput(IN HANDLE hConsoleInput,
         {
             SetLastError(ERROR_INVALID_ACCESS);
         }
-        _SEH2_END;
+        
 
         return FALSE;
     }
@@ -326,7 +326,7 @@ IntGetConsoleInput(IN HANDLE hConsoleInput,
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
     }
-    _SEH2_END;
+    
 
     /* Release the capture buffer if needed */
     if (CaptureBuffer) CsrFreeCaptureBuffer(CaptureBuffer);
@@ -378,7 +378,7 @@ IntReadConsoleOutput(IN HANDLE hConsoleOutput,
         SetLastError(ERROR_INVALID_ACCESS);
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     NumCells = SizeX * SizeY;
     DPRINT("IntReadConsoleOutput: (%d x %d)\n", SizeX, SizeY);
@@ -462,7 +462,7 @@ IntReadConsoleOutput(IN HANDLE hConsoleOutput,
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
     }
-    _SEH2_END;
+    
 
     /* Release the capture buffer if needed */
     if (CaptureBuffer) CsrFreeCaptureBuffer(CaptureBuffer);
@@ -579,7 +579,7 @@ IntReadConsoleOutputCode(IN HANDLE hConsoleOutput,
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
     }
-    _SEH2_END;
+    
 
     /* Release the capture buffer if needed */
     if (CaptureBuffer) CsrFreeCaptureBuffer(CaptureBuffer);
@@ -648,7 +648,7 @@ IntWriteConsole(IN HANDLE hConsoleOutput,
             SetLastError(ERROR_INVALID_ACCESS);
             _SEH2_YIELD(return FALSE);
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -693,7 +693,7 @@ IntWriteConsole(IN HANDLE hConsoleOutput,
             SetLastError(ERROR_INVALID_ACCESS);
             Success = FALSE;
         }
-        _SEH2_END;
+        
     }
     else if (!Success)
     {
@@ -750,7 +750,7 @@ IntWriteConsoleInput(IN HANDLE hConsoleInput,
             SetLastError(ERROR_INVALID_ACCESS);
             _SEH2_YIELD(return FALSE);
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -798,7 +798,7 @@ IntWriteConsoleInput(IN HANDLE hConsoleInput,
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
     }
-    _SEH2_END;
+    
 
     /* Return success status */
     return Success;
@@ -847,7 +847,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
         SetLastError(ERROR_INVALID_ACCESS);
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     NumCells = SizeX * SizeY;
     DPRINT("IntWriteConsoleOutput: (%d x %d)\n", SizeX, SizeY);
@@ -933,7 +933,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
         SetLastError(ERROR_INVALID_ACCESS);
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     /* Call the server */
     CsrClientCallServer((PCSR_API_MESSAGE)&ApiMessage,
@@ -969,7 +969,7 @@ IntWriteConsoleOutput(IN HANDLE hConsoleOutput,
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
     }
-    _SEH2_END;
+    
 
     /* Return success status */
     return Success;
@@ -1047,7 +1047,7 @@ IntWriteConsoleOutputCode(IN HANDLE hConsoleOutput,
             SetLastError(ERROR_INVALID_ACCESS);
             _SEH2_YIELD(return FALSE);
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1092,7 +1092,7 @@ IntWriteConsoleOutputCode(IN HANDLE hConsoleOutput,
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
     }
-    _SEH2_END;
+    
 
     /* Return success status */
     return Success;
@@ -1152,7 +1152,7 @@ IntFillConsoleOutputCode(IN HANDLE hConsoleOutput,
         SetLastError(ERROR_INVALID_ACCESS);
         Success = FALSE;
     }
-    _SEH2_END;
+    
 
     /* Return success status */
     return Success;

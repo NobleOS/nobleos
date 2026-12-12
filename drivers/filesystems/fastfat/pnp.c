@@ -151,7 +151,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -507,7 +507,7 @@ Return Value:
 
             FatReleaseGlobal( IrpContext );
         }
-    } _SEH2_END;
+    } 
 
     //
     //  Cleanup our IrpContext and complete the IRP if neccesary.
@@ -652,7 +652,7 @@ Return Value:
         }
 
         FatReleaseGlobal( IrpContext );
-    } _SEH2_END;
+    } 
 
     //
     //  Cleanup our IrpContext and complete the IRP.
@@ -781,7 +781,7 @@ Return Value:
         }
 
         FatReleaseGlobal( IrpContext );
-    } _SEH2_END;
+    } 
 
     //
     //  Cleanup our IrpContext and complete the IRP.
@@ -868,7 +868,7 @@ Return Value:
     __finally {
 
         FatReleaseVcb( IrpContext, Vcb );
-    } _SEH2_END;
+    } 
 
     FatCompleteRequest( IrpContext, NULL, STATUS_SUCCESS );
 

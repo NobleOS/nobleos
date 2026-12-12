@@ -514,7 +514,7 @@ CallNotificationDll(
         ERR("WL: Exception 0x%08lx hit by notification DLL %ws while executing %s notify function\n",
             _SEH2_GetExceptionCode(), NotificationDll->pszDllName, FuncNames[Type]);
     }
-    _SEH2_END;
+    
 
     /* Revert impersonation */
     if (UserToken)

@@ -47,7 +47,7 @@ InnerFunction(
             ok_eq_ulong(*State, 3);
         *State = 4;
     }
-    _SEH2_END;
+    
 
     ok_eq_int(Var, 123);
     ok_eq_pointer(&Var, AddressOfVar);
@@ -80,7 +80,7 @@ OuterFunction(
         ok_eq_ulong(*State, 4);
         *State = 7;
     }
-    _SEH2_END;
+    
 
     ok_eq_int(Var, 456);
     ok_eq_pointer(&Var, AddressOfVar);

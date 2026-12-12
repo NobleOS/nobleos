@@ -251,7 +251,7 @@ DoNullFolderTest(HWND hEdt1)
     {
         hr = 0xDEAD;
     }
-    _SEH2_END;
+    
 
     ok_int(hr, 0xDEAD);
 }
@@ -370,7 +370,7 @@ START_TEST(SHLimitInputEdit)
     {
         hr = 0xDEAD;
     }
-    _SEH2_END;
+    
     ok_int(hr, 0xDEAD);
 
     __try
@@ -381,7 +381,7 @@ START_TEST(SHLimitInputEdit)
     {
         hr = 0xDEAD;
     }
-    _SEH2_END;
+    
     ok_int(hr, 0xDEAD);
 
     DialogBoxW(GetModuleHandleW(NULL), L"SHLIMIT", NULL, DialogProc);

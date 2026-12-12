@@ -306,7 +306,7 @@ CcpPinData(
             *Buffer = NULL;
         }
     }
-    _SEH2_END;
+    
 
     if (Result)
     {
@@ -414,7 +414,7 @@ CcMapData (
             *pBuffer = NULL;
         }
     }
-    _SEH2_END;
+    
 
     if (Result)
     {

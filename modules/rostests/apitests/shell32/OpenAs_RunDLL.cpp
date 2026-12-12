@@ -119,7 +119,7 @@ static void DoEntry(const TEST_ENTRY *pEntry)
         {
             s_nRet = DEATH;
         }
-        _SEH2_END;
+        
 
         DWORD dwError = GetLastError();
         ok(pEntry->dwError == dwError, "Line %d: error expected %ld, was %ld\n", pEntry->nLine, pEntry->dwError, dwError);
@@ -152,7 +152,7 @@ static void DoEntry(const TEST_ENTRY *pEntry)
         {
             s_nRet = DEATH;
         }
-        _SEH2_END;
+        
 
         DWORD dwError = GetLastError();
         ok(pEntry->dwError == dwError, "Line %d: error expected %ld, was %ld\n", pEntry->nLine, pEntry->dwError, dwError);

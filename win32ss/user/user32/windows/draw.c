@@ -1485,7 +1485,7 @@ DrawFrameControl(HDC hDC, LPRECT rc, UINT uType, UINT uState)
    {
        ERR("Got exception in hooked DrawFrameControl!\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 

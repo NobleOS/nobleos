@@ -82,7 +82,7 @@ NtGdiCreateServerMetaFile(
             {
                 Pass = FALSE;
             }
-            _SEH2_END;
+            
 
             if (Pass)
             {
@@ -151,7 +151,7 @@ NtGdiGetServerMetaFileBits(
                 {
                     cjRet = 0;
                 }
-                _SEH2_END;
+                
             }
             else
             {

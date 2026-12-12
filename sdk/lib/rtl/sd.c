@@ -1084,7 +1084,7 @@ RtlValidSecurityDescriptor(IN PSECURITY_DESCRIPTOR SecurityDescriptor)
         /* Access fault, bail out */
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     /* All good */
     return TRUE;

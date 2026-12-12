@@ -30,7 +30,7 @@ compare_imp(IShellFolder* psf, LPCITEMIDLIST pidl1, LPCITEMIDLIST pidl2, HRESULT
         winetest_ok(0, "Exception %lx!\n", _SEH2_GetExceptionCode());
         hr = HRESULT_FROM_WIN32(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
     }
-    _SEH2_END;
+    
     if (expected == S_LESSTHAN)
         winetest_ok(SUCCEEDED(hr) && (hr & SHORT_SIGN_BIT), "hr = %lx\n", hr);
     else if (expected == S_EQUAL)

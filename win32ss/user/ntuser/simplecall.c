@@ -369,7 +369,7 @@ NtUserCallOneParam(
             {
                 Result = FALSE;
             }
-            _SEH2_END;
+            
             break;
         }
 
@@ -412,7 +412,7 @@ NtUserCallOneParam(
                 SetLastNtError(_SEH2_GetExceptionCode());
                 Result = FALSE;
             }
-            _SEH2_END;
+            
             break;
         }
 

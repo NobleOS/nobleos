@@ -600,7 +600,7 @@ LdrpInitializeThread(IN PCONTEXT Context)
                         DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_THREAD_ATTACH) for %wZ\n",
                                 _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
                     }
-                    _SEH2_END;
+                    
 
                     /* Deactivate the ActCtx */
                     RtlDeactivateActivationContextUnsafeFast(&ActCtx);
@@ -633,7 +633,7 @@ LdrpInitializeThread(IN PCONTEXT Context)
         {
             /* Do nothing */
         }
-        _SEH2_END;
+        
 
         /* Deactivate the ActCtx */
         RtlDeactivateActivationContextUnsafeFast(&ActCtx);
@@ -865,7 +865,7 @@ LdrpRunInitializeRoutines(IN PCONTEXT Context OPTIONAL)
                 DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_PROCESS_ATTACH) for %wZ\n",
                         _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
             }
-            _SEH2_END;
+            
 
             /* Deactivate the ActCtx */
             RtlDeactivateActivationContextUnsafeFast(&ActCtx);
@@ -924,7 +924,7 @@ LdrpRunInitializeRoutines(IN PCONTEXT Context OPTIONAL)
         {
             /* Do nothing */
         }
-        _SEH2_END;
+        
 
         /* Deactivate the ActCtx */
         RtlDeactivateActivationContextUnsafeFast(&ActCtx);
@@ -1043,7 +1043,7 @@ LdrShutdownProcess(VOID)
                     DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_PROCESS_DETACH) for %wZ\n",
                             _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
                 }
-                _SEH2_END;
+                
 
                 /* Deactivate the ActCtx */
                 RtlDeactivateActivationContextUnsafeFast(&ActCtx);
@@ -1072,7 +1072,7 @@ LdrShutdownProcess(VOID)
         {
             /* Do nothing */
         }
-        _SEH2_END;
+        
 
         /* Deactivate the ActCtx */
         RtlDeactivateActivationContextUnsafeFast(&ActCtx);
@@ -1178,7 +1178,7 @@ LdrShutdownThread(VOID)
                         DPRINT1("WARNING: Exception 0x%x during LdrpCallInitRoutine(DLL_THREAD_DETACH) for %wZ\n",
                                 _SEH2_GetExceptionCode(), &LdrEntry->BaseDllName);
                     }
-                    _SEH2_END;
+                    
 
                     /* Deactivate the ActCtx */
                     RtlDeactivateActivationContextUnsafeFast(&ActCtx);
@@ -1208,7 +1208,7 @@ LdrShutdownThread(VOID)
         {
             /* Do nothing */
         }
-        _SEH2_END;
+        
 
         /* Deactivate the ActCtx */
         RtlDeactivateActivationContextUnsafeFast(&ActCtx);
@@ -2679,7 +2679,7 @@ LdrpInit(PCONTEXT Context,
             /* Fail with the SEH error */
             LoaderStatus = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* We're not initializing anymore */
         LdrpInLdrInit = FALSE;

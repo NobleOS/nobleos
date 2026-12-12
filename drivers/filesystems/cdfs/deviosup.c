@@ -578,7 +578,7 @@ Return Value:
 
             CdFinishBuffers( IrpContext, IoRuns, CleanupRunCount, TRUE, FALSE );
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -989,7 +989,7 @@ Return Value:
 
             CdFinishBuffers( IrpContext, IoRuns, CleanupRunCount, TRUE, FALSE );
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1302,7 +1302,7 @@ Return Value:
 
                 Status = STATUS_INVALID_USER_BUFFER;
             }
-        } _SEH2_END;
+        } 
     }
 
     //
@@ -2683,7 +2683,7 @@ Return Value:
 
                 IoFreeMdl( Vcb->SectorCacheIrp->MdlAddress );
                 Vcb->SectorCacheIrp->MdlAddress = NULL;
-            } _SEH2_END;
+            } 
 
             if (NULL == Vcb->SectorCacheIrp->MdlAddress) {
 
@@ -2757,7 +2757,7 @@ Return Value:
     __finally {
 
         CdReleaseCache( IrpContext);
-    } _SEH2_END;
+    } 
 
     return Result;
 }

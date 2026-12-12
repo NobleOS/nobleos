@@ -1249,7 +1249,7 @@ DefWindowProcA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
    {
        ERR("Got exception in hooked DefWindowProcA\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 
@@ -1286,7 +1286,7 @@ DefWindowProcW(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
    {
        ERR("Got exception in hooked DefWindowProcW\n");
    }
-   _SEH2_END;
+   
 
    EndUserApiHook();
 

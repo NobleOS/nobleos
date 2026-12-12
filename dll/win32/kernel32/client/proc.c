@@ -476,7 +476,7 @@ BaseProcessStartup(
             ExitThread(_SEH2_GetExceptionCode());
         }
     }
-    _SEH2_END;
+    
 }
 
 BOOLEAN
@@ -1409,7 +1409,7 @@ ExitProcess(IN UINT uExitCode)
         /* Release the PEB lock */
         RtlReleasePebLock();
     }
-    _SEH2_END;
+    
 
     /* should never get here */
     ASSERT(0);
@@ -1745,7 +1745,7 @@ Error:
         /* Close the process handle */
         if (ProcessHandle) CloseHandle(ProcessHandle);
     }
-    _SEH2_END;
+    
 
     /* And return the version data */
     return Version;

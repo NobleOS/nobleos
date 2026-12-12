@@ -2416,7 +2416,7 @@ RegisterDlls(
         DPRINT("Catching exception\n");
         Error = RtlNtStatusToDosError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     if (SUCCEEDED(HrCoInit))
         CoUninitialize();

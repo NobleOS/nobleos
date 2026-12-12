@@ -2449,7 +2449,7 @@ try_exit: NOTHING;
     } __finally {
         if(Buf) MyFreePool__(Buf);
         if(Buf2) MyFreePool__(Buf2);
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFProcessSequence()
@@ -2527,7 +2527,7 @@ try_exit: NOTHING;
     } __finally {
         if(Buf) MyFreePool__(Buf);
         if(Buf2) MyFreePool__(Buf2);
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFVerifySequence()
@@ -3030,7 +3030,7 @@ try_exit:   NOTHING;
     } __finally {
         if(FileSetDesc)   MyFreePool__(FileSetDesc);
         if(Buf)           MyFreePool__(Buf);
-    } _SEH2_END;
+    } 
 
     return(RC);
 

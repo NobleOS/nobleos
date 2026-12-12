@@ -4777,7 +4777,7 @@ SetupDiGetDeviceInstallParamsW(
             SetLastError(RtlNtStatusToDosError(_SEH2_GetExceptionCode()));
             ret = FALSE;
         }
-        _SEH2_END;
+        
     }
 
     TRACE("Returning %d\n", ret);

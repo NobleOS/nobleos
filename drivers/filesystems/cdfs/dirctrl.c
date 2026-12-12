@@ -728,7 +728,7 @@ Return Value:
 
                   Information = 0;
                   try_leave( Status = _SEH2_GetExceptionCode());
-            } _SEH2_END;
+            } 
         }
 
         DoCcbUpdate = TRUE;
@@ -772,7 +772,7 @@ Return Value:
         //
 
         CdReleaseFile( IrpContext, Fcb );
-    } _SEH2_END;
+    } 
 
     //
     //  Complete the request here.
@@ -873,7 +873,7 @@ Return Value:
         //
 
         CdReleaseVcb( IrpContext, IrpContext->Vcb );
-    } _SEH2_END;
+    } 
 
     //
     //  Cleanup the IrpContext.

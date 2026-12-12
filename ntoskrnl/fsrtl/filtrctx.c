@@ -407,5 +407,5 @@ FsRtlTeardownPerStreamContexts(IN PFSRTL_ADVANCED_FCB_HEADER AdvFcbHeader)
             ExReleaseFastMutex(AdvFcbHeader->FastMutex);
         }
     }
-    _SEH2_END;
+    
 }

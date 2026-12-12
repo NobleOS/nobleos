@@ -79,7 +79,7 @@ UDFWrite(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -1020,7 +1020,7 @@ try_exit:   NOTHING;
             UDFReleaseIrpContext(PtrIrpContext);
 
         } // can we complete the IRP ?
-    } _SEH2_END; // end of "__finally" processing
+    }  // end of "__finally" processing
 
     UDFPrint(("\n"));
     return(RC);
@@ -1221,7 +1221,7 @@ UDFPurgeCacheEx_(
         }
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         BrutePoint();
-    } _SEH2_END;
+    } 
 } // end UDFPurgeCacheEx_()
 
 #endif //UDF_READ_ONLY_BUILD

@@ -70,7 +70,7 @@ IntGetImeHotKeyLanguageScore(
         ERR("Exception in IntGetImeHotKeyLanguageScore: TEB=%p, hKL=%p, HotKeyLangId=0x%04x\n", NtCurrentTeb(), hKL, HotKeyLangId);
         lcid = MAKELCID(LANGID_NEUTRAL, SORT_DEFAULT);
     }
-    _SEH2_END;
+    
 
     if (HotKeyLangId == LANGIDFROMLCID(lcid))
         return 2;
@@ -448,7 +448,7 @@ NtUserGetImeHotKey(
         ERR("Exception in NtUserGetImeHotKey: %p, %p, %p\n", lpuModifiers, lpuVirtualKey, lphKL);
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
     pNode = IntGetImeHotKeyById(gpImeHotKeyList, dwHotKeyId);
     if (!pNode)
@@ -466,7 +466,7 @@ NtUserGetImeHotKey(
         ERR("Exception in NtUserGetImeHotKey: %p, %p, %p, %p\n", pNode, lpuModifiers, lpuVirtualKey, lphKL);
         pNode = NULL;
     }
-    _SEH2_END;
+    
 
 Quit:
     UserLeave();
@@ -775,7 +775,7 @@ NtUserBuildHimcList(
         ERR("Exception in NtUserBuildHimcList: %p, %p\n", phList, pdwCount);
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
     if (dwCount < dwRealCount)
         ret = STATUS_BUFFER_TOO_SMALL;
@@ -1093,7 +1093,7 @@ NtUserGetImeInfoEx(
         ERR("Exception in NtUserGetImeInfoEx: %p\n", pImeInfoEx);
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
     pWinSta = IntGetProcessWindowStation(NULL);
     ret = UserGetImeInfoEx(pWinSta, &ImeInfoEx, SearchType);
@@ -1110,7 +1110,7 @@ NtUserGetImeInfoEx(
         ERR("Exception in NtUserGetImeInfoEx: %p\n", pImeInfoEx);
         ret = FALSE;
     }
-    _SEH2_END;
+    
 
 Quit:
     UserLeave();
@@ -1231,7 +1231,7 @@ NtUserSetImeInfoEx(_In_ const IMEINFOEX *pImeInfoEx)
         ERR("Exception in NtUserSetImeInfoEx: pImeInfoEx=%p\n", pImeInfoEx);
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
     pWinSta = IntGetProcessWindowStation(NULL);
     ret = UserSetImeInfoEx(pWinSta, &ImeInfoEx);
@@ -2118,7 +2118,7 @@ co_IntCreateDefaultImeWindow(
         {
             ERR("Exception in co_IntCreateDefaultImeWindow: %p\n", pimeui);
         }
-        _SEH2_END;
+        
     }
 
     UserDerefObjectCo(pwndTarget);
@@ -2151,7 +2151,7 @@ IntImeCanDestroyDefIMEforChild(
     {
         ERR("Exception in IntImeCanDestroyDefIMEforChild: %p\n", pimeui);
     }
-    _SEH2_END;
+    
 
     // The parent of pwndTarget is NULL or of the same thread of pwndTarget?
     if (pwndTarget->spwndParent == NULL ||
@@ -2198,7 +2198,7 @@ IntImeCanDestroyDefIME(
     {
         ERR("Exception in IntImeCanDestroyDefIME: %p\n", pimeui);
     }
-    _SEH2_END;
+    
 
     // Any ancestor of pImeWnd is pwndTarget?
     if (pImeWnd->spwndOwner)
@@ -2310,7 +2310,7 @@ IntCheckImeShowStatus(
             ERR("Exception in IntCheckImeShowStatus: %p\n", pimeui);
             pwndIMC = NULL;
         }
-        _SEH2_END;
+        
 
         // Detach from the process if necessary
         if (bDifferent)
@@ -2370,7 +2370,7 @@ IntSendMessageToUI(
         ERR("Exception in IntSendMessageToUI: %p\n", pimeui);
         pwndUI = NULL;
     }
-    _SEH2_END;
+    
 
     if (!pwndUI)
         goto Quit;
@@ -2387,7 +2387,7 @@ IntSendMessageToUI(
         ERR("Exception in IntSendMessageToUI: %p\n", pimeui);
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
     // Detach from the process if necessary
     if (bDifferent)
@@ -2412,7 +2412,7 @@ IntSendMessageToUI(
         ERR("Exception in IntSendMessageToUI: %p\n", pimeui);
         _SEH2_YIELD(goto Quit);
     }
-    _SEH2_END;
+    
 
 Quit:
     // Detach from the process if necessary
@@ -2497,7 +2497,7 @@ IntNotifyImeShowStatus(_In_ PWND pImeWnd)
 
         _SEH2_YIELD(return);
     }
-    _SEH2_END;
+    
 
     // Detach from the process if necessary
     if (pti != ptiIME)

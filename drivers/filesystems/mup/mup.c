@@ -727,7 +727,7 @@ BuildAndSubmitIrp(PIRP Irp,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
 Cleanup:
     if (!NT_SUCCESS(Status))
@@ -841,7 +841,7 @@ MupForwardIoRequest(PDEVICE_OBJECT DeviceObject,
             ExReleaseResourceLite(&MupCcbListLock);
         }
     }
-    _SEH2_END;
+    
 
     /* And done */
     MupDereferenceMasterIoContext(MasterIoContext, NULL);
@@ -1232,7 +1232,7 @@ RegisterUncProvider(PDEVICE_OBJECT DeviceObject,
         Irp->IoStatus.Status = Status;
         IoCompleteRequest(Irp, IO_DISK_INCREMENT);
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -1285,7 +1285,7 @@ MupFsControl(PDEVICE_OBJECT DeviceObject,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -1486,7 +1486,7 @@ BroadcastOpen(PIRP Irp)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* If we at least opened one mailslot, return success */
     Status = (CcbInitialized ? STATUS_SUCCESS : LastFailed);
@@ -2146,7 +2146,7 @@ CreateRedirectedFile(PIRP Irp,
 
             Status = STATUS_PENDING;
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -2183,7 +2183,7 @@ OpenMupFileSystem(PMUP_VCB Vcb,
     {
         ExReleaseResourceLite(&MupVcbLock);
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -2238,7 +2238,7 @@ MupCreate(PDEVICE_OBJECT DeviceObject,
         Irp->IoStatus.Status = Status;
         IoCompleteRequest(Irp, IO_DISK_INCREMENT);
     }
-    _SEH2_END;
+    
 
     FsRtlExitFileSystem();
 
@@ -2351,7 +2351,7 @@ MupCleanup(PDEVICE_OBJECT DeviceObject,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     FsRtlExitFileSystem();
 
@@ -2456,7 +2456,7 @@ MupClose(PDEVICE_OBJECT DeviceObject,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     FsRtlExitFileSystem();
 

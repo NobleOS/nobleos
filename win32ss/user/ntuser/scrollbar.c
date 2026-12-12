@@ -1219,7 +1219,7 @@ NtUserSBGetParms(
       SetLastNtError(_SEH2_GetExceptionCode());
       _SEH2_YIELD(goto Exit); // Return FALSE
    }
-   _SEH2_END
+   
 
    if(!(Window = UserGetWindowObject(hWnd)))
    {
@@ -1242,7 +1242,7 @@ NtUserSBGetParms(
       Ret = FALSE;
       _SEH2_YIELD(goto Exit);
    }
-   _SEH2_END
+   
 
 Exit:
    UserLeave();

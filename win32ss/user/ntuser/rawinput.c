@@ -59,7 +59,7 @@ NtUserGetRawInputDeviceInfo(
         SetLastNtError(_SEH2_GetExceptionCode());
         _SEH2_YIELD(return Ret);
     }
-    _SEH2_END;
+    
 
     AcquireDeviceInfoListMutex();
     for (DeviceInfo = gpInputDeviceInfo; DeviceInfo && DeviceInfo != hDevice; DeviceInfo = DeviceInfo->pNextDeviceInfo)
@@ -180,7 +180,7 @@ NtUserGetRawInputDeviceInfo(
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
 cleanup:
     UserLeave();
@@ -675,7 +675,7 @@ NtUserGetRawInputDeviceList(
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     UserLeave();
     ReleaseDeviceInfoListMutex();
@@ -789,7 +789,7 @@ NtUserGetRegisteredRawInputDevices(
     {
         SetLastNtError(_SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     UserLeave();
     return Ret;

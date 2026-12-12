@@ -2766,7 +2766,7 @@ int WINAPI LookupIconIdFromDirectoryEx(
     {
         ERR("Invalid resource (0x%p)\n", presbits);
     }
-    _SEH2_END;
+    
 
     return 0;
 }
@@ -3080,7 +3080,7 @@ HCURSOR WINAPI CreateCursor(
         HeapFree(GetProcessHeap(), 0, pBuffer);
         _SEH2_YIELD(return NULL;)
     }
-    _SEH2_END;
+    
 
     info.fIcon = FALSE;
     info.xHotspot = xHotSpot;

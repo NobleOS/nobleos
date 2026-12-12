@@ -379,7 +379,7 @@ AcpiOsReadable(
     {
         Ret = FALSE;
     }
-    _SEH2_END;
+    
 
     return Ret;
 }
@@ -400,7 +400,7 @@ AcpiOsWritable(
     {
         Ret = FALSE;
     }
-    _SEH2_END;
+    
 
     return Ret;
 }

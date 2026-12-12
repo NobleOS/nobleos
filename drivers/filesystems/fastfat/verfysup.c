@@ -617,7 +617,7 @@ Return Value:
                   EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
               NOTHING;
-        } _SEH2_END;
+        } 
     }
 
     //
@@ -634,7 +634,7 @@ Return Value:
               EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
           NOTHING;
-    } _SEH2_END;
+    } 
 
     IoSetTopLevelIrp( NULL );
 
@@ -1068,7 +1068,7 @@ Return Value:
 
                 FatUnpinBcb( IrpContext, Bcb );
             }
-        } _SEH2_END;
+        } 
     }
 
     if (!abort) {
@@ -1163,7 +1163,7 @@ Return Value:
     } _SEH2_EXCEPT(FatExceptionFilter( &IrpContext, _SEH2_GetExceptionInformation() )) {
 
         NOTHING;
-    } _SEH2_END;
+    } 
 
     IoSetTopLevelIrp( NULL );
 
@@ -1296,7 +1296,7 @@ Return Value:
     } __finally {
 
         FatUnpinBcb( IrpContext, BootSectorBcb );
-    } _SEH2_END;
+    } 
 }
 
 
@@ -1647,7 +1647,7 @@ Return Value:
     } __finally {
 
         FatUnpinBcb( IrpContext, DirentBcb );
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -1999,7 +1999,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     return Status;
 }

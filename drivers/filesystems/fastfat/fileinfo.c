@@ -259,7 +259,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -340,7 +340,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -652,7 +652,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonQueryInformation -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1030,7 +1030,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonSetInformation -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1292,7 +1292,7 @@ Return Value:
         DebugTrace( 0, Dbg, "*Length = %08lx\n", *Length);
 
         DebugTrace(-1, Dbg, "FatQueryInternalInfo -> VOID\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -1405,7 +1405,7 @@ Return Value:
         DebugTrace( 0, Dbg, "*Length = %08lx\n", *Length);
 
         DebugTrace(-1, Dbg, "FatQueryEaInfo -> VOID\n", 0);
-    } _SEH2_END;
+    } 
 }
 
 
@@ -2419,7 +2419,7 @@ Return Value:
         FatUnpinBcb( IrpContext, DirentBcb );
 
         DebugTrace(-1, Dbg, "FatSetBasicInfo -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2593,7 +2593,7 @@ Return Value:
 
                     FatUnpinBcb( IrpContext, LocalBcb );
                 }
-            } _SEH2_END;
+            } 
 
             CcRepinBcb( LocalBcb );
             CcSetDirtyPinnedData( LocalBcb, NULL );
@@ -2638,7 +2638,7 @@ Return Value:
             } __finally {
 
                 FatUnpinBcb( IrpContext, Bcb );
-            } _SEH2_END;
+            } 
         }
 
         //
@@ -3453,7 +3453,7 @@ Return Value:
             FatUnpinBcb( IrpContext, TargetDirentBcb );
 
         }
-    } _SEH2_END;
+    } 
 
     //
     //  Now, if we are already done, return here.
@@ -3717,7 +3717,7 @@ Return Value:
             FatUnpinBcb( IrpContext, TargetDirentBcb );
             FatUnpinBcb( IrpContext, NewDirentBcb );
             FatUnpinBcb( IrpContext, SecondPageBcb );
-        } _SEH2_END;
+        } 
 
         //
         //  Now we need to update the location of the file's directory
@@ -3996,7 +3996,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSetRenameInfo -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -4306,7 +4306,7 @@ Return Value:
                 } _SEH2_EXCEPT(FatBugCheckExceptionFilter( _SEH2_GetExceptionInformation() )) {
 
                       NOTHING;
-                } _SEH2_END;
+                } 
 #endif
 
                 NT_ASSERT( FileObject->DeleteAccess || FileObject->WriteAccess );
@@ -4370,7 +4370,7 @@ Return Value:
 
         }
 
-    } _SEH2_END;
+    } 
 
     DebugTrace(-1, Dbg, "FatSetAllocationInfo -> %08lx\n", STATUS_SUCCESS);
 
@@ -4583,7 +4583,7 @@ Return Value:
                 } __finally {
 
                     FatUnpinBcb( IrpContext, DirentBcb );
-                } _SEH2_END;
+                } 
 
             } else {
 
@@ -4769,7 +4769,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSetEndOfFileInfo -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -4957,7 +4957,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatSetValidDataLengthInfo -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -5059,7 +5059,7 @@ FatRenameEAs (
             //  We catch all exceptions that Fat catches, but don't do
             //  anything with them.
             //
-        } _SEH2_END;
+        } 
 
     } __finally {
 
@@ -5078,7 +5078,7 @@ FatRenameEAs (
 
             FatReleaseFcb( IrpContext, Vcb->EaFcb );
         }
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -5180,7 +5180,7 @@ FatDeleteFile (
     } __finally {
 
         FatDeleteFcb( IrpContext, &Fcb );
-    } _SEH2_END;
+    } 
 }
 
 

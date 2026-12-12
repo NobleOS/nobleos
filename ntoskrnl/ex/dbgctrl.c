@@ -130,7 +130,7 @@ ExpDebuggerWorker(
                        "EX page in: Failed to page-in address 0x%p, Status 0x%08lx\n",
                        PageInAddress, _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Break into the process (or the current one if Process == NULL) */
@@ -406,5 +406,5 @@ NtSystemDebugControl(
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 }

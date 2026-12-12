@@ -103,7 +103,7 @@ NtCreateMutant(OUT PHANDLE MutantHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Create the Mutant Object*/
@@ -146,7 +146,7 @@ NtCreateMutant(OUT PHANDLE MutantHandle,
                 /* Get the exception code */
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
         }
     }
 
@@ -184,7 +184,7 @@ NtOpenMutant(OUT PHANDLE MutantHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -209,7 +209,7 @@ NtOpenMutant(OUT PHANDLE MutantHandle,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return Status */
@@ -278,7 +278,7 @@ NtQueryMutant(IN HANDLE MutantHandle,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Release the Object */
         ObDereferenceObject(Mutant);
@@ -318,7 +318,7 @@ NtReleaseMutant(IN HANDLE MutantHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open the Object */
@@ -352,7 +352,7 @@ NtReleaseMutant(IN HANDLE MutantHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         /* Dereference it */
         ObDereferenceObject(Mutant);

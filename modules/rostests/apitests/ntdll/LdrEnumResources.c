@@ -335,7 +335,7 @@ Test_Parameters(PTEST_IMAGE TestImage)
     {
         Status = 0xDeadC0de;
     }
-    _SEH2_END
+    
     ok_hex(Status, 0xDeadC0de);
 
     ResourceCount = 42;
@@ -347,7 +347,7 @@ Test_Parameters(PTEST_IMAGE TestImage)
     {
         Status = 0xDeadC0de;
     }
-    _SEH2_END
+    
     ok_hex(Status, 0xDeadC0de);
     ok_dec(ResourceCount, 42);
 

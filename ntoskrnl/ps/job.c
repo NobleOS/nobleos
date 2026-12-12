@@ -1546,7 +1546,7 @@ PspQueryJobProcessIdList(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     ExReleaseResourceAndLeaveCriticalRegion(&Job->JobLock);
 
@@ -1753,7 +1753,7 @@ NtCreateJobObject(
         {
             return _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Create the job object */
@@ -1823,7 +1823,7 @@ NtCreateJobObject(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     return Status;
@@ -1884,7 +1884,7 @@ NtOpenJobObject(
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     Status = ObOpenObjectByName(ObjectAttributes,
@@ -1904,7 +1904,7 @@ NtOpenJobObject(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     return Status;
@@ -2257,7 +2257,7 @@ NtQueryInformationJobObject(
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* If a job handle was provided, use it */
@@ -2365,7 +2365,7 @@ NtQueryInformationJobObject(
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     return Status;
@@ -2455,7 +2455,7 @@ NtSetInformationJobObject(
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Validate that the provided buffer length matches the expected size
@@ -2521,7 +2521,7 @@ NtSetInformationJobObject(
             Status = _SEH2_GetExceptionCode();
             goto Exit;
         }
-        _SEH2_END;
+        
 
         Status = PspSetJobLimitsBasicOrExtended(Job,
                                                 &ExtendedLimit,
@@ -2543,7 +2543,7 @@ NtSetInformationJobObject(
             Status = _SEH2_GetExceptionCode();
             break;
         }
-        _SEH2_END;
+        
 
         Status = PspAssociateCompletionPortWithJob(Job, &AssociateCpInfo);
         break;
@@ -2561,7 +2561,7 @@ NtSetInformationJobObject(
             Status = _SEH2_GetExceptionCode();
             goto Exit;
         }
-        _SEH2_END;
+        
 
         Status = PspSetJobUIRestrictions(Job, UiRestrictions.UIRestrictionsClass);
         break;

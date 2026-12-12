@@ -56,7 +56,7 @@ QueryFileInfo(
         ok(0, "Exception %lx querying class %d with length %Iu\n",
            Status, FileInformationClass, *Length);
     }
-    _SEH2_END;
+    
     if (Status == STATUS_PENDING)
     {
         Status = ZwWaitForSingleObject(FileHandle, FALSE, NULL);

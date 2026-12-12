@@ -1273,7 +1273,7 @@ Return Value:
 
                 ExFreePool( IoRuns );
             }
-        } _SEH2_END;
+        } 
     }
 
     if (!Wait) {
@@ -1593,7 +1593,7 @@ Return Value:
 
             Irp->MdlAddress = SavedMdl;
             Irp->UserBuffer = SavedUserBuffer;
-        } _SEH2_END;
+        } 
 
     try_exit: NOTHING;
 
@@ -1611,7 +1611,7 @@ Return Value:
 
             KeFlushIoBuffers( Irp->MdlAddress, TRUE, FALSE );
         }
-    } _SEH2_END;
+    } 
 
     DebugTrace(-1, Dbg, "FatNonCachedNonAlignedRead -> VOID\n", 0);
     return;
@@ -1980,7 +1980,7 @@ Return Value:
         //
 
         DebugTrace(-1, Dbg, "FatMultipleAsync -> VOID\n", 0);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -2265,7 +2265,7 @@ Return Value:
             IoFreeMdl( Mdl );
             Irp->MdlAddress = SavedMdl;
         }
-    } _SEH2_END;
+    } 
 
     //
     // Set up the completion routine address in our stack frame.
@@ -2342,7 +2342,7 @@ Return Value:
         MmUnlockPages( Mdl );
         IoFreeMdl( Mdl );
         Irp->MdlAddress = SavedMdl;
-    } _SEH2_END;
+    } 
 
     //
     //  We just issued an IO to the storage stack, update the counters indicating so.
@@ -2679,7 +2679,7 @@ Return Value:
                 //
 
                 NOTHING;
-            } _SEH2_END;
+            } 
         }
     }
 
@@ -3260,7 +3260,7 @@ Return Value:
             //
 
             NOTHING;
-        } _SEH2_END;
+        } 
     }
 
 
@@ -3346,7 +3346,7 @@ Return Value:
 
             FatRaiseStatus( IrpContext,
                             FsRtlIsNtstatusExpected(Status) ? Status : STATUS_INVALID_USER_BUFFER );
-        } _SEH2_END;
+        } 
     }
 
     UNREFERENCED_PARAMETER( IrpContext );
@@ -3484,7 +3484,7 @@ Return Value:
               Status = _SEH2_GetExceptionCode();
               FatRaiseStatus( IrpContext,
                               FsRtlIsNtstatusExpected(Status) ? Status : STATUS_INVALID_USER_BUFFER );
-        } _SEH2_END;
+        } 
     }
 
     return Irp->AssociatedIrp.SystemBuffer;

@@ -272,7 +272,7 @@ NtGdiEngAlphaBlend(IN SURFOBJ *psoDest,
     {
         _SEH2_YIELD(return FALSE);
     }
-    _SEH2_END;
+    
 
     return EngAlphaBlend(psoDest, psoSource, ClipRegion, ColorTranslation, &DestRect, &SourceRect, BlendObj);
 }

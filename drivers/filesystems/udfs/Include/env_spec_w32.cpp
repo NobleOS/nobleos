@@ -1141,7 +1141,7 @@ ProbeMemory(
         }
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         return FALSE;
-    } _SEH2_END;
+    } 
     return TRUE;
 } // end ProbeMemory()
 

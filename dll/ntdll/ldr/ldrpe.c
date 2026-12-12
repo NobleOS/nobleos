@@ -176,7 +176,7 @@ LdrpSnapIAT(IN PLDR_DATA_TABLE_ENTRY ExportLdrEntry,
             {
                 /* Fail with the SEH error */
                 Status = _SEH2_GetExceptionCode();
-            } _SEH2_END;
+            } 
 
             /* If we messed up, exit */
             if (!NT_SUCCESS(Status)) break;
@@ -233,7 +233,7 @@ LdrpSnapIAT(IN PLDR_DATA_TABLE_ENTRY ExportLdrEntry,
             {
                 /* Fail with the SEH error */
                 Status = _SEH2_GetExceptionCode();
-            } _SEH2_END;
+            } 
 
             /* If we failed the snap, break out */
             if (!NT_SUCCESS(Status)) break;

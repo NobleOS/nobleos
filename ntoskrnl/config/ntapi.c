@@ -157,7 +157,7 @@ ProbeAndCaptureObjectAttributes(
         ReleaseCapturedObjectAttributes(CapturedObjectAttributes, AccessMode);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Now check if the Object Attributes had an Object Name */
     if (LocalObjectName)
@@ -290,7 +290,7 @@ NtCreateKey(OUT PHANDLE KeyHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -322,7 +322,7 @@ NtCreateKey(OUT PHANDLE KeyHandle,
         /* Get the status */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     DPRINT("Returning handle %x, Status %x.\n", Handle, Status);
 
@@ -367,7 +367,7 @@ NtOpenKey(OUT PHANDLE KeyHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Just let the object manager handle this */
@@ -392,7 +392,7 @@ NtOpenKey(OUT PHANDLE KeyHandle,
             /* Get the status */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     DPRINT("Returning handle %x, Status %x.\n", Handle, Status);
@@ -502,7 +502,7 @@ NtEnumerateKey(IN HANDLE KeyHandle,
             ObDereferenceObject(KeyObject);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Setup the callback */
@@ -591,7 +591,7 @@ NtEnumerateValueKey(IN HANDLE KeyHandle,
             ObDereferenceObject(KeyObject);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Setup the callback */
@@ -706,7 +706,7 @@ NtQueryKey(IN HANDLE KeyHandle,
             ObDereferenceObject(KeyObject);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Setup the callback */
@@ -795,7 +795,7 @@ NtQueryValueKey(IN HANDLE KeyHandle,
             ObDereferenceObject(KeyObject);
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Capture the string */
@@ -899,7 +899,7 @@ NtSetValueKey(IN HANDLE KeyHandle,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -924,7 +924,7 @@ NtSetValueKey(IN HANDLE KeyHandle,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -1195,7 +1195,7 @@ NtLoadKeyEx(IN POBJECT_ATTRIBUTES TargetKey,
             Status = _SEH2_GetExceptionCode();
             _SEH2_YIELD(goto Quit);
         }
-        _SEH2_END;
+        
     }
 
     /* Probe and capture the target key attributes, including the security */
@@ -1438,7 +1438,7 @@ NtLockProductActivationKeys(IN PULONG pPrivateVer,
     {
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }
@@ -1520,7 +1520,7 @@ NtQueryOpenSubKeys(IN POBJECT_ATTRIBUTES TargetKey,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Open a handle to the key */
@@ -1581,7 +1581,7 @@ NtQueryOpenSubKeys(IN POBJECT_ATTRIBUTES TargetKey,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     DPRINT("Done.\n");
 
@@ -1839,7 +1839,7 @@ NtUnloadKey2(IN POBJECT_ATTRIBUTES TargetKey,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {

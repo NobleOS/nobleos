@@ -135,7 +135,7 @@ Ext2DeviceControlNormal (IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -225,7 +225,7 @@ Ext2PrepareToUnload (IN PEXT2_IRP_CONTEXT IrpContext)
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -358,7 +358,7 @@ Ext2ProcessGlobalProperty(
         if (GlobalDataResourceAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -582,7 +582,7 @@ Ext2ProcessVolumeProperty(
         if (VcbResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -631,7 +631,7 @@ Ext2ProcessUserProperty(
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -714,7 +714,7 @@ Ex2ProcessUserPerfStat(
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, Status);
         }
-    } _SEH2_END
+    } 
 
     return Status;
 }
@@ -774,7 +774,7 @@ Ex2ProcessMountPoint(
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, status);
         }
-    } _SEH2_END;
+    } 
 
     return status;
 }

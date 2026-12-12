@@ -145,7 +145,7 @@ CreateDIBPalette(
             {
               /* Do Nothing */
             }
-            _SEH2_END;
+            
 
             for (i = 0; i < cColors; ++i)
             {
@@ -516,7 +516,7 @@ NtGdiSetDIBitsToDeviceInternal(
         ret = 0;
         goto Exit;
     }
-    _SEH2_END;
+    
 
     DPRINT("StartScan %d ScanLines %d Bits %p bmi %p ColorUse %d\n"
            "    Height %d Width %d biSizeImage %d\n"
@@ -1156,7 +1156,7 @@ NtGdiGetDIBitsInternal(
     {
         goto cleanup;
     }
-    _SEH2_END;
+    
 
     /* Check if the header size is large enough */
     if ((pbmiSafe->bmiHeader.biSize < sizeof(BITMAPCOREHEADER)) ||
@@ -1203,7 +1203,7 @@ NtGdiGetDIBitsInternal(
             /* Ignore */
             (VOID)0;
         }
-        _SEH2_END;
+        
     }
 
 cleanup:
@@ -1295,7 +1295,7 @@ NtGdiStretchDIBitsInternal(
         ExFreePoolWithTag(pbmiSafe, 'imBG');
         return 0;
     }
-    _SEH2_END;
+    
 
     /* Check if the header size is large enough */
     if ((pbmiSafe->bmiHeader.biSize < sizeof(BITMAPCOREHEADER)) ||
@@ -1343,7 +1343,7 @@ NtGdiStretchDIBitsInternal(
             ExFreePoolWithTag(pvBits, TAG_DIB);
             return 0;
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1684,7 +1684,7 @@ NtGdiCreateDIBitmapInternal(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if(!NT_SUCCESS(Status))
     {
@@ -1866,7 +1866,7 @@ NtGdiCreateDIBSection(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if(!NT_SUCCESS(Status))
     {

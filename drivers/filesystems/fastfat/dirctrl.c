@@ -129,7 +129,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
     if (TopLevel) { IoSetTopLevelIrp( NULL ); }
 
@@ -910,7 +910,7 @@ Return Value:
 
                               FatResetExceptionState( IrpContext );
                               FullDirInfo->EaSize = 0;
-                        } _SEH2_END;
+                        } 
 
                     case FileDirectoryInformation:
 
@@ -1128,7 +1128,7 @@ Return Value:
 
                               FatResetExceptionState( IrpContext );
                               FullDirInfo->EaSize = 0;
-                        } _SEH2_END;
+                        } 
 
                     case FileDirectoryInformation:
 
@@ -1260,7 +1260,7 @@ Return Value:
                   Irp->IoStatus.Information = 0;
                   UpdateCcb = FALSE;
                   try_return( Status = _SEH2_GetExceptionCode());
-            } _SEH2_END;
+            } 
 
             //
             //  Set ourselves up for the next iteration
@@ -1316,7 +1316,7 @@ Return Value:
 
         DebugTrace(-1, Dbg, "FatQueryDirectory -> %08lx\n", Status);
 
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1606,7 +1606,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatNotifyChangeDirectory -> %08lx\n", Status);
-    } _SEH2_END;
+    } 
 
     return Status;
 }

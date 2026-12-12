@@ -403,7 +403,7 @@ WSCGetProviderPath(IN LPGUID lpProviderId,
     {
         ErrorCode = WSAEFAULT;
     }
-    _SEH2_END;
+    
 
     /* Do we have to return failure? */
     if (ErrorCode != ERROR_SUCCESS)

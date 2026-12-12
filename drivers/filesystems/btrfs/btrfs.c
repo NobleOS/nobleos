@@ -2242,7 +2242,7 @@ static NTSTATUS delete_fileref_fcb(_In_ file_ref* fileref, _In_opt_ PFILE_OBJECT
             CcSetFileSizes(FileObject, &ccfs);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("CcSetFileSizes threw exception %08lx\n", Status);
@@ -2785,7 +2785,7 @@ NTSTATUS sync_read_phys(_In_ PDEVICE_OBJECT DeviceObject, _In_ PFILE_OBJECT File
             MmProbeAndLockPages(Irp->MdlAddress, KernelMode, IoWriteAccess);
         } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
             Status = _SEH2_GetExceptionCode();
-        } _SEH2_END;
+        } 
 
         if (!NT_SUCCESS(Status)) {
             ERR("MmProbeAndLockPages threw exception %08lx\n", Status);
@@ -4982,7 +4982,7 @@ static NTSTATUS mount_vol(_In_ PDEVICE_OBJECT DeviceObject, _In_ PIRP Irp) {
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
         goto exit;
-    } _SEH2_END;
+    } 
 
     le = Vcb->devices.Flink;
     while (le != &Vcb->devices) {

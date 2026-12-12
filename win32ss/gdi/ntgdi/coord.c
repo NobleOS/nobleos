@@ -275,7 +275,7 @@ NtGdiCombineTransform(
     {
         Ret = FALSE;
     }
-    _SEH2_END;
+    
 
     return Ret;
 }
@@ -344,7 +344,7 @@ NtGdiGetTransform(
     {
         ret = FALSE;
     }
-    _SEH2_END;
+    
 
 leave:
     DC_UnlockDc(pdc);
@@ -411,7 +411,7 @@ NtGdiTransformPoints(
         /* Do not set last error */
         _SEH2_YIELD(goto leave;)
     }
-    _SEH2_END;
+    
 
     switch (iMode)
     {
@@ -444,7 +444,7 @@ NtGdiTransformPoints(
             /* Do not set last error */
             ret = FALSE;
         }
-        _SEH2_END;
+        
     }
 
 //
@@ -542,7 +542,7 @@ NtGdiModifyWorldTransform(
         {
             Ret = FALSE;
         }
-        _SEH2_END;
+        
     }
 
     /* Safe to handle kernel mode data. */
@@ -587,7 +587,7 @@ NtGdiOffsetViewportOrgEx(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -643,7 +643,7 @@ NtGdiOffsetWindowOrgEx(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -734,7 +734,7 @@ NtGdiScaleViewportExtEx(
             SetLastNtError(_SEH2_GetExceptionCode());
             Ret = FALSE;
         }
-        _SEH2_END;
+        
     }
 
     DC_UnlockDc(pDC);
@@ -781,7 +781,7 @@ NtGdiScaleWindowExtEx(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -976,7 +976,7 @@ NtGdiSetViewportOrgEx(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -1028,7 +1028,7 @@ NtGdiSetWindowOrgEx(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -1447,7 +1447,7 @@ NtGdiGetDCPoint(
         {
             Ret = FALSE;
         }
-        _SEH2_END;
+        
     }
 
     return Ret;

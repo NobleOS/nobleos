@@ -370,7 +370,7 @@ NtfsCachedRead(
         Done = TRUE;
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     ExReleaseResourceLite(&Fcb->MainResource);
 
@@ -928,7 +928,7 @@ NtfsCachedWrite(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Back to the real valid data length, or a page Mm drops would read back as zeroes */
     if (HideNewData)

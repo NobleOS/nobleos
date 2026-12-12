@@ -193,7 +193,7 @@ Return Value:
         //
 
         Status = FatProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-    } _SEH2_END;
+    } 
 
 //  NT_ASSERT( !(ModWriter && (Status == STATUS_CANT_WAIT)) );
 
@@ -806,7 +806,7 @@ Return Value:
 
                     ExFreePool( IoRuns );
                 }
-            } _SEH2_END;
+            } 
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
@@ -997,7 +997,7 @@ Return Value:
                 if (!PreviousWait) {
                     ClearFlag( IrpContext->Flags, IRP_CONTEXT_FLAG_WAIT );
                 }
-            } _SEH2_END;
+            } 
 
             SetFlag( Ccb->Flags, CCB_FLAG_DASD_PURGE_DONE |
                                  CCB_FLAG_DASD_FLUSH_DONE );
@@ -1988,7 +1988,7 @@ Return Value:
                                           EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH ) {
 
                                       FatResetExceptionState( IrpContext );
-                                } _SEH2_END;
+                                } 
                             }
                         }
                     }
@@ -2946,7 +2946,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCommonWrite -> %08lx\n", Status );
-    } _SEH2_END;
+    } 
 
     return Status;
 }

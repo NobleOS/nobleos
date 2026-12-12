@@ -255,7 +255,7 @@ UDFFileDirInfoToNT(
         UDFPrint(("  DirInfoToNT: %*.*S\n", FileDirNdx->FName.Length/sizeof(WCHAR), FileDirNdx->FName.Length/sizeof(WCHAR), FileDirNdx->FName));
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         UDFPrint(("  DirInfoToNT: exception when printing file name\n"));
-    } _SEH2_END;
+    } 
 
     if(FileDirNdx->FileInfo) {
         UDFPrint(("    FileInfo\n"));

@@ -48,7 +48,7 @@ NtUserConsoleControl(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Reference the desktop */
             Status = ObReferenceObjectByHandle(DesktopConsoleThreadInfo.DesktopHandle,
@@ -83,7 +83,7 @@ NtUserConsoleControl(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             break;
         }
@@ -105,7 +105,7 @@ NtUserConsoleControl(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             break;
         }
@@ -130,7 +130,7 @@ NtUserConsoleControl(
                 Status = _SEH2_GetExceptionCode();
                 _SEH2_YIELD(break);
             }
-            _SEH2_END;
+            
 
             /* Make the palette handle public */
             GreSetObjectOwnerEx(hPalette,

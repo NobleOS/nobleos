@@ -413,7 +413,7 @@ co_IntCallDebugHook(PHOOK Hook,
         {
             BadChk = TRUE;
         }
-        _SEH2_END;
+        
 
         if (BadChk)
         {
@@ -498,7 +498,7 @@ co_IntCallDebugHook(PHOOK Hook,
         {
             BadChk = TRUE;
         }
-        _SEH2_END;
+        
 
         if (BadChk)
         {
@@ -548,7 +548,7 @@ co_UserCallNextHookEx(PHOOK Hook,
             {
                 BadChk = TRUE;
             }
-            _SEH2_END;
+            
 
             if (BadChk)
             {
@@ -586,7 +586,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                 {
                     BadChk = TRUE;
                 }
-                _SEH2_END;
+                
 
                 if (BadChk)
                 {
@@ -621,7 +621,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                 {
                     BadChk = TRUE;
                 }
-                _SEH2_END;
+                
 
                 if (BadChk)
                 {
@@ -658,7 +658,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                 {
                     BadChk = TRUE;
                 }
-                _SEH2_END;
+                
 
                 if (BadChk)
                 {
@@ -686,7 +686,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                     {
                         BadChk = TRUE;
                     }
-                    _SEH2_END;
+                    
 
                     if (BadChk)
                     {
@@ -753,7 +753,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                     {
                         BadChk = TRUE;
                     }
-                    _SEH2_END;
+                    
 
                     if (BadChk)
                     {
@@ -789,7 +789,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                         {
                             BadChk = TRUE;
                         }
-                        _SEH2_END;
+                        
 
                         if (BadChk)
                         {
@@ -825,7 +825,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                         {
                             BadChk = TRUE;
                         }
-                        _SEH2_END;
+                        
 
                         if (BadChk)
                         {
@@ -873,7 +873,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                 {
                     BadChk = TRUE;
                 }
-                _SEH2_END;
+                
 
                 if (BadChk)
                 {
@@ -901,7 +901,7 @@ co_UserCallNextHookEx(PHOOK Hook,
                     {
                         BadChk = TRUE;
                     }
-                    _SEH2_END;
+                    
 
                     if (BadChk)
                     {
@@ -1071,7 +1071,7 @@ IntRemoveHook(PVOID Object)
                 /* Do nothing */
                 (void)0;
             }
-            _SEH2_END;
+            
 
             if (bOtherProcess)
                 KeUnstackDetachProcess(&ApcState);
@@ -1192,7 +1192,7 @@ co_HOOK_CallHooks( INT HookId,
           {
              ClientInfo = NULL; // Don't bother next run.
           }
-          _SEH2_END;
+          
        }
        Result = co_IntCallHookProc( HookId,
                                     Code,
@@ -1214,7 +1214,7 @@ co_HOOK_CallHooks( INT HookId,
               /* Do nothing */
               (void)0;
           }
-          _SEH2_END;
+          
        }
        pti->sphkCurrent = SaveHook;
        Hook->phkNext = NULL;
@@ -1399,7 +1399,7 @@ NtUserCallNextHookEx( int Code,
     {
        ClientInfo = NULL;
     }
-    _SEH2_END;
+    
 
     /* Now in List run down. */
     if (ClientInfo && NextObj)
@@ -1597,7 +1597,7 @@ NtUserSetWindowsHookEx( HINSTANCE Mod,
              {
                 ERR("Problem writing to Local ClientInfo!\n");
              }
-             _SEH2_END;
+             
           }
           else
           {
@@ -1613,7 +1613,7 @@ NtUserSetWindowsHookEx( HINSTANCE Mod,
              {
                 ERR("Problem writing to Remote ClientInfo!\n");
              }
-             _SEH2_END;
+             
              KeUnstackDetachProcess(&ApcState);
           }
        }

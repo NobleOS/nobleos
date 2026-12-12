@@ -579,7 +579,7 @@ try_exit: NOTHING;
             MyFreePool__(RelocExtent_saved);
         }
 #endif //_BROWSE_UDF_
-    } _SEH2_END;
+    } 
     UDFPrint(("TWrite: %x\n", RC));
     return RC;
 
@@ -716,7 +716,7 @@ try_exit: NOTHING;
         if(RelocExtent_saved) {
             MyFreePool__(RelocExtent_saved);
         }
-    } _SEH2_END;
+    } 
 #endif //_BROWSE_UDF_
     return RC;
 } // end UDFTRead()
@@ -1593,7 +1593,7 @@ try_exit: NOTHING;
             UDFPrint(("Retry\n"));
         }
 #endif //UDF_DBG
-    } _SEH2_END;
+    } 
     if(!OS_SUCCESS(status)) {
         if((Vcb->MountPhErrorCount != (ULONG)-1) &&
            (Vcb->MountPhErrorCount < 0x7fffffff)) {
@@ -2231,7 +2231,7 @@ try_exit:    NOTHING;
     } __finally {
         if(DiscInfo) MyFreePool__(DiscInfo);
         if(TrackInfoOut) MyFreePool__(TrackInfoOut);
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFReadDiscTrackInfo()
@@ -2675,7 +2675,7 @@ try_exit: NOTHING;
     } __finally {
         if(toc) MyFreePool__(toc);
         if(LastSes) MyFreePool__(LastSes);
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFUseStandard()
@@ -3657,7 +3657,7 @@ try_exit:   NOTHING;
         }
 #endif //UDF_FORMAT_MEDIA
 
-    } _SEH2_END;
+    } 
 
     UDFPrint(("UDFGetDiskInfo: %x\n", RC));
     return(RC);

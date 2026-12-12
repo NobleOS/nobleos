@@ -122,7 +122,7 @@ VOID DecompressBitmap(SIZEL Size, BYTE *CompressedBits, BYTE *UncompressedBits,
     {
         DPRINT1("Decoding error\n");
     }
-    _SEH2_END;
+    
 
     return;
 }

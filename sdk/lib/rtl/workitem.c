@@ -229,7 +229,7 @@ RtlpExecuteWorkItem(IN OUT PVOID NormalContext,
     {
         DPRINT1("Exception 0x%x while executing IO work item 0x%p\n", _SEH2_GetExceptionCode(), WorkItem.Function);
     }
-    _SEH2_END;
+    
 
     if (Impersonated)
     {
@@ -346,7 +346,7 @@ RtlpExecuteIoWorkItem(IN OUT PVOID NormalContext,
     {
         DPRINT1("Exception 0x%x while executing IO work item 0x%p\n", _SEH2_GetExceptionCode(), WorkItem.Function);
     }
-    _SEH2_END;
+    
 
     if (Impersonated)
     {
@@ -726,7 +726,7 @@ RtlpWorkerThreadProc(IN PVOID Parameter)
             {
                 (void)0;
             }
-            _SEH2_END;
+            
         }
         else
         {

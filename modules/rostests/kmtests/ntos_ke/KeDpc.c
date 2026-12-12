@@ -159,7 +159,7 @@ START_TEST(KeDpc)
         KeInitializeDpc(&Dpc, NULL, NULL);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_SUCCESS);
 
     if (!skip(Status == STATUS_SUCCESS, "KeInitializeDpc failed\n") &&
@@ -179,7 +179,7 @@ START_TEST(KeDpc)
         KeInitializeDpc(NULL, NULL, NULL);
     } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     ok_eq_hex(Status, STATUS_ACCESS_VIOLATION);
 
     /* These result in IRQL_NOT_LESS_OR_EQUAL on 2k3 -- IRQLs 0x1f and 0xff (?)

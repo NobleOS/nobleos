@@ -215,7 +215,7 @@ Ext2FollowLink (
         if (UniName.Buffer) {
             Ext2FreePool(UniName.Buffer, 'NL2E');
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -560,7 +560,7 @@ Ext2LookupFile (
         if (LockAcquired) {
             ExReleaseResourceLite(&Vcb->McbLock);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -634,7 +634,7 @@ Ext2ScanDir (
             if (de)
                 Ext2FreeEntry(de);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -821,7 +821,7 @@ Ext2OverwriteEa(
 				Status = Ext2WinntError(ext4_fs_put_xattr_ref(&xattr_ref));
 			}
         }
-    } _SEH2_END;
+    } 
     return Status;
 }
 
@@ -1798,7 +1798,7 @@ Openit:
                         Ext2TruncateFile(IrpContext, Vcb, Fcb->Mcb, &Size);
                     } __finally {
                         ExReleaseResourceLite(&Fcb->PagingIoResource);
-                    } _SEH2_END;
+                    } 
                 }
 
                 if (bCreated) {
@@ -1830,7 +1830,7 @@ Openit:
         if (SymLink) {
             Ext2DerefMcb(SymLink);
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2033,7 +2033,7 @@ Ext2Create (IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

@@ -1346,7 +1346,7 @@ IntDefWindowProc(
                   {
                       lResult = 1;
                   }
-                  _SEH2_END;
+                  
                }
                if (!lResult)
                   lResult = co_HOOK_CallHooks(WH_CBT, HCBT_MOVESIZE, (WPARAM)UserHMGetHandle(Wnd), lParam ? (LPARAM)&rt : 0);

@@ -640,7 +640,7 @@ GetDesktopWindow(VOID)
     {
         /* Do nothing */
     }
-    _SEH2_END;
+    
 
     return Ret;
 }
@@ -950,7 +950,7 @@ GetAncestor(_In_ HWND hwnd, _In_ UINT uType)
         {
             /* Do nothing */
         }
-        _SEH2_END;
+        
 
         return hwndAncestor;
     }
@@ -1020,7 +1020,7 @@ GetLastActivePopup(HWND hWnd)
         {
             /* Do nothing */
         }
-        _SEH2_END;
+        
     }
     return Ret;
 }
@@ -1059,7 +1059,7 @@ GetParent(HWND hWnd)
         {
             /* Do nothing */
         }
-        _SEH2_END;
+        
     }
 
     return Ret;
@@ -1151,7 +1151,7 @@ GetWindow(HWND hWnd,
     {
         /* Do nothing */
     }
-    _SEH2_END;
+    
 
     return Ret;
 }
@@ -1228,7 +1228,7 @@ GetWindowInfo(HWND hWnd,
     {
         /* Do nothing */
     }
-    _SEH2_END;
+    
 
    return Ret;
 }
@@ -1321,7 +1321,7 @@ GetWindowTextA(HWND hWnd, LPSTR lpString, int nMaxCount)
         {
             Length = 0;
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1403,7 +1403,7 @@ GetWindowTextW(HWND hWnd, LPWSTR lpString, int nMaxCount)
         {
             Length = 0;
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1489,7 +1489,7 @@ IsChild(HWND hWndParent,
     {
         /* Do nothing */
     }
-    _SEH2_END;
+    
 
     return Ret;
 }
@@ -1601,7 +1601,7 @@ IsWindowVisible(HWND hWnd)
         {
             Ret = FALSE;
         }
-        _SEH2_END;
+        
     }
 
     return Ret;

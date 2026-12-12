@@ -65,7 +65,7 @@ TestStackWalk4(VOID)
     {
         ExceptionStatus = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     if (GetNTVersion() == _WIN32_WINNT_WS03)
         ok_eq_hex(ExceptionStatus, STATUS_ACCESS_VIOLATION);
     else
@@ -198,7 +198,7 @@ TestRtlPcToFileHeader(VOID)
     {
         ok(FALSE, "Got an exception!\n");
     }
-    _SEH2_END
+    
 }
 #endif // _M_AMD64
 

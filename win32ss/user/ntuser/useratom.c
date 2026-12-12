@@ -134,7 +134,7 @@ NtUserGetAtomName(
             SetLastNtError(_SEH2_GetExceptionCode());
             cjLength = 0;
         }
-        _SEH2_END
+        
     }
 
     /* Return the length in characters */

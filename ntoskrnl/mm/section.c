@@ -3814,7 +3814,7 @@ NtQuerySection(
         {
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     if (SectionInformationClass == SectionBasicInformation)
@@ -3897,7 +3897,7 @@ NtQuerySection(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
             break;
         }
         case SectionImageInformation:
@@ -3923,7 +3923,7 @@ NtQuerySection(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
             }
             else
             {
@@ -3938,7 +3938,7 @@ NtQuerySection(
                 {
                     Status = _SEH2_GetExceptionCode();
                 }
-                _SEH2_END;
+                
             }
             break;
         }

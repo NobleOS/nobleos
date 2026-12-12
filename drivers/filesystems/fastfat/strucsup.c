@@ -668,7 +668,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatInitializeVcb -> VOID\n", 0);
-    } _SEH2_END;
+    } 
 
     //
     //  and return to our caller
@@ -1242,7 +1242,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCreateRootDcb -> %p\n", Dcb);
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -1609,7 +1609,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCreateFcb -> %p\n", Fcb);
-    } _SEH2_END;
+    } 
 
     //
     //  return and tell the caller
@@ -1936,7 +1936,7 @@ Return Value:
         }
 
         DebugTrace(-1, Dbg, "FatCreateDcb -> %p\n", Dcb);
-    } _SEH2_END;
+    } 
 
     //
     //  return and tell the caller
@@ -3476,7 +3476,7 @@ Return Value:
 
             SetFlag(Fcb->FcbState, FCB_STATE_NAMES_IN_SPLAY_TREE);
         }
-    } _SEH2_END;
+    } 
 
     return;
 }
@@ -3605,7 +3605,7 @@ Return Value:
         } __finally {
 
             FatReleaseDirectoryFileMutex( Dcb->Vcb );
-        } _SEH2_END;
+        } 
     }
 }
 
@@ -3937,7 +3937,7 @@ Return Value:
     __finally {
 
         ExFreePool( CdromToc);
-    } _SEH2_END;
+    } 
 
     return Result;
 }

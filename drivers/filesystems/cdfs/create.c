@@ -1013,7 +1013,7 @@ Return Value:
         //
 
         CdCompleteRequest( IrpContext, Irp, Status );
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -1968,7 +1968,7 @@ Return Value:
 
             CdCleanupCompoundPathEntry( IrpContext, &CompoundPathEntry );
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2353,7 +2353,7 @@ Return Value:
 
             CdReleaseFcb( IrpContext, ParentFcb );
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }
@@ -2643,7 +2643,7 @@ Return Value:
 
             CdReleaseFcb( IrpContext, ParentFcb );
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

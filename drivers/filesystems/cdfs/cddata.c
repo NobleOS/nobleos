@@ -440,7 +440,7 @@ Return Value:
         } _SEH2_EXCEPT( CdExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() )) {
 
             Status = CdProcessException( IrpContext, Irp, _SEH2_GetExceptionCode() );
-        } _SEH2_END;
+        } 
 
     } while (Status == STATUS_CANT_WAIT);
 
@@ -708,7 +708,7 @@ Return Value:
     _SEH2_EXCEPT( CdExceptionFilter( IrpContext, _SEH2_GetExceptionInformation() ))  {
 
         ExceptionCode = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
     //
     //  If we posted the request or our caller will retry then just return here.
     //

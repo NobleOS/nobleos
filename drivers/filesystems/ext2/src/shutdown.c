@@ -112,7 +112,7 @@ Ext2ShutDown (IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

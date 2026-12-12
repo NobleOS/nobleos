@@ -79,7 +79,7 @@ START_TEST(RtlAllocateHeap)
     {
         hHeap = INVALID_HANDLE_VALUE;
     }
-    _SEH2_END;
+    
 
     ok(hHeap == NULL, "Unexpected heap value: %p\n", hHeap);
 }

@@ -238,7 +238,7 @@ CsrLoadServerDll(IN PCHAR DllString,
                     Status, &DllName, &EntryPointString);
 #endif
         }
-        _SEH2_END;
+        
 
         if (NT_SUCCESS(Status))
         {

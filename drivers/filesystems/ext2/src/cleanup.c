@@ -243,7 +243,7 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
                                            TRUE);
                             } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
                                 DbgBreak();
-                            } _SEH2_END;
+                            } 
                         #endif
                         }
                     }
@@ -393,7 +393,7 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
                 Ext2CompleteIrpContext(IrpContext, Status);
             }
         }
-    } _SEH2_END;
+    } 
 
     return Status;
 }

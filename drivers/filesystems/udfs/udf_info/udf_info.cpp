@@ -2839,7 +2839,7 @@ try_exit:   NOTHING;
             if(FEAllocated)
                 UDFFreeFESpace(Vcb, DirInfo, &(FileInfo->Dloc->FELoc));
         }
-    } _SEH2_END
+    } 
     return status;
 
 } // end UDFCreateFile__()
@@ -4399,7 +4399,7 @@ try_exit:    NOTHING;
 
     } __finally {
         ;
-    } _SEH2_END
+    } 
 
     return RC;
 } // end UDFReadTagged()

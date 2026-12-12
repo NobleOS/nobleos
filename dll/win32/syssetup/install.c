@@ -1168,7 +1168,7 @@ InstallLiveCD(VOID)
     {
         DPRINT1("Catching exception\n");
     }
-    _SEH2_END;
+    
 
     SetupCloseInfFile(hSysSetupInf);
 

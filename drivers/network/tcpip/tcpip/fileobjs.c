@@ -447,7 +447,7 @@ NTSTATUS FileOpenAddress(
          AddrFile->SubProcessTag = Teb->SubProcessTag;
   } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER) {
       AddrFile->SubProcessTag = 0;
-  } _SEH2_END;
+  } 
 
   KeQuerySystemTime(&AddrFile->CreationTime);
 

@@ -904,7 +904,7 @@ PspCreateProcess(OUT PHANDLE ProcessHandle,
         /* Get the exception code */
        Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Run the Notification Routines */
     PspRunCreateProcessNotifyRoutines(Process, TRUE);
@@ -1410,7 +1410,7 @@ NtCreateProcessEx(OUT PHANDLE ProcessHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /* Make sure there's a parent process */
@@ -1531,7 +1531,7 @@ NtOpenProcess(OUT PHANDLE ProcessHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -1648,7 +1648,7 @@ NtOpenProcess(OUT PHANDLE ProcessHandle,
             /* Get the exception code */
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return status */
@@ -1726,7 +1726,7 @@ NtGetNextProcess(
         DPRINT1("Exception while accessing NewProcessHandle\n");
         return _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Only allowed flag is PROCESS_GET_NEXT_FLAGS_PREVIOUS_PROCESS */
     if (Flags & ~PROCESS_GET_NEXT_FLAGS_PREVIOUS_PROCESS)
@@ -1799,7 +1799,7 @@ NtGetNextProcess(
         ObCloseHandle(NextProcessHandle, PreviousMode);
         return _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }
@@ -1833,7 +1833,7 @@ NtGetNextThread(
         DPRINT1("Exception while accessing NewThreadHandle\n");
         return _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Flags is reserved and must be 0 */
     if (Flags != 0)
@@ -1921,7 +1921,7 @@ NtGetNextThread(
         ObCloseHandle(NextThreadHandle, PreviousMode);
         return _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     return STATUS_SUCCESS;
 }

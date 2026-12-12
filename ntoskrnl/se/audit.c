@@ -746,7 +746,7 @@ SepAccessCheckAndAuditAlarm(
         DPRINT1("Exception while probing parameters: 0x%lx\n", Status);
         _SEH2_YIELD(goto Cleanup);
     }
-    _SEH2_END;
+    
 
     /* Do we have a client token? */
     if (ClientTokenHandle != NULL)
@@ -903,7 +903,7 @@ SepAccessCheckAndAuditAlarm(
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Exception while copying back data: 0x%lx\n", Status);
     }
-    _SEH2_END;
+    
 
 Cleanup:
 
@@ -1760,7 +1760,7 @@ NtOpenObjectAuditAlarm(
         DPRINT1("Exception while probing parameters: 0x%lx\n", Status);
         _SEH2_YIELD(goto Cleanup);
     }
-    _SEH2_END;
+    
 
     /* Probe and capture the subsystem name */
     Status = ProbeAndCaptureUnicodeString(&CapturedSubsystemName,
@@ -1819,7 +1819,7 @@ NtOpenObjectAuditAlarm(
         Status = _SEH2_GetExceptionCode();
         DPRINT1("Exception while copying back data: 0x%lx\n", Status);
     }
-    _SEH2_END;
+    
 
 Cleanup:
 
@@ -2004,7 +2004,7 @@ NtPrivilegedServiceAuditAlarm(
         DPRINT1("Got exception 0x%lx\n", Status);
         _SEH2_YIELD(goto Cleanup);
     }
-    _SEH2_END;
+    
 
     /* Call the internal function */
     SepAdtPrivilegedServiceAuditAlarm(&SubjectContext,

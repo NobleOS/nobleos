@@ -237,7 +237,7 @@ static NTSTATUS LdrpAccessResource( PVOID BaseAddress, IMAGE_RESOURCE_DATA_ENTRY
     {
         status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     return status;
 }
 
@@ -272,7 +272,7 @@ LdrFindResource_U(PVOID BaseAddress,
     {
         status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     return status;
 }
 
@@ -318,7 +318,7 @@ LdrFindResourceDirectory_U(IN PVOID BaseAddress,
     {
         status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     return status;
 }
 

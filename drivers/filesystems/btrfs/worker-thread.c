@@ -43,7 +43,7 @@ NTSTATUS do_read_job(PIRP Irp) {
         Status = do_read(Irp, true, &bytes_read);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
 
     if (acquired_fcb_lock)
         ExReleaseResourceLite(fcb->Header.Resource);
@@ -73,7 +73,7 @@ NTSTATUS do_write_job(device_extension* Vcb, PIRP Irp) {
         Status = write_file(Vcb, Irp, true, true);
     } _SEH2_EXCEPT (EXCEPTION_EXECUTE_HANDLER) {
         Status = _SEH2_GetExceptionCode();
-    } _SEH2_END;
+    } 
 
     if (!NT_SUCCESS(Status))
         ERR("write_file returned %08lx\n", Status);
@@ -154,7 +154,7 @@ bool add_thread_job(device_extension* Vcb, PIRP Irp) {
             ExFreePool(ji);
 
             _SEH2_YIELD(return FALSE);
-        } _SEH2_END;
+        } 
     }
 
     ExInitializeWorkItem(&ji->item, do_job, ji);

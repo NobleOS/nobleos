@@ -802,7 +802,7 @@ LDEVOBJ_bProbeAndCaptureDevmode(
     {
         bResult = FALSE;
     }
-    _SEH2_END;
+    
 
     if (!bResult)
         return FALSE;
@@ -835,7 +835,7 @@ LDEVOBJ_bProbeAndCaptureDevmode(
             {
                 bResult = FALSE;
             }
-            _SEH2_END;
+            
 
             if (!bResult)
                 return FALSE;

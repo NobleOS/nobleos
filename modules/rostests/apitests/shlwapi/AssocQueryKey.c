@@ -478,7 +478,7 @@ static void TEST_InvalidArgs(void)
             hr = 0xDEADFACE;
             threw = TRUE;
         }
-        _SEH2_END;
+        
 
         ok_hr(hr, 0xDEADFACE);
         ok_int(threw, TRUE);
@@ -499,7 +499,7 @@ static void TEST_InvalidArgs(void)
             hr = 0xDEADFACE;
             threw = TRUE;
         }
-        _SEH2_END;
+        
 
         ok(hKey == NULL, "hKey was not NULL\n");
         if (hKey)
@@ -533,7 +533,7 @@ static void TEST_InvalidArgs(void)
             hr = 0xDEADFACE;
             threw = TRUE;
         }
-        _SEH2_END;
+        
 
         ok(hKey == NULL, "hKey was not NULL\n");
         if (hKey)

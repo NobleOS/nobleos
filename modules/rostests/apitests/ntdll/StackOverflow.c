@@ -138,7 +138,7 @@ START_TEST(StackOverflow)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_SUCCESS);
 
     __try
@@ -150,7 +150,7 @@ START_TEST(StackOverflow)
         trace("Exception after %d iteration.\n", iteration);
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     ok_ntstatus(Status, STATUS_STACK_OVERFLOW);
 
@@ -179,7 +179,7 @@ START_TEST(StackOverflow)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_SUCCESS);
 
     /* But once stack is starved, it's starved. */
@@ -195,6 +195,6 @@ START_TEST(StackOverflow)
         trace("Exception after %d iteration.\n", iteration);
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
 }

@@ -81,7 +81,7 @@ UDFFileInfo(
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
 
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if(AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -520,7 +520,7 @@ try_exit:   NOTHING;
         if(AcquiredVcb) {
             UDFReleaseResource(&(Vcb->VCBResource));
         }
-    } _SEH2_END;// end of "__finally" processing
+    } // end of "__finally" processing
 
     return(RC);
 } // end UDFCommonFileInfo()
@@ -602,7 +602,7 @@ try_exit: NOTHING;
             // Return the amount of information filled in.
             (*PtrReturnedLength) -= sizeof(FILE_BASIC_INFORMATION);
         }
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFGetBasicInformation()
 
@@ -665,7 +665,7 @@ UDFGetStandardInformation(
             // Return the amount of information filled in.
             *PtrReturnedLength -= sizeof(FILE_STANDARD_INFORMATION);
         }
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFGetStandardInformation()
 
@@ -735,7 +735,7 @@ try_exit: NOTHING;
             // Return the amount of information filled in.
             (*PtrReturnedLength) -= sizeof(FILE_NETWORK_OPEN_INFORMATION);
         }
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFGetNetworkInformation()
 
@@ -790,7 +790,7 @@ try_exit: NOTHING;
             // Return the amount of information filled in.
             *PtrReturnedLength -= sizeof(FILE_INTERNAL_INFORMATION);
         }
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFGetInternalInformation()
 
@@ -825,7 +825,7 @@ try_exit: NOTHING;
             // Return the amount of information filled in.
             *PtrReturnedLength -= sizeof(FILE_EA_INFORMATION);
         }
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFGetEaInformation()
 
@@ -998,7 +998,7 @@ try_exit: NOTHING;
             UDFReleaseResource(&(Fcb->Vcb->FileIdResource));
         if(NTFileInfo)
            MyFreePool__(NTFileInfo);
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFGetFileStreamInformation()
 
@@ -1129,7 +1129,7 @@ UDFSetBasicInformation(
 try_exit: NOTHING;
     } __finally {
         ;
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFSetBasicInformation()
 
@@ -1329,7 +1329,7 @@ try_exit: NOTHING;
             }
             SDirInfo = NULL;
         }
-    } _SEH2_END;
+    } 
     return RC;
 } // end UDFMarkStreamsForDeletion()
 
@@ -1442,7 +1442,7 @@ try_exit: NOTHING;
 
     } __finally {
         ;
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFSetDispositionInformation()
 
@@ -1616,7 +1616,7 @@ try_exit: NOTHING;
             MmPrint(("    CcUninitializeCacheMap()\n"));
             CcUninitializeCacheMap( FileObject, NULL, NULL );
         }
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFSetAllocationInformation()
 
@@ -1874,7 +1874,7 @@ try_exit: NOTHING;
             MmPrint(("    CcUninitializeCacheMap()\n"));
             CcUninitializeCacheMap( FileObject, NULL, NULL );
         }
-    } _SEH2_END;
+    } 
     return(RC);
 } // end UDFSetEOF()
 
@@ -1927,7 +1927,7 @@ UDFPrepareForRenameMoveLink(
         BrutePoint();
         UDFInterlockedDecrement((PLONG)&(Vcb->VCBOpenCount));
         return (STATUS_DRIVER_INTERNAL_ERROR);
-    } _SEH2_END;
+    } 
 #endif //UDF_DELAYED_CLOSE
 
     (*SingleDir) = ((Dir1 == Dir2) && (Dir1->Fcb));
@@ -2369,7 +2369,7 @@ try_exit:    NOTHING;
         if(LocalPath.Buffer) {
             MyFreePool__(LocalPath.Buffer);
         }
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFRename()
@@ -2694,7 +2694,7 @@ try_exit:    NOTHING;
         if(LocalPath.Buffer) {
             MyFreePool__(LocalPath.Buffer);
         }
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFHardLink()

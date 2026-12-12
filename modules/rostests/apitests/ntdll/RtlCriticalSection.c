@@ -42,7 +42,7 @@ Test_Init(void)
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
 
     Status = RtlInitializeCriticalSection(&CritSect);
@@ -98,7 +98,7 @@ Test_Init(void)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok_ntstatus(Status, STATUS_ACCESS_VIOLATION);
 
         Status = pfnRtlInitializeCriticalSectionEx(&CritSect, 0, 0);
@@ -156,7 +156,7 @@ Test_Init(void)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok_ntstatus(Status, STATUS_INVALID_PARAMETER_2);
 
         for (ULONG i = 0; i < 32; i++)
@@ -187,7 +187,7 @@ Test_Init(void)
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
         ok_ntstatus(Status, STATUS_INVALID_PARAMETER_3);
 
         Status = pfnRtlInitializeCriticalSectionEx(&CritSect, 0x12345678, 0xFFFFFFFF);

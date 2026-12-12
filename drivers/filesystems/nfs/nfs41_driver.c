@@ -734,7 +734,7 @@ NTSTATUS marshal_nfs41_open(
         print_error("Call to MmMapLocked failed due to exception 0x%x\n", _SEH2_GetExceptionCode());
         status = STATUS_ACCESS_DENIED;
         goto out;
-    } _SEH2_END;
+    } 
     RtlCopyMemory(tmp, &entry->u.Open.EaBuffer, sizeof(HANDLE));
     *len = header_len;
 
@@ -796,7 +796,7 @@ NTSTATUS marshal_nfs41_rw(
         print_error("Call to MmMapLocked failed due to exception 0x%x\n", code);
         status = STATUS_ACCESS_DENIED;
         goto out;
-    } _SEH2_END;
+    } 
     RtlCopyMemory(tmp, &entry->buf, sizeof(HANDLE));
     *len = header_len;
 
@@ -982,7 +982,7 @@ NTSTATUS marshal_nfs41_dirquery(
         print_error("Call to MmMapLocked failed due to exception 0x%x\n", code);
         status = STATUS_ACCESS_DENIED;
         goto out;
-    } _SEH2_END;
+    } 
     RtlCopyMemory(tmp, &entry->u.QueryFile.mdl_buf, sizeof(HANDLE));
     *len = header_len;
 
@@ -1649,7 +1649,7 @@ NTSTATUS unmarshal_nfs41_rw(
         print_error("Call to MmUnmapLockedPages failed due to"
             " exception 0x%0x\n", code);
         status = STATUS_ACCESS_DENIED;
-    } _SEH2_END;
+    } 
 #endif
     return status;
 }
@@ -1667,7 +1667,7 @@ NTSTATUS unmarshal_nfs41_open(
         print_error("MmUnmapLockedPages thrown exception=0x%0x\n", _SEH2_GetExceptionCode());
         status = cur->status = STATUS_ACCESS_DENIED;
         goto out;
-    } _SEH2_END;
+    } 
 
     RtlCopyMemory(&cur->u.Open.binfo, *buf, sizeof(FILE_BASIC_INFORMATION));
     *buf += sizeof(FILE_BASIC_INFORMATION);
@@ -1730,7 +1730,7 @@ NTSTATUS unmarshal_nfs41_dirquery(
         code = _SEH2_GetExceptionCode();
         print_error("MmUnmapLockedPages thrown exception=0x%0x\n", code);
         status = STATUS_ACCESS_DENIED;
-    } _SEH2_END;
+    } 
     if (buf_len > cur->buf_len)
         cur->status = STATUS_BUFFER_TOO_SMALL;
     cur->buf_len = buf_len;

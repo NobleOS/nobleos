@@ -445,7 +445,7 @@ ObpCaptureObjectName(IN OUT PUNICODE_STRING CapturedName,
             ObpFreeObjectNameBuffer(CapturedName);
         }
     }
-    _SEH2_END;
+    
 
     /* Return */
     return Status;
@@ -567,7 +567,7 @@ ObpCaptureObjectCreateInformation(IN POBJECT_ATTRIBUTES ObjectAttributes,
         ObpReleaseObjectCreateInformation(ObjectCreateInfo);
         _SEH2_YIELD(return _SEH2_GetExceptionCode());
     }
-    _SEH2_END;
+    
 
     /* Now check if the Object Attributes had an Object Name */
     if (LocalObjectName)
@@ -1026,7 +1026,7 @@ ObQueryTypeInfo(
         /* Otherwise, get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Return status to caller */
     return Status;
@@ -1609,7 +1609,7 @@ NtQueryObject(IN HANDLE ObjectHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
 
     /*
@@ -1797,7 +1797,7 @@ NtQueryObject(IN HANDLE ObjectHandle,
         /* Otherwise, get the exception code */
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     /* Dereference the object if we had referenced it */
     if (Object) ObDereferenceObject(Object);
@@ -1890,7 +1890,7 @@ NtSetInformationObject(
                     /* Return the exception code */
                     _SEH2_YIELD(return _SEH2_GetExceptionCode());
                 }
-                _SEH2_END;
+                
             }
             else
             {

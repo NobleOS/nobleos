@@ -428,7 +428,7 @@ NtGdiGetAppClipBox(
         {
             iComplexity = ERROR;
         }
-        _SEH2_END
+        
     }
 
     /* Return the complexity */
@@ -649,7 +649,7 @@ NtGdiRectVisible(
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
 
     if(!NT_SUCCESS(Status))
     {

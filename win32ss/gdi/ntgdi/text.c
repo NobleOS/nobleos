@@ -246,7 +246,7 @@ NtGdiGetRasterizerCaps(
             {
                 Status = _SEH2_GetExceptionCode();
             }
-            _SEH2_END;
+            
 
             if (!NT_SUCCESS(Status))
             {
@@ -300,7 +300,7 @@ NtGdiGetTextCharsetInfo(
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
 
         if (!NT_SUCCESS(Status))
         {
@@ -607,7 +607,7 @@ NtGdiGetTextMetricsW(
                 SetLastNtError(_SEH2_GetExceptionCode());
                 _SEH2_YIELD(return FALSE);
             }
-            _SEH2_END
+            
 
             return TRUE;
         }

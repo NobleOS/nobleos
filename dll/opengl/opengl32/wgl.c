@@ -115,7 +115,7 @@ struct wgl_context* get_context(HGLRC hglrc)
     {
         context = NULL;
     }
-    _SEH2_END;
+    
 
     return context;
 }

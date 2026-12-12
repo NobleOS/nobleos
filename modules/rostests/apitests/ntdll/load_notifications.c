@@ -116,7 +116,7 @@ static void execute_test(void)
     {
         ok(0, "Unable to load it normally\n");
     }
-    _SEH2_END;
+    
 
 
     __try
@@ -150,7 +150,7 @@ static void execute_test(void)
     {
         ok(0, "Unable to execute test\n");
     }
-    _SEH2_END;
+    
 
     __try
     {
@@ -177,7 +177,7 @@ static void execute_test(void)
     {
         ok(0, "Unable to execute test\n");
     }
-    _SEH2_END;
+    
 
     __try
     {
@@ -204,7 +204,7 @@ static void execute_test(void)
     {
         ok(0, "Unable to execute test\n");
     }
-    _SEH2_END;
+    
 
     __try
     {
@@ -231,7 +231,7 @@ static void execute_test(void)
     {
         ok(0, "Unable to execute test\n");
     }
-    _SEH2_END;
+    
 
 }
 
@@ -321,7 +321,7 @@ START_TEST(load_notifications)
         {
             ok(0, "Ldr didnt handle exception\n");
         }
-        _SEH2_END;
+        
     }
     else
     {

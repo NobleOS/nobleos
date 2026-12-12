@@ -543,7 +543,7 @@ NtfsMountVolume(PDEVICE_OBJECT DeviceObject,
         Status = _SEH2_GetExceptionCode();
         goto ByeBye;
     }
-    _SEH2_END;
+    
 
     Status = NtfsLoadVolumeBitmap(Vcb);
     if (!NT_SUCCESS(Status))
@@ -792,7 +792,7 @@ GetVolumeBitmap(PDEVICE_EXTENSION DeviceExt,
         {
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -844,7 +844,7 @@ GetVolumeBitmap(PDEVICE_EXTENSION DeviceExt,
     {
         Status = _SEH2_GetExceptionCode();
     }
-    _SEH2_END;
+    
     ExReleaseResourceLite(&DeviceExt->BitmapResource);
     KeLeaveCriticalRegion();
 

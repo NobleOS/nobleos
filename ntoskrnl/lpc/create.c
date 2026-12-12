@@ -79,7 +79,7 @@ LpcpCreatePort(OUT PHANDLE PortHandle,
             /* Return the exception code */
             _SEH2_YIELD(return _SEH2_GetExceptionCode());
         }
-        _SEH2_END;
+        
     }
     else
     {
@@ -204,7 +204,7 @@ LpcpCreatePort(OUT PHANDLE PortHandle,
             ObCloseHandle(Handle, PreviousMode);
             Status = _SEH2_GetExceptionCode();
         }
-        _SEH2_END;
+        
     }
 
     /* Return success or the error */

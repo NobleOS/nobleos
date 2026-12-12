@@ -85,7 +85,7 @@ IsGlobalDeviceMap(
             RtlFreeHeap(RtlGetProcessHeap(), 0, PNameInfo);
         }
     }
-    _SEH2_END;
+    
 
     return Status;
 }
@@ -1022,7 +1022,7 @@ QueryDosDeviceW(
             BaseSetLastNTError(Status);
         }
     }
-    _SEH2_END;
+    
 
     return Length;
 }

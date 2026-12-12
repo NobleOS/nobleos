@@ -41,7 +41,7 @@ Abstract:
 __pragma(warning(suppress: 6320))                           \
     } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {           \
          CdRaiseStatus( IC, STATUS_INVALID_USER_BUFFER );   \
-    } _SEH2_END;                                            \
+    }                                             \
 }
 #else
 #define SafeZeroMemory(IC,AT,BYTE_COUNT) {                  \
@@ -49,7 +49,7 @@ __pragma(warning(suppress: 6320))                           \
         RtlZeroMemory( (AT), (BYTE_COUNT) );                \
     } _SEH2_EXCEPT( EXCEPTION_EXECUTE_HANDLER ) {           \
          CdRaiseStatus( IC, STATUS_INVALID_USER_BUFFER );   \
-    } _SEH2_END;                                            \
+    }                                             \
 }
 #endif
 
@@ -365,7 +365,7 @@ Return Value:
 
             CdReleaseFile( IrpContext, Fcb );
         }
-    } _SEH2_END;
+    } 
 
     //
     //  Post the request if we got CANT_WAIT.

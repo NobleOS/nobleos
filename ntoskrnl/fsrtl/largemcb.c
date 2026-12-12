@@ -467,7 +467,7 @@ FsRtlInitializeLargeMcb(IN PLARGE_MCB Mcb,
                                     Mcb->GuardedMutex);
         Mcb->GuardedMutex = NULL;
     }
-    _SEH2_END;
+    
 }
 
 /*

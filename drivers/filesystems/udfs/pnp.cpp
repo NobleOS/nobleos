@@ -118,7 +118,7 @@ UDFPnp (
 
         RC = UDFExceptionHandler(PtrIrpContext, Irp);
         UDFLogEvent(UDF_ERROR_INTERNAL_ERROR, RC);
-    } _SEH2_END;
+    } 
 
     if (AreWeTopLevel) {
         IoSetTopLevelIrp(NULL);
@@ -209,7 +209,7 @@ try_exit:   NOTHING;
 
     } __finally {
         UDFReleaseIrpContext(PtrIrpContext);
-    } _SEH2_END;
+    } 
 
     return RC;
 }
@@ -355,7 +355,7 @@ UDFPnpQueryRemove(
             // complete the IRP
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
-    } _SEH2_END;
+    } 
 
     return RC;
 } // end UDFPnpQueryRemove()
@@ -494,7 +494,7 @@ try_exit:   NOTHING;
             // complete the IRP
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
-    } _SEH2_END;
+    } 
 
     return RC;
 }
@@ -628,7 +628,7 @@ try_exit:   NOTHING;
             // complete the IRP
             IoCompleteRequest(Irp, IO_DISK_INCREMENT);
         }
-    } _SEH2_END;
+    } 
 
     return RC;
 }
