@@ -333,6 +333,17 @@ HvpCreateHiveFreeCellList(
         {
             LONG CellSize;
 
+            /*
+             * The cell header must fit in the bin too.  Cells are 8-byte
+             * aligned in a valid hive, so a remainder smaller than the
+             * header only comes from a corrupt cell size.
+             */
+            if (Bin->Size - FreeOffset < sizeof(HCELL))
+            {
+                DPRINT1("Truncated cell header at bin offset 0x%lx\n", (unsigned long)FreeOffset);
+                return STATUS_REGISTRY_CORRUPT;
+            }
+
             FreeBlock = (PHCELL)((ULONG_PTR)Bin + FreeOffset);
             CellSize = FreeBlock->Size;
 
