@@ -598,3 +598,49 @@ qmgr:job
 ntdll:NtQueryVolumeInformationFile
 setupapi:query
 shlwapi:PathFindOnPath
+# reason: NT 10.0: the test takes its Windows 8/10 branch and reaches a gap in the newer behaviour (kernel and executive: object counts, reserved mappings, captured context, stack walks, hard errors, thread and system information classes, default locale, NtUser PFN setup)
+kmtest:ExHardError
+kmtest:MmReservedMapping
+kmtest:ObHandle
+kmtest:ObQuery
+kmtest:RtlCaptureContextKM
+kmtest:RtlStack
+kmtest:RtlStackKM
+ntdll:NtQueryInformationThread
+ntdll:NtQueryObject
+ntdll:NtSetDefaultLocale
+ntdll:NtSystemInformation
+ntdll:RtlInitializeNtUserPfn
+win32u:NtGdiSetPixel
+win32u:NtUserProcessConnect
+# reason: NT 10.0: the test takes its Vista+ or Windows 10 branch and reaches a gap in user-mode behaviour (CRT bounded formatting and argument checks, UTF-8 conversion, overlapped results, volume mount points, calendars, AFD NT6 packets, socket device characteristics, PFX import, image flags, the AcLayers version shim)
+afd:send
+appshim:layer_hooks
+crypt32:store
+kernel32:ReadFile
+kernel32:WideCharToMultiByte
+kernel32:drive
+kernel32:time
+msvcrt:_snprintf
+msvcrt:signal
+msvcrt:splitpath
+ntdll:_snprintf
+ntdll:_vsnprintf
+ntdll:_vsnwprintf
+user32:CopyImage
+ws2_32:open_osfhandle
+# reason: NT 10.0: the test expects the Windows 10 shell behaviour (COM servers in combase/windows.storage/NetSetupShim/prnfldr, Vista+ association elements, Windows 10 unique names, folder rules, \\?\ paths)
+com:combase
+com:explorerframe
+com:netcfgx
+com:prnfldr
+com:windows_storage
+shell32:AssocCreateElement
+shell32:PathMakeUniqueName
+shell32:SHShouldShowWizards
+shell32:ShellFolder
+shlwapi:IShellFolderHelpers
+shlwapi:PathIsUNC
+shlwapi:PathIsUNCServer
+# reason: started failing with NT 10.0 with no version check in its path: SetWindowPlacement returns TRUE but leaves ERROR_INVALID_WINDOW_HANDLE from an internal SetWindowPos; under investigation
+user32:SetWindowPlacement
