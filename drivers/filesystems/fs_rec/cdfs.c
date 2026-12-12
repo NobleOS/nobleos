@@ -8,7 +8,7 @@
  *              Copyright 2026 IASoft (PVT) LTD
  *
  * The volume check is new. The FSCTL dispatch follows the shared fs_rec
- * pattern that the GPL-2.0-or-later recognizers (fat.c, fatx.c) also use.
+ * pattern that the GPL-2.0-or-later fat recognizer also uses.
  */
 
 /* INCLUDES *****************************************************************/
