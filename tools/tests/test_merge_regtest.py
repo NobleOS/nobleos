@@ -185,6 +185,23 @@ class ExcludedModulesTest(unittest.TestCase):
         self.assertFalse(result["pass"])
         self.assertEqual(result["missing_modules"], ["user32"])
 
+    def test_module_with_gating_cases_is_required_despite_listed_cases(self):
+        # kernel32 has listed cases in the exclude list but still has cases
+        # to run; if it produced nothing, the run must fail.
+        first = self.make_input("a", {"ntdll": ["a"]})
+        result, _ = merge_tool.merge(
+            [first], {"kernel32": 5, "ntdll": 3, "npfs": 0}, None,
+            ["kernel32:Version", "npfs:npfs"])
+        self.assertFalse(result["pass"])
+        self.assertEqual(result["missing_modules"], ["kernel32"])
+
+    def test_module_without_gating_cases_is_not_required(self):
+        first = self.make_input("a", {"ntdll": ["a"]})
+        result, _ = merge_tool.merge(
+            [first], {"ntdll": 3, "npfs": 0}, None, ["npfs:npfs"])
+        self.assertTrue(result["pass"])
+        self.assertEqual(result["missing_modules"], [])
+
     def test_normal_mode_still_requires_every_expected_module(self):
         first = self.make_input("a", {"kernel32": ["a"]})
         result, _ = merge_tool.merge([first], ["kernel32", "ntdll"])
@@ -199,7 +216,17 @@ class ExpectedModulesTest(unittest.TestCase):
                 json.dump({"modules": {"kernel32": {"seconds": 400},
                                        "ntdll": 180}}, f)
             self.assertEqual(merge_tool.load_expected_modules(path),
-                             ["kernel32", "ntdll"])
+                             {"kernel32": None, "ntdll": None})
+
+    def test_reads_gating_case_counts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "module-durations.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"modules": {
+                    "kernel32": {"seconds": 400, "gating_cases": 12},
+                    "npfs": {"seconds": 3, "gating_cases": 0}}}, f)
+            self.assertEqual(merge_tool.load_expected_modules(path),
+                             {"kernel32": 12, "npfs": 0})
 
 
 if __name__ == "__main__":

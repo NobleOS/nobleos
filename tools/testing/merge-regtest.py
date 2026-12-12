@@ -17,9 +17,10 @@ written to OUT_DIR as ``junit.xml`` (all test cases, totals summed) and
 With ``--expected-modules`` (the checked-in ``module-durations.json``), the
 merge also fails when a module that the ISO is expected to run has no test
 case in any shard, which catches a shard that silently did not run.  With
-``--excluded`` (the exclude list the run was given), a module named there is
-not required: every case it has is excluded in a gating run, so it
-legitimately produces no results.
+``--excluded`` (the exclude list the run was given), a module is not required
+when it has no test case left to run: its ``gating_cases`` in the durations
+file is 0.  A module without that field is not required only when the exclude
+list names it.
 
 Usage:
     merge-regtest.py OUT_DIR DIR [DIR...] [--expected-modules file.json] \
@@ -68,10 +69,15 @@ def load_junit(path):
 
 
 def load_expected_modules(path):
+    """Return {module: gating case count or None} from a durations file."""
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
     modules = data.get("modules", data) if isinstance(data, dict) else {}
-    return sorted(str(module) for module in modules)
+    expected = {}
+    for module, info in modules.items():
+        count = info.get("gating_cases") if isinstance(info, dict) else None
+        expected[str(module)] = count if isinstance(count, int) else None
+    return expected
 
 
 def merge_junit(roots):
@@ -111,9 +117,13 @@ def merge(input_dirs, expected_modules=None, installed_modules=None,
     but whose results vanished is.
 
     With `excluded` (the run's exclude list, a list of module:test keys), an
-    expected module named in it is not required.  A gating run excludes every
-    known-failing case, so the modules that consist only of such cases
-    produce no results; the gate uses the same allowance.
+    expected module with no gating cases left is not required: a gating run
+    excludes every known-failing case, so a module that consists only of such
+    cases produces no results.  `expected_modules` may be a mapping of module
+    to its gating case count (from the durations file); a module whose count
+    is unknown is not required only when the exclude list names it.  A
+    module that still has cases to run must produce results, so a module that
+    silently stopped running is caught even though it has listed cases.
     """
     results = []
     roots = []
@@ -156,7 +166,13 @@ def merge(input_dirs, expected_modules=None, installed_modules=None,
         if installed_modules:
             expected &= set(installed_modules)
         if excluded is not None:
-            expected -= {key.split(":", 1)[0] for key in excluded}
+            counts = (expected_modules
+                      if isinstance(expected_modules, dict) else {})
+            named = {key.split(":", 1)[0] for key in excluded}
+            expected = {
+                module for module in expected
+                if counts.get(module) != 0
+                and not (counts.get(module) is None and module in named)}
         present = {case.get("classname") or ""
                    for case in merged_junit.iter("testcase")}
         missing_modules = sorted(expected - present)
@@ -227,8 +243,8 @@ def parse_args(argv=None):
                              "modules with a test binary are required")
     parser.add_argument("--excluded", default=None, metavar="FILE",
                         help="Exclude list the run was given, one "
-                             "module:test per line; a module named there is "
-                             "not required to produce results")
+                             "module:test per line; a module with no gating "
+                             "cases left is not required to produce results")
     return parser.parse_args(argv)
 
 

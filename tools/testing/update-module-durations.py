@@ -50,7 +50,9 @@ COMMENT = (
     "regression run, plus a fixed cost for each guest crash, and the test "
     "binaries each module owns on the installed disk. 'seconds' is the "
     "whole module; 'gating_seconds' counts only the test cases that are not "
-    "in known-failures.txt. qemu-regtest.py balances shards by 'seconds', "
+    "in known-failures.txt, and 'gating_cases' is how many such cases the "
+    "module has; merge-regtest.py lets a gating run skip only the modules "
+    "with none. qemu-regtest.py balances shards by 'seconds', "
     "and by 'gating_seconds' when it excludes those cases; the file list "
     "lets 'run' work without --test-files. Regenerate with "
     "update-module-durations.py."
@@ -76,22 +78,25 @@ def load_known_failures(path):
 
 def module_durations(junit_path, crash_seconds=DEFAULT_CRASH_SECONDS,
                      known=()):
-    """Return (full, gating, crash counts) per module from a merged report.
+    """Return (full, gating, crash counts, gating case counts) per module.
 
     `known` holds the ``module:test`` keys of the known-failures list; their
-    time is left out of the gating seconds.
+    time is left out of the gating seconds, and they are not counted as
+    gating cases.
     """
     known = set(known)
     root = ET.parse(junit_path).getroot()
     seconds = {}
     gating = {}
     crashes = {}
+    gating_cases = {}
     for suite in root.iter("testsuite"):
         name = suite.get("name") or ""
         if not name or name == "setup":
             continue
         total = float(suite.get("time") or 0.0)
         gating_total = 0.0
+        gating_count = 0
         count = 0
         for case in suite.iter("testcase"):
             key = "%s:%s" % (case.get("classname") or "",
@@ -102,18 +107,20 @@ def module_durations(junit_path, crash_seconds=DEFAULT_CRASH_SECONDS,
             if crashed:
                 count += 1
             if key not in known:
+                gating_count += 1
                 gating_total += float(case.get("time") or 0.0)
                 if crashed:
                     gating_total += crash_seconds
         seconds[name] = seconds.get(name, 0.0) + total + count * crash_seconds
         gating[name] = gating.get(name, 0.0) + gating_total
         crashes[name] = crashes.get(name, 0) + count
-    return seconds, gating, crashes
+        gating_cases[name] = gating_cases.get(name, 0) + gating_count
+    return seconds, gating, crashes, gating_cases
 
 
 def module_seconds(junit_path, crash_seconds=DEFAULT_CRASH_SECONDS):
     """Return {module: seconds} and {module: crash count} from a report."""
-    seconds, _, crashes = module_durations(junit_path, crash_seconds)
+    seconds, _, crashes, _ = module_durations(junit_path, crash_seconds)
     return seconds, crashes
 
 
@@ -133,7 +140,8 @@ def build(junit_path, current, source, crash_seconds=DEFAULT_CRASH_SECONDS,
     come from that list and `files_from` describes it.  Without it the lists
     of the current file are kept.
     """
-    seconds, gating, _ = module_durations(junit_path, crash_seconds, known)
+    seconds, gating, _, gating_cases = module_durations(
+        junit_path, crash_seconds, known)
     old_modules = current.get("modules", {}) if isinstance(current, dict) else {}
     installed = files_by_module(test_files) if test_files is not None else None
     modules = {}
@@ -149,6 +157,7 @@ def build(junit_path, current, source, crash_seconds=DEFAULT_CRASH_SECONDS,
         modules[name] = {
             "seconds": round(seconds[name], 2),
             "gating_seconds": round(gating.get(name, 0.0), 2),
+            "gating_cases": gating_cases.get(name, 0),
             "files": files,
         }
     if test_files is not None:
