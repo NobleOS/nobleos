@@ -327,7 +327,7 @@ Return Value:
                                                  sizeof( VPB ),
                                                  TAG_VPB );
     }
-    _SEH2_FINALLY {
+    __finally {
 
         if (_SEH2_AbnormalTermination())  {
 
@@ -865,7 +865,7 @@ Return Value:
             SetFlag( Vcb->VcbState, VCB_STATE_ISO );
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (UnlockVcb) { CdUnlockVcb( IrpContext, Vcb ); }
     } _SEH2_END;
@@ -1392,7 +1392,7 @@ Return Value:
         CdInsertFcbTable( IrpContext, Fcb );
         SetFlag( Fcb->FcbState, FCB_STATE_IN_FCB_TABLE );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         CdUnlockFcb( IrpContext, Fcb );
     } _SEH2_END;
@@ -2080,7 +2080,7 @@ Return Value:
 
         } while (CurrentFcb != NULL);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Release the current Fcb if we have acquired it.

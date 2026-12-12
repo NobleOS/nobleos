@@ -615,7 +615,7 @@ Return Value:
 
         IrpContext->Vcb = Vcb;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatInitializeVcb );
 
@@ -1213,7 +1213,7 @@ Return Value:
         FsRtlInitializeOplock( FatGetFcbOplock(Dcb) );
 #endif
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCreateRootDcb );
 
@@ -1584,7 +1584,7 @@ Return Value:
 
         Fcb->ShortName.FileNameDos = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCreateFcb );
 
@@ -1912,7 +1912,7 @@ Return Value:
 
         Dcb->ShortName.FileNameDos = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCreateDcb );
 
@@ -3433,7 +3433,7 @@ Return Value:
         SetFlag(Fcb->FcbState, FCB_STATE_HAS_UNICODE_LONG_NAME);
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (_SEH2_AbnormalTermination()) {
 
@@ -3602,7 +3602,7 @@ Return Value:
                                      NewNumberOfDirents );
             }
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             FatReleaseDirectoryFileMutex( Dcb->Vcb );
         } _SEH2_END;
@@ -3934,7 +3934,7 @@ Return Value:
 
         Result = BooleanFlagOn( CdromToc->TrackData[ 0].Control, 0x04 );
     }
-    _SEH2_FINALLY {
+    __finally {
 
         ExFreePool( CdromToc);
     } _SEH2_END;

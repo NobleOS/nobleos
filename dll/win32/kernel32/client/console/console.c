@@ -2807,7 +2807,7 @@ SetConsoleInputExeNameW(IN LPCWSTR lpExeName)
         RtlCopyMemory(ExeNameBuffer, lpExeName, ExeLength * sizeof(WCHAR));
         ExeNameLength = (USHORT)ExeLength;
     }
-    _SEH2_FINALLY
+    __finally
     {
         RtlLeaveCriticalSection(&ExeNameLock);
     }
@@ -2921,7 +2921,7 @@ GetConsoleInputExeNameW(IN DWORD nBufferLength,
         RtlCopyMemory(lpExeName, ExeNameBuffer, ExeNameLength * sizeof(WCHAR));
         lpExeName[ExeNameLength] = UNICODE_NULL;
     }
-    _SEH2_FINALLY
+    __finally
     {
         RtlLeaveCriticalSection(&ExeNameLock);
     }

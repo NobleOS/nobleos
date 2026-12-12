@@ -310,7 +310,7 @@ Return Value:
             FirstPass = FALSE;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (CleanupParent) {
 

@@ -113,7 +113,7 @@ BaseQuerySystemFirmware(
             RtlCopyMemory(pFirmwareTableBuffer, SysFirmwareInfo->TableBuffer, SysFirmwareInfo->TableBufferLength);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         RtlFreeHeap(RtlGetProcessHeap(), 0, SysFirmwareInfo);
     }

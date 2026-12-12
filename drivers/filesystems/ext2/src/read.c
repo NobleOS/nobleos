@@ -245,7 +245,7 @@ Ext2ReadVolume (IN PEXT2_IRP_CONTEXT IrpContext)
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (MainResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
@@ -450,7 +450,7 @@ Ext2ReadInode (
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (Chain) {
             Ext2DestroyExtentChain(Chain);
@@ -773,7 +773,7 @@ Ext2ReadFile(IN PEXT2_IRP_CONTEXT IrpContext)
 
         Irp->IoStatus.Information = ReturnedLength;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (Irp) {
             if (PagingIoResourceAcquired) {
@@ -848,7 +848,7 @@ Ext2ReadComplete (IN PEXT2_IRP_CONTEXT IrpContext)
         Irp->MdlAddress = NULL;
         Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, Status);
@@ -937,7 +937,7 @@ Ext2Read (IN PEXT2_IRP_CONTEXT IrpContext)
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
         if (bCompleteRequest) {
             Ext2CompleteIrpContext(IrpContext, Status);
         }

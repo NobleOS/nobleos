@@ -145,7 +145,7 @@ UDFInitializeZones(VOID)
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         if (!NT_SUCCESS(RC)) {
             // invoke the destroy routine now ...
             UDFDestroyZones();
@@ -195,7 +195,7 @@ VOID UDFDestroyZones(VOID)
 
 //try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
         UDFGlobalData.UDFFlags &= ~UDF_DATA_FLAGS_ZONES_INITIALIZED;
     } _SEH2_END;
 
@@ -1637,7 +1637,7 @@ read_reg:
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(!NT_SUCCESS(RC)) {
             if(Vcb->TargetDevName.Buffer)
@@ -2359,7 +2359,7 @@ UDFRegCheckParameterValue(
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(DefaultPath && defaultParamPath.Buffer) {
             MyFreePool__(defaultParamPath.Buffer);

@@ -194,7 +194,7 @@ Ext2LoadGroupBH(IN PEXT2_VCB Vcb)
 
         rc = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         ExReleaseResourceLite(&Vcb->sbi.s_gd_lock);
     } _SEH2_END;
@@ -251,7 +251,7 @@ Ext2LoadGroup(IN PEXT2_VCB Vcb)
         SetFlag(Vcb->Flags, VCB_GD_LOADED);
         rc = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!rc)
             Ext2PutGroup(Vcb);
@@ -291,7 +291,7 @@ Ext2DropBH(IN PEXT2_VCB Vcb)
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
         ExReleaseResourceLite(&Vcb->bd.bd_bh_lock);
     } _SEH2_END;
 
@@ -371,7 +371,7 @@ Ext2FlushVcb(IN PEXT2_VCB Vcb)
         o = Vcb->PartitionInformation.PartitionLength;
         Ext2FlushRange(Vcb, s, o);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         ExReleaseResourceLite(&Vcb->bd.bd_bh_lock);
         ExReleaseResourceLite(&Vcb->sbi.s_gd_lock);
@@ -684,7 +684,7 @@ Ext2LoadBlock (IN PEXT2_VCB Vcb,
         RtlCopyMemory(Buffer, bh->b_data, BLOCK_SIZE);
         rc = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (bh)
             fini_bh(&bh);
@@ -720,7 +720,7 @@ Ext2SaveBlock ( IN PEXT2_IRP_CONTEXT    IrpContext,
         mark_buffer_dirty(bh);
         rc = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (bh)
             fini_bh(&bh);
@@ -769,7 +769,7 @@ Ext2LoadBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
 
             __try {
                 RtlCopyMemory(buf, bh->b_data + delta, len);
-            } _SEH2_FINALLY {
+            } __finally {
                 fini_bh(&bh);
             } _SEH2_END;
 
@@ -780,7 +780,7 @@ Ext2LoadBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
 
         rc = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (bh)
             fini_bh(&bh);
@@ -841,7 +841,7 @@ Ext2ZeroBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
                     RtlZeroMemory(bh->b_data + delta, len);
                 }
                 mark_buffer_dirty(bh);
-            } _SEH2_FINALLY {
+            } __finally {
                 fini_bh(&bh);
             } _SEH2_END;
 
@@ -851,7 +851,7 @@ Ext2ZeroBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
 
         rc = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (bh)
             fini_bh(&bh);
@@ -911,7 +911,7 @@ Ext2SaveBuffer( IN PEXT2_IRP_CONTEXT    IrpContext,
                 rc = Ext2AddVcbExtent(Vcb, Offset, (LONGLONG)Length);
             }
 
-        } _SEH2_FINALLY {
+        } __finally {
             CcUnpinData(Bcb);
         } _SEH2_END;
 
@@ -1931,7 +1931,7 @@ Ext2AddEntry (
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         Ext2DerefXcb(&Dcb->ReferenceCount);
 
@@ -2003,7 +2003,7 @@ Ext2SetFileType (
 
         Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         Ext2DerefXcb(&Dcb->ReferenceCount);
 
@@ -2080,7 +2080,7 @@ Ext2RemoveEntry (
 
         Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         Ext2DerefXcb(&Dcb->ReferenceCount);
 
@@ -2187,7 +2187,7 @@ Ext2SetParentEntry (
             DbgBreak();
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
 
         if (Ext2DerefXcb(&Dcb->ReferenceCount) == 0) {
@@ -3016,7 +3016,7 @@ struct ext4_group_desc * ext4_get_group_desc(struct super_block *sb,
             atomic_inc(&sbi->s_gd[group].bh->b_count);
             *bh = sbi->s_gd[group].bh;
         }
-    } _SEH2_FINALLY {
+    } __finally {
         /* do cleanup */
     } _SEH2_END;
 

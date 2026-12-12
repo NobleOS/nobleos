@@ -191,7 +191,7 @@ UDFCommonGetSecurity(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         // Release the FCB resources if acquired.
         if (AcquiredFCB) {
@@ -386,7 +386,7 @@ UDFCommonSetSecurity(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         // Release the FCB resources if acquired.
         if (AcquiredFCB) {
@@ -492,7 +492,7 @@ UDFReadSecurity(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(AclInfo) {
             UDFCloseFile__(Vcb, AclInfo);
@@ -885,7 +885,7 @@ UDFWriteSecurity(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(AclInfo) {
             UDFCloseFile__(Vcb, AclInfo);

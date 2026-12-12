@@ -1336,7 +1336,7 @@ ConSrvConsoleCtrlEventTimeout(IN ULONG CtrlEvent,
                 WaitForSingleObject(Thread, Timeout);
             }
         }
-        _SEH2_FINALLY
+        __finally
         {
             CloseHandle(Thread);
         }

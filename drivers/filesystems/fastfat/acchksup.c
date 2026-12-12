@@ -159,7 +159,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCheckFileAccess );
 

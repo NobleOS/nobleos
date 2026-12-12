@@ -215,7 +215,7 @@ Ext2DeQueueRequest (IN PVOID Context)
             Ext2ExceptionHandler(IrpContext);
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         IoSetTopLevelIrp(NULL);
 
@@ -355,7 +355,7 @@ Ext2BuildRequest (PDEVICE_OBJECT   DeviceObject, PIRP Irp)
             Status = Ext2ExceptionHandler(IrpContext);
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (IsTopLevelIrp) {
             IoSetTopLevelIrp(NULL);

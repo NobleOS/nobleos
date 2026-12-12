@@ -921,7 +921,7 @@ UDFCommonWrite(
 
 try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(CacheLocked) {
             WCacheEODirect__(&(Vcb->FastCache), Vcb);

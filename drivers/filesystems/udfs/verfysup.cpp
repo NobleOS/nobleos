@@ -331,7 +331,7 @@ skip_logical_check:;
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         // Update the media change count to note that we have verified the volume
         // at this value

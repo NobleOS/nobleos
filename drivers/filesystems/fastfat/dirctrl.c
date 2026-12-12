@@ -1273,7 +1273,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatQueryDirectory );
 
@@ -1589,7 +1589,7 @@ Return Value:
 
         CompleteRequest = TRUE;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatNotifyChangeDirectory );
 

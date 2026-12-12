@@ -268,7 +268,7 @@ Ext2FreeFcb (IN PEXT2_FCB Fcb)
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
     } _SEH2_END;
 }
 
@@ -473,7 +473,7 @@ struct dentry *Ext2BuildEntry(PEXT2_VCB Vcb, PEXT2_MCB Dcb, PUNICODE_STRING File
         }
         de->d_name.len  = Oem.Length;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!NT_SUCCESS(Status)) {
             if (de)
@@ -1608,7 +1608,7 @@ Ext2SearchMcb(
         ExAcquireResourceSharedLite(&Vcb->McbLock, TRUE);
         LockAcquired = TRUE;
         Mcb = Ext2SearchMcbWithoutLock(Parent, FileName);
-    } _SEH2_FINALLY {
+    } __finally {
         if (LockAcquired) {
             ExReleaseResourceLite(&Vcb->McbLock);
         }
@@ -1674,7 +1674,7 @@ Ext2SearchMcbWithoutLock(
             TmpMcb = TmpMcb->Next;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         Ext2DerefMcb(Parent);
     } _SEH2_END;
@@ -1734,7 +1734,7 @@ Ext2InsertMcb (
             SetLongFlag(Child->Flags, MCB_ENTRY_TREE);
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (LockAcquired) {
             ExReleaseResourceLite(&Vcb->McbLock);
@@ -1796,7 +1796,7 @@ Ext2RemoveMcb (
             Mcb->de->d_parent = NULL;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (LockAcquired) {
             ExReleaseResourceLite(&Vcb->McbLock);
@@ -1836,7 +1836,7 @@ Ext2CleanupAllMcbs(PEXT2_VCB Vcb)
         Ext2FreeMcb(Vcb, Vcb->McbTree);
         Vcb->McbTree = NULL;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (LockAcquired) {
             ExReleaseResourceLite(&Vcb->McbLock);
@@ -2746,7 +2746,7 @@ Ext2InitializeVcb( IN PEXT2_IRP_CONTEXT IrpContext,
 
         SetLongFlag(Vcb->Flags, VCB_INITIALIZED);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!NT_SUCCESS(Status)) {
 
@@ -3167,7 +3167,7 @@ Ext2McbReaperThread(
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (GlobalAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);
@@ -3310,7 +3310,7 @@ Ext2bhReaperThread(
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (GlobalAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);
@@ -3462,7 +3462,7 @@ Ext2FcbReaperThread(
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (GlobalAcquired) {
             ExReleaseResourceLite(&Ext2Global->Resource);

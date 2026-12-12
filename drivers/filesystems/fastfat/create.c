@@ -2001,7 +2001,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonCreate );
 
@@ -2127,7 +2127,7 @@ Return Value:
             FatUnpinRepinnedBcbs( IrpContext );
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonCreate-in-FatCompleteRequest );
 
@@ -2550,7 +2550,7 @@ Return Value:
         Iosb.Information = FILE_OPENED;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatOpenVolume );
 
@@ -2721,7 +2721,7 @@ Arguments:
         Iosb.Information = FILE_OPENED;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatOpenRootDcb );
 
@@ -3141,7 +3141,7 @@ Return Value:
         Iosb.Information = FILE_OPENED;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatOpenExistingDcb );
 
@@ -3871,7 +3871,7 @@ Return Value:
 
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatOpenExistingFcb );
 
@@ -4097,7 +4097,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatOpenTargetDirectory );
 
@@ -4369,7 +4369,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatOpenExistingDirectory );
 
@@ -4846,7 +4846,7 @@ Return Value:
         }
 
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatOpenExistingFile );
 
@@ -6191,7 +6191,7 @@ Return Value:
         }
 
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCreateNewFile );
 
@@ -6302,7 +6302,7 @@ Return Value:
                 }
             }
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             __try {
 
@@ -6312,7 +6312,7 @@ Return Value:
                     }
                 }
 
-            } _SEH2_FINALLY {
+            } __finally {
 
                 if (LocalAbnormalTermination) {
                     if (UnwindFcb != NULL) {
@@ -6688,7 +6688,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatSupersedeOfOverwriteFile );
 

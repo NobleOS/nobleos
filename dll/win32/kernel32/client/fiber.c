@@ -483,7 +483,7 @@ FlsFree(DWORD dwFlsIndex)
             SetLastError(ERROR_INVALID_PARAMETER);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         RtlReleasePebLock();
     }

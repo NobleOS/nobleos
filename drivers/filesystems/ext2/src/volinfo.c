@@ -270,7 +270,7 @@ Ext2QueryVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
             break;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (VcbResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
@@ -390,7 +390,7 @@ Ext2SetVolumeInformation (IN PEXT2_IRP_CONTEXT IrpContext)
             Status = STATUS_INVALID_INFO_CLASS;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (VcbResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);

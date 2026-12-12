@@ -566,7 +566,7 @@ SetupMoveFile(
             SetupDeleteFile(ExistingFileName, TRUE);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (SourceHandle)
             NtClose(SourceHandle);

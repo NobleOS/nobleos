@@ -1747,7 +1747,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatMountVolume );
 
@@ -2472,7 +2472,7 @@ Return Value:
             ClearFlag( Vpb->RealDevice->Flags, DO_VERIFY_VOLUME );
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatVerifyVolume );
 
@@ -3194,7 +3194,7 @@ Return Value:
 
         Fcb->Header.IsFastIoPossible = FatIsFastIoPossible( Fcb );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatOplockRequest );
 
@@ -3311,7 +3311,7 @@ Return Value:
 
         Status = FatLockVolumeInternal( IrpContext, Vcb, IrpSp->FileObject );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Since we drop and release the vcb while trying to punch the volume
@@ -3831,7 +3831,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
@@ -4859,7 +4859,7 @@ Return Value:
 
         Status = STATUS_SUCCESS;
     }
-    _SEH2_FINALLY {
+    __finally {
 
         DebugUnwind( FatQueryRetrievalPointers );
 
@@ -5231,7 +5231,7 @@ Return Value:
                             Status : STATUS_INVALID_USER_BUFFER );
         } _SEH2_END;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatReleaseVcb( IrpContext, Vcb );
     } _SEH2_END;
@@ -5603,7 +5603,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatGetRetrievalPointers );
 
@@ -6502,7 +6502,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatMoveFile );
 
@@ -6537,7 +6537,7 @@ Return Value:
                 FatUnpinRepinnedBcbs( IrpContext );
             }
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             LocalAbnormalTermination |= _SEH2_AbnormalTermination();
 
@@ -7526,7 +7526,7 @@ Return Value:
 
         try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (ReleaseFcb) {
 
@@ -8001,7 +8001,7 @@ FatVerifyLookupFatEntry (
 
         *FatEntry = ((PULONG)(Buffer))[PageEntryOffset];
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         ExFreePool( Buffer );
     } _SEH2_END;
@@ -8175,7 +8175,7 @@ FatSetZeroOnDeallocate (
 
         SetFlag( FcbOrDcb->FcbState, FCB_STATE_ZERO_ON_DEALLOCATION );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (ReleaseFcb) {
             FatReleaseFcb(IrpContext, FcbOrDcb);

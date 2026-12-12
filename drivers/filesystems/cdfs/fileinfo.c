@@ -327,7 +327,7 @@ Return Value:
 
         Irp->IoStatus.Information = IrpSp->Parameters.QueryFile.Length - Length;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Release the file.
@@ -448,7 +448,7 @@ Return Value:
         Status = STATUS_SUCCESS;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         CdReleaseFile( IrpContext, Fcb );
     } _SEH2_END;
@@ -574,7 +574,7 @@ Return Value:
             Result = TRUE;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         ExReleaseResourceLite( Fcb->Resource );
 
@@ -707,7 +707,7 @@ Return Value:
             Result = TRUE;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         ExReleaseResourceLite( Fcb->Resource );
 
@@ -845,7 +845,7 @@ Return Value:
             Result = TRUE;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         ExReleaseResourceLite( Fcb->Resource );
 
@@ -1423,7 +1423,7 @@ Return Value:
         RtlCopyMemory( Buffer->FileName, ShortNameBuffer, Buffer->FileNameLength );
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (CleanupFileLookup) {
 

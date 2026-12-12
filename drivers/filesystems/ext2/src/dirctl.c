@@ -983,7 +983,7 @@ errorout:
             Status = STATUS_SUCCESS;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbResourceAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);
@@ -1181,7 +1181,7 @@ Ext2NotifyChangeDirectory (
                 );
         */
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (bFcbAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);

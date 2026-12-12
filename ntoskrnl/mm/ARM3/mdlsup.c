@@ -1907,7 +1907,7 @@ MmProbeAndLockProcessPages(
     {
         MmProbeAndLockPages(MemoryDescriptorList, AccessMode, Operation);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (IsAttached)
             KeUnstackDetachProcess(&ApcState);

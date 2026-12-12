@@ -883,7 +883,7 @@ OutputDebugStringA(IN LPCSTR _OutputString)
             }
             _SEH2_END;
         }
-        _SEH2_FINALLY
+        __finally
         {
             /* close all the still open resources */
             if (hDBMonBufferReady) CloseHandle(hDBMonBufferReady);

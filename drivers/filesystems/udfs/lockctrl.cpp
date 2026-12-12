@@ -157,7 +157,7 @@ UDFCommonLockControl(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         // Release the FCB resources if acquired.
         if (AcquiredFCB) {
@@ -270,7 +270,7 @@ UDFFastLock (
         }
 
 //try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         //  Release the Fcb, and return to our caller
 
@@ -369,7 +369,7 @@ UDFFastUnlockSingle(
         Fcb->NTRequiredFCB->CommonFCBHeader.IsFastIoPossible = UDFIsFastIoPossible(Fcb);
 
 //try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         //  Release the Fcb, and return to our caller
 
@@ -459,7 +459,7 @@ UDFFastUnlockAll(
         Fcb->NTRequiredFCB->CommonFCBHeader.IsFastIoPossible = UDFIsFastIoPossible( Fcb );
 
 //try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         //  Release the Fcb, and return to our caller
 
@@ -551,7 +551,7 @@ UDFFastUnlockAllByKey(
         Fcb->NTRequiredFCB->CommonFCBHeader.IsFastIoPossible = UDFIsFastIoPossible( Fcb );
 
 //try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         //  Release the Fcb, and return to our caller
 

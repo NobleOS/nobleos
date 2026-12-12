@@ -487,7 +487,7 @@ UDFTSendIOCTL(
                             Iosb
                             );
 
-    } _SEH2_FINALLY {
+    } __finally {
         if(Acquired)
             UDFReleaseResource(&(Vcb->IoResource));
     } _SEH2_END;

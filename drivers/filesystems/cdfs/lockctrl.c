@@ -280,7 +280,7 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;
@@ -423,7 +423,7 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;
@@ -548,7 +548,7 @@ Return Value:
         CdUnlockFcb( IrpContext, Fcb );
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;
@@ -677,7 +677,7 @@ Return Value:
         CdUnlockFcb( IrpContext, Fcb );
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         FsRtlExitFileSystem();
     } _SEH2_END;

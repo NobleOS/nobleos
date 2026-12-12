@@ -451,7 +451,7 @@ Return Value:
 
         FatUnpinRepinnedBcbs( IrpContext );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonFlushBuffers );
 
@@ -707,7 +707,7 @@ Return Value:
                         ReturnStatus = Status;
                     }
 
-                } _SEH2_FINALLY {
+                } __finally {
 
                     FatUnpinBcb( IrpContext, DirentBcb );
 

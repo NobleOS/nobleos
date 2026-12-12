@@ -77,7 +77,7 @@ Return Value:
 
                 FatVerifyOperationIsLegal( IrpContext );
 
-            } _SEH2_FINALLY {
+            } __finally {
 
                 if ( _SEH2_AbnormalTermination() ) {
 
@@ -130,7 +130,7 @@ Return Value:
 
             FatVerifyOperationIsLegal( IrpContext );
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             if ( _SEH2_AbnormalTermination() ) {
 
@@ -210,7 +210,7 @@ RetryFcbExclusive:
 
             FatVerifyOperationIsLegal( IrpContext );
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             if ( _SEH2_AbnormalTermination() ) {
 
@@ -288,7 +288,7 @@ RetryFcbShared:
 
             FatVerifyOperationIsLegal( IrpContext );
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             if ( _SEH2_AbnormalTermination() ) {
 
@@ -369,7 +369,7 @@ RetryFcbSharedWaitEx:
 
             FatVerifyOperationIsLegal( IrpContext );
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             if ( _SEH2_AbnormalTermination() ) {
 

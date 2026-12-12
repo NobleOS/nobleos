@@ -79,7 +79,7 @@ PropertyLengthAsVariant(IN PSERIALIZEDPROPERTYVALUE pProp,
 
         Length = ProcedureAddress(pProp, cbProp, CodePage, bReserved);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (BaseAddress != NULL)
         {
@@ -113,7 +113,7 @@ RtlConvertPropertyToVariant(IN PSERIALIZEDPROPERTYVALUE prop,
 
         Success = ProcedureAddress(prop, CodePage, pvar, pma);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (BaseAddress != NULL)
         {
@@ -151,7 +151,7 @@ RtlConvertVariantToProperty(IN const PROPVARIANT * pvar,
 
         Serialized = ProcedureAddress(pvar, CodePage, pprop, pcb, pid, fReserved, pcIndirect);
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (BaseAddress != NULL)
         {

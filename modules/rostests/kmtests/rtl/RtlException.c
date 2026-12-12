@@ -37,7 +37,7 @@ InnerFunction(
         ok_eq_ulong(*State, 2);
         *State = 3;
     }
-    _SEH2_FINALLY
+    __finally
     {
         ok_eq_int(Var, 123);
         ok_eq_pointer(&Var, AddressOfVar);

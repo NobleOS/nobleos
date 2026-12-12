@@ -371,7 +371,7 @@ Ext2Cleanup (IN PEXT2_IRP_CONTEXT IrpContext)
             SetFlag(FileObject->Flags, FO_CLEANUP_COMPLETE);
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbPagingIoResourceAcquired) {
             ExReleaseResourceLite(&Fcb->PagingIoResource);

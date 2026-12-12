@@ -649,7 +649,7 @@ device_failure:
             return;
 
 try_exit:   NOTHING;
-        } _SEH2_FINALLY {
+        } __finally {
 
             if(VcbAcquired) {
                 VcbAcquired = FALSE;

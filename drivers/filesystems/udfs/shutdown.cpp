@@ -220,7 +220,7 @@ UDFCommonShutdown(
 
 try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(Buf) MyFreePool__(Buf);
         if(!_SEH2_AbnormalTermination()) {

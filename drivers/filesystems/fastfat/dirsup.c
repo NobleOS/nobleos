@@ -416,7 +416,7 @@ Return Value:
                                               TRUE,
                                               &Status );
 
-            } _SEH2_FINALLY {
+            } __finally {
 
                 FatUnpinBcb( IrpContext, Bcb );
             } _SEH2_END;
@@ -482,7 +482,7 @@ Return Value:
 
             }
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             FatUnpinBcb( IrpContext, Bcb );
         } _SEH2_END;
@@ -516,7 +516,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatUnpinBcb( IrpContext, Bcb );
     } _SEH2_END;
@@ -638,7 +638,7 @@ Return Value:
     //  Unpin the buffer and return to the caller.
     //
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatUnpinBcb( IrpContext, Bcb );
     } _SEH2_END;
@@ -982,7 +982,7 @@ Return Value:
                                             FcbOrDcb->LfnOffsetWithinDirectory;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatUnpinBcb( IrpContext, Bcb );
 
@@ -1058,7 +1058,7 @@ Retrn Value:
                          LfnTmp,
                          NULL );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (DirentBcb) {
 
@@ -1701,7 +1701,7 @@ GetNextDirent:
             *Dirent += 1;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatFreeStringBuffer( &UpcasedLfn );
 
@@ -2153,7 +2153,7 @@ Return Value:
             Dirent += 1;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatUnpinBcb( IrpContext, Bcb );
     } _SEH2_END;
@@ -2543,7 +2543,7 @@ Return Value:
 
         FatSetDirtyBcb( IrpContext, DirentBcb, Fcb->Vcb, TRUE );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatUnpinBcb( IrpContext, DirentBcb );
     } _SEH2_END;
@@ -2861,7 +2861,7 @@ Return Value:
                   FatResetExceptionState( IrpContext );
             } _SEH2_END;
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             FatUnpinBcb( IrpContext, DirentBcb );
         } _SEH2_END;
@@ -3276,7 +3276,7 @@ Return Value:
                           DirentsThisRun);
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatUnpinBcb( IrpContext, Bcb );
     } _SEH2_END;
@@ -3742,7 +3742,7 @@ Return Value:
         }
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Free all our resources and stuff.

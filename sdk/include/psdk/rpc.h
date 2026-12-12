@@ -122,7 +122,7 @@ typedef int RPC_STATUS;
     #define RpcExcept(expr) _SEH2_EXCEPT((expr))
     #define RpcEndExcept _SEH2_END;
     #define RpcTryFinally __try
-    #define RpcFinally _SEH2_FINALLY
+    #define RpcFinally __finally
     #define RpcEndFinally _SEH2_END;
     #define RpcExceptionCode() _SEH2_GetExceptionCode()
     #define RpcAbnormalTermination() (_SEH2_GetExceptionCode() != 0)

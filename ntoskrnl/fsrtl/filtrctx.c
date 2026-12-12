@@ -399,7 +399,7 @@ FsRtlTeardownPerStreamContexts(IN PFSRTL_ADVANCED_FCB_HEADER AdvFcbHeader)
             IsMutexLocked = TRUE;
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         /* If mutex was locked, release */
         if (IsMutexLocked)

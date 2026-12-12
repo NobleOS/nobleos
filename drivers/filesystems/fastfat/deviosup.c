@@ -1267,7 +1267,7 @@ Return Value:
                               NextRun,
                               IoRuns );
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             if (IoRuns != StackIoRuns) {
 
@@ -1587,7 +1587,7 @@ Return Value:
                             ByteCount,
                             0 );
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             IoFreeMdl( Irp->MdlAddress );
 
@@ -1597,7 +1597,7 @@ Return Value:
 
     try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         ExFreePool( DiskBuffer );
 
@@ -1931,7 +1931,7 @@ Return Value:
             FatUpdateIOCountersPCW( IsAWrite, Length );
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         ULONG i;
 
@@ -2258,7 +2258,7 @@ Return Value:
 
         MmProbeAndLockPages( Mdl, KernelMode, IoWriteAccess );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if ( _SEH2_AbnormalTermination() ) {
 
@@ -2337,7 +2337,7 @@ Return Value:
 
         FatWaitSync( IrpContext );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         MmUnlockPages( Mdl );
         IoFreeMdl( Mdl );

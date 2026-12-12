@@ -103,7 +103,7 @@ Ext2LockControl (IN PEXT2_IRP_CONTEXT IrpContext)
 #endif
         Fcb->Header.IsFastIoPossible = Ext2IsFastIoPossible(Fcb);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (bFcbAcquired) {
             ExReleaseResourceLite(&Fcb->MainResource);

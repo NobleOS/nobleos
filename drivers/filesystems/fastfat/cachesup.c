@@ -290,7 +290,7 @@ Arguments:
 
         FatSetDirtyBcb( IrpContext, *Bcb, Vcb, Reversible );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (_SEH2_AbnormalTermination()) {
 
@@ -670,7 +670,7 @@ Arguments:
 
         *Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatPrepareWriteDirectoryFile );
 
@@ -933,7 +933,7 @@ Return Value:
                 DirectoryFileObject = NULL;
             }
 
-        } _SEH2_FINALLY {
+        } __finally {
 
             FatReleaseDirectoryFileMutex( Dcb->Vcb );
 
@@ -1052,7 +1052,7 @@ Return Value:
 
         CcSetAdditionalCacheAttributes( EaFileObject, TRUE, TRUE );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Drop the fileobject if we're raising.  Two cases: couldn't get

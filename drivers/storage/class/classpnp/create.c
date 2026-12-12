@@ -686,7 +686,7 @@ ClasspEjectionControl(
                                              FALSE);
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!NT_SUCCESS(status)) {
             TracePrint((TRACE_LEVEL_INFORMATION, TRACE_FLAG_IOCTL,

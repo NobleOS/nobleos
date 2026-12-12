@@ -800,7 +800,7 @@ Return Value:
                                   (ULONG)Vcb->Bpb.Fats,
                                   IoRuns );
 
-            } _SEH2_FINALLY {
+            } __finally {
 
                 if (IoRuns != StackIoRuns) {
 
@@ -991,7 +991,7 @@ Return Value:
                     FatPurgeReferencedFileObjects( IrpContext, Vcb->RootDcb, Flush );
                 }
 
-            } _SEH2_FINALLY {
+            } __finally {
 
                 FatReleaseVolume( IrpContext, Vcb );
                 if (!PreviousWait) {
@@ -2876,7 +2876,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         DebugUnwind( FatCommonWrite );
 

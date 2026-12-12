@@ -928,7 +928,7 @@ Return Value:
                                                         RelatedCcb ));
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Cleanup the PathEntry if initialized.
@@ -1952,7 +1952,7 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (UnlockVcb) {
 
@@ -2334,7 +2334,7 @@ Return Value:
                                         IrpSp->Parameters.Create.SecurityContext->DesiredAccess );
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Unlock the Vcb if held.
@@ -2624,7 +2624,7 @@ Return Value:
                                     CcbFlags,
                                     IrpSp->Parameters.Create.SecurityContext->DesiredAccess );
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Unlock the Vcb if held.

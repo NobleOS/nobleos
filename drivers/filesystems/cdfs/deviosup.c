@@ -568,7 +568,7 @@ Return Value:
         }
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Perform final cleanup on the IoRuns if necessary.
@@ -979,7 +979,7 @@ Return Value:
         KeFlushIoBuffers( IrpContext->Irp->MdlAddress, TRUE, FALSE );
 
     try_exit:  NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         //
         //  Perform final cleanup on the IoRuns if necessary.
@@ -2754,7 +2754,7 @@ Return Value:
 
         Result = TRUE;
     }
-    _SEH2_FINALLY {
+    __finally {
 
         CdReleaseCache( IrpContext);
     } _SEH2_END;

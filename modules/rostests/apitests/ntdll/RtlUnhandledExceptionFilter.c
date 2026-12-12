@@ -94,7 +94,7 @@ START_TEST(RtlUnhandledExceptionFilter)
             }
             _SEH2_END;
         }
-        _SEH2_FINALLY
+        __finally
         {
         }
         _SEH2_END;

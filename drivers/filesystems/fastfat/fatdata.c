@@ -1128,7 +1128,7 @@ Return Value:
         Results = TRUE;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbAcquired) { ExReleaseResourceLite( Fcb->Header.Resource ); }
 
@@ -1289,7 +1289,7 @@ Return Value:
         Results = TRUE;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbAcquired) { ExReleaseResourceLite( Fcb->Header.Resource ); }
 
@@ -1489,7 +1489,7 @@ Return Value:
         Results = TRUE;
 
     try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (FcbAcquired) { ExReleaseResourceLite( Fcb->Header.Resource ); }
 

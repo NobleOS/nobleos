@@ -186,7 +186,7 @@ UDFCommonDirControl(
 
 //try_exit: NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(AcquiredVcb) {
             UDFReleaseResource(&(Vcb->VCBResource));
@@ -572,7 +572,7 @@ UDFQueryDirectory(
 try_exit:   NOTHING;
 
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (PostRequest) {
 
@@ -754,7 +754,7 @@ UDFNotifyChangeDirectory(
 
         try_exit:   NOTHING;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (PostRequest) {
             // Perform appropriate related post processing here

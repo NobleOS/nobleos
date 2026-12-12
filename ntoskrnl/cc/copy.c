@@ -549,7 +549,7 @@ CcCopyRead (
             CurrentOffset += VacbLength;
             Length -= VacbLength;
         }
-        _SEH2_FINALLY
+        __finally
         {
             CcRosReleaseVacb(SharedCacheMap, Vacb, FALSE, FALSE);
         }
@@ -659,7 +659,7 @@ CcCopyWrite (
             if (!NT_SUCCESS(Status))
                 ExRaiseStatus(Status);
         }
-        _SEH2_FINALLY
+        __finally
         {
             /* Do not mark the VACB as dirty if an exception was raised */
             CcRosReleaseVacb(SharedCacheMap, Vacb, !_SEH2_AbnormalTermination(), FALSE);
@@ -921,7 +921,7 @@ CcZeroData (
             if (!NT_SUCCESS(Status))
                 ExRaiseStatus(Status);
         }
-        _SEH2_FINALLY
+        __finally
         {
             /* Do not mark the VACB as dirty if an exception was raised */
             CcRosReleaseVacb(SharedCacheMap, Vacb, !_SEH2_AbnormalTermination(), FALSE);

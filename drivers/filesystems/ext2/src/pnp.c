@@ -128,7 +128,7 @@ Ext2Pnp (IN PEXT2_IRP_CONTEXT IrpContext)
             break;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!IrpContext->ExceptionInProgress) {
             Irp = IrpContext->Irp;
@@ -221,7 +221,7 @@ Ext2PnpQueryRemove (
             DEBUG(DL_PNP, ("Ext2PnpQueryRemove: Ext2FlushVolume bDelted=%xh ...\n", bDeleted));
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (VcbAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
@@ -292,7 +292,7 @@ Ext2PnpRemove (
         bDeleted = Ext2CheckDismount(IrpContext, Vcb, TRUE);
         SetLongFlag(Vcb->Flags, VCB_DEVICE_REMOVED);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         IrpContext->Irp->IoStatus.Status = Status;
         Ext2CompleteRequest(
@@ -362,7 +362,7 @@ Ext2PnpSurpriseRemove (
         bDeleted = Ext2CheckDismount(IrpContext, Vcb, TRUE);
         SetLongFlag(Vcb->Flags, VCB_DEVICE_REMOVED);
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         IrpContext->Irp->IoStatus.Status = Status;
         Ext2CompleteRequest(

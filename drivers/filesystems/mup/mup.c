@@ -1220,7 +1220,7 @@ RegisterUncProvider(PDEVICE_OBJECT DeviceObject,
             DPRINT1("UNC provider %wZ registered\n", &UncProvider->DeviceName);
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         if (_SEH2_AbnormalTermination())
         {
@@ -2125,7 +2125,7 @@ CreateRedirectedFile(PIRP Irp,
                 BreakOnFirst = FALSE;
             }
         }
-        _SEH2_FINALLY
+        __finally
         {
             if (_SEH2_AbnormalTermination())
             {
@@ -2179,7 +2179,7 @@ OpenMupFileSystem(PMUP_VCB Vcb,
             Status = STATUS_SUCCESS;
         }
     }
-    _SEH2_FINALLY
+    __finally
     {
         ExReleaseResourceLite(&MupVcbLock);
     }

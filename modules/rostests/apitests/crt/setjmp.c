@@ -49,7 +49,7 @@ static void TEST_setjmp_normal(void)
             {
                 longjmp(g_jmp_buf, 333);
             }
-            _SEH2_FINALLY
+            __finally
             {
                 finally_called = TRUE;
                 abnormal = AbnormalTermination();

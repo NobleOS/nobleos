@@ -608,7 +608,7 @@ Ext2WriteVolume (IN PEXT2_IRP_CONTEXT IrpContext)
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (MainResourceAcquired) {
             ExReleaseResourceLite(&Vcb->MainResource);
@@ -744,7 +744,7 @@ Ext2WriteInode (
             Status = STATUS_SUCCESS;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (Chain) {
             Ext2DestroyExtentChain(Chain);
@@ -1255,7 +1255,7 @@ Ext2WriteFile(IN PEXT2_IRP_CONTEXT IrpContext)
                                     FILE_ACTION_MODIFIED );
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         /*
          *  in case we got excpetions, we need revert MajorFunction
@@ -1340,7 +1340,7 @@ Ext2WriteComplete (IN PEXT2_IRP_CONTEXT IrpContext)
         Irp->MdlAddress = NULL;
         Status = STATUS_SUCCESS;
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (!IrpContext->ExceptionInProgress) {
             Ext2CompleteIrpContext(IrpContext, Status);
@@ -1429,7 +1429,7 @@ Ext2Write (IN PEXT2_IRP_CONTEXT IrpContext)
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         if (bCompleteRequest) {
             Ext2CompleteIrpContext(IrpContext, Status);

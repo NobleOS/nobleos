@@ -1032,7 +1032,7 @@ Return Value:
             }
 
         try_exit: NOTHING;
-        } _SEH2_FINALLY {
+        } __finally {
 
             //
             //  Clean up the Irp and Mdl
@@ -1293,7 +1293,7 @@ Return Value:
             }
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatUnpinBcb( IrpContext, BootSectorBcb );
     } _SEH2_END;
@@ -1644,7 +1644,7 @@ Return Value:
             FatMarkFcbCondition( IrpContext, Fcb, FcbGood, FALSE );
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         FatUnpinBcb( IrpContext, DirentBcb );
     } _SEH2_END;

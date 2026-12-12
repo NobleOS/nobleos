@@ -148,7 +148,7 @@ UDFCommonFSControl(
         }
 
 //try_exit:   NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         if (!_SEH2_AbnormalTermination()) {
             // Free up the Irp Context
             UDFPrint(("  UDFCommonFSControl: finally\n"));
@@ -759,7 +759,7 @@ try_raw_mount:
         RC = STATUS_SUCCESS;
 
 try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         UDFPrint(("UDFMountVolume: RC = %x\n", RC));
 
@@ -1704,7 +1704,7 @@ UDFIsPathnameValid(
             }
         }
 try_exit:   NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         Irp->IoStatus.Information = 0;
         Irp->IoStatus.Status = RC;
     } _SEH2_END;
@@ -1796,7 +1796,7 @@ UDFLockVolume(
             VcbAcquired = FALSE;
         }*/
 
-    } _SEH2_FINALLY {
+    } __finally {
 
         //  Release the Vcb.
         if(VcbAcquired) {
@@ -1913,7 +1913,7 @@ UDFUnlockVolume(
             RC = STATUS_VOLUME_DISMOUNTED;
         }
 
-    } _SEH2_FINALLY {
+    } __finally {
         ;
     } _SEH2_END;
 
@@ -2026,7 +2026,7 @@ UDFDismountVolume(
             RC = STATUS_SUCCESS;
         }
 try_exit: NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
         //  Free memory
         if(Buf) MyFreePool__(Buf);
         //  Release all of our resources
@@ -2352,7 +2352,7 @@ UDFGetRetrievalPointers(
         Irp->IoStatus.Information = FIELD_OFFSET(RETRIEVAL_POINTERS_BUFFER, Extents[0]) + i * sizeof(LARGE_INTEGER) * 2;
 
 try_exit:   NOTHING;
-    } _SEH2_FINALLY {
+    } __finally {
 
         if(SubMapping)
             MyFreePool__(SubMapping);
