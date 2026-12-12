@@ -222,8 +222,12 @@ def run_tidy(diff, database_dir, sources, jobs):
 
 
 def git(*args, **kwargs):
+    # Diffs can carry bytes that are not valid UTF-8 (translated sources are
+    # not required to be); the parser only looks at paths and hunk headers,
+    # so keep the bytes instead of failing to decode the diff.
     return subprocess.run(["git", "-C", ROOT, *args], check=True,
-                          capture_output=True, text=True, **kwargs)
+                          capture_output=True, text=True, encoding="utf-8",
+                          errors="surrogateescape", **kwargs)
 
 
 def diff_range(base):
